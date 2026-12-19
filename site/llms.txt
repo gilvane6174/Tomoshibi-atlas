@@ -29,3 +29,13 @@
 - [世界をくらべる](compare.html) と [テーマで読む](connections.html)
 - [世界遺産を旅する](world-heritage.html): 日本の世界遺産27件（文化庁の一覧による）と、世界遺産条約の196の締約国それぞれのユネスコ公式ページへの案内（[English](world-heritage.en.html)）
 - [このサイトの更新](updates.html) と [このサイトの安全対策](site-security.html)
+- [困りごとの逆引き](troubles.html): 住まい・仕事・差別・在留や生活の手続きなど、いま困っている状況から公的な相談先を探す
+- [ひとり親家庭の支援](family-support.html)・[障がいのある人の福祉サービス・施設の探し方](disability-services.html): 制度の説明と公式の相談先
+- [防犯対策](crime-prevention.html)・[個人でできるセキュリティ対策](security-basics.html)・[情報漏えいに巻き込まれたかもしれないとき](data-leak.html): 詐欺・闇バイトの見分け方と、公的機関がすすめる対策
+- [防災・携帯版](bousai-pocket.html): 災害のときにスマートフォンですぐ読む要点（命が危ないときの電話・警戒レベルと避難の目安・災害用伝言ダイヤル）
+- [電気もネットもない日の知識（オフライン・サバイバル）](offline-survival.html)・[文明リスタート・ノート](restart-notes.html): 停電・断水・通信障害の日の備えと、「もしも」を考えるための読み物
+- [学び直し・仕事の準備](learning.html): 職業訓練・無料の学習サイト・資格の公式の申込先
+- [ことばの深呼吸（英単語）](english-words.html)・[心理学のことば](psychology-words.html)・[情報・セキュリティのことば](it-words.html): 運営者が作った学習データ（英単語約1万2千語・心理学720語・IT約1,050語）のカード。参考資料は各ページに記載
+- [3Dで見る世界](world3d.html): 世界銀行の公開データを立体のグラフで見る
+- [吉岡美術館　毒と静寂](museum/index.html): 運営者の創作のウェブの展示室（静寂の棟・毒の棟、新作MV「君の音」など）。公的な情報ではない
+- [探したが、いまは載せていないもの](not-listed.html): 確認したが掲載を見送ったリンクと、その理由
