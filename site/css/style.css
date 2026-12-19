@@ -1386,11 +1386,13 @@ html.light details.terms { background: rgba(0, 0, 0, 0.02); }
 .status-toggle:focus-visible { outline: 2px solid var(--focus, #ffd27a); outline-offset: 2px; }
 @media (pointer: coarse) { .status-toggle { min-height: 32px; } }
 
-/* ポップアップの×は、どの画面でも右の列に置く（×だけの一段ができて上が空かないように。本文をスクロールしても×と重ならない。2026-12-19） */
-.welcome[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); column-gap: 2px; }
-.welcome[open] > .welcome-x { grid-column: 2; grid-row: 1; align-self: start; margin: -10px -12px 0 0; }
-.welcome[open] > .dlg-body { grid-column: 1; grid-row: 1; }
-.welcome[open] .dlg-body h2:first-child, .welcome[open] .dlg-body > h2 { margin-top: 2px; }
+/* ポップアップの×は、窓の右上の角に重ねて置く（2026-12-19。×のための列や段を作らないので、×の下と右に余白が空かない。
+   本文は窓の幅いっぱいに使い、見出しだけ×と重ならないように右を空ける。） */
+.welcome[open] { display: flex; flex-direction: column; }
+.welcome[open] > .welcome-x { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; margin: 0; border-radius: 10px; background: transparent; }
+.welcome[open] > .welcome-x:hover { background: rgba(255, 255, 255, 0.08); }
+.welcome[open] > .dlg-body { flex: 1 1 auto; }
+.welcome[open] .dlg-body h2:first-child, .welcome[open] .dlg-body > h2 { margin-top: 2px; margin-right: 40px; }
 .welcome h2[tabindex="-1"]:focus, .site-dialog h2[tabindex="-1"]:focus { outline: none; }
 
 /* 印刷のはみ出し防止（スマホやタブレットから印刷すると、画面の幅のまま紙に載って左右が切れることがある。2026-12-19）
