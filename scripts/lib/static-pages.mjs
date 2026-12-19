@@ -394,7 +394,8 @@ import { TERMS } from './terms.mjs';
 export function pageTextForTerms(html, lang) {
   let s = html.replace(/<!-- gen:terms -->[\s\S]*?<!-- \/gen:terms -->/g, '').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '').replace(/<head>[\s\S]*?<\/head>/i, '');
   if (lang === 'ja') s = s.replace(/<span class="kana-alt">[\s\S]*?<\/span>/g, '');
-  s = s.replace(/<[^>]+>/g, ' ');
+  // タグを外したあと、残った < と > も消す（ことばの照合にだけ使う文字列で、HTML としては出さない）
+  s = s.replace(/<[^>]*>/g, ' ').replace(/[<>]/g, ' ');
   return lang === 'en' ? s.toLowerCase() : s;
 }
 export function termsFor(html, lang) {
