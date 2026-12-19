@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>小さな惑星｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="宇宙に浮かぶ小さな星。青い海と緑の陸、流れる雲、夜の側に灯る街明かり。ふちを歩く小さな人たちが家を建て、木を植える。やがて人々は地面に光る線を引き、色で分かれ、壁を立て、煙が上がる。星にひびが走り、かけらになって離れ、また集まって次の星になる。そこではまた、だれかが一輪の花を植えている。吉岡美術館 毒の棟 P-15。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="小さな惑星｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="宇宙に浮かぶ小さな星。青い海と緑の陸、流れる雲、夜の側に灯る街明かり。ふちを歩く小さな人たちが家を建て、木を植える。やがて人々は地面に光る線を引き、色で分かれ、壁を立て、煙が上がる。星にひびが走り、かけらになって離れ、また集まって次の星になる。そこではまた、だれかが一輪の花を植えている。吉岡美術館 毒の棟 P-15。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="little-planet" data-wing="poison" data-mood="dark" data-paint="film">
+<canvas id="scene" role="img" aria-label="宇宙に浮かぶ小さな星。青い海と緑の陸、流れる雲、夜の側に灯る街明かり。ふちを歩く小さな人たちが家を建て、木を植える。やがて人々は地面に光る線を引き、色で分かれ、壁を立て、煙が上がる。星にひびが走り、かけらになって離れ、また集まって次の星になる。そこではまた、だれかが一輪の花を植えている。"></canvas>
+<div class="ui st-title"><h1>小さな惑星</h1><span>毒の棟 P-15 · LITTLE ALIEN PLANET</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">小さな惑星</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。小さな人たちが争い、星が砕ける場面があります。これは何度でもくり返されます。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">線を消す</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-15 · 架空の景色です。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：宇宙に浮かぶ小さな星。青い海と緑の陸、流れる雲、夜の側に灯る街明かり。ふちを歩く小さな人たちが家を建て、木を植える。やがて人々は地面に光る線を引き、色で分かれ、壁を立て、煙が上がる。星にひびが走り、かけらになって離れ、また集まって次の星になる。そこではまた、だれかが一輪の花を植えている。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>星空の上のほうに、青い小さな星が大きく浮かんでいます。左上から日が当たり、海は深い藍から岸辺の青緑へ、陸は緑の野と黄土色の乾いた土地、白い雪の山。白い雲が地面より少し速く流れ、右下の夜の側には、家が増えるほど街の明かりが灯ります。星のまわりを、小さな月がめぐっています。</p><p>星のふちを、小さな人たちが歩いています。一人は、一輪の花のそばにしゃがんでいます。人々は自分で家を建て、木を植えていきます。星に触れると、そこにも家や木が建ち、人が一人ふえます。星のない夜空に触れると、流れ星がひとつ流れます。</p><p>しばらくすると、人々は地面に光る線を引きはじめます。線で区切られた土地はうっすらと色分けされ、人々もその色に分かれ、線はふちで壁になって立ち上がります。やがてあちこちで灰色の煙が上がり、煙の上がった人は灰色になり、街の明かりは消えていきます。「線を消す」を押すと線は消えますが、人々はまたすぐに引きはじめます。</p><p>一分ほどで、星の内側から光るひびが走り、星はいくつものかけらになって離れていきます。かけらの間には、あたたかな光。やがてかけらはまた集まり、次の星になります。そこではまた、だれかが一輪の花を植えています。何つ目の星かが、下に出ます。</p>
+  <p>音楽（歌詞なし）は、明るくはずむ楽しい曲です。星が砕けるときも、曲は明るいまま続きます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　ニュースを見て、ため息が出た日に。</p><p><b>用量</b>　線は、一本まで。</p><p><b>注意</b>　花を植える人は、毎回、ちゃんといます。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>星に触れる</b>家や木が建ち、人がふえる。夜の側の街明かりも増えていく</li><li><b>夜空に触れる</b>流れ星がひとつ流れる</li><li><b>「線を消す」</b>線が消えるが、またすぐ引かれる</li><li><b>最後まで見る</b>星が砕け、かけらが集まって次の星になる（くり返し）</li><li><b>音：なし</b>押すと、明るくはずむ曲が鳴る</li></ul></section>
+
+<script src="../museum-paint.js"></script>
+<script src="exhibit.js"></script>
+<script src="bgm.js" data-preset="planet"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

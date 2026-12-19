@@ -1,0 +1,15 @@
+/* 誰もいない駅：絵は 2D の canvas */
+body[data-work="station-without-passengers"] { background: #060814; }
+body[data-work="station-without-passengers"] #scene { touch-action: manipulation; cursor: pointer; }
+@media (max-width: 640px) { body[data-work="station-without-passengers"] .st-nav { top: 104px; } }
+
+/* 話を聞いてくれる場所への、控えめな案内。しばらくたってから（動きを減らす設定ではすぐに）静かに出る。鑑賞モードでも消さない */
+.stn-help { position: fixed; z-index: 3; right: 20px; bottom: 74px; max-width: 300px; margin: 0; padding: 9px 12px; border-radius: 10px;
+  background: rgba(8, 6, 16, 0.55); border: 1px solid rgba(255, 236, 200, 0.14); color: rgba(240, 232, 220, 0.82);
+  font-size: 12px; line-height: 1.7; text-align: left; opacity: 0; visibility: hidden; transition: opacity 3s ease, visibility 0s linear 3s; }
+.stn-help.on { opacity: 1; visibility: visible; transition: opacity 3s ease, visibility 0s; }
+.stn-help a { color: #ffd9a0; text-decoration: underline; text-underline-offset: 3px; }
+.stn-help a:hover, .stn-help a:focus-visible { color: #fff0d0; }
+body.mui.compact .stn-help { right: 72px; left: 14px; bottom: max(16px, env(safe-area-inset-bottom)); max-width: none; font-size: 11.5px; }
+@media (max-width: 720px) { .stn-help { right: 72px; left: 14px; bottom: 16px; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .stn-help, .stn-help.on { transition: none; } }

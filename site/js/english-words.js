@@ -1,0 +1,225 @@
+// ことばの深呼吸（英単語）：単語と意味がぼんやり浮かんでは消え、次の単語へ自動で進む。
+// 背景は、奥行きのある泡と光が漂い、ゆっくり鼓動するように明るさと波紋が広がる（2D canvas。外部の読み込み・保存・通信なし）
+const D = document, $ = (id) => D.getElementById(id);
+const EN = D.documentElement.lang === 'en';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const DATA = self.EW_LV || {};
+const LEVELS = Object.keys(DATA).sort();
+
+// ---- 単語の並び ----
+// レベル・順番ごとに、並びと見ていた位置をページの中だけで覚える（切り替えて戻ると、続きから。ブラウザには保存しない）
+let list = [], idx = 0, cur = '';
+const mem = new Map();
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function build() {
+  if (cur) mem.set(cur, { list, idx });
+  const lv = $('ewLevel').value;
+  cur = lv + '|' + $('ewOrder').value;
+  const m = mem.get(cur);
+  if (m) { list = m.list; idx = m.idx; return; }
+  const keys = lv === 'all' ? LEVELS : [lv];
+  list = [];
+  for (const k of keys) for (const w of DATA[k] || []) list.push(w); // w は [番号, 英単語, 日本語の意味]
+  if ($('ewOrder').value === 'shuffle') shuffle(list);
+  idx = 0;
+}
+// 何番目から見るか：番号を入れて「この番号へ」。本の順のときは、アドレスの # のあとに今の番号を入れる
+// （ブックマークすると、次に開いたときもその番号から。ばらばらのときは並びが毎回変わるので、番号は入れない）
+function jump(n) {
+  if (!list.length || !Number.isFinite(n)) return;
+  idx = Math.min(list.length, Math.max(1, Math.round(n))) - 1;
+  show();
+}
+function writeHash() {
+  const o = $('ewOrder').value, p = new URLSearchParams({ lv: $('ewLevel').value, o });
+  if (o === 'seq' && list.length) p.set('n', String((idx % list.length) + 1));
+  try { history.replaceState(null, '', '#' + p.toString()); } catch { /* 使えない環境では何もしない */ }
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const lv = p.get('lv'), o = p.get('o'), n = parseInt(p.get('n') || '', 10);
+  if (lv && [...$('ewLevel').options].some((op) => op.value === lv)) $('ewLevel').value = lv;
+  if (o === 'seq' || o === 'shuffle') $('ewOrder').value = o;
+  return o === 'seq' && n > 0 ? n : 0;
+}
+
+// ---- 表示の流れ：最初の語 → 少しして2つ目 → しばらく置いて、ぼんやり消える → 次へ ----
+const word = $('ewWord'), mean = $('ewMean'), count = $('ewCount');
+let paused = false, timers = [];
+const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+function set(el, cls) { el.classList.remove('on', 'off'); if (cls) el.classList.add(cls); }
+function show() {
+  clearT();
+  if (!list.length) { // データの読み込みに失敗したとき（空なのか失敗なのかが分かるように書く）
+    word.textContent = LEVELS.length ? (EN ? 'No words at this level' : 'このレベルには単語がありません') : (EN ? 'The word data could not be loaded. Please reload the page.' : '単語のデータを読み込めませんでした。ページを開き直してください。');
+    word.classList.add('ew-err'); set(word, 'on'); return;
+  }
+  word.classList.remove('ew-err');
+  const [, en, ja] = list[idx % list.length];
+  const sec = parseFloat($('ewSpeed').value) * 1000;
+  const jaFirst = $('ewDir').value === 'ja';
+  D.body.classList.toggle('dir-ja', jaFirst);
+  [word, mean].forEach((e) => set(e, null));
+  // 文字を入れ替えてから、ふわっと出す
+  timers.push(setTimeout(() => {
+    word.textContent = jaFirst ? ja : en; word.lang = jaFirst ? 'ja' : 'en';
+    mean.textContent = jaFirst ? en : ja; mean.lang = jaFirst ? 'en' : 'ja';
+    count.textContent = (EN ? 'Word ' : '') + ((idx % list.length) + 1) + ' / ' + list.length + (EN ? '' : ' 語目');
+    $('ewNum').max = String(list.length);
+    writeHash();
+    set(word, 'on');
+    timers.push(setTimeout(() => { set(mean, 'on'); }, sec * 0.38));
+    if (!paused) timers.push(setTimeout(fadeOut, sec));
+  }, 120));
+}
+function fadeOut() {
+  [word, mean].forEach((e) => set(e, 'off'));
+  timers.push(setTimeout(() => { idx++; show(); }, 2300));
+}
+function go(d) { idx = (idx + d + list.length) % Math.max(1, list.length); show(); }
+
+$('ewPrev').addEventListener('click', () => go(-1));
+$('ewNext').addEventListener('click', () => go(1));
+const pauseBtn = $('ewPause');
+function setPause(v) {
+  paused = v;
+  pauseBtn.setAttribute('aria-pressed', String(v));
+  pauseBtn.textContent = v ? (EN ? 'Resume' : '再開') : (EN ? 'Pause' : '一時停止');
+  // 止めているあいだは、いまの単語をはっきり見せたまま、読み上げソフトにも伝える
+  $('ewCard').setAttribute('aria-live', v ? 'polite' : 'off');
+  if (v) { clearT(); [word, mean].forEach((e) => set(e, 'on')); } else show();
+}
+pauseBtn.addEventListener('click', () => setPause(!paused));
+for (const id of ['ewLevel', 'ewOrder']) $(id).addEventListener('change', () => { build(); show(); });
+for (const id of ['ewSpeed', 'ewDir']) $(id).addEventListener('change', () => show());
+const goNum = () => jump(parseInt($('ewNum').value, 10));
+$('ewGo').addEventListener('click', goNum);
+$('ewNum').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goNum(); } });
+D.addEventListener('keydown', (e) => {
+  if (e.target.closest('select, input, textarea')) return;
+  if (e.key === ' ') { e.preventDefault(); setPause(!paused); }
+  else if (e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+});
+
+// ---- 背景：細かな光の粒が集まった、やわらかな塊が漂う。塊はゆっくり呼吸し、鼓動にあわせて粒の輪が広がる ----
+// 明るい表示（html.light）のときは白い背景に淡い青緑の粒。単語・見出し・操作の上では粒を薄くして、文字にかぶらないようにする
+const cv = $('ewSky'), x = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, beatOn = true;
+const beatBtn = $('ewBeat');
+beatBtn.addEventListener('click', () => {
+  beatOn = !beatOn;
+  beatBtn.setAttribute('aria-pressed', String(beatOn));
+  beatBtn.textContent = EN ? 'Heartbeat: ' + (beatOn ? 'on' : 'off') : '背景の鼓動：' + (beatOn ? 'あり' : 'なし');
+});
+// 背景の動き：止めると、粒も輪も止まった一枚の絵になる（動きを減らす設定のときと同じ。2026-12-18）
+let motionOn = true;
+const motionBtn = $('ewMotion');
+motionBtn.addEventListener('click', () => {
+  motionOn = !motionOn;
+  motionBtn.setAttribute('aria-pressed', String(!motionOn));
+  motionBtn.textContent = EN ? 'Background motion: ' + (motionOn ? 'on' : 'off') : '背景の動き：' + (motionOn ? 'あり' : 'なし');
+});
+let calm = []; // 文字のある場所（粒を薄くする四角）
+let focus = null; // 鼓動の中心：単語と意味のまとまりのまんなか（スマートフォン・横向きでも、文字のまわりに輪が広がるように）
+function measure() {
+  calm = [];
+  const cr = $('ewCard').getBoundingClientRect();
+  focus = cr.width && cr.bottom > 0 && cr.top < H ? [cr.left + cr.width / 2, cr.top + cr.height / 2] : null;
+  for (const sel of ['#ewCard', '.ew-head h1', '.ew-eyebrow', '.ew-lead', '.ew-count', '.ew-ctrl', '.ew-about']) {
+    const el = D.querySelector(sel);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width && r.bottom > 0 && r.top < H) calm.push([r.left - 22, r.top - 18, r.right + 22, r.bottom + 18]);
+  }
+}
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  measure();
+}
+addEventListener('resize', resize); addEventListener('scroll', measure, { passive: true }); resize();
+setInterval(measure, 700);
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+// 塊：中心・広がり・奥行き。粒は塊の中にガウス分布で散らばり、それぞれ小さく揺れる
+const clumps = Array.from({ length: 13 }, () => {
+  const z = 0.25 + rnd() * 0.75, n = 50 + Math.floor(rnd() * 70);
+  return { x: rnd(), y: rnd(), z, s: 0.05 + rnd() * 0.08, w: rnd() * 6.28, hue: 168 + rnd() * 34,
+    p: Array.from({ length: n }, () => ({ dx: gauss(), dy: gauss() * 0.7, w: rnd() * 6.28, r: 0.5 + rnd() * 1.3 })) };
+});
+const dust = Array.from({ length: 260 }, () => ({ x: rnd(), y: rnd(), z: 0.1 + rnd() * 0.9, w: rnd() * 6.28 }));
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', (e) => { tmx = e.clientX / W - 0.5; tmy = e.clientY / H - 0.5; }, { passive: true });
+// 鼓動：1.2秒ごとに「トクン、トクン」（2つの山）
+function beat(t) {
+  const u = (t % 1.2) / 1.2;
+  return Math.exp(-Math.pow((u - 0.08) / 0.045, 2)) + 0.65 * Math.exp(-Math.pow((u - 0.27) / 0.05, 2));
+}
+// 文字のある場所では粒を消す（暗い表示はごく薄く残す）
+function quiet(px, py) { for (const c of calm) if (px > c[0] && px < c[2] && py > c[1] && py < c[3]) return lightNow ? 0 : 0.08; return 1; }
+let lightNow = false, tStill = 0;
+const t0 = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (D.hidden) return;
+  const still = reduce.matches || !motionOn, light = D.documentElement.classList.contains('light');
+  // 止めているあいだは時間も止める（粒のまたたきも止まる）
+  const t = still ? tStill : (tStill = (now - t0) / 1000);
+  lightNow = light;
+  if (!still) { mx += (tmx - mx) * 0.03; my += (tmy - my) * 0.03; } // 止めているあいだは、指やマウスに合わせた動きも止める
+  x.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const bt = beatOn && !still ? beat(t) : 0;
+  const br = 0.5 + 0.5 * Math.sin(t * (2 * Math.PI / 10));
+  const g = x.createLinearGradient(0, 0, 0, H);
+  if (light) { g.addColorStop(0, '#fbfdfd'); g.addColorStop(0.6, `rgb(${238 - br * 4},${246 - br * 3},${246 - br * 2})`); g.addColorStop(1, `rgb(${226 - bt * 6},${240 - bt * 4},${240 - bt * 3})`); }
+  else { g.addColorStop(0, `rgb(${6 + br * 4},${18 + br * 8},${30 + br * 10})`); g.addColorStop(0.6, `rgb(${8 + br * 6},${40 + br * 12},${56 + br * 12})`); g.addColorStop(1, `rgb(${10 + bt * 6},${58 + bt * 14},${66 + bt * 16})`); }
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const fx = focus ? focus[0] : W / 2, fy = focus ? focus[1] : H * 0.42;
+  const cx = fx - (still ? 0 : mx * 30), cy = fy - (still ? 0 : my * 20), M = Math.min(W, H);
+  const rg = x.createRadialGradient(cx, cy, 0, cx, cy, M * (0.45 + 0.03 * bt + 0.02 * br));
+  rg.addColorStop(0, light ? `rgba(120,200,205,${0.10 + 0.05 * bt})` : `rgba(150,235,240,${0.14 + 0.07 * bt})`); rg.addColorStop(1, 'rgba(40,120,140,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, W, H);
+  const col = light ? (h, a) => `hsla(${h},45%,38%,${a})` : (h, a) => `hsla(${h},75%,88%,${a})`;
+  // 遠くの細かな粒
+  for (const m of dust) {
+    const px = ((m.x - mx * 0.04 * m.z) % 1 + 1) % 1 * W, py = ((m.y - (still ? 0 : t * 0.003 * m.z) - my * 0.04 * m.z) % 1 + 1) % 1 * H;
+    const a = (0.12 + 0.3 * m.z * (0.6 + 0.4 * Math.sin(t * 1.1 + m.w))) * quiet(px, py) * (light ? 0.7 : 1);
+    x.fillStyle = col(185, a.toFixed(3)); const r = 0.5 + m.z; x.fillRect(px - r / 2, py - r / 2, r, r);
+  }
+  // 粒の塊：ゆっくり上へ漂い、呼吸のようにふくらんだりしぼんだりする
+  for (const c of clumps) {
+    const sp = still ? 0 : 0.004 + 0.01 * c.z;
+    const yy = ((c.y - t * sp) % 1.3 + 1.3) % 1.3 - 0.15;
+    const ccx = (c.x + Math.sin(t * 0.12 + c.w) * 0.03 - mx * 0.1 * c.z) * W, ccy = (yy - my * 0.06 * c.z) * H;
+    const breath = 1 + 0.08 * Math.sin(t * (2 * Math.PI / 8) + c.w) + 0.05 * bt * c.z, sz = c.s * M * (0.6 + c.z) * breath;
+    for (const q of c.p) {
+      const wob = still ? 0 : Math.sin(t * 0.7 + q.w) * 0.08;
+      const px = ccx + (q.dx + wob) * sz, py = ccy + (q.dy + Math.cos(t * 0.6 + q.w) * 0.06) * sz;
+      const a = (0.18 + 0.5 * c.z) * (0.55 + 0.45 * Math.sin(t * 0.9 + q.w)) * quiet(px, py) * (light ? 0.75 : 1);
+      if (a < 0.02) continue;
+      x.fillStyle = col(c.hue, a.toFixed(3)); const r = q.r * (0.6 + c.z * 0.7); x.fillRect(px - r / 2, py - r / 2, r, r);
+    }
+  }
+  // 鼓動の輪：線ではなく、細かな粒がつくる輪が中央から広がって消える（明るい表示では濃い青緑の粒で、はっきり見えるようにする）
+  if (beatOn && !still) {
+    for (let k = 0; k < 3; k++) {
+      const u = ((t + k * 1.2) % 3.6) / 3.6, rr = M * (0.14 + u * 0.75), n = 150, ds = light ? 2.4 : 2;
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2 + k, px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr * 0.62;
+        const a = (light ? 0.62 : 0.48) * (1 - u) * (0.75 + 0.25 * bt) * quiet(px, py);
+        if (a < 0.02) continue;
+        x.fillStyle = light ? `hsla(186,65%,26%,${a.toFixed(3)})` : col(178, a.toFixed(3)); x.fillRect(px - ds / 2, py - ds / 2, ds, ds);
+      }
+    }
+  }
+}
+requestAnimationFrame(frame);
+// 動きを減らす設定では、泡を止める（鼓動の波紋も出さない）
+
+const startAt = readHash();
+build();
+if (startAt) idx = Math.min(list.length, startAt) - 1;
+show();

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "_note": "国・分野ごとの公的な相談先・機関のリンク集。公式サイトであることをページを開いて確認したもの（AIによる調査と別のAIによる確認を含む。確認の記録は evidence.json）だけを載せる。運用者による確認は順次行う。AI・botは変更しない（AGENTS.md参照）。",
-  "reviewedAt": "2026-10-25",
+  "reviewedAt": "2026-12-18",
   "categories": [
     {
       "id": "general",
@@ -83,6 +83,51 @@
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000059425.html"
         },
         {
+          "id": "jp-w-shienjoho",
+          "cat": "general",
+          "name": {
+            "ja": "支援情報検索サイト（厚生労働省）",
+            "jaKana": "しえん じょうほう けんさく サイト（こうせいろうどうしょう）",
+            "en": "Support Information Search (MHLW)"
+          },
+          "desc": {
+            "ja": "電話・SNS・メールなど、相談のしかたから、悩みごとの相談先をさがせる国のサイトです。",
+            "jaKana": "でんわ・SNS・メール など、そうだんの しかたから、そうだんさきを さがせる くにの サイトです。",
+            "en": "A national site to find places to talk about your worries, by phone, social media, email and more."
+          },
+          "url": "https://shienjoho.go.jp/"
+        },
+        {
+          "id": "jp-w-notalone",
+          "cat": "general",
+          "name": {
+            "ja": "あなたはひとりじゃない（内閣府 孤独・孤立対策）",
+            "jaKana": "あなたは ひとりじゃない（ないかくふ）",
+            "en": "You Are Not Alone (Cabinet Office, loneliness and isolation)"
+          },
+          "desc": {
+            "ja": "いくつかの質問に答えると、合いそうな支援の制度や相談先を案内してくれる国のサイトです。",
+            "jaKana": "いくつかの しつもんに こたえると、あいそうな しえんや そうだんさきを あんない して くれる くにの サイトです。",
+            "en": "A national site that suggests support schemes and places to talk to, based on your answers to a few questions."
+          },
+          "url": "https://www.notalone-cao.go.jp/"
+        },
+        {
+          "id": "jp-w-yorisoi",
+          "cat": "general",
+          "name": {
+            "ja": "よりそいホットライン",
+            "jaKana": "よりそい ホットライン",
+            "en": "Yorisoi Hotline"
+          },
+          "desc": {
+            "ja": "くらし・仕事・家族など、どんな悩みも無料で話せる電話・SNSの相談です（国の補助事業。一般社団法人 社会的包摂サポートセンター）。",
+            "jaKana": "どんな なやみも むりょうで はなせる でんわの そうだん です（くにの ほじょ じぎょう）。",
+            "en": "Free phone and social media counselling for any kind of worry (a government-subsidised service, Japanese)."
+          },
+          "url": "https://www.since2011.net/yorisoi/"
+        },
+        {
           "id": "jp-w-hikikomori",
           "cat": "general",
           "name": {
@@ -128,6 +173,51 @@
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html"
         },
         {
+          "id": "jp-w-jiritsuiryo",
+          "cat": "money",
+          "name": {
+            "ja": "自立支援医療（厚生労働省）",
+            "jaKana": "じりつ しえん いりょう（こうせい ろうどうしょう）",
+            "en": "Medical expenses support for independent living (MHLW)"
+          },
+          "desc": {
+            "ja": "精神科の通院や、障がいを軽くするための医療などで、医療費の自己負担を軽くする制度です。申請の窓口は市区町村です。",
+            "jaKana": "せいしんかの つういん などで、いりょうひの じこ ふたんを かるく する せいど です。まどぐちは しくちょうそん です。",
+            "en": "Reduces out-of-pocket costs for psychiatric outpatient care and some other treatment. Apply at your municipality."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/jiritsu/index.html"
+        },
+        {
+          "id": "jp-w-kougaku",
+          "cat": "money",
+          "name": {
+            "ja": "高額療養費制度（厚生労働省）",
+            "jaKana": "こうがく りょうようひ せいど（こうせい ろうどうしょう）",
+            "en": "High-cost medical expense benefit (MHLW)"
+          },
+          "desc": {
+            "ja": "1か月の医療費の自己負担が上限を超えたとき、超えた分が払い戻される制度です。上限は収入などで変わります。",
+            "jaKana": "1かげつの いりょうひが じょうげんを こえた とき、こえた ぶんが もどる せいど です。",
+            "en": "Refunds the part of a month's medical costs above a limit set by income."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html"
+        },
+        {
+          "id": "jp-w-fukushishikin",
+          "cat": "money",
+          "name": {
+            "ja": "生活福祉資金貸付制度（厚生労働省）",
+            "jaKana": "せいかつ ふくし しきん かしつけ せいど（こうせい ろうどうしょう）",
+            "en": "Living welfare fund loans (MHLW)"
+          },
+          "desc": {
+            "ja": "収入の少ない世帯や、障がいのある人・高齢者のいる世帯に、社会福祉協議会がお金を貸す制度です（返す必要があります）。",
+            "jaKana": "しゃかい ふくし きょうぎかいが おかねを かす せいど です（かえす ひつようが あります）。",
+            "en": "Loans from social welfare councils for low-income households and households with disabled or older members (repayable)."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatsu-fukushi-shikin1/index.html"
+        },
+        {
           "id": "jp-w-hellowork",
           "cat": "work",
           "name": {
@@ -143,6 +233,171 @@
           "url": "https://www.hellowork.mhlw.go.jp/"
         },
         {
+          "id": "jp-w-roudou-soudan",
+          "cat": "work",
+          "name": {
+            "ja": "総合労働相談コーナー（厚生労働省）",
+            "jaKana": "そうごう ろうどう そうだん コーナー（こうせいろうどうしょう）",
+            "en": "General Labour Consultation Corners (MHLW)"
+          },
+          "desc": {
+            "ja": "解雇・賃金・いじめ・嫌がらせなど、働くことの困りごとを無料で相談できます。全国の窓口の一覧があります。",
+            "jaKana": "かいこ・ちんぎん・いじめ など、しごとの こまりごとを むりょうで そうだん できます。",
+            "en": "Free advice on dismissal, pay, bullying and other workplace problems; list of offices in every prefecture."
+          },
+          "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"
+        },
+        {
+          "id": "jp-w-harassment",
+          "cat": "work",
+          "name": {
+            "ja": "あかるい職場応援団（厚生労働省）",
+            "jaKana": "あかるい しょくば おうえんだん（こうせいろうどうしょう）",
+            "en": "Akarui Shokuba Ouendan: workplace harassment (MHLW)"
+          },
+          "desc": {
+            "ja": "パワハラなど職場のハラスメントかもしれないと思ったときの考え方と、相談窓口の案内です。",
+            "jaKana": "パワハラ など しょくばの いやがらせの そうだんさきの あんない です。",
+            "en": "What to do if you may be facing power harassment or other workplace harassment, and where to get advice."
+          },
+          "url": "https://www.no-harassment.mhlw.go.jp/"
+        },
+        {
+          "id": "jp-w-freelance110",
+          "cat": "work",
+          "name": {
+            "ja": "フリーランス・トラブル110番",
+            "jaKana": "フリーランス・トラブル 110ばん",
+            "en": "Freelance Trouble Hotline 110"
+          },
+          "desc": {
+            "ja": "フリーランス・個人事業主の、契約や支払いのトラブルを弁護士に無料で相談できます（厚生労働省の委託。第二東京弁護士会）。",
+            "jaKana": "フリーランスの けいやくや しはらいの トラブルを、べんごしに むりょうで そうだん できます。",
+            "en": "Free advice from lawyers on contract and payment trouble for freelancers (commissioned by MHLW; Japanese)."
+          },
+          "url": "https://freelance110.mhlw.go.jp/"
+        },
+        {
+          "id": "jp-w-yorozu",
+          "cat": "work",
+          "name": {
+            "ja": "よろず支援拠点（中小企業基盤整備機構）",
+            "jaKana": "よろず しえん きょてん",
+            "en": "Yorozu Support Centers (SME Support, Japan)"
+          },
+          "desc": {
+            "ja": "個人事業や小さな会社の、売上・資金繰り・経営の悩みを無料で相談できる国の窓口です。各都道府県にあります。",
+            "jaKana": "こじん じぎょうや ちいさな かいしゃの けいえいの なやみを むりょうで そうだん できます。",
+            "en": "Free advice for sole traders and small businesses on sales, cash flow and management; in every prefecture."
+          },
+          "url": "https://yorozu.smrj.go.jp/"
+        },
+        {
+          "id": "jp-w-kaigyo",
+          "cat": "work",
+          "name": {
+            "ja": "事業を始めたときの手続き（国税庁）",
+            "jaKana": "じぎょうを はじめた ときの てつづき（こくぜいちょう）",
+            "en": "Tax procedures when you start a business (National Tax Agency)"
+          },
+          "desc": {
+            "ja": "個人で事業を始めたときの開業の届出や、青色申告の申請などの提出先と期限の一覧です。",
+            "jaKana": "こじんで じぎょうを はじめた ときの かいぎょうの とどけでや、あおいろ しんこくの しんせい などの ていしゅつさきと きげんの いちらん です。",
+            "en": "Which forms to submit to the tax office when you start working for yourself, such as the opening notice and the blue-return application, and the deadlines."
+          },
+          "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/07_3.htm"
+        },
+        {
+          "id": "jp-w-aoiro",
+          "cat": "work",
+          "name": {
+            "ja": "青色申告制度（国税庁）",
+            "jaKana": "あおいろ しんこく せいど（こくぜいちょう）",
+            "en": "Blue return system (National Tax Agency)"
+          },
+          "desc": {
+            "ja": "個人事業主などが帳簿をつけて申告すると、控除などの特典を受けられる制度の説明です。分からないときは税務署で相談できます。",
+            "jaKana": "こじん じぎょうぬし などが ちょうぼを つけて しんこく すると、こうじょ などの とくてんを うけられる せいどの せつめい です。わからない ときは ぜいむしょで そうだん できます。",
+            "en": "How the blue return works: sole proprietors who keep proper books get deductions and other benefits. The tax office can help if you are unsure."
+          },
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm"
+        },
+        {
+          "id": "jp-w-fukugyo",
+          "cat": "work",
+          "name": {
+            "ja": "副業・兼業（厚生労働省）",
+            "jaKana": "ふくぎょう・けんぎょう（こうせい ろうどうしょう）",
+            "en": "Side jobs and multiple jobs (MHLW)"
+          },
+          "desc": {
+            "ja": "副業・兼業をするときの労働時間や健康管理のルールをまとめたガイドラインとQ&Aです。",
+            "jaKana": "ふくぎょうを する ときの はたらく じかんや けんこうの きまりの まとめ です。",
+            "en": "Guidelines and Q&A on working hours and health when holding more than one job."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000192188.html"
+        },
+        {
+          "id": "jp-w-dai3go",
+          "cat": "work",
+          "name": {
+            "ja": "扶養から外れたときの年金の手続き（日本年金機構）",
+            "jaKana": "ふようから はずれた ときの ねんきんの てつづき（にほん ねんきん きこう）",
+            "en": "Pension steps when you leave a spouse's dependency (Japan Pension Service)"
+          },
+          "desc": {
+            "ja": "会社員の配偶者の扶養に入っている人（第3号）は、収入が増えて扶養を外れたときなどに、国民年金の切り替えの届出が必要です。遅れたときの対応も載っています。",
+            "jaKana": "ふように はいって いる ひとは、しゅうにゅうが ふえて ふようを はずれた ときなどに、ねんきんの きりかえの とどけが ひつよう です。",
+            "en": "Dependent spouses of employees must switch their pension status when, for example, their income rises above the dependency limit."
+          },
+          "url": "https://www.nenkin.go.jp/oshirase/topics/2015/20150216-02.html"
+        },
+        {
+          "id": "jp-w-kabe",
+          "cat": "work",
+          "name": {
+            "ja": "年収の壁への対応（内閣官房）",
+            "jaKana": "ねんしゅうの かべへの たいおう（ないかく かんぼう）",
+            "en": "The \"annual income walls\" (Cabinet Secretariat)"
+          },
+          "desc": {
+            "ja": "扶養内で働く人が気にする社会保険の「106万円」「130万円」の目安と、収入が一時的に増えたときの扱いなどの説明です。税の扶養とは基準が別で、見直しが続いているため最新の内容を確かめてください。",
+            "jaKana": "しゃかい ほけんの「106まんえん」「130まんえん」の めやすの せつめい です。ぜいきんの ふようとは きじゅんが べつ です。",
+            "en": "Explains the social insurance income thresholds for part-time workers and temporary income increases. Tax thresholds are separate and rules keep changing."
+          },
+          "url": "https://www.kantei.go.jp/jp/headline/nennsyuunokabe/index.html"
+        },
+        {
+          "id": "jp-w-shogai-koyou",
+          "cat": "work",
+          "name": {
+            "ja": "障がい者雇用対策（厚生労働省）",
+            "jaKana": "しょうがいしゃ こよう たいさく（こうせいろうどうしょう）",
+            "en": "Employment of persons with disabilities (MHLW)"
+          },
+          "desc": {
+            "ja": "障がいのある人の仕事さがしと、働き続けるための国の支援のまとめです。",
+            "jaKana": "しょうがいの ある ひとの しごとさがしの しえんの まとめ です。",
+            "en": "National support for people with disabilities to find and keep work."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/index.html"
+        },
+        {
+          "id": "jp-w-jeed-chiiki",
+          "cat": "work",
+          "name": {
+            "ja": "地域障がい者職業センター（JEED）",
+            "jaKana": "ちいき しょうがいしゃ しょくぎょう センター",
+            "en": "Local Vocational Centers for Persons with Disabilities (JEED)"
+          },
+          "desc": {
+            "ja": "障がいのある人の、職業の相談・評価・職場にいる支援（ジョブコーチ）など。各都道府県にあります。",
+            "jaKana": "しょうがいの ある ひとの しごとの そうだんや しえん。かく とどうふけんに あります。",
+            "en": "Job counselling, assessment and job-coach support for people with disabilities; in every prefecture."
+          },
+          "url": "https://www.jeed.go.jp/location/chiiki/index.html"
+        },
+        {
           "id": "jp-w-seishin-center",
           "cat": "mind",
           "name": {
@@ -156,6 +411,51 @@
             "en": "Public mental health and addiction consultation centres in every prefecture and major city (list as of December 2024; check current details with each centre)."
           },
           "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/yakubutsuranyou_taisaku/hoken_fukushi/index.html"
+        },
+        {
+          "id": "jp-w-mamorouyo",
+          "cat": "mind",
+          "name": {
+            "ja": "まもろうよ こころ（厚生労働省）",
+            "jaKana": "まもろうよ こころ（こうせいろうどうしょう）",
+            "en": "Mamorou yo Kokoro (MHLW)"
+          },
+          "desc": {
+            "ja": "つらいときに話せる、電話やSNSの相談窓口の一覧です（いのちの電話なども載っています）。",
+            "jaKana": "つらい ときに はなせる でんわや SNSの そうだんさきの いちらん です。",
+            "en": "A list of phone and social media services you can contact when things are hard (Japanese)."
+          },
+          "url": "https://www.mhlw.go.jp/mamorouyokokoro/"
+        },
+        {
+          "id": "jp-w-inochi",
+          "cat": "mind",
+          "name": {
+            "ja": "いのちの電話（日本いのちの電話連盟）",
+            "jaKana": "いのちの でんわ",
+            "en": "Inochi no Denwa (Japan Federation of Inochi no Denwa)"
+          },
+          "desc": {
+            "ja": "つらい気持ちを、電話で聞いてもらえる相談です。全国の窓口と受付の時間が載っています。",
+            "jaKana": "つらい きもちを でんわで きいて もらえる そうだん です。",
+            "en": "Telephone listening service for people going through hard times; local centres and hours (Japanese)."
+          },
+          "url": "https://www.inochinodenwa.org/"
+        },
+        {
+          "id": "jp-w-kokoronomimi",
+          "cat": "mind",
+          "name": {
+            "ja": "こころの耳 相談窓口案内（厚生労働省）",
+            "jaKana": "こころの みみ そうだん まどぐち（こうせいろうどうしょう）",
+            "en": "Kokoro no Mimi: where to get help (MHLW)"
+          },
+          "desc": {
+            "ja": "働く人と家族の、こころの不調やストレスを、電話・SNS・メールで相談できます。",
+            "jaKana": "はたらく ひとの こころの なやみを でんわ・SNS・メールで そうだん できます。",
+            "en": "Phone, social media and email counselling on mental health for workers and their families."
+          },
+          "url": "https://kokoro.mhlw.go.jp/agency/"
         },
         {
           "id": "jp-w-shogai",
@@ -181,11 +481,86 @@
             "en": "Developmental disabilities navigation portal"
           },
           "desc": {
-            "ja": "発達障がいについて、本人・家族・支える人に向けた情報を国がまとめたサイトです。",
-            "jaKana": "はったつしょうがいに ついて、ほんにん・かぞく・ささえる ひとに むけた じょうほうを くにが まとめた サイト です。",
-            "en": "A national site with information for people with developmental disabilities, their families and supporters (Japanese)."
+            "ja": "発達障がい（2027年1月からの国の統計の分類では「神経発達症」と呼ばれます）について、本人・家族・支える人に向けた情報を国がまとめたサイトです。",
+            "jaKana": "はったつしょうがい（2027ねん 1がつ からの くにの とうけいの ぶんるい では「しんけい はったつしょう」と よばれます）に ついて、ほんにん・かぞく・ささえる ひとに むけた じょうほうを くにが まとめた サイト です。",
+            "en": "National site on developmental disabilities (neurodevelopmental disorders in Japan's statistics from Jan 2027) for people, families, supporters (Japanese)."
           },
           "url": "https://hattatsu.go.jp/"
+        },
+        {
+          "id": "jp-w-shogaisvc",
+          "cat": "disability",
+          "name": {
+            "ja": "障がい福祉サービスの内容（厚生労働省）",
+            "jaKana": "しょうがい ふくし サービスの ないよう（こうせい ろうどうしょう）",
+            "en": "Disability welfare services (MHLW)"
+          },
+          "desc": {
+            "ja": "障がい者総合支援法にもとづく、ホームヘルプ、生活介護、自立生活援助、就労移行支援、就労継続支援（A型・B型）などのサービスの一覧と説明です。",
+            "jaKana": "ホームヘルプや しゅうろう しえん など、しょうがい ふくし サービスの いちらん です。",
+            "en": "Home help, daytime care, independent living support, transition and continued employment support (type A and B), and more."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        },
+        {
+          "id": "jp-w-ddiscenter",
+          "cat": "disability",
+          "name": {
+            "ja": "発達障がい者支援センター一覧（国立障がい者リハビリテーションセンター）",
+            "jaKana": "はったつ しょうがいしゃ しえん センター いちらん",
+            "en": "Developmental disability support centres (NRCD)"
+          },
+          "desc": {
+            "ja": "各都道府県・指定都市の発達障がい者支援センターの一覧です。本人・家族・支援する人が、暮らしや仕事のことを幅広く相談できます。",
+            "jaKana": "ぜんこくの はったつ しょうがいしゃ しえん センターの いちらん です。ほんにんも かぞくも そうだん できます。",
+            "en": "Nationwide list of centres where people, families and supporters can consult about daily life and work."
+          },
+          "url": "https://www.rehab.go.jp/ddis/action/center/"
+        },
+        {
+          "id": "jp-w-sabekai",
+          "cat": "disability",
+          "name": {
+            "ja": "障がい者差別解消法（内閣府）",
+            "jaKana": "しょうがいしゃ さべつ かいしょうほう（ないかくふ）",
+            "en": "Act on the Elimination of Disability Discrimination (Cabinet Office)"
+          },
+          "desc": {
+            "ja": "不当な差別的取扱いの禁止と、合理的配慮の提供（2024年4月から事業者も義務）を分かりやすく説明したリーフレットです。",
+            "jaKana": "さべつの きんしと、ひつような はいりょに ついての せつめい です。",
+            "en": "Leaflets on the ban on unfair discrimination and the duty of reasonable accommodation (for businesses too since April 2024)."
+          },
+          "url": "https://www8.cao.go.jp/shougai/suishin/sabekai_leaflet.html"
+        },
+        {
+          "id": "jp-w-minasearch",
+          "cat": "disability",
+          "name": {
+            "ja": "みなサーチ（国立国会図書館）",
+            "jaKana": "みなサーチ（こくりつ こっかい としょかん）",
+            "en": "Minasearch (National Diet Library)"
+          },
+          "desc": {
+            "ja": "文字を読むのが難しい人のために、音声（DAISY）や点字、大きな文字、テキストデータの本を探せるサービスです。登録すると読める・聞ける本もあります。",
+            "jaKana": "もじを よむのが むずかしい ひとの ための、おとで きける ほんなどを さがせる サービス です。",
+            "en": "Find audio (DAISY), braille, large-print and text versions of books for people who find print hard to read."
+          },
+          "url": "https://mina.ndl.go.jp/"
+        },
+        {
+          "id": "jp-w-jfd",
+          "cat": "disability",
+          "name": {
+            "ja": "全日本ろうあ連盟",
+            "jaKana": "ぜんにほん ろうあ れんめい",
+            "en": "Japanese Federation of the Deaf"
+          },
+          "desc": {
+            "ja": "ろう者の全国団体です。手話言語や、きこえない人の暮らしについての情報と、手話の学習に使える本の案内があります。",
+            "jaKana": "きこえない ひとの ぜんこくの だんたい です。しゅわの ほんの あんないも あります。",
+            "en": "National organisation of deaf people, with information on sign language and books for learners."
+          },
+          "url": "https://www.jfd.or.jp/"
         },
         {
           "id": "jp-w-kaigo",
@@ -203,6 +578,36 @@
           "url": "https://www.kaigokensaku.mhlw.go.jp/"
         },
         {
+          "id": "jp-w-ryouritsu",
+          "cat": "care",
+          "name": {
+            "ja": "仕事と介護の両立（厚生労働省）",
+            "jaKana": "しごとと かいごの りょうりつ（こうせい ろうどうしょう）",
+            "en": "Balancing work and care (MHLW)"
+          },
+          "desc": {
+            "ja": "介護休業や短時間勤務などの制度と、離れて暮らす親の介護やテレワークを使った両立の事例集です。ひとりで抱え込まず、介護サービスに任せる部分をつくることがすすめられています。",
+            "jaKana": "かいごの ための やすみの せいどと、しごとを つづけながら かいご した ひとの じれい です。",
+            "en": "Care leave and shorter hours, with real examples including caring from a distance and remote work."
+          },
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/index.html"
+        },
+        {
+          "id": "jp-w-care-kokoro",
+          "cat": "care",
+          "name": {
+            "ja": "介護する人のこころの相談（まもろうよ こころ）",
+            "jaKana": "かいご する ひとの こころの そうだん",
+            "en": "When caring wears you down (MHLW)"
+          },
+          "desc": {
+            "ja": "介護に疲れた、気持ちがつらいときに、電話やSNSで話せる相談先の一覧です。介護する人も、介護される人も使えます。",
+            "jaKana": "かいごに つかれた ときに はなせる そうだんさきの いちらん です。",
+            "en": "Phone and social media lines for when caring leaves you exhausted or low."
+          },
+          "url": "https://www.mhlw.go.jp/mamorouyokokoro/"
+        },
+        {
           "id": "jp-w-189",
           "cat": "family",
           "name": {
@@ -216,6 +621,21 @@
             "en": "Where to call (189) if you think a child may be abused. A Children and Families Agency page."
           },
           "url": "https://kodomoshien.cfa.go.jp/no-gyakutai/"
+        },
+        {
+          "id": "jp-w-kodomo-sos",
+          "cat": "family",
+          "name": {
+            "ja": "24時間子供SOSダイヤル（文部科学省）",
+            "jaKana": "24じかん こども SOS ダイヤル（もんぶ かがくしょう）",
+            "en": "24-hour SOS line for children (MEXT)"
+          },
+          "desc": {
+            "ja": "子どもや保護者が、いじめなどの悩みを夜間・休日を含めていつでも電話で相談できる窓口の案内です。",
+            "jaKana": "こどもや ほごしゃが、いじめ などの なやみを よる・やすみの ひも ふくめて いつでも でんわで そうだん できる まどぐちの あんない です。",
+            "en": "A phone line where children and parents can talk about bullying and other worries at any time, including nights and holidays."
+          },
+          "url": "https://www.mext.go.jp/a_menu/shotou/seitoshidou/1306988.htm"
         },
         {
           "id": "jp-w-dv",
@@ -263,19 +683,79 @@
           "url": "https://www.gender.go.jp/policy/no_violence/avjk/consultation.html"
         },
         {
-          "id": "jp-w-kodomo-sos",
+          "id": "jp-w-8778",
           "cat": "family",
           "name": {
-            "ja": "24時間子供SOSダイヤル（文部科学省）",
-            "jaKana": "24じかん こども SOS ダイヤル（もんぶ かがくしょう）",
-            "en": "24-hour SOS line for children (MEXT)"
+            "ja": "女性相談支援センター（#8778、厚生労働省）",
+            "jaKana": "じょせい そうだん しえん センター（#8778）",
+            "en": "Women's consultation centres (#8778, MHLW)"
           },
           "desc": {
-            "ja": "子どもや保護者が、いじめなどの悩みを夜間・休日を含めていつでも電話で相談できる窓口の案内です。",
-            "jaKana": "こどもや ほごしゃが、いじめ などの なやみを よる・やすみの ひも ふくめて いつでも でんわで そうだん できる まどぐちの あんない です。",
-            "en": "A phone line where children and parents can talk about bullying and other worries at any time, including nights and holidays."
+            "ja": "DV・性暴力・生活の困りごとなどを抱える女性の相談先です。必要に応じて、安全な場所での一時保護にもつながります。",
+            "jaKana": "こまりごとを かかえる じょせいの そうだんさき です。",
+            "en": "For women facing violence or hardship; can arrange temporary protection."
           },
-          "url": "https://www.mext.go.jp/a_menu/shotou/seitoshidou/1306988.htm"
+          "url": "https://www.mhlw.go.jp/stf/newpage_40452.html"
+        },
+        {
+          "id": "jp-w-shelternet",
+          "cat": "family",
+          "name": {
+            "ja": "全国女性シェルターネット（民間）",
+            "jaKana": "ぜんこく じょせい シェルターネット（みんかん）",
+            "en": "Japan Women's Shelter Network (private)"
+          },
+          "desc": {
+            "ja": "全国の民間シェルターの団体のネットワークです。シェルターの場所は安全のため公開されていません。",
+            "jaKana": "みんかんの シェルターの ネットワーク です。",
+            "en": "Network of private shelters; locations are kept secret for safety."
+          },
+          "url": "https://nwsnet.or.jp/"
+        },
+        {
+          "id": "jp-w-kagaisya",
+          "cat": "family",
+          "name": {
+            "ja": "DV加害者プログラム（内閣府）",
+            "jaKana": "DV かがいしゃ プログラム（ないかくふ）",
+            "en": "Programmes for people who use violence (Cabinet Office)"
+          },
+          "desc": {
+            "ja": "暴力をやめたいと考える人が、自分の行動に向き合うためのプログラムの取り組みと、自治体の相談窓口の例です。被害者の安全を守ることが目的です。",
+            "jaKana": "ぼうりょくを やめたい ひとの ための とりくみ です。",
+            "en": "Programmes and local consultation examples for people who want to stop using violence, aimed at keeping victims safe."
+          },
+          "url": "https://www.gender.go.jp/policy/no_violence/e-vaw/kagaisya/index.html"
+        },
+        {
+          "id": "jp-w-higaisya",
+          "cat": "family",
+          "name": {
+            "ja": "犯罪被害の相談窓口（警察庁）",
+            "jaKana": "はんざい ひがいの そうだん まどぐち（けいさつちょう）",
+            "en": "Crime victim consultation (National Police Agency)"
+          },
+          "desc": {
+            "ja": "各都道府県警察の被害相談窓口の一覧です。本人だけでなく家族や友人も相談できます。",
+            "jaKana": "けいさつの ひがい そうだん まどぐちの いちらん です。",
+            "en": "Victim consultation desks of each prefectural police; families and friends can also consult."
+          },
+          "url": "https://www.npa.go.jp/higaisya/ichiran/"
+        },
+        {
+          "id": "jp-w-family-inochi",
+          "cat": "family",
+          "name": {
+            "ja": "いのちの電話（日本いのちの電話連盟）",
+            "jaKana": "いのちの でんわ（にほん いのちの でんわ れんめい）",
+            "en": "Inochi no Denwa"
+          },
+          "desc": {
+            "ja": "家族のことでつらいとき、誰でも話せる電話相談です。受付時間はサイトで確かめてください。",
+            "jaKana": "かぞくの ことで つらい とき、だれでも はなせる でんわ そうだん です。",
+            "en": "A phone line anyone can call when family troubles become too much. Check the site for hours."
+          },
+          "url": "https://www.inochinodenwa.org/"
         },
         {
           "id": "jp-w-houterasu",
@@ -290,7 +770,7 @@
             "jaKana": "しゃっきん・りこん・そうぞく など、ほうりつの こまりごとの そうだんさきを あんない する くにの きかん です。",
             "en": "A public body that guides you to help with legal problems such as debt, divorce or inheritance."
           },
-          "url": "https://www.houterasu.or.jp/"
+          "url": "https://www.houterasu.or.jp/site/soudanmadoguchi-houseido/"
         },
         {
           "id": "jp-w-188",
@@ -335,7 +815,52 @@
             "jaKana": "ねんきんの てつづきや そうだんの あんない です。",
             "en": "Pension procedures and where to ask about them."
           },
-          "url": "https://www.nenkin.go.jp/"
+          "url": "https://www.nenkin.go.jp/section/soudan/index.html"
+        },
+        {
+          "id": "jp-w-shogainenkin",
+          "cat": "pension",
+          "name": {
+            "ja": "障がい年金（日本年金機構）",
+            "jaKana": "しょうがい ねんきん（にほん ねんきん きこう）",
+            "en": "Disability pension (Japan Pension Service)"
+          },
+          "desc": {
+            "ja": "病気やけがで暮らしや仕事が制限されるようになったとき、現役世代でも受け取れる年金です。軽い障がいでは一時金（障がい手当金）が出る場合もあります。",
+            "jaKana": "びょうきや けがで くらしや しごとが むずかしく なった ときの ねんきん です。",
+            "en": "A pension for people of working age whose life or work is limited by illness or injury; a lump sum may be paid for milder cases."
+          },
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/jukyu-yoken/20150514.html"
+        },
+        {
+          "id": "jp-w-izokunenkin",
+          "cat": "pension",
+          "name": {
+            "ja": "遺族年金（日本年金機構）",
+            "jaKana": "いぞく ねんきん（にほん ねんきん きこう）",
+            "en": "Survivors’ pensions (Japan Pension Service)"
+          },
+          "desc": {
+            "ja": "年金に加入していた人や受け取っていた人が亡くなったとき、生計を維持されていた家族が受け取れる年金です。",
+            "jaKana": "ねんきんに かにゅう して いた ひとや うけとって いた ひとが なくなった とき、せいけいを いじ されて いた かぞくが うけとれる ねんきん です。",
+            "en": "A pension for family members who depended on someone who was in, or receiving, a public pension when that person died."
+          },
+          "url": "https://www.nenkin.go.jp/service/jukyu/izokunenkin/jukyu-yoken/20150401-03.html"
+        },
+        {
+          "id": "jp-w-menjo",
+          "cat": "pension",
+          "name": {
+            "ja": "国民年金保険料の免除・納付猶予（日本年金機構）",
+            "jaKana": "こくみん ねんきん ほけんりょうの めんじょ・のうふ ゆうよ（にほん ねんきん きこう）",
+            "en": "National pension contribution exemption (Japan Pension Service)"
+          },
+          "desc": {
+            "ja": "収入が減って保険料を払うのが難しいとき、申請すると支払いが免除・猶予される制度です。払わずに放っておくより、将来の年金や障がい年金の受給で不利になりにくくなります。",
+            "jaKana": "しゅうにゅうが へって ほけんりょうを はらうのが むずかしい とき、しんせい すると しはらいが めんじょ・ゆうよ される せいど です。はらわずに ほうって おくより、しょうらいの ねんきんや しょうがい ねんきんの じゅきゅうで ふりに なりにくく なります。",
+            "en": "If paying contributions is hard because your income fell, apply for exemption or postponement. It protects future pension rights better than not paying."
+          },
+          "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html"
         }
       ],
       "mental": [
@@ -461,11 +986,11 @@
             "en": "JPCERT/CC"
           },
           "desc": {
-            "ja": "サイバー攻撃などの報告を受け、対応の調整や注意喚起をしている専門機関です（国の委託も受けて活動する一般社団法人です）。",
-            "jaKana": "サイバー こうげき などの ほうこくを うけ、たいおうの ちょうせいや ちゅうい かんきを している せんもん きかん です（くにの いたくも うけて かつどう する いっぱん しゃだん ほうじん です）。",
-            "en": "Receives incident reports, coordinates responses and issues alerts (a general incorporated association that also works under government contracts)."
+            "ja": "サイバー攻撃などの報告を受け、対応の調整や注意喚起をしている専門機関です（国の委託も受けて活動する一般社団法人です）。リンク先は「注意喚起」の一覧です。",
+            "jaKana": "サイバー こうげき などの ほうこくを うけ、たいおうの ちょうせいや ちゅうい かんきを している せんもん きかん です。リンクさきは「ちゅうい かんき」の いちらん です。",
+            "en": "Receives incident reports, coordinates responses and issues alerts. The link opens its list of security alerts (in Japanese)."
           },
-          "url": "https://www.jpcert.or.jp/"
+          "url": "https://www.jpcert.or.jp/at/"
         },
         {
           "id": "jp-s-npa",
@@ -679,7 +1204,7 @@
             "jaKana": "かいがいへ いく ひと むけに、くにや ちいき ごとの かんせんしょう じょうほうを だしています。",
             "en": "Infectious disease information by country for people travelling abroad."
           },
-          "url": "https://www.forth.go.jp/index.html"
+          "url": "https://www.forth.go.jp/destinations/index.html"
         }
       ],
       "safety": [
@@ -769,11 +1294,11 @@
             "en": "988 Suicide & Crisis Lifeline"
           },
           "desc": {
-            "ja": "米国の全国の相談窓口です。電話・ショートメッセージ・チャットで話を聞いてもらえます（英語・スペイン語など）。国の資金で運営されていますが、運営しているのは非営利団体です。",
-            "jaKana": "べいこくの ぜんこくの そうだん まどぐち です。でんわ・ショート メッセージ・チャットで はなしを きいて もらえます（えいご・スペインご など）。くにの しきんで うんえい されて いますが、うんえい して いるのは ひえいり だんたい です。",
-            "en": "US national crisis line: call, text or chat (English, Spanish and more). Government-funded; run by a non-profit organisation."
+            "ja": "米国の全国の相談窓口です。リンク先は、電話・ショートメッセージ・チャットでの相談のしかたを案内するページです（英語・スペイン語）。国の資金で運営されていますが、運営しているのは非営利団体です。",
+            "jaKana": "べいこくの ぜんこくの そうだん まどぐち です。リンクさきは、でんわ・ショート メッセージ・チャットでの そうだんの しかたを あんない する ページ です（えいご・スペインご）。くにの しきんで うんえい されて いますが、うんえい して いるのは ひえいり だんたい です。",
+            "en": "US national crisis line. The link opens the page on how to call, text or chat (English and Spanish). Government-funded; run by a non-profit organisation."
           },
-          "url": "https://988lifeline.org/"
+          "url": "https://988lifeline.org/get-help/"
         }
       ],
       "security": [
@@ -817,11 +1342,11 @@
             "en": "CDC"
           },
           "desc": {
-            "ja": "米国の感染症や健康の情報を出している機関です（英語）。",
-            "jaKana": "べいこくの かんせんしょうや けんこうの じょうほうを だしている きかん です（えいご）。",
-            "en": "The US public health agency for infectious diseases and health information."
+            "ja": "米国の感染症や健康の情報を出している機関です。リンク先は、CDCが現在伝えている流行（アウトブレイク）の一覧です（英語）。",
+            "jaKana": "べいこくの かんせんしょうや けんこうの じょうほうを だしている きかん です。リンクさきは、いま つたえている りゅうこうの いちらん です（えいご）。",
+            "en": "The US public health agency. The link opens its current outbreak list."
           },
-          "url": "https://www.cdc.gov/"
+          "url": "https://www.cdc.gov/outbreaks/index.html"
         }
       ],
       "safety": [
@@ -888,11 +1413,11 @@
             "en": "National Cyber Security Centre (NCSC)"
           },
           "desc": {
-            "ja": "英国のサイバーセキュリティの中心機関です。個人向けの対策もあります（英語）。",
-            "jaKana": "えいこくの サイバー セキュリティの ちゅうしん きかん です。こじん むけの たいさくも あります（えいご）。",
-            "en": "The UK's lead cybersecurity body, with advice for individuals."
+            "ja": "英国のサイバーセキュリティの中心機関です。リンク先は、報告書と注意喚起（アドバイザリー）の一覧です（英語）。",
+            "jaKana": "えいこくの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、ほうこくしょと ちゅうい かんきの いちらん です（えいご）。",
+            "en": "The UK's lead cybersecurity body. The link opens its reports and advisories."
           },
-          "url": "https://www.ncsc.gov.uk/"
+          "url": "https://www.ncsc.gov.uk/section/keep-up-to-date/reports-advisories"
         },
         {
           "id": "gb-s-scam",
@@ -1400,10 +1925,14 @@
             "jaKana": "フランス こうしゅう えいせい ちょう（Santé publique France）",
             "en": "Santé publique France"
           },
-          "url": "https://www.santepubliquefrance.fr/",
+          "desc": {
+            "ja": "フランスの公衆衛生を担う国の機関です。リンク先は、届け出が義務づけられた病気の一覧で、病気ごとの解説ページにつながります（フランス語）。",
+            "jaKana": "フランスの こうしゅう えいせいを になう くにの きかん です。リンクさきは、とどけでが ぎむづけられた びょうきの いちらんで、びょうきごとの かいせつ ページに つながります（フランスご）。",
+            "en": "France's national public health agency. The link opens its list of notifiable diseases, with a page on each disease (in French)."
+          },
+          "url": "https://www.santepubliquefrance.fr/liste-des-maladies-a-signalement-obligatoire",
           "pageLang": [
-            "fr",
-            "en"
+            "fr"
           ]
         }
       ],
@@ -1432,7 +1961,12 @@
             "jaKana": "フランス ろうどう れんたい しょう",
             "en": "Ministry of Labour and Solidarity"
           },
-          "url": "https://solidarites.gouv.fr/",
+          "desc": {
+            "ja": "フランスの労働と社会的な連帯を担う省です。リンク先は、高齢や障がいで自立がむずかしい人への支援などの、お金の支援の案内の一覧です（フランス語）。",
+            "jaKana": "フランスの ろうどうと しゃかいてきな れんたいを になう しょう です。リンクさきは、こうれいや しょうがいで じりつが むずかしい ひとへの しえん などの、おかねの しえんの あんないの いちらん です（フランスご）。",
+            "en": "France's ministry for labour and social solidarity. The link opens its list of financial aid, such as support for people losing autonomy (in French)."
+          },
+          "url": "https://solidarites.gouv.fr/aides-financieres",
           "pageLang": [
             "fr"
           ]
@@ -1447,11 +1981,16 @@
             "jaKana": "フランス こっか サイバー セキュリティ ちょう（ANSSI）",
             "en": "National Cybersecurity Agency of France (ANSSI)"
           },
-          "url": "https://cyber.gouv.fr/",
+          "url": "https://cert.cyber.gouv.fr/alerte",
           "pageLang": [
             "fr",
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "フランスのサイバーセキュリティの中心機関です。リンク先は、CERT-FR のセキュリティ警報の一覧です（フランス語）。",
+            "jaKana": "フランスの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、CERT-FR の セキュリティ けいほうの いちらん です（フランスご）。",
+            "en": "France's lead cybersecurity agency. The link opens the CERT-FR security alerts list (in French)."
+          }
         }
       ],
       "research": [
@@ -1463,10 +2002,14 @@
             "jaKana": "フランス こうしゅう えいせい ちょう（Santé publique France）",
             "en": "Santé publique France"
           },
-          "url": "https://www.santepubliquefrance.fr/",
+          "desc": {
+            "ja": "フランスの公衆衛生を担う国の機関です。リンク先は、この機関が行っている調査・研究の一覧です（フランス語）。",
+            "jaKana": "フランスの こうしゅう えいせいを になう くにの きかん です。リンクさきは、この きかんが おこなって いる ちょうさ・けんきゅうの いちらん です（フランスご）。",
+            "en": "France's national public health agency. The link opens its list of studies and surveys (in French)."
+          },
+          "url": "https://www.santepubliquefrance.fr/etudes-et-enquetes",
           "pageLang": [
-            "fr",
-            "en"
+            "fr"
           ]
         }
       ],
@@ -1517,10 +2060,14 @@
             "jaKana": "ドイツ れんぽう ほけんしょう",
             "en": "Federal Ministry of Health"
           },
-          "url": "https://www.bundesgesundheitsministerium.de/",
+          "desc": {
+            "ja": "ドイツ連邦保健省の感染症のページです。うつり方や予防の基本と、ロベルト・コッホ研究所や予防接種の案内へのリンクがあります（ドイツ語）。",
+            "jaKana": "ドイツ れんぽう ほけんしょうの かんせんしょうの ページ です。うつりかたや よぼうの きほんと、ロベルト・コッホ けんきゅうじょや よぼう せっしゅの あんないへの リンクが あります（ドイツご）。",
+            "en": "The German Federal Ministry of Health's page on infectious diseases: how they spread, prevention, and links to the Robert Koch Institute."
+          },
+          "url": "https://www.bundesgesundheitsministerium.de/themen/praevention/gesundheitsgefahren/infektionskrankheiten",
           "pageLang": [
-            "de",
-            "en"
+            "de"
           ]
         },
         {
@@ -1547,11 +2094,15 @@
             "jaKana": "ドイツ れんぽう ほけんしょう",
             "en": "Federal Ministry of Health"
           },
-          "url": "https://www.bundesgesundheitsministerium.de/",
+          "url": "https://www.bundesgesundheitsministerium.de/psychotherapie",
           "pageLang": [
-            "de",
-            "en"
-          ]
+            "de"
+          ],
+          "desc": {
+            "ja": "リンク先は、心の病気がある人のための支援（心理療法の受け方など）の案内です（ドイツ語）。",
+            "jaKana": "リンクさきは、こころの びょうきが ある ひとの ための しえん（しんり りょうほうの うけかた など）の あんない です（ドイツご）。",
+            "en": "The link explains support for people with mental illness, such as how to access psychotherapy (in German)."
+          }
         }
       ],
       "welfare": [
@@ -1662,10 +2213,15 @@
             "jaKana": "アイルランド ほけん ほご かんし センター（HPSC）",
             "en": "Health Protection Surveillance Centre"
           },
-          "url": "https://www.hpsc.ie/",
+          "url": "https://www.hpsc.ie/a-z",
           "pageLang": [
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "アイルランドの感染症の監視を行う機関です。リンク先は、感染症の五十音順（A〜Z）の一覧です（英語）。",
+            "jaKana": "アイルランドの かんせんしょうの かんしを おこなう きかん です。リンクさきは、かんせんしょうの なまえじゅん（A〜Z）の いちらん です（えいご）。",
+            "en": "Ireland's infectious disease surveillance body. The link opens its A to Z list of diseases."
+          }
         }
       ],
       "mental": [
@@ -1710,10 +2266,15 @@
             "jaKana": "アイルランド こっか サイバー セキュリティ センター（NCSC）",
             "en": "National Cyber Security Centre"
           },
-          "url": "https://ncsc.gov.ie/",
+          "url": "https://www.ncsc.gov.ie/news/",
           "pageLang": [
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "アイルランドのサイバーセキュリティの中心機関です。リンク先は、注意喚起（アドバイザリー）の一覧です（英語）。",
+            "jaKana": "アイルランドの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、ちゅうい かんきの いちらん です（えいご）。",
+            "en": "Ireland's lead cybersecurity body. The link opens its alerts and advisories."
+          }
         }
       ],
       "research": [
@@ -1725,10 +2286,15 @@
             "jaKana": "アイルランド ほけん ほご かんし センター（HPSC）",
             "en": "Health Protection Surveillance Centre"
           },
-          "url": "https://www.hpsc.ie/",
+          "url": "https://www.hpsc.ie/epidemiology-reports",
           "pageLang": [
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "アイルランドの感染症の監視を行う機関です。リンク先は、病気ごとの疫学（流行の調べ）の報告書の一覧です（英語）。",
+            "jaKana": "アイルランドの かんせんしょうの かんしを おこなう きかん です。リンクさきは、びょうき ごとの えきがく（りゅうこうの しらべ）の ほうこくしょの いちらん です（えいご）。",
+            "en": "Ireland's infectious disease surveillance body. The link opens its list of epidemiology reports by disease."
+          }
         }
       ]
     },
@@ -2138,11 +2704,16 @@
             "jaKana": "ニュージーランド ほけんしょう",
             "en": "Ministry of Health – Manatū Hauora"
           },
-          "url": "https://www.health.govt.nz/",
+          "url": "https://www.health.govt.nz/regulation-legislation/notifiable-diseases",
           "pageLang": [
             "en",
             "mi"
-          ]
+          ],
+          "desc": {
+            "ja": "ニュージーランドの保健省です。リンク先は、届け出が必要な感染症についてのページで、法律の決まりや対策の手引きにつながります（英語）。",
+            "jaKana": "ニュージーランドの ほけんしょう です。リンクさきは、とどけでが ひつような かんせんしょうに ついての ページで、ほうりつの きまりや たいさくの てびきに つながります（えいご）。",
+            "en": "New Zealand's Ministry of Health. The link opens its page on notifiable diseases, with the legal rules and guidance on managing infectious diseases."
+          }
         }
       ],
       "mental": [
@@ -2154,11 +2725,15 @@
             "jaKana": "ニュージーランド ほけんしょう",
             "en": "Ministry of Health – Manatū Hauora"
           },
-          "url": "https://www.health.govt.nz/",
+          "url": "https://www.health.govt.nz/strategies-initiatives/programmes-and-initiatives/mental-health-addiction-and-suicide-prevention",
           "pageLang": [
-            "en",
-            "mi"
-          ]
+            "en"
+          ],
+          "desc": {
+            "ja": "リンク先は、保健省の心の健康・依存症のページです。緊急時の連絡先や相談電話の案内があります（英語）。",
+            "jaKana": "リンクさきは、ほけんしょうの こころの けんこう・いぞんしょうの ページ です。きんきゅうじの れんらくさきや そうだん でんわの あんないが あります（えいご）。",
+            "en": "The link opens the ministry's mental health and addiction page, with emergency contacts and helplines."
+          }
         }
       ],
       "welfare": [
@@ -2445,11 +3020,15 @@
             "jaKana": "スロベニア SI-CERT",
             "en": "SI-CERT"
           },
-          "url": "https://www.cert.si/en",
+          "url": "https://www.cert.si/en/category/news/",
           "pageLang": [
-            "sl",
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "スロベニアの国家CERTです。リンク先は、注意喚起を含むお知らせの一覧です（英語）。",
+            "jaKana": "スロベニアの こっか CERT です。リンクさきは、ちゅうい かんきを ふくむ おしらせの いちらん です（えいご）。",
+            "en": "Slovenia's national CERT. The link opens its news list, including security advisories."
+          }
         }
       ],
       "research": [
@@ -2473,22 +3052,6 @@
       "outbreak": []
     },
     "SOM": {
-      "outbreak": [
-        {
-          "id": "som-public-health-institute-outbreak",
-          "role": "public-health-institute",
-          "name": {
-            "ja": "ソマリア国立保健研究所",
-            "jaKana": "ソマリア こくりつ ほけん けんきゅうじょ",
-            "en": "Somali National Institute of Health"
-          },
-          "url": "https://nih.gov.so/",
-          "pageLang": [
-            "so",
-            "en"
-          ]
-        }
-      ],
       "welfare": [
         {
           "id": "som-welfare-ministry-welfare",
@@ -2500,22 +3063,6 @@
             "en": "Ministry of Labour and Social Affairs"
           },
           "url": "https://molsa.gov.so/",
-          "pageLang": [
-            "so",
-            "en"
-          ]
-        }
-      ],
-      "research": [
-        {
-          "id": "som-public-health-institute-research",
-          "role": "public-health-institute",
-          "name": {
-            "ja": "ソマリア国立保健研究所",
-            "jaKana": "ソマリア こくりつ ほけん けんきゅうじょ",
-            "en": "Somali National Institute of Health"
-          },
-          "url": "https://nih.gov.so/",
           "pageLang": [
             "so",
             "en"
@@ -2614,7 +3161,12 @@
             "jaKana": "トルコ かぞく しゃかい サービス しょう",
             "en": "Ministry of Family and Social Services"
           },
-          "url": "https://aile.gov.tr/",
+          "desc": {
+            "ja": "トルコの家族と社会福祉を担う省です。リンク先は、家族、住まいと食料、障がいのある人と高齢の人、健康、教育の分野ごとの社会扶助の一覧です（トルコ語）。",
+            "jaKana": "トルコの かぞくと しゃかい ふくしを になう しょう です。リンクさきは、かぞく、すまいと しょくりょう、しょうがいの ある ひとと こうれいの ひと、けんこう、きょういくの ぶんやごとの しゃかい ふじょの いちらん です（トルコご）。",
+            "en": "Turkey's ministry for family and social services. The link opens its list of social assistance by area, such as family, housing and food, health and education."
+          },
+          "url": "https://aile.gov.tr/sygm/programlarimiz/sosyal-yardim-programlarimiz",
           "pageLang": [
             "tr"
           ]
@@ -2631,10 +3183,14 @@
             "jaKana": "ウクライナ ほけんしょう",
             "en": "Ministry of Health of Ukraine"
           },
-          "url": "https://moz.gov.ua/",
+          "desc": {
+            "ja": "ウクライナ保健省の公衆衛生についての記事の一覧です。感染症の流行への備えや、病気の予防の知らせが載っています（ウクライナ語）。",
+            "jaKana": "ウクライナ ほけんしょうの こうしゅう えいせいに ついての きじの いちらん です。かんせんしょうの りゅうこうへの そなえや、びょうきの よぼうの しらせが のって います（ウクライナご）。",
+            "en": "The Ukrainian Ministry of Health's list of articles on public health, including preparedness for outbreaks and disease prevention (in Ukrainian)."
+          },
+          "url": "https://moz.gov.ua/uk/categories/gromadske-zdorovya",
           "pageLang": [
-            "uk",
-            "en"
+            "uk"
           ]
         },
         {
@@ -2661,10 +3217,14 @@
             "jaKana": "ウクライナ ほけんしょう",
             "en": "Ministry of Health of Ukraine"
           },
-          "url": "https://moz.gov.ua/",
+          "desc": {
+            "ja": "ウクライナ保健省のこころの健康についての記事の一覧です。相談の拠点や支援の取り組みの知らせが載っています（ウクライナ語）。",
+            "jaKana": "ウクライナ ほけんしょうの こころの けんこうに ついての きじの いちらん です。そうだんの きょてんや しえんの とりくみの しらせが のって います（ウクライナご）。",
+            "en": "The Ukrainian Ministry of Health's list of articles on mental health, including news on support centres and services (in Ukrainian)."
+          },
+          "url": "https://moz.gov.ua/uk/categories/psihichne-zdorovja",
           "pageLang": [
-            "uk",
-            "en"
+            "uk"
           ]
         }
       ],
@@ -3036,7 +3596,12 @@
             "jaKana": "ケニア しゃかい ほご・こうれいしゃ たんとう きょく",
             "en": "State Department for Social Protection and Senior Citizen Affairs"
           },
-          "url": "https://socialprotection.go.ke/",
+          "desc": {
+            "ja": "ケニアの社会保護を担う政府の部局です。リンク先は、高齢の人や重い障がいのある人への現金給付（Inua Jamii）などについてのよくある質問のページです（英語）。",
+            "jaKana": "ケニアの しゃかい ほごを になう せいふの ぶきょく です。リンクさきは、こうれいの ひとや おもい しょうがいの ある ひとへの げんきん きゅうふ（Inua Jamii）などに ついての よく ある しつもんの ページ です（えいご）。",
+            "en": "Kenya's department for social protection. The link opens its FAQ on Inua Jamii cash transfers for older people and people with severe disabilities."
+          },
+          "url": "https://socialprotection.go.ke/frequently-asked-questions",
           "pageLang": [
             "en"
           ]
@@ -3100,11 +3665,15 @@
             "jaKana": "タンザニア TZ-CERT",
             "en": "Tanzania Computer Emergency Response Team (TZ-CERT)"
           },
-          "url": "https://www.tzcert.go.tz/",
+          "url": "https://www.tzcert.go.tz/security-releases/alerts-warnings",
           "pageLang": [
-            "en",
-            "sw"
-          ]
+            "en"
+          ],
+          "desc": {
+            "ja": "タンザニアの国家CERTです。リンク先は、注意喚起と警告の一覧です（英語）。",
+            "jaKana": "タンザニアの こっか CERT です。リンクさきは、ちゅうい かんきと けいこくの いちらん です（えいご）。",
+            "en": "Tanzania's national CERT. The link opens its alerts and warnings list."
+          }
         }
       ],
       "research": [
@@ -3373,10 +3942,15 @@
             "jaKana": "ウガンダ こっか コンピュータ きんきゅう たいおう チーム（CERT.UG）",
             "en": "Uganda National Computer Emergency Response Team (CERT.UG)"
           },
-          "url": "https://www.cert.ug/",
+          "url": "https://www.cert.ug/Advisories",
           "pageLang": [
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "ウガンダの国家CERTです。リンク先は、アドバイザリー（注意喚起）の一覧です（英語）。",
+            "jaKana": "ウガンダの こっか CERT です。リンクさきは、ちゅうい かんきの いちらん です（えいご）。",
+            "en": "Uganda's national CERT. The link opens its advisories list."
+          }
         }
       ],
       "research": [
@@ -3388,7 +3962,12 @@
             "jaKana": "ウガンダ ウイルス けんきゅうじょ",
             "en": "Uganda Virus Research Institute"
           },
-          "url": "https://www.uvri.go.ug/",
+          "desc": {
+            "ja": "ウイルスの研究や感染症の監視を行うウガンダの国の研究所です。リンク先は、この研究所の研究者による論文の一覧です（英語）。",
+            "jaKana": "ウイルスの けんきゅうや かんせんしょうの かんしを おこなう ウガンダの くにの けんきゅうじょ です。リンクさきは、この けんきゅうじょの けんきゅうしゃに よる ろんぶんの いちらん です（えいご）。",
+            "en": "Uganda's national institute for virus research and disease surveillance. The link opens its list of research papers by its researchers."
+          },
+          "url": "https://www.uvri.go.ug/publications",
           "pageLang": [
             "en"
           ]
@@ -3468,7 +4047,7 @@
             "jaKana": "カナダ サイバー セキュリティ センター",
             "en": "Canadian Centre for Cyber Security"
           },
-          "url": "https://cyber.gc.ca/en/",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories",
           "pageLang": [
             "en",
             "fr"
@@ -3548,11 +4127,15 @@
             "jaKana": "ポーランド CERT Polska",
             "en": "CERT Polska"
           },
-          "url": "https://cert.pl/en/",
+          "url": "https://cert.pl/en/news/",
           "pageLang": [
-            "en",
-            "pl"
-          ]
+            "en"
+          ],
+          "desc": {
+            "ja": "ポーランドの国家CERTです。リンク先は、注意喚起や分析記事のお知らせの一覧です（英語）。",
+            "jaKana": "ポーランドの こっか CERT です。リンクさきは、ちゅうい かんきや ぶんせき きじの おしらせの いちらん です（えいご）。",
+            "en": "Poland's national CERT. The link opens its news list, including warnings and analyses."
+          }
         }
       ]
     },
@@ -3615,11 +4198,15 @@
             "jaKana": "サウジアラビア こっか サイバー セキュリティ ちょう（NCA）",
             "en": "National Cybersecurity Authority"
           },
-          "url": "https://nca.gov.sa/en/",
+          "url": "https://nca.gov.sa/en/cert/",
           "pageLang": [
-            "en",
-            "ar"
-          ]
+            "en"
+          ],
+          "desc": {
+            "ja": "サウジアラビアのサイバーセキュリティの中心機関です。リンク先は、Saudi CERT のセキュリティ警報の一覧です（英語）。",
+            "jaKana": "サウジアラビアの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、Saudi CERT の セキュリティ けいほうの いちらん です（えいご）。",
+            "en": "Saudi Arabia's lead cybersecurity authority. The link opens the Saudi CERT security alerts list."
+          }
         }
       ]
     },
@@ -3702,11 +4289,15 @@
             "jaKana": "マレーシア こっか サイバー セキュリティ ちょう（NACSA）",
             "en": "National Cyber Security Agency (NACSA)"
           },
-          "url": "https://nacsa.gov.my/index.php",
+          "url": "https://nacsa.gov.my/alert.php",
           "pageLang": [
-            "en",
-            "ms"
-          ]
+            "en"
+          ],
+          "desc": {
+            "ja": "マレーシアのサイバーセキュリティの中心機関です。リンク先は、注意喚起とアドバイザリーの一覧です（英語）。",
+            "jaKana": "マレーシアの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、ちゅうい かんきの いちらん です（えいご）。",
+            "en": "Malaysia's lead cybersecurity agency. The link opens its alerts and advisories list."
+          }
         }
       ]
     },
@@ -3763,10 +4354,15 @@
             "jaKana": "ガーナ サイバー セキュリティ ちょう（CSA）",
             "en": "Cyber Security Authority"
           },
-          "url": "https://csa.gov.gh/",
+          "url": "https://csa.gov.gh/cert-gh-alerts",
           "pageLang": [
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "ガーナのサイバーセキュリティの中心機関です。リンク先は、CERT-GH の注意喚起の一覧です（英語）。詐欺への注意が多く載っています。",
+            "jaKana": "ガーナの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、CERT-GH の ちゅうい かんきの いちらん です（えいご）。さぎへの ちゅういが おおく のって います。",
+            "en": "Ghana's lead cybersecurity authority. The link opens the CERT-GH alerts list, many of them about scams."
+          }
         }
       ],
       "research": [
@@ -3812,23 +4408,6 @@
             "en": "Ministry of Health and Population"
           },
           "url": "https://mohp.gov.np/pages/introduction",
-          "pageLang": [
-            "en",
-            "ne"
-          ]
-        }
-      ],
-      "welfare": [
-        {
-          "id": "npl-welfare-ministry-welfare",
-          "cat": "general",
-          "role": "welfare-ministry",
-          "name": {
-            "ja": "ネパール女性・子ども・高齢者省",
-            "jaKana": "ネパール じょせい・こども・こうれいしゃしょう",
-            "en": "Ministry of Women, Children and Senior Citizens"
-          },
-          "url": "https://mowcsc.gov.np/en/pages/31/49633572",
           "pageLang": [
             "en",
             "ne"
@@ -3892,10 +4471,14 @@
             "jaKana": "たいわん えいせい ふくしぶ しっぺい かんせいしょ",
             "en": "Taiwan Centers for Disease Control"
           },
-          "url": "https://www.cdc.gov.tw/",
+          "desc": {
+            "ja": "台湾の感染症対策を担う機関です。リンク先は、法定の分類や感染の経路ごとに感染症を調べられる紹介ページです（中国語）。",
+            "jaKana": "たいわんの かんせんしょう たいさくを になう きかん です。リンクさきは、ほうていの ぶんるいや かんせんの けいろごとに かんせんしょうを しらべられる しょうかい ページ です（ちゅうごくご）。",
+            "en": "Taiwan's lead agency for infectious disease control. The link opens its disease index, organised by legal category and route of transmission (in Chinese)."
+          },
+          "url": "https://www.cdc.gov.tw/Disease/Index",
           "pageLang": [
-            "zh",
-            "en"
+            "zh"
           ]
         }
       ],
@@ -3940,10 +4523,14 @@
             "jaKana": "たいわん えいせい ふくしぶ しっぺい かんせいしょ",
             "en": "Taiwan Centers for Disease Control"
           },
-          "url": "https://www.cdc.gov.tw/",
+          "desc": {
+            "ja": "台湾の感染症対策を担う機関です。リンク先は、研究の入口のページで、研究計画とその成果や、学術資料の保管庫などにつながります（中国語）。",
+            "jaKana": "たいわんの かんせんしょう たいさくを になう きかん です。リンクさきは、けんきゅうの いりぐちの ページで、けんきゅう けいかくと その せいかや、がくじゅつ しりょうの ほかんこ などに つながります（ちゅうごくご）。",
+            "en": "Taiwan's lead agency for infectious disease control. The link opens its research section, with research projects, results and an academic archive (in Chinese)."
+          },
+          "url": "https://www.cdc.gov.tw/Category/List/bSitwTwKJeLOwBg1J5FCOg",
           "pageLang": [
-            "zh",
-            "en"
+            "zh"
           ]
         }
       ]
@@ -3962,19 +4549,6 @@
           "pageLang": [
             "es"
           ]
-        },
-        {
-          "id": "chl-public-health-institute-outbreak",
-          "role": "public-health-institute",
-          "name": {
-            "ja": "チリ公衆衛生研究所（ISP）",
-            "jaKana": "チリ こうしゅう えいせい けんきゅうじょ（ISP）",
-            "en": "Instituto de Salud Pública de Chile"
-          },
-          "url": "https://www.ispch.cl/",
-          "pageLang": [
-            "es"
-          ]
         }
       ],
       "mental": [
@@ -3986,7 +4560,12 @@
             "jaKana": "チリ ほけんしょう",
             "en": "Ministerio de Salud"
           },
-          "url": "https://www.minsal.cl",
+          "desc": {
+            "ja": "リンク先は、チリ保健省の心の健康のページです。国の心の健康の計画や、自殺予防の資料があります（スペイン語）。",
+            "jaKana": "リンクさきは、チリ ほけんしょうの こころの けんこうの ページ です。くにの こころの けんこうの けいかくや、じさつ よぼうの しりょうが あります（スペインご）。",
+            "en": "The link opens the Ministry of Health's mental health page, with the national mental health plan and suicide prevention materials (in Spanish)."
+          },
+          "url": "https://www.minsal.cl/salud-mental/",
           "pageLang": [
             "es"
           ]
@@ -4002,21 +4581,6 @@
             "en": "Agencia Nacional de Ciberseguridad"
           },
           "url": "https://anci.gob.cl/",
-          "pageLang": [
-            "es"
-          ]
-        }
-      ],
-      "research": [
-        {
-          "id": "chl-public-health-institute-research",
-          "role": "public-health-institute",
-          "name": {
-            "ja": "チリ公衆衛生研究所（ISP）",
-            "jaKana": "チリ こうしゅう えいせい けんきゅうじょ（ISP）",
-            "en": "Instituto de Salud Pública de Chile"
-          },
-          "url": "https://www.ispch.cl/",
           "pageLang": [
             "es"
           ]
@@ -4093,11 +4657,15 @@
             "jaKana": "スウェーデン CERT-SE",
             "en": "CERT-SE – The national CSIRT of Sweden"
           },
-          "url": "https://cert.se/en/",
+          "url": "https://cert.se/nyheter",
           "pageLang": [
-            "en",
             "sv"
-          ]
+          ],
+          "desc": {
+            "ja": "スウェーデンの国家CSIRTです。リンク先は、週ごとのまとめや注意喚起を含むお知らせの一覧です（スウェーデン語）。",
+            "jaKana": "スウェーデンの こっか CSIRT です。リンクさきは、しゅうごとの まとめや ちゅうい かんきを ふくむ おしらせの いちらん です（スウェーデンご）。",
+            "en": "Sweden's national CSIRT. The link opens its news list, including weekly summaries and alerts (in Swedish)."
+          }
         }
       ]
     },
@@ -4276,15 +4844,14 @@
             "jaKana": "オーストリア CERT.at",
             "en": "CERT.at (national CERT)"
           },
-          "url": "https://www.cert.at/",
+          "url": "https://www.cert.at/de/meldungen/warnungen",
           "pageLang": [
-            "de",
-            "en"
+            "de"
           ],
           "desc": {
-            "ja": "オーストリアの国家CERT（サイバー攻撃への対応や注意の呼びかけを行う専門チーム）です。法律に基づく国の役割を、会社（CERT.at GmbH）が担っています。",
-            "jaKana": "オーストリアの こっか CERT（サイバー こうげきへの たいおうや ちゅういの よびかけを おこなう せんもん チーム）です。ほうりつに もとづく くにの やくわりを、かいしゃ（CERT.at GmbH）が になって います。",
-            "en": "Austria's national CERT (handles cyber incidents and issues warnings). This statutory national role is carried out by a company, CERT.at GmbH."
+            "ja": "オーストリアの国家CERT（サイバー攻撃への対応や注意の呼びかけを行う専門チーム）で、国の役割を会社（CERT.at GmbH）が担っています。リンク先は、セキュリティの警告の一覧です（ドイツ語）。",
+            "jaKana": "オーストリアの こっか CERT（サイバー こうげきへの たいおうや ちゅういの よびかけを おこなう せんもん チーム）で、くにの やくわりを かいしゃ（CERT.at GmbH）が になって います。リンクさきは、セキュリティの けいこくの いちらん です（ドイツご）。",
+            "en": "Austria's national CERT, a statutory role run by CERT.at GmbH. The link opens its security warnings list (in German)."
           }
         }
       ]
@@ -4468,10 +5035,15 @@
             "jaKana": "ギリシャ こくりつ こうしゅう えいせい きかん（EODY）",
             "en": "National Public Health Organization (EODY)"
           },
-          "url": "https://eody.gov.gr/",
+          "url": "https://eody.gov.gr/el/nosimata/metadotika.html",
           "pageLang": [
             "el"
-          ]
+          ],
+          "desc": {
+            "ja": "ギリシャの公衆衛生の中心機関です。リンク先は、感染症（うつる病気）のお知らせのページです（ギリシャ語）。",
+            "jaKana": "ギリシャの こうしゅう えいせいの ちゅうしん きかん です。リンクさきは、かんせんしょう（うつる びょうき）の おしらせの ページ です（ギリシャご）。",
+            "en": "Greece's lead public health body. The link opens its communicable diseases section (in Greek)."
+          }
         }
       ],
       "research": [
@@ -4483,10 +5055,15 @@
             "jaKana": "ギリシャ こくりつ こうしゅう えいせい きかん（EODY）",
             "en": "National Public Health Organization (EODY)"
           },
-          "url": "https://eody.gov.gr/",
+          "url": "https://eody.gov.gr/el/symvanta-dimosias-ygeias/epidimiologiki-epitirisi.html",
           "pageLang": [
             "el"
-          ]
+          ],
+          "desc": {
+            "ja": "ギリシャの公衆衛生の中心機関です。リンク先は、疫学の監視（流行の見張り）の報告や速報のページです（ギリシャ語）。",
+            "jaKana": "ギリシャの こうしゅう えいせいの ちゅうしん きかん です。リンクさきは、えきがくの かんし（りゅうこうの みはり）の ほうこくや そくほうの ページ です（ギリシャご）。",
+            "en": "Greece's lead public health body. The link opens its epidemiological surveillance reports and bulletins (in Greek)."
+          }
         }
       ],
       "safety": [
@@ -4565,11 +5142,15 @@
             "jaKana": "チェコ こっか サイバー・じょうほう セキュリティ ちょう（NÚKIB）",
             "en": "National Cyber and Information Security Agency (NÚKIB)"
           },
-          "url": "https://www.nukib.gov.cz",
+          "url": "https://www.nukib.gov.cz/en/infoservis-en/news/",
           "pageLang": [
-            "cs",
             "en"
-          ]
+          ],
+          "desc": {
+            "ja": "チェコのサイバーセキュリティの中心機関です。リンク先は、脅威への注意喚起を含むお知らせの一覧です（英語）。",
+            "jaKana": "チェコの サイバー セキュリティの ちゅうしん きかん です。リンクさきは、きょういへの ちゅうい かんきを ふくむ おしらせの いちらん です（えいご）。",
+            "en": "Czechia's lead cybersecurity agency. The link opens its news list, including threat warnings."
+          }
         }
       ]
     },
@@ -4862,7 +5443,12 @@
             "jaKana": "コソボ せいふ CERT（GovCERT XK）",
             "en": "Kosovo Government CERT (GovCERT XK)"
           },
-          "url": "https://govcert.rks-gov.net/",
+          "desc": {
+            "ja": "コソボ政府の機関のサイバーセキュリティを支えるチームです。リンク先は、事案への対応の調整や、注意喚起の発信などの仕事の説明です（英語）。",
+            "jaKana": "コソボ せいふの きかんの サイバー セキュリティを ささえる チーム です。リンクさきは、じあんへの たいおうの ちょうせいや、ちゅうい かんきの はっしん などの しごとの せつめい です（えいご）。",
+            "en": "The cybersecurity team for Kosovo's government institutions. The link describes its work, such as incident coordination and security advisories."
+          },
+          "url": "https://govcert.rks-gov.net/services.php",
           "pageLang": [
             "en"
           ]
@@ -5525,7 +6111,12 @@
             "jaKana": "シンガポール しゃかい かぞく かいはつ しょう",
             "en": "Ministry of Social and Family Development"
           },
-          "url": "https://www.msf.gov.sg/",
+          "desc": {
+            "ja": "シンガポールの社会福祉と家族の支援を担う省です。リンク先は、生活に困っている人への支援、家族・子育ての支援、障がいのある人への支援などの分野の一覧です（英語）。",
+            "jaKana": "シンガポールの しゃかい ふくしと かぞくの しえんを になう しょう です。リンクさきは、せいかつに こまって いる ひとへの しえん、かぞく・こそだての しえん、しょうがいの ある ひとへの しえん などの ぶんやの いちらん です（えいご）。",
+            "en": "Singapore's ministry for social and family support. The link opens an overview of its work, such as help for people in need and disability services."
+          },
+          "url": "https://www.msf.gov.sg/what-we-do",
           "pageLang": [
             "en"
           ]
@@ -5555,11 +6146,11 @@
             "en": "Government of Singapore: ScamShield"
           },
           "desc": {
-            "ja": "詐欺かどうかの確認、手口の解説、被害の通報と相談先を案内する政府のサイトです。",
-            "jaKana": "さぎ かどうかの かくにん、てぐちの かいせつ、ひがいの つうほうと そうだんさきを あんない する せいふの サイト です。",
-            "en": "Government site to check suspected scams, learn about scam types, report them and get help."
+            "ja": "詐欺かどうかの確認や被害の通報を案内する政府のサイトです。リンク先は、詐欺の手口の種類ごとの解説の一覧です。",
+            "jaKana": "さぎ かどうかの かくにんや ひがいの つうほうを あんない する せいふの サイト です。リンクさきは、さぎの てぐちの しゅるいごとの かいせつの いちらん です。",
+            "en": "Government site to check and report suspected scams. The link opens its guide to scam types."
           },
-          "url": "https://www.scamshield.gov.sg/",
+          "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/",
           "pageLang": [
             "en"
           ]
@@ -5653,11 +6244,11 @@
           "en": "World Health Organization (WHO)"
         },
         "desc": {
-          "ja": "世界の健康についての指針を示し、各国の対応を調整している国連の機関です。",
-          "jaKana": "せかいの けんこうに ついての ししんを しめし、かっこくの たいおうを ちょうせい している こくれんの きかん です。",
-          "en": "The UN agency setting global health guidance and coordinating responses."
+          "ja": "世界の健康についての指針を示し、各国の対応を調整している国連の機関です。リンク先は、報告書や指針などの出版物の一覧です（英語）。",
+          "jaKana": "せかいの けんこうに ついての ししんを しめし、かっこくの たいおうを ちょうせい している こくれんの きかん です。リンクさきは、ほうこくしょや ししん などの しゅっぱんぶつの いちらん です（えいご）。",
+          "en": "The UN agency setting global health guidance and coordinating responses. The link opens its list of publications, such as reports and guidelines."
         },
-        "url": "https://www.who.int/"
+        "url": "https://www.who.int/publications"
       },
       {
         "id": "in-r-pubmed",
@@ -5667,11 +6258,11 @@
           "en": "PubMed (US National Library of Medicine)"
         },
         "desc": {
-          "ja": "世界の医学論文をさがせる無料のデータベースです（英語）。",
-          "jaKana": "せかいの いがく ろんぶんを さがせる むりょうの データベース です（えいご）。",
-          "en": "A free database for searching medical research papers worldwide."
+          "ja": "世界の医学論文をさがせる無料のデータベースです。リンク先は、検索のしかたを説明する利用ガイドです（英語）。",
+          "jaKana": "せかいの いがく ろんぶんを さがせる むりょうの データベース です。リンクさきは、けんさくの しかたを せつめい する りよう ガイド です（えいご）。",
+          "en": "A free database for searching medical research papers worldwide. The link opens the PubMed User Guide on how to search."
         },
-        "url": "https://pubmed.ncbi.nlm.nih.gov/"
+        "url": "https://pubmed.ncbi.nlm.nih.gov/help/"
       }
     ],
     "welfare": []

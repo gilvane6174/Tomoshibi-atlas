@@ -1,0 +1,15 @@
+/* 言葉を救う海：この展示だけの見た目。共通の stillness.css / museum-ui.css のあとに読む */
+/* パソコンの幅では、最後に出る文字（結末の言葉）を少し大きく。スマホ（720px 以下）は今のまま */
+@media (min-width: 721px) {
+  body[data-work="sea"] #ending .e1 { font-size: 17px; letter-spacing: 0.22em; }
+  body[data-work="sea"] #ending .e2 { max-width: 720px; }
+  body[data-work="sea"] #ending .e2 p { font-size: 18.5px; line-height: 2.05; }
+  body[data-work="sea"] #ending .e3 { font-size: 14.5px; }
+}
+@media (min-width: 1200px) {
+  body[data-work="sea"] #ending .e1 { font-size: 18px; }
+  body[data-work="sea"] #ending .e2 { max-width: 760px; }
+  body[data-work="sea"] #ending .e2 p { font-size: 19.5px; }
+}
+/* 画面に常に出ていた案内文は出さない（作者の指示「説明文現れるの不要」） */
+body[data-work="sea"] .st-hint { display: none !important; }

@@ -1,0 +1,5 @@
+/* 誰にも届かない灯台
+ WebGL が使えない・途中で失われたときの下地を、紫のぼんやりした光ではなく、夜の海の色にする。
+ その上に fallback.js が、星のまたたく夜の海と灯台を 2D で描く */
+body[data-work="lighthouse"] #fallback { background: linear-gradient(#03061a, #0b1636 58%, #16213f 60%, #03060f); }
+#fallback .lh-fb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

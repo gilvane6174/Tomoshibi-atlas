@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>世界が眠っている間に｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="高台から見下ろす、眠った港町。窓の明かり、大きな月と月の道、のぼる灯籠、星屑をひいて月の前を横切る小さな魔女、屋根の上で寄り添う三匹の猫。やがて山の向こうから光の筋をひろげて朝日がのぼり、昼には茶トラが散歩をして背伸び。吉岡美術館 静寂の棟 S-05。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="世界が眠っている間に｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="高台から見下ろす、眠った港町。窓の明かり、大きな月と月の道、のぼる灯籠、星屑をひいて月の前を横切る小さな魔女、屋根の上で寄り添う三匹の猫。やがて山の向こうから光の筋をひろげて朝日がのぼり、昼には茶トラが散歩をして背伸び。吉岡美術館 静寂の棟 S-05。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="sleep-city.css">
+</head>
+<body data-work="sleepcity2" data-wing="quiet" data-paint="harbor">
+<canvas id="scene" role="img" aria-label="高台から、眠りについた港町を見下ろす動く絵。漆喰や煉瓦の家々が瓦屋根を重ね、窓の明かりがゆっくりつき消えする。時計の塔と丸屋根、湾にかかる石の橋を電車が渡り、海には大きな月の道。手前の屋根の上では、赤い首巻きの黒猫と、銀色の猫、茶トラの猫の三匹が寄り添って街を眺めている。ときどき紙の灯籠がのぼり、先の折れたとんがり帽子にマントと髪をなびかせた小さな魔女が、ほうきの先に小さなランタンをともし、金色の星屑をひいて月の前を横切る。しばらくすると、山の向こうから光の筋が扇のようにひろがり、稜線が金色にふちどられて朝日がのぼる。昼のあいだ、茶トラの猫が一匹ゆっくり歩いていき、少し離れたところで背伸びをして、また戻ってきて三匹くっつく。太陽は空を渡り、夕焼けの中でまた山の向こうへ沈む。"></canvas>
+<div class="ui st-title"><h1>世界が眠っている間に</h1><span>静寂の棟 S-05 · WHILE THE WORLD SLEEPS</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="lines" aria-hidden="true"></div><p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">ひとつの窓をのぞく</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 静寂の棟 S-05 · 架空の景色です。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：高台から見下ろす眠った港町に、窓の明かりと月の道。やがて山の向こうから、光の筋をひろげて朝日がのぼります。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>高台から、眠りについた港町を見下ろしています。空には天の川と大きな月、すみれ色の夜空にやわらかな雲。湾の向こうには霧にかすむ山並み、海には月の光の道がきらめき、石の橋の上を、明かりをともした電車が静かに渡っていきます。</p><p>手前に向かって、漆喰や黄土色、青みがかった灰色、煉瓦色の家々が、瓦屋根を段々に重ねています。時計の塔と丸屋根、屋根裏の小窓、煙突からのぼる細い煙、通りの街灯。窓には窓枠とカーテンがあり、明かりがぽつりぽつりとつき、また消えます。いちばん手前の屋根の上では、赤い首巻きの黒い猫を真ん中に、銀色の猫と茶トラの猫が、三匹寄り添って座り、街と空を眺めています。</p><p>街に触れると、どこかの窓の、架空の誰かの夜が一行だけ見え、その窓の明かりが「おやすみ」と言うように、ゆっくり消えます。たくさんの窓が眠ると、街じゅうの明かりが静かに落ちて、まだ起きている誰かの窓が一つだけ残ります。猫たちに触れると、三匹とも寄り添ったまま丸くなって眠ります（夜のあいだ）。</p><p>空に触れると、ゆっくりした流れ星が流れます。流れ星が三つ流れると、家々から紙の灯籠がのぼっていきます。灯籠は、夜のあいだ、ときどき自然にものぼります。ときどき、ほうきに乗った小さな魔女が月の前を横切ります。先がくるりと折れたとんがり帽子、風になびく髪とマント、細い穂のほうき。ほうきの先には小さなランタンがともり、うしろに金色とすみれ色の星屑をひいて、最後は光の粒になって消えます。しばらくいると、湾の向こうの山の稜線が金色にふちどられ、山の向こうから光の筋が扇のようにひろがって、朝日が顔を出します。空気はやわらかくかすみ、光の粒がただよって、町が金色に染まります。昼のあいだ、茶トラの猫が一匹、のんびり屋根の上を歩いていき、少し離れたところで、前足をのばしてうーんと背伸びをします。それからまたゆっくり戻ってきて、三匹でくっつきます。太陽は空を渡り、夕焼けの中で、また山の向こうへ沈んでいきます。猫たちは並んで、それを見ています。そしてまた、ゆっくり夜に戻ります。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　眠れない夜に。ひとつの窓を、ぼんやり眺めてください。</p><p><b>用量</b>　あなたが眠れない夜にも、世界のどこかで誰かが起きています。</p><p><b>注意</b>　ここに出てくる人たちは、すべて架空の人です。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>街に触れる</b>どこかの窓の、誰かの夜が一行だけ見えます。その窓の明かりは、「おやすみ」と言うように、ゆっくり消えます。「ひとつの窓をのぞく」でも見られます。</li><li><b>たくさんの窓を眠らせる</b>街じゅうの明かりが静かに落ちて、起きている誰かの窓が一つだけ残ります。</li><li><b>屋根の上の猫たちに触れる</b>寄り添う三匹が、そろって丸くなり、すやすや眠ります。</li><li><b>空に触れる</b>ゆっくりした流れ星が、ひとつ流れます。</li><li><b>流れ星を三つ流す</b>家々から紙の灯籠がのぼって、星空へゆらゆら昇っていきます。灯籠は、ときどき自然にものぼります。</li><li><b>月を見ている</b>ときどき、ほうきに乗った小さな魔女が星屑をひいて月の前を横切り、ふっと消えます。</li><li><b>しばらく眺める</b>山の向こうから光の筋がひろがって、朝日が顔を出し、町が金色に染まります。太陽は空を渡って、夕焼けの中、また山の向こうへ沈みます。そしてまた、ゆっくり夜に戻ります。</li><li><b>昼の猫を見ている</b>茶トラの猫が一匹、ゆっくり散歩に出て、少し先で背伸び。また戻ってきて、三匹でくっつきます。</li></ul></section>
+
+<script src="paint.js"></script>
+<script src="sleep-city.js"></script>
+<script src="../museum-bgm.js" data-preset="sleepcity"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>四季の箱庭｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="ガラスの箱の中で、春夏秋冬がめぐる小さな庭。季節の区切りごとに灰色の建物が下りてきて木を押しつぶし、夏は赤く、箱は少しずつ小さくなる。三年たつと、暗闇から伸びてくる手がサイコロを振り、次の箱を作るかどうかが決まる。吉岡美術館 毒の棟 P-12。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="四季の箱庭｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="ガラスの箱の中で、春夏秋冬がめぐる小さな庭。季節の区切りごとに灰色の建物が下りてきて木を押しつぶし、夏は赤く、箱は少しずつ小さくなる。三年たつと、暗闇から伸びてくる手がサイコロを振り、次の箱を作るかどうかが決まる。吉岡美術館 毒の棟 P-12。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="four-seasons-diorama" data-wing="poison" data-mood="heal" data-paint="off">
+<canvas id="scene" role="img" aria-label="ガラスの箱の中で、春夏秋冬がめぐる小さな庭。季節の区切りごとに灰色の建物が下りてきて木を押しつぶし、夏は赤く、箱は少しずつ小さくなる。三年たつと、暗闇から伸びてくる手がサイコロを振り、次の箱を作るかどうかが決まる。"></canvas>
+<div class="ui st-title"><h1>四季の箱庭</h1><span>毒の棟 P-12 · FOUR IMPOSSIBLE SEASONS</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">四季の箱庭</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。建物が木を押しつぶす場面、暑さで景色が赤くなる場面、暗闇から手が伸びてくる場面、ものが腐って画面に広がっていく場面があります。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+<div id="dicePick" hidden role="group" aria-label="次の箱"><button id="pickBuild" type="button">箱を作る</button><button id="pickNo" type="button">作らない</button></div>
+<div id="endMsg" hidden aria-live="polite"><p class="end-word">自然を大切に</p><a class="end-top" href="../index.html">吉岡美術館のトップへ</a></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">一季節すすめる</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-12 · 架空の景色です。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：ガラスの箱の中で、春夏秋冬がめぐる小さな庭。季節の区切りごとに灰色の建物が下りてきて木を押しつぶし、夏は赤く、箱は少しずつ小さくなる。三年たつと、暗闇から伸びてくる手がサイコロを振り、次の箱を作るかどうかが決まる。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>ガラスの箱の中に、小さな庭があります。桜の花びらが舞う春、濃い緑の夏、橙の秋、白い冬。季節は八秒ほどで移り、四つで一年です。</p>
+  <p>夏の終わりと冬の終わりに、空から灰色の建物がワイヤーで下りてきて、木を一本押しつぶして建ちます。年を重ねるほど夏の空は赤く、冬の雪は少なくなり、ガラスの箱そのものも少しずつ小さくなっていきます。台座の札には「平年より何度高いか」が出ます。一度でも庭に触れたあと、まる一年なにもしなければ、その年は建物が下りてこず、かわりに小さな芽が出ます。</p>
+  <p>三年たつと、箱は暗闇に沈みます。右上から青白い手が何本も伸びてきて、大小のサイコロを振ります。出た目の合計が偶数なら、「箱を作る」か「作らない」かを選べます。作れば、やわらかな光の中で真ん中から新しい箱が現れ、また最初の春から始まります。作らなければ、サイコロは腐ってはじけ、腐りが画面を覆っていき、「自然を大切に」という言葉が残ります。合計が奇数なら、選ぶことはできません。手がサイコロを持ち去り、新しい箱は勝手に作られます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　考えごとで手が止まらないときに。一年だけ、何もしないでみてください。</p><p><b>用量</b>　木は一本ずつ植えられます。建物も、一つずつ建ちます。サイコロの目は、毎回ちがいます。</p><p><b>注意</b>　見ていないあいだに休めるのは、庭だけではありません。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>箱の中に触れる</b>そこに木が一本生えて、ゆっくり育つ</li><li><b>「一季節すすめる」</b>季節を一つ早送りする。三年（十二の季節）で箱の交換へ</li><li><b>一年、何もしない</b>一度触れたあとなら、建物は下りてこず、芽が出る</li><li><b>箱の交換</b>サイコロの合計が偶数なら「箱を作る」「作らない」を選べる</li></ul></section>
+
+<script src="exhibit.js"></script>
+<script src="bgm.js" data-preset="diorama"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

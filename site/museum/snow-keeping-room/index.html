@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>雪の保管部屋｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="雪の夜の、丸太の山小屋の暗い部屋。明かりは石積みの暖炉の火とろうそく、ランタンだけ。霜のついた大きな窓の外では、雪をかぶった森に雪がしんしんと降る。暖炉のほうを向いた毛皮の赤い椅子と、床に開いた本。床の本を本棚へ、薪を暖炉へ運べます。吉岡美術館 静寂の棟 S-02。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="雪の保管部屋｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="雪の夜の、丸太の山小屋の暗い部屋。明かりは石積みの暖炉の火とろうそく、ランタンだけ。霜のついた大きな窓の外では、雪をかぶった森に雪がしんしんと降る。暖炉のほうを向いた毛皮の赤い椅子と、床に開いた本。床の本を本棚へ、薪を暖炉へ運べます。吉岡美術館 静寂の棟 S-02。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="snow-room.css">
+</head>
+<body data-work="snowroom2" data-wing="quiet">
+<canvas id="scene" role="img" aria-label="雪の夜の、丸太の山小屋の部屋の動く絵。天井には太い梁。部屋は夜の暗さに沈み、明かりは石積みの暖炉の火と、炉棚のろうそく、ふたつのランタンだけ。そのまわりだけが、あたたかい橙色に照らされている。右の壁には霜のついた大きな窓があり、外は青白く明るい雪の森で、雪がしんしんと降る。窓辺には、羊の毛皮をかけた深い赤の椅子が、暖炉のほうを向いて置かれている。床板には火の照り返しが映り、暖炉の前の床には本が一冊開いたまま置かれ、そのまわりに色とりどりの本が散らばる。壁ぎわには本棚。人の姿はない。"></canvas>
+<div class="ui st-title"><h1>雪の保管部屋</h1><span>静寂の棟 S-02 · A ROOM THAT KEEPS THE SNOW</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<button id="bookBtn" class="hot-btn" type="button"><span>床に開いた本を読む</span></button><div id="book" hidden role="dialog" aria-modal="true" aria-label="床に開いた本"><div class="book-sheet"><div class="book-page l"><div class="book-orn" aria-hidden="true"></div></div><div class="book-page r"><p id="bookText" aria-live="polite"></p></div><div class="book-turn" aria-hidden="true"></div><button id="bookClose" type="button" aria-label="本を閉じる">×</button><p class="book-link"><a href="../../safety.html">つらいときに話せる窓口（ともしびアトラス）</a></p></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">薪をくべる</button>
+  <button id="shelve" type="button">本を一冊しまう</button>
+  <button id="shake" type="button">本棚を揺らす</button>
+  <button id="lightBtn" type="button" aria-pressed="false">明かりのスイッチ</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 静寂の棟 S-02 · 架空の部屋です。明るさはゆっくり変わります。音楽（歌詞なし）と暖炉の音は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：雪の夜の山小屋の部屋で、暖炉の火とろうそくがゆらぎ、霜のついた窓の外に雪の森が見えます。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>雪の夜の、丸太で組んだ山小屋の部屋です。天井には、斧で削った太い梁が奥へ向かって並んでいます。部屋は夜の暗さに沈んでいて、明かりは暖炉の火と、ろうそくと、ふたつのランタンだけ。明かりのそばだけが、あたたかい橙色に照らされています。磨いた床板には、暖炉の火が縦に長くゆらめいて映ります。人の姿はありません。</p><p>部屋のまんなかより少し左に、丸い石を積んだ大きな暖炉があります。アーチの中では、深い赤の大きな揺らぎ、橙の炎、先の細い金色の舌が重なってゆっくり揺らぎ、焦げた薪の割れ目では、おき火が息をするように赤く光ります。ときどき薪が小さくはぜます。前には低い鉄の炉格子。炉床の端に小さなランタン、そばには薪を入れた編みかご。太い木の炉棚には、高さのちがうろうそくが四本と、もみの小枝と赤い実が少しだけ。</p><p>右の壁には、太い木枠の大きな窓がひとつ。外は、ほの青く明るい雪の夜です。雪をたっぷりのせたトウヒの森が、遠い木ほど霧にとけ、雪雲の向こうに月あかりがにじみます。雪はしんしんと、三つの奥行きで降りつづけます。硝子のふちには、しだの葉のような霜の結晶。森の向こうに、遠い小屋の灯りがひとつ。窓台には、硝子の器に入ったろうそくがふたつ。</p><p>窓の前には、深い赤のベルベットの、ひじ掛けのある椅子。暖炉のほうを向いていて、背と、ひじ掛けに、白い羊の毛皮がかかっています。小さな柄のクッションがひとつ。右手前の床には、もうひとつのランタン。</p><p>暖炉の前の床には、本が一冊開いたまま置かれていて、そばに手書きの紙が二枚。ページには細い文字の行が見えます。そのまわりの床には、布張りや革装の、色とりどりの本が散らばっています。壁ぎわには、くるみ色の木の本棚。地球儀と鉢植え、少しの本。どの本にも、紙の束の小口と丸い背、金の箔押しの題字があります。本には形があり、立てて入れる本、表紙を見せて飾る本、壁のフックに掛ける薄い本、本と本のすき間にだけ入る本、地球儀のとなりにだけ入る本があります。</p><p>暖炉の火は、放っておくと少しずつ小さくなり、やがて消えて、部屋が暗くなります。かごの薪をくべると、また大きく燃えます。暖炉と窓のあいだの壁にはスイッチがあり、押すと天井のシャンデリアがともって、部屋じゅうがやわらかく明るくなり、光の粒がただよいます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　本棚を埋めなくても大丈夫です。散らかったままの部屋も、あたたかい部屋です。</p><p><b>用量</b>　暖炉の火を眺めているだけの時間も、あなたの時間です。</p><p><b>注意</b>　床に開いた本は、何回読んでも大丈夫です。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>床の本を本棚へ運ぶ</b>本を指でつかんで、本棚へ。入る場所が、光の粒でそっと光ります。しまうと、光の粒がふわりと舞います。立てる本、表紙を見せる本、壁のフックに掛ける薄い本、本と本のすき間にだけ入る本、地球儀のとなりにだけ入る本があります。大きさが合う場所にだけ入ります。</li><li><b>本棚を揺らす</b>本棚がいっぱいになったら、本棚をつかんで左右に何度か揺らすと、本がもとの場所の近くへ落ちてきます。いっぱいでなくても、大きく何度も揺らすと落ちます。少し触れただけでは揺れ落ちません。「本棚を揺らす」ボタンでもできます。</li><li><b>かごの薪を暖炉へ運ぶ</b>暖炉のそばのかごから薪を暖炉に入れると、火がぱっと大きくなります。何もしないでいると、火は少しずつ小さくなり、やがて消えます。消えた暖炉に薪を入れると、また燃えます。「薪をくべる」ボタンでもできます。</li><li><b>壁のスイッチ</b>薪がなくなったら、暖炉と窓のあいだの壁（縦長の画面では、窓の下の、暖炉と本棚のあいだ）のスイッチを押してみてください。シャンデリアがともります。</li><li><b>床に開いた本に触れる</b>暖炉の前の床に開いた本に触れると、短い言葉がひとつ読めます。「×」で閉じます。</li><li><b>暖炉の火に触れる</b>火の粉が舞います。</li><li><b>音</b>「音：なし」を押すと、やさしい音楽と、暖炉の薪がときどき小さくはぜる音が鳴ります。</li></ul></section>
+
+<script src="book-lines.js"></script>
+<script src="snow-room.js"></script>
+<script src="bgm.js" data-preset="snowroom"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

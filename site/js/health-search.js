@@ -76,7 +76,7 @@ function card(item) {
   const ul = document.createElement('ul');
   if (!item.links.length) {
     const li = document.createElement('li');
-    pair(li, '公式ページへのリンクは確認待ちです（毎月、人が中身を確かめてから表示します）。', 'こうしき ページへの リンクは かくにん まち です（まいつき、ひとが なかみを たしかめてから ひょうじ します）。');
+    pair(li, '公式ページへのリンクは確認待ちです（毎月、AIが公式の情報と照らし合わせ、運用者がその記録を見てから表示します）。', 'こうしき ページへの リンクは かくにん まち です（まいつき、AIが こうしきの じょうほうと てらしあわせ、うんようしゃが その きろくを みてから ひょうじ します）。');
     ul.append(li);
   }
   for (const l of item.links) {
@@ -87,7 +87,7 @@ function card(item) {
     a.textContent = l.name;
     const lli = document.createElement('li');
     lli.append(a);
-    // 運用者（人）が最後に中身を確かめた日。45日を過ぎていたら、その旨も出す（リンク先でご確認を）
+    // 最後に確認の記録を付けた日（AIの照合を運用者が見て判断した日）。45日を過ぎていたら、その旨も出す（リンク先でご確認を）
     if (/^\d{4}-\d{2}-\d{2}$/.test(l.checked || '')) {
       const old = Date.now() - Date.parse(`${l.checked}T00:00:00+09:00`) > CHECK_DAYS * 86400000;
       const d = l.checked.replace(/-/g, '/');

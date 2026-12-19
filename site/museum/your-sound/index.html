@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>君の音｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="雨の窓、夜の部屋、午後の光。いなくなった「君」を想う歌に合わせて、細い筆あとを色とりどりに重ねた景色がゆっくり移り変わる映像作品。最後に「君」は光になって、朝の窓へ帰っていきます。歌詞は大きな文字で画面の上に出ます。吉岡美術館 静寂の棟 S-06。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="君の音｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="雨の窓、夜の部屋、午後の光。いなくなった「君」を想う歌に合わせて、細い筆あとを色とりどりに重ねた景色がゆっくり移り変わる映像作品。最後に「君」は光になって、朝の窓へ帰っていきます。歌詞は大きな文字で画面の上に出ます。吉岡美術館 静寂の棟 S-06。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="your-sound.css">
+</head>
+<body data-work="yoursound" data-wing="quiet">
+<canvas id="scene" role="img" aria-label="歌に合わせて流れる映像。夜の雨の窓と街のぼけた明かり、ランプのともる部屋の隅の、空いた座布団。午後の金色の光の中で、座布団の上に丸まった柔らかな光が、ゆっくり息をしている。過去と今が二つに分かれた部屋、夢の中に近づいてくる光の足あと、薬の棚とめくれていくカレンダー、涙でにじむ景色、星空のような光の粒、夜明けにふりかえる光、朝の日だまりに残るぬくもり。最後に、選んだ「君」がこちらを見上げ、首をかしげ、うれしそうに目を細めてから、金色の光の粒になってほどけ、小さな光の足あとが朝の窓へ続いていく。絵はどれも、細い筆あとを光を含んだ色で重ねて描いている。文字の版は「文字で見る」から読めます。"></canvas>
+<div class="ui st-title"><h1>君の音</h1><span>静寂の棟 S-06 · THE SOUND OF YOU</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="lyric" aria-hidden="true"></div>
+<div id="spoken" aria-hidden="true"></div>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="endTitle" hidden><p class="et-t">君の音</p><p class="et-a">吉岡有隆</p></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">一時停止</button>
+  <button id="restart" type="button">最初から</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+</div>
+<p class="ui st-note">吉岡美術館 静寂の棟 S-06 · 架空の景色です。歌声のない、楽器だけの音楽です。明るさはゆっくり変わります。何も記録しません。</p>
+
+<section id="start" aria-labelledby="startTitle">
+  <div class="ys-card">
+    <p id="startTitle" class="ys-big">君の音</p>
+    <p class="ys-sub">THE SOUND OF YOU · 音楽と映像 · <span id="ysLen">約7分</span></p>
+    <p class="ys-lead">いなくなった「君」を想う歌です。<br>泣いてもいい場所です。ゆっくり見てください。</p>
+    <div id="petPick" class="ys-pp" aria-labelledby="petPickH"><p id="petPickH" class="ys-pp-h">「君」は、どんな子でしたか</p></div>
+    <div class="ys-btns"><button id="playSound" type="button">音ありで見る</button><button id="playSilent" type="button">音なしで見る</button></div>
+    <p class="ys-small">音ありでは、歌声のない、弦やピアノのオーケストラの音楽が流れます（音は控えめです）。歌詞は画面の文字で読めます。音量に気をつけてください。<br>いつでも「一時停止」で止められます。</p>
+    <p class="ys-small"><a href="../../safety.html">つらいときに話せる窓口（ともしびアトラス）</a></p>
+  </div>
+</section>
+<div id="endBox" hidden>
+  <button id="again" type="button">もう一度見る</button>
+  <a href="../index.html">← 吉岡美術館へ戻る</a>
+</div>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると、歌と映像が流れます。歌詞と景色の説明は、このページの「文字で見る」の部分にあります。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>いなくなった「君」を想う歌と、それに合わせて流れる映像です。「君」は、丸まった柔らかな光として描いています。始める前に、犬・猫・うさぎ・ハムスターから「君」を選べます（種類と毛の色も。選ばなくてもかまいません。選んだものは保存しません）。選ぶと、最後に光がその子の姿になり、顔を上げてこちらを見つめ、首をかしげて、うれしそうに目を細めます。歌が終わると、その子は金色の光の粒になってほどけ、小さな光の足あとが、朝の窓のほうへ続いていきます。絵は全体に、細い筆あとを、光を含んだ色で何層にも重ねて描いています（場面が変わるときは、次の景色がやわらかくにじむように広がります）。音楽は歌声を入れず、この歌の旋律を、弦・ピアノ・ハープ・木管・ホルンのオーケストラで、その場で鳴らしています。静かに始まり、盛り上がり、いったん静まって、最後は調が一つ上がって大きく広がります。歌が終わったあとは、オルゴールのような小さな音で、旋律がもう一度だけ流れます。「速さ」ボタンで、映像と音楽を少し速く（1.25倍・1.5倍）できます。歌詞は画面の上の文字で流れます。</p>
+  <h3>景色</h3>
+  <p>はじめは夜の雨の窓。濡れた硝子の向こうに、街の明かりがぼやけて光り、雨粒がゆっくり流れ落ちます。家に帰ると、ランプのともる部屋の隅に、誰もいない座布団。真ん中が少しくぼんだままです。思い出の中では、午後の金色の光が窓から差して、座布団の上で丸まった光が、ゆっくり息をしています。</p>
+  <p>同じ窓、同じ雨。今は青く冷たい光だけ。やがて部屋は二つに分かれ、左はあたたかい昔、右は冷たい今。そのあいだに細い光の境目が息をします。夢の中では、遠くから小さな光の足あとが一つずつ近づいて、消えていきます。</p>
+  <p>片づいた夜の部屋には、薬の棚と、毎晩ゆっくりめくれるカレンダー。終わりには景色が涙でにじみます。別のぬくもりは、色の違う小さな光。語りの場面は、星空のような光の粒の中です。夕暮れから夜へ、そして夜明け。名前を呼ぶと、丸まった光が、ふりかえるように明るくなります（選んだ子がいれば、その姿になってこちらを見つめます）。最後は朝の日だまりの、空いた座布団に残るぬくもり。そこから、光の足あとが窓のほうへ。</p>
+  <h3>歌詞</h3>
+  <div class="ys-lyrics">
+    <p>帰宅して最初に見る場所が<br>まだ古いままだ<br>君に会いたいよ<br>「明日でいい」が<br>一番悔しくて、今は遠い言葉だ<br>心の底から自分を悔やむ</p>
+    <p>もっと愛せたら<br>もっとしてあげられる事があったと<br>後悔ばかりなのに<br>君の寝顔は心の底にまだ昔のまま</p>
+    <p>撫でる手だけが上手くなって<br>助ける手は遅かった<br>同じ窓　同じ雨なのに<br>音の温度だけ違う<br>君の音はもうしない</p>
+    <p>君がいた時間と<br>今の時間は別世界だ<br>新しい名前を呼ぶたびに<br>喉の奥で古い音と僕の心が苦しくなる<br>君が僕の心の救いだったんだ、本当に</p>
+    <p>「次はちゃんとするよ」なんて<br>遅すぎる言葉だな<br>新しい足音が<br>許しみたいで怖い<br>僕は君にまだ会いたい<br>もっと、ずっと<br>側にいて欲しかった<br>君の居場所はまだあるんだ<br>どうか夢にでも出てきて<br>まだ、心からいなくならないで</p>
+    <p>今度は早く気づけるように<br>部屋だけは綺麗にした<br>同じ失敗をしないように<br>薬の場所だけ覚えた<br>「あの時に戻れたら」と<br>毎晩思い出して、日々遠ざかっていく<br>カレンダーを毎晩見て、辛さから遠ざかることが、つらい<br>目の前が涙で見えなくなるんだ</p>
+    <p>君にしてやれなかったことを<br>別の体温に押し付ける<br>似ていないところに<br>少し救われてしまった</p>
+    <p class="ys-spk">「健康で長生きして、ずっとそばにいてね」<br>「愛してるよ」<br>「本当に愛しているよ」<br>「君だけが僕の味方だよ」<br>「ありがとう」<br>「……ごめん」<br>「また会いたいよ」<br>「どうか夢にでてきて」<br>「寂しいよ」<br>「つらい、会いたいよ」<br>「……生まれ変わったら、どうか、幸せになってください」<br>「忘れないよ」</p>
+    <p>愛していた<br>だから許されると思ってた<br>撫でた回数だけで<br>救えた気になっていた<br>君の寝顔は心の底にまだ昔のまま、今もずっと</p>
+    <p>君のいた世界線から<br>まだ帰れていない<br>君の名前を呼ぶたび<br>胸の奥で君が振り返る<br>君が僕の心の救いだったんだ、本当に</p>
+    <p>またどうか、会いにきて<br>大好きだよ</p>
+  </div>
+  <p class="ys-small">語りの部分は、紫がかった色で示しています（音楽では、この部分は声を入れず、ピアノと雨の音と、小さな鐘だけです）。</p>
+  <p><a href="../../safety.html">つらいときに話せる窓口（ともしびアトラス）</a></p>
+</section>
+
+<script src="song-tl.js"></script>
+<script src="pets.js"></script>
+<script src="song-chords.js"></script>
+<script src="song-melody.js"></script>
+<script src="orchestra.js"></script>
+<script src="your-sound.js"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

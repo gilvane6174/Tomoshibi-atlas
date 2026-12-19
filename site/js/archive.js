@@ -3,17 +3,18 @@
 // 文字はすべて textContent で入れ、リンクは https だけを使う（innerHTML は使わない）。
 import { natureBadge } from './nature.js';
 import { revealResults } from './reveal.js';
+import { sourceName } from './source-name.js';
 
 const isEn = document.documentElement.lang === 'en';
 const PAGE = 50;
 const NAMES = isEn
-  ? { research: 'Research & Response', care: 'Mental health & Welfare', crime: 'Crime prevention', disaster: 'Disasters' }
-  : { research: '研究と対策', care: 'こころと福祉', crime: '防犯', disaster: '防災' };
+  ? { research: 'Research & Response', care: 'Mental health & Welfare', crime: 'Crime prevention', disaster: 'Disasters', prevent: 'Prevention & Preparedness', programs: 'New support programs', observances: 'International days', volunteer: 'Helping & Volunteering' }
+  : { research: '研究と対策', care: 'こころと福祉', crime: '防犯', disaster: '防災', prevent: '予防と医療の備え', programs: '新しい支援の制度', observances: '国際デー・啓発の日', volunteer: '助け合い・ボランティア' };
 const SUB = isEn ? { mental: 'Mental health', welfare: 'Welfare' } : { mental: 'こころ', welfare: '福祉' };
 const T = isEn
   ? { all: 'All', count: (n, total) => `${n} of ${total} items`, more: 'Show more', none: 'No items match.', published: 'Published', checked: 'Source checked', open: 'Open the original', error: 'The archive could not be loaded. Please reload the page later.', jaOnly: '(Japanese only)' }
   : { all: 'すべて', count: (n, total) => `${total}件中 ${n}件`, more: 'さらに表示', none: '条件に合う記録はありません。', published: '公表', checked: '原典確認', open: '原典を開く', error: '記録を読み込めませんでした。時間をおいて再読み込みしてください。', jaOnly: '' };
-const fmt = (iso) => (iso ? new Intl.DateTimeFormat(isEn ? 'en-GB' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—');
+const fmt = (iso) => (iso ? new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—');
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -85,7 +86,7 @@ async function start() {
         const foot = el('p', 'archive-foot', `${T.checked} ${fmt(it.checkedAt)}　`);
         const url = safeUrl(it.source?.url);
         if (url) {
-          const a = el('a', 'text-link', `${T.open}: ${it.source.name}`);
+          const a = el('a', 'text-link', `${T.open}: ${sourceName(it.source.name, isEn ? 'en' : 'ja')}`);
           a.href = url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';

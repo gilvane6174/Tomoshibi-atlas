@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>呼吸する絵画｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="金の額に入った、穏やかな風景画。絵は、吸って、止めて、吐いてと、深く呼吸する。押すと肌のようにへこむ。四回の呼吸のあと、絵はうしろへ倒れ、その奥の窓辺に小鳥がやってくる。小鳥を助けたあと、絵の中の人は……。吉岡美術館 毒の棟 P-06。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="呼吸する絵画｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="金の額に入った、穏やかな風景画。絵は、吸って、止めて、吐いてと、深く呼吸する。押すと肌のようにへこむ。四回の呼吸のあと、絵はうしろへ倒れ、その奥の窓辺に小鳥がやってくる。小鳥を助けたあと、絵の中の人は……。吉岡美術館 毒の棟 P-06。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="paint" data-wing="poison">
+<canvas id="scene" role="img" aria-label="暗い壁にかかった金の額の風景画の動く絵。上から真鍮の絵画灯が照らし、光の中を埃が漂う。絵は深く呼吸する。吸うときは、こちらへ少し近づいてふくらみ、光の中の埃が絵に吸いこまれる。止めるときは、埃が空中で止まり、絵がかすかにふるえ、赤いひびが浮かぶ。吐くときは、しぼみながら白い息を流し出す。呼吸の合間に、絵の中の人が一瞬奇妙に背伸びし、内側から二つの手が押して、指紋やしわの淡い跡をにじませながらずり落ち、絵の中の朝日がまぶしく輝く。四回の呼吸のあと、絵はうしろへ倒れ、その奥の部屋の窓辺に小鳥がやってくる。小鳥を助けると、絵の中の人がこちらへ歩いてきて絵から抜け出し、画面は真っ暗になって、言葉が浮かぶ。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>呼吸する絵画</h1><span>毒の棟 P-06 · A BREATHING PAINTING</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">呼吸する絵画</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面、大きな手が小鳥をつかむ場面、手が画面に飛んでくる場面など）。絵の呼吸は演出の一部で、医療の指導ではありません。最後に画面が真っ暗になり、しばらく戻るボタンが消える場面があります（十数秒で戻れます）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">絵を押す</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-06 · 架空の景色です。絵の呼吸は演出の一部です。苦しくなったら、いつもの呼吸に戻してください。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：金の額の風景画が、ゆっくり深く呼吸します。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>暗い壁に、金の額に入った古い風景画がかかっています。丘と一本の木、川、やわらかな夕方の空。額の上には真鍮の絵画灯があり、その光の中を細かな埃がゆっくり漂っています。画布の目と、古いニスの細かなひび割れが見えるほど近くで、壁には古い漆喰の柄がうっすら浮かんでいます。全体が、黒い紙に白いチョークと鉛筆で描き直したような線で描かれ、細い雨の筋が、上から下へ静かに降り続いています。</p>
+  <p>絵は、深く呼吸しています。文字の案内は出ませんが、動きで分かります。吸うとき（4つ数えるあいだ）、絵はこちらへ少し近づいてふくらみ、絵画灯が明るくなり、光の中の埃が絵へ吸いこまれていきます。止めるとき（7つ）、埃は空中でぴたりと止まり、絵はかすかにふるえ、絵の具の下の赤いひびが浮かびます。吐くとき（8つ）、絵はしぼみながら、白い息をゆっくり流し出し、埃は外へ散っていきます。額の下の四つの真鍮の鋲が、何回目の呼吸かを、ひとつずつ灯して教えます。四回の呼吸は、ふつう、少し速く、ゆっくり、またふつう、と変わります。音を鳴らしていると、吸う息・止めた静けさ・吐く息の音が、絵の呼吸にあわせて流れます。</p>
+  <p>一回目の呼吸では、丘の上に人が立っています。息を止めているあいだ、その人は一瞬だけ、腰を痛めそうなほど奇妙に背伸びをして、何事もなかったようにもとに戻ります。二回目には、画布の内側から二つの手のひらが押しつけられ、吐く息にあわせて、べたあっと下へずり落ちていきます。あとには、指先の指紋や手のひらのしわが、淡く光をふくんでにじんだ手形と、引きずられた絵の具の筋が残ります。三回目には、絵の中で朝日がのぼり、まぶしく輝いて、部屋の壁まで照らします。触れると、その場所が肌のようにへこみ、ゆっくり戻ります。手が出ているときに絵に触れると、手はすっと引っこみます。</p>
+  <p>四回の呼吸が終わると、絵がきしんで小さく揺れ、額の下の縁を軸にして、うしろへゆっくり倒れていきます。倒れた絵のうしろには部屋の壁があり、そこに開いた窓があって、朝の光と青空、遠くの丘と木が見えます。窓から差しこむ光の中に、埃が光の粒になって漂います。そこへ、青い背中とオレンジのわき腹の小鳥が一羽飛んできて、窓辺に降り、こちらを見て、羽を広げます。そのとき、窓の外の下から、逆光で影になった大きな手がのびて、小鳥をつかみ、引きこみます。羽軸のある本物のような羽が、くるくる回りながら、ひらひらと舞い落ちます。もう一つの手がこちらへ飛んできて、画面に貼りつき、暗くなります。</p>
+  <p>暗闇に「小鳥を助ける」と「トップへ」が出ます。小鳥を助けると、絵はもとの壁に戻り、絵の隅に小鳥がいます。反対の側から、絵の中の人が小鳥へ歩いてきます。人が来る前に、小鳥を指で絵の外へ逃がしてください（「絵を押す」ボタンでも逃がせます）。四回逃がすと、小鳥はかわいくさえずって、絵の中の空へ飛んでいき、絵の中の空だけが青く晴れます。</p>
+  <p>すると、絵の中の人が、こちらを向いたまま歩いてきます。顔のない、外套を着た細長い人影は、そのまま絵から抜け出して、さらに近づいてきて、画面は真っ暗になります。暗闇に「あなたは誰かを助けられる」という言葉がゆっくり浮かび、消えます。しばらくのあいだ、真っ暗なまま、「← 吉岡美術館」や「最初から」など、トップへ戻るためのボタンはすべて消えています（十数秒で必ず戻ります。「動きを止める」を押すと、すぐに戻ります）。やがて「あなたは　自分を助けた？」と浮かび、そこでやっと「トップへ」が現れ、戻るためのボタンも戻ってきます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　絵画は、ふつう呼吸しません。</p><p><b>用量</b>　押しすぎないでください。</p><p><b>注意</b>　へこみは、しばらくすると元に戻ります。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>絵と一緒に息をする</b>絵が近づいてふくらむときに吸って、埃が止まったら止めて、白い息が流れたら吐く</li><li><b>額の下の鋲</b>何回目の呼吸か、ひとつずつ灯る</li><li><b>絵に触れる</b>そこが肌みたいにむにっとへこんで、ゆっくり戻る（「絵を押す」でも）</li><li><b>一回目、息を止めているとき</b>丘の上の人を見ていて。一瞬だけ……</li><li><b>二回目</b>内側から二つの手。触れると引っこむ</li><li><b>三回目</b>絵の中に、まぶしい朝日</li><li><b>四回の呼吸のあと</b>絵がうしろへ倒れる。その奥の窓辺に小鳥</li><li><b>「小鳥を助ける」</b>人が来る前に、小鳥を指で絵の外へ。四回助けたら……</li><li><b>最後</b>真っ暗なあいだ、戻るボタンは少しのあいだ消えます。言葉を最後まで待ってみて（「動きを止める」ですぐ戻せます）</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="paint"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

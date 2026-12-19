@@ -1,0 +1,75 @@
+:root{color-scheme:dark;--ink:#efe8da;--dim:rgba(239,232,218,.64);--panel:rgba(22,16,13,.86);--line:rgba(239,232,218,.24)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1a120d;color:var(--ink);overflow:hidden;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#top{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:5;transition:opacity .6s}
+#burger{width:44px;height:44px;border-radius:50%;border:1px solid rgba(40,24,16,.4);background:rgba(28,18,12,.5);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#burger span{display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+body.idle #top{opacity:.2}
+#menu{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 54px);right:max(10px,env(safe-area-inset-right));z-index:6;width:min(330px,calc(100vw - 20px));max-height:calc(100dvh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;line-height:1.7}
+#menu.open{display:block}
+#menu .t{margin:0 0 2px;font-size:16px;letter-spacing:.12em}
+#menu .s{margin:0 0 10px;font-size:11px;color:var(--dim);letter-spacing:.08em}
+#menu .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+#menu button,#menu a.bk{font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;text-align:center;text-decoration:none}
+#menu button:hover,#menu a.bk:hover{background:rgba(255,255,255,.13)}
+#menu h2{font-size:13px;letter-spacing:.14em;margin:6px 0 4px;color:var(--dim);font-weight:500}
+#menu ul{margin:0 0 10px;padding-left:1.1em}
+#menu li{margin:0 0 4px}
+#menu li b{font-weight:600}
+#menu .note{font-size:11px;color:var(--dim);margin:8px 0 10px}
+#menu a.bk{display:block}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at center,#e6dac2 0%,#cdb998 55%,#5a3c28 120%);padding:20px}
+#gate[hidden]{display:none}
+.gate-box{max-width:460px;border:1px solid rgba(60,30,18,.35);border-radius:4px;padding:26px 24px 20px;background:rgba(244,236,220,.82);color:#1d1410;text-align:center;box-shadow:0 10px 40px rgba(60,30,10,.25)}
+.gate-wing{margin:0;font-size:12px;letter-spacing:.3em;color:#7a2416}
+.gate-box h1,.gate-box h2{margin:8px 0 2px;font-size:clamp(26px,6vw,34px);letter-spacing:.24em;font-weight:600}
+.gate-en{margin:0 0 14px;font-size:11px;letter-spacing:.22em;color:rgba(29,20,16,.6)}
+.gate-box p.w{font-size:13px;line-height:1.85;text-align:left;margin:0 0 10px;color:rgba(29,20,16,.86)}
+.gate-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.gate-btns button,.gate-btns a{font:inherit;font-size:14px;color:#1d1410;background:rgba(255,255,255,.4);border:1px solid rgba(60,30,18,.35);border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.gate-btns button.main{background:#b02c19;color:#f6eee2;border-color:#b02c19}
+@media (prefers-reduced-motion:reduce){#top{transition:none}}
+
+/* ほかの展示と同じ、左上の題名・「← 吉岡美術館」・下の操作ボタン */
+body.gated .ui,body.gated #menuBtn{visibility:hidden}
+#ctrl,#menuBtn,.st-title,.st-nav,#restore{z-index:6}
+#text,#how{z-index:7}
+#how{position:fixed;top:124px;right:20px;width:min(400px,92vw);max-height:calc(100vh - 210px);overflow:auto;padding:16px 18px;border-radius:12px;background:rgba(8,6,10,.9);border:1px solid rgba(255,255,255,.16);color:#eee;font-size:13.5px;line-height:1.8}
+#how[hidden]{display:none}
+#how h2{margin:0 0 8px;font-size:15px;font-weight:500}
+#how ul{margin:0;padding-left:1.1em}
+#how .how-close{float:right;min-width:36px;min-height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;cursor:pointer}
+@media (max-width:640px){#sub{top:calc(max(10px,env(safe-area-inset-top)) + 104px)}}
+
+/* 歌詞は画面（canvas）の紙の上に、題と同じ明朝・墨色の縦書きで描く（soft-cage.js の drawLyrics） */
+#text .sc-lyrics p{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:13.5px;line-height:1.9;margin:0 0 12px}
+#text h3{margin:14px 0 6px;font-size:14px;font-weight:500}
+
+
+/* 最後に出る相談先 */
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);z-index:6;width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow:auto;padding:18px 20px 14px;border:1px solid rgba(60,30,18,.35);border-radius:4px;background:rgba(244,236,220,.94);color:#1d1410;box-shadow:0 10px 40px rgba(60,30,10,.3);font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:13.5px;line-height:1.85;animation:helpIn 1.6s ease both}
+#help[hidden]{display:none}
+#help h2{margin:0 0 6px;font-size:17px;letter-spacing:.16em;font-weight:600;color:#7a2416}
+#help h3{margin:12px 0 2px;font-size:14px;letter-spacing:.08em;font-weight:600}
+#help p{margin:0 0 6px}
+#help ul{margin:2px 0 6px;padding-left:1.2em}
+#help li{margin:0 0 2px}
+#help a{color:#8e1d12;text-decoration:underline;text-underline-offset:3px}
+#help a:hover{color:#b02c19}
+#help a:focus-visible,#help button:focus-visible{outline:2px solid #b02c19;outline-offset:2px}
+#help .help-note{font-size:11.5px;color:rgba(29,20,16,.66)}
+#help button{display:block;margin:8px 0 0 auto;font:inherit;font-size:13px;color:#1d1410;background:rgba(255,255,255,.45);border:1px solid rgba(60,30,18,.35);border-radius:999px;padding:7px 18px;cursor:pointer}
+body.gated #help{display:none}
+body.compact #help{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px);max-height:calc(100dvh - 160px)}
+@keyframes helpIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#help{animation:none}}
+
+/* 文字の見やすさ：歌詞の透明な画面と、紙の上の題名・戻るリンク（白い文字が紙に溶けないように墨色に） */
+#lyrc{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;pointer-events:none;z-index:1}
+body[data-paint="ink"] .st-title h1{color:#1d1410;text-shadow:0 0 10px rgba(246,240,226,.95),0 0 3px rgba(246,240,226,.95)}
+body[data-paint="ink"] .st-title span{color:#7a2416;opacity:1;text-shadow:0 0 6px rgba(246,240,226,.95)}
+body[data-paint="ink"] .st-nav a{color:#1d1410;text-shadow:0 0 6px rgba(246,240,226,.95),0 0 2px rgba(246,240,226,.95)}
+/* 英語のページ：歌詞の英訳（2026-12-18）。原文の連のすぐ下に、少し小さく */
+#text .sc-lyrics-tr p[lang="ja"]{margin-bottom:4px}
+#text .sc-lyrics-tr p.sc-tr{font-family:inherit;font-style:italic;font-size:13px;line-height:1.7;opacity:.85;margin:0 0 14px}

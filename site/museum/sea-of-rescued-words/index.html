@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>言葉を救う海｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="言えなかった言葉を、毒々しいオーロラの映る夜の海へ流す。小さな舟の老人が、網でそれをすくって持ち帰る。言葉がなければ、老人は霧の向こうへ消える。入力した言葉はどこにも送らず、保存もしません。吉岡美術館 毒の棟 P-03。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="言葉を救う海｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="言えなかった言葉を、毒々しいオーロラの映る夜の海へ流す。小さな舟の老人が、網でそれをすくって持ち帰る。言葉がなければ、老人は霧の向こうへ消える。入力した言葉はどこにも送らず、保存もしません。吉岡美術館 毒の棟 P-03。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body data-work="sea" data-wing="poison" data-paint="aurora">
+<canvas id="scene" role="img" aria-label="病んだ色のオーロラが幕のように垂れ下がる夜空と、画面の上の半分に広がる海。手前は空を映す濡れた黒い砂浜。海に、言葉を乗せた舟の灯りが浮かぶ。ランタンを下げた小舟の老人が横から漕いできて、網で言葉をすくって持ち帰る。月に触れると、月の光の道を通って、手紙の入った瓶が流れてくる動く絵。ときどき、誰もいない浜辺に、はだしの足跡だけが左右かわるがわる増えていく。霧の向こうには、顔のない大きな人影。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-say" role="group" aria-label="言葉を流す"><input id="word" type="text" maxlength="30" autocomplete="off" spellcheck="false" aria-label="流す言葉（30文字まで。どこにも送らず、保存もしません）" placeholder="言えなかった言葉を、ひとつ"><button id="send" type="button">流す</button></div>
+<div id="boats" aria-hidden="true"></div>
+<div class="ui st-title"><h1>言葉を救う海</h1><span>毒の棟 P-03 · SEA OF RESCUED WORDS</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">言葉を救う海</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="ending" hidden aria-live="polite"><div class="e-black"></div><p class="e1"><span class="e1-t">なんで言葉をくれなかったの</span><span class="e1-m" aria-hidden="true">なんで言葉をくれなかったの</span></p><div class="e2"><p class="l1">届かなかった言葉も、きっとどこかにある。</p><p class="l2">あなたの何気ない一言が、誰かの孤独を和らげることがあります。</p><p class="l3">けれど、誰かを救う責任を、あなた一人が背負う必要はありません。</p></div><a class="e3" href="../index.html">ホームへ戻る</a></div>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">波紋をひとつ</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-03 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：オーロラの映る夜の海に流した言葉を、小舟の老人が網ですくって持ち帰ります。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>夜の空に、病んだような色のオーロラが、幕のように垂れ下がっています。裾は青白く、そのすぐ上は黄ばんだ緑、上へいくほど打ち身のような紫へ溶けていき、細い光の筋が何本も、雨だれのように長く垂れています。幕はところどころ、古い布に穴があいたように暗く抜け、何十秒もかけてゆっくり横へ流れ、波打ち、また別の形に垂れ下がります。オーロラは目がくらむほど明るく、緑、紫、桃色、青、裾の青白さから高いところの血のような赤まで、筋ごとに色を変えながら、何十秒もかけてゆっくり脈うちます。空には斜めに天の川が流れ、その中を光る霞が漂い、青白い星、金色の星、ばら色の星がこまかく光っています。明るい星には、細い光の十字がかかります。右上には、ふちが暗く、くぼみと海の模様が見える月があり、そのまわりに淡い光の輪がかかっています。水平線は高く、海は画面の上の半分ほどに広がっています（スマホでは、少し下から始まります）。海面にはさざ波が細かく立ち、月の真下に光の道が伸び、波がしらの泡と、雨の落ちる小さな輪が広がり、波打ちぎわには細いレースのような白波が、ゆっくり寄せては消えます。手前は濡れた黒い砂浜で、引き波の残したうすい水の膜が、空とオーロラをぼんやり映しています。低い霧が二重に漂い、その向こうに、大きな人の影が、ゆっくり現れては消えます。影には顔がなく、うつむいたまま、長い両腕をだらりと下げています。ときどき、誰かの言えなかった言葉が、小さな舟の灯りになって波打ちぎわから沖へ流れていきます。ランタンを下げた小舟に乗った老人が、手でこぎながら横からやってきて、言葉を網ですくい、舟に入れて持ち帰ります。しばらくすると、今度は反対側から、またすくいに来ます。全体が、黒い紙に白いチョークと鉛筆で描き直したような線で描かれ、色はほとんど抜けていますが、オーロラの緑と紫だけが、かすかに残っています。細い雨の筋が、上から下へ静かに降り続いています。</p><p>ときどき、誰もいない濡れた砂浜に、はだしの足跡だけが、右、左、右と、ひとつずつ増えていきます。足跡には、丸いかかと、内側がくびれた土踏まず、ふくらんだ指のつけね、五本の指の跡があり、砂のくぼみの片側だけが月の光を受けて、うっすら光っています。足跡は砂に押されたとたん、ふちが夜光虫のように青白くにじみ、小さな光の粒が残り、やがて水がしみて消えていきます。足跡は浜を横切っていくことも、斜めに波打ちぎわへ向かってしばらく立ち止まり、そのまま海の中へ入っていくこともあります。</p><p>月に触れると、月の真下の海に、きらめく光の道がゆっくり濃くなり、その道を通って、遠くから瓶が一本流れてきます。瓶の中には、丸めた古い紙。手前まで来ると、紙に書かれた言葉が、はじめは裏返しの鏡文字で浮かび、ゆっくり読める向きに返ります。誰にもすくわれずに水平線の向こうへ沈んでいったあなたの言葉が、ほかの誰かの言い方で戻ってくることもあります。</p><p>流れてくる言葉は、少しずつ間があき、やがて流れてこなくなります。あなたが言葉を流さなければ、老人は何もない海に何度も網を入れ、空の網を抱えたまま、霧の向こうへ消えていきます。そのあと、画面は暗くなり、短い言葉が出て、最後に「ホームへ戻る」だけが残ります。この結末はくり返せません。入力した言葉は、どこにも送らず、保存もしません。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　言えなかったこと、まだ返していない返事を、ひとつ流してみてください。</p><p><b>用量</b>　一度に流すのは、ひとつかふたつまで。</p><p><b>注意</b>　ここに書いたことは、誰にも届きません。届けたい言葉は、またいつか本人に。少し不穏な結末があります。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>言葉を書いて「流す」</b>　言葉が小さな舟の灯りになって、海に浮かぶよ。</li><li><b>海や波打ちぎわに触れる／「波紋をひとつ」</b>　ぽちゃん。海に波紋がひろがるよ。</li><li><b>月に触れる</b>　月の光の道を通って、瓶がどんぶらこ。中の手紙、読めるかな。</li><li><b>浜辺を見ている</b>　だれもいないのに、はだしの足跡が、ひとつずつ……。</li><li><b>待っている</b>　小舟の老人が、網で言葉をすくいに来るよ。何も流さないでいると……。</li><li><b>「動きを止める」</b>　いつでも、ぴたっと止まるよ。</li></ul></section>
+
+<script src="paint.js"></script>
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="sea"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

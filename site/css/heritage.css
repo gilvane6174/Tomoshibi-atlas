@@ -17,7 +17,7 @@ body.heritage {
   color: var(--text);
 }
 .wh-scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
-body.heritage .doc-top { background: rgba(250, 247, 238, 0.86); border-bottom-color: var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+body.heritage .doc-top { background: #faf7ee; border-bottom-color: var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 body.heritage .brand-name { color: #2c3a26; }
 body.heritage .brand-sub { color: var(--text-dim); }
 body.heritage .icon-btn { color: #3a4a30; border-color: var(--line-strong); background: rgba(255, 255, 255, 0.6); }
@@ -69,6 +69,9 @@ body.heritage a:focus-visible, body.heritage input:focus-visible { outline: 2px 
 .wh-name { font-weight: 600; font-size: 15px; color: #26301f; padding-right: 64px; }
 .wh-sub { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
 .wh-meta { font-size: 12.5px; color: var(--text-dim); }
+.wh-link { align-self: flex-start; margin-top: 2px; font-size: 12.5px; color: #3d6b35; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.wh-link:hover, .wh-link:focus-visible { color: #24451f; }
+.wh-link::after { content: " ↗"; font-size: 11px; }
 
 /* 世界の国々：しぼりこみと、名前の小さな札 */
 .wh-filter-label { display: block; margin: 18px 0 6px; font-size: 13.5px; color: var(--text-dim); }

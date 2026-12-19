@@ -4,15 +4,20 @@
 // 図は SVG を createElementNS で組み立て、文字はすべて textContent で入れる（innerHTML は使わない）。外部への通信はしない。
 import { natureBadge } from './nature.js';
 import { revealResults } from './reveal.js';
+import { sourceName } from './source-name.js';
 
 const isEn = document.documentElement.lang === 'en';
 const lang = isEn ? 'en' : 'ja';
 const SVG = 'http://www.w3.org/2000/svg';
 const LAYER = {
-  research: ['#6cc9b8', '研究と対策', 'Research & Response'],
+  research: ['#f2c27a', '研究と対策', 'Research & Response'],
   care: ['#b3a6ec', 'こころと福祉', 'Mental health & Welfare'],
   crime: ['#e58fcf', '防犯', 'Crime prevention'],
   disaster: ['#86b6ea', '防災', 'Disasters'],
+  prevent: ['#6cc9b8', '予防と医療の備え', 'Prevention & Preparedness'],
+  programs: ['#8fd18a', '新しい支援の制度', 'New support programs'],
+  observances: ['#9cc8f0', '国際デー・啓発の日', 'International days'],
+  volunteer: ['#f5a98a', '助け合い・ボランティア', 'Helping & Volunteering'],
 };
 const L = isEn
   ? { all: 'All themes', items: (n) => `${n} items`, published: 'Published', source: 'Original', alsoIn: 'Also in:', loadFail: 'The data could not be loaded. Please try again later.', graphAll: (t, n) => `Diagram of ${t} themes and ${n} items. The same content is listed below.`, graphOne: (t, n) => `Diagram of the theme “${t}” and its ${n} items. The same content is listed below.`, open: (t) => `Show the theme “${t}”`, pick: (n, t) => `Item ${n}: ${t}`, reviewed: (d) => `Themes last reviewed: ${d}`, chooseTheme: 'Choose a theme to see its items.' }
@@ -30,7 +35,7 @@ const sv = (tag, attrs = {}) => {
   return e;
 };
 const pick = (o) => (o ? (isEn ? o.en || o.ja || '' : o.ja || o.en || '') : '');
-const fmt = (iso) => (iso ? new Intl.DateTimeFormat(isEn ? 'en-GB' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—');
+const fmt = (iso) => (iso ? new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—');
 function safeUrl(url) {
   try {
     const u = new URL(url);
@@ -280,7 +285,7 @@ function render(doc, cname) {
     if (it.summary) li.append(el('p', null, (it.attribution ? pick(it.attribution) + (isEn ? ', ' : '、') : '') + pick(it.summary)));
     const href = safeUrl(it.source?.url);
     if (href) {
-      const a = el('a', null, `${L.source}: ${it.source.name}`);
+      const a = el('a', null, `${L.source}: ${sourceName(it.source.name, lang)}`);
       a.href = href;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';

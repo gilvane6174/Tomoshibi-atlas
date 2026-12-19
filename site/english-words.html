@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja" class="care-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06121c">
+  <title>ことばの深呼吸（英単語）：ゆっくり浮かぶ英単語と意味｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="深呼吸するような静かな画面に、英単語と日本語の意味がぼんやり浮かんでは消えていく、英単語の学習ページです。中学1年相当からビジネスまで、約1万2千語。運営：Yutaka Yoshioka（吉岡有隆）。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:title" content="ことばの深呼吸（英単語）：ゆっくり浮かぶ英単語と意味｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="深呼吸するような静かな画面に、英単語と日本語の意味がぼんやり浮かんでは消えていく、英単語の学習ページです。中学1年相当からビジネスまで、約1万2千語。運営：Yutaka Yoshioka（吉岡有隆）。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" hreflang="en" href="english-words.en.html">
+  <link rel="stylesheet" href="css/english-words.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site-dialog.js" defer></script>
+</head>
+<body class="doc ew">
+  <a class="skip" href="#main">本文へ移動</a>
+  <canvas id="ewSky" class="ew-sky" aria-hidden="true"></canvas>
+  <div class="doc-top">
+    <a class="brand" href="./#return"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="brand-name">Tomoshibi Atlas</span><span class="brand-sub">地球儀へ戻る</span></a>
+    <a class="icon-btn lang" href="english-words.en.html" hreflang="en" lang="en">English</a>
+  </div>
+
+  <main id="main" class="ew-main">
+    <header class="ew-head">
+      <p class="ew-eyebrow" lang="en">Breathing Words</p>
+      <h1>ことばの深呼吸<span class="ew-h1sub">英単語</span></h1>
+      <p class="ew-lead">深呼吸するように、ゆっくり。英単語と意味がぼんやり浮かんでは、静かに消えていきます。覚えようと力まず、眺めるだけでもかまいません。</p>
+    </header>
+
+    <section class="ew-stage" aria-label="単語">
+      <div id="ewCard" class="ew-card" aria-live="off">
+        <p id="ewWord" class="ew-word" lang="en"></p>
+        <p id="ewMean" class="ew-mean" lang="ja"></p>
+      </div>
+      <p id="ewCount" class="ew-count"></p>
+    </section>
+
+    <div class="ew-ctrl" role="group" aria-label="操作">
+      <button id="ewPrev" type="button">← 前へ</button>
+      <button id="ewPause" type="button" aria-pressed="false">一時停止</button>
+      <button id="ewNext" type="button">次へ →</button>
+      <label>レベル <select id="ewLevel"><option value="all">すべて</option><option value="01" selected>中学1年相当</option><option value="02">中学2年相当</option><option value="03">中学3年相当</option><option value="04">高校1年相当</option><option value="05">高校2年相当</option><option value="06">高校3年相当</option><option value="07">大学1年相当</option><option value="08">大学2年相当</option><option value="09">大学3年相当</option><option value="10">大学4年・留学相当</option><option value="11">ビジネス・実務</option></select></label>
+      <label>順番 <select id="ewOrder"><option value="shuffle">ばらばら</option><option value="seq">本の順</option></select></label>
+      <label>速さ <select id="ewSpeed"><option value="11">とてもゆっくり</option><option value="8" selected>ゆっくり</option><option value="5.5">ふつう</option></select></label>
+      <label>出し方 <select id="ewDir"><option value="en">英語 → 意味</option><option value="ja">意味 → 英語</option></select></label>
+      <span class="ew-jump"><label>番号 <input id="ewNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="ewGo" type="button">この番号へ</button></span>
+      <button id="ewBeat" type="button" aria-pressed="true">背景の鼓動：あり</button>
+      <button id="ewMotion" type="button" aria-pressed="false">背景の動き：あり</button>
+    </div>
+
+    <section class="ew-about">
+      <h2>このページについて</h2>
+      <ul>
+        <li>単語は、運営者が作った英単語帳（中学1年相当〜大学・留学相当、ビジネス・実務の11冊、約1万2千語）から、英語と日本語の中心の意味だけを載せています（言葉の使い方に特に注意が要る一部の語は、ここでは出していません）。学年などは運営者の独自の目安で、学校や試験の公式のものではありません。</li>
+        <li>参考資料：難しさの区分を考えるときに「CEFR-J Wordlist Version 1.6」（東京外国語大学 投野由紀夫研究室、www.cefr-j.org）を、意味をまとめるときに英和辞書データ「EJDict」（CC0・パブリックドメイン）を参考にしました。単語の選び方と意味の書き方は運営者が編集しています。</li>
+        <li>意味は、よく使う中心の意味だけです。文によっては別の意味になることがあります。大事な場面では辞書でも確かめてください。</li>
+        <li>何番目から見るかは「番号」に入れて「この番号へ」。レベルや順番を切り替えて戻ると、そのレベルで見ていたところから続きます（ページを開いているあいだだけ）。</li>
+        <li>選んだレベルや進み具合は、ブラウザに保存しません。「本の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。音は出ません。</li>
+        <li>「背景の動き：なし」で、背景の粒と輪を止めた一枚の絵にできます。</li>
+        <li>キーボード：スペースで一時停止、← → で前へ・次へ。</li>
+        <li>単語のつづりや意味がまちがっていたら、<a href="about.html#feedback">ご意見・修正依頼フォーム（このサイトについて）</a>から気軽にお知らせください。</li>
+      </ul>
+      <p class="ew-back"><a href="learning.html#lang">← 学び直し・仕事の準備のページ（語学）へ</a></p>
+    </section>
+  </main>
+  <script src="js/ew-01.js" defer></script>
+  <script src="js/ew-02.js" defer></script>
+  <script src="js/ew-03.js" defer></script>
+  <script src="js/ew-04.js" defer></script>
+  <script src="js/ew-05.js" defer></script>
+  <script src="js/ew-06.js" defer></script>
+  <script src="js/ew-07.js" defer></script>
+  <script src="js/ew-08.js" defer></script>
+  <script src="js/ew-09.js" defer></script>
+  <script src="js/ew-10.js" defer></script>
+  <script src="js/ew-11.js" defer></script>
+  <script src="js/english-words.js" type="module"></script>
+</body>
+</html>

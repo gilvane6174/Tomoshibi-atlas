@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>A Garden of Lamps | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="In a night garden, light-bulb flowers with eyes bloom by themselves. Each eye looks its own way, and now and then one glares at you.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Garden of Lamps | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="In a night garden, light-bulb flowers with eyes bloom by themselves. Each eye looks its own way, and now and then one glares at you.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="lamps.css">
+</head>
+<body data-work="lamps" data-wing="poison" data-paint="hearth">
+<canvas id="scene" role="img" aria-label="A moving picture of a moonless night garden. Flowers shaped like incandescent bulbs bloom by themselves, scattered all over the garden. Inside each glass bulb floats an eye. Each eye moves on its own, looking in its own direction at its own speed and blinking at its own moments; now and then one, then another, rolls round and glares out of the screen at you. From time to time the distant scenery is lit up in dazzling colours, and then a hellish fire made of clustered sparks of light rises, embers drifting upward, and burns the flowers and the whole screen. The rain stops, the ragged arch moves further back, and eerier bulb-flowers grow. With every round, the colours and movement grow sicker. At last the arch crumbles away, eyeballs fall from above and pile up until they cover the screen, it goes dark, and the words “someone is watching you” appear. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>A Garden of Lamps</h1><span>Wing of Poison P-05 · ともしびの庭</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">A Garden of Lamps</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Light one</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-05 · An imaginary scene. Brightness changes slowly. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: light-bulb flowers bloom in a night garden.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>A moonless night garden, with stars beyond the hedge and the dark frame of an old greenhouse beside the distant trees. In front of the hedge stands an old arch of iron lattice; behind it is darkness, with one faint light. A path of stepping stones runs from the arch towards you. Thin rain keeps falling. Everything is drawn as if redone in white chalk and pencil on black paper.</p><p>Flowers shaped like incandescent bulbs bloom by themselves, scattered here and there all over the garden. They also bloom where you touch. Inside each glass bulb floats an eye. Each eye moves on its own: some twitch restlessly, some dart about, some roll slowly and show their whites. Direction, speed and blinking are different for every eye. But now and then one of them suddenly turns, narrows, and glares out of the screen at you. Sometimes the eyes all over the garden turn towards you one after another, each a little late (and some never do).</p><p>After a while, the distant scenery is lit up, dazzling, in rainbow colours. The next moment a hellish fire rises from below and burns the bulb-flowers and the whole screen. The fire is made of clusters of tiny sparks of light that reach upward like fingers, with embers drifting up; between the flames it sinks from a blood-dark red into black (the brightness changes over several seconds). When the fire falls back, the flowers are charred and crumble, the hedge and trees are burnt, and the rain stops. The ragged arch moves further back, and from the burnt earth grow bulb-flowers even eerier than before. The second flowers are a jaundiced green, with yellow eyes in cracked glass. The third are purple: inside glass like a swollen sac, one large eye and a few small ones huddle together, bulging, each looking its own way. The fourth are blue-green, a single large black eye on stems like insect legs. With every round the garden’s colours grow sicker, and the picture begins to ripple.</p><p>After the fourth fire, the arch crumbles away. On the empty land, not even a bulb-flower blooms any more, even if you touch it. Then eyeballs begin to fall from above. They tumble as they fall, land with a soft bounce, pile up from the bottom until they cover the screen, and all turn towards you. The screen goes dark, the words “someone is watching you” slowly rise, and a “Back to the top” link appears. From start to finish it takes about three and a half minutes.</p><p>Early on, if no one touches anything for a while, a lantern lights up behind the arch and comes along the stepping stones. No one can be seen carrying it. While you touch the screen or move the mouse, the lantern stops where it is. As the lamps increase, a tall, thin shadow may stand in front of the hedge. Touch it and it slips away.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> For nights when you feel someone is watching you.</p><p><b>Dose:</b> If your eyes meet, you need not look away. Probably.</p><p><b>Note:</b> The fire scenes brighten over several seconds. If it is too much, press “Pause”.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the garden</b>A bulb-flower blooms there, and the eye inside looks at you the moment it opens</li><li><b>“Light one”</b>The button makes a flower too</li><li><b>Just keep watching</b>Flowers spread by themselves. Each eye looks about on its own, and now and then one suddenly glares at you</li><li><b>Do nothing for a while</b>Early on, a lantern comes from behind the arch… but no one is carrying it</li><li><b>Watch to the end</b>The garden burns again and again in a fire of sparks, and each time the flowers return more frightening. And then…</li><li><b>If it gets too scary</b>Press “Pause” at any time</li></ul></section>
+
+<div id="lampsEnd" hidden><p id="lampsEndQ" aria-live="polite"></p><a id="lampsTop" href="../index.en.html">Back to the top</a></div>
+
+<script src="../museum-paint.js"></script>
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="lamps"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

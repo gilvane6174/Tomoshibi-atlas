@@ -1,0 +1,108 @@
+/* 暮らしの手帳系ページ（人生の再建ノート・知らないと受けられない支援・食の安全・こころの応急手当・ともしび道具箱・目的から探す）
+   2026-12-17 追加。土台は survival.css（方眼の手帳）。ここでは、ページごとの色と、道具箱の入力欄・入口のタイルだけを足す。外部の読み込み・画像なし */
+
+/* ページごとの差し色（暗い表示／明るい表示） */
+body.survival.lifenote { --accent: #e0a37a; --sv-moss: #c9b38a; }
+html.light body.survival.lifenote { --accent: #8a4a1f; --sv-moss: #6b5328; }
+body.survival.kokoro { --accent: #9fb8d9; --sv-moss: #a9c2b8; }
+html.light body.survival.kokoro { --accent: #2f5582; --sv-moss: #3d6156; }
+body.survival.food { --accent: #e2b65c; --sv-moss: #b6c98a; }
+html.light body.survival.food { --accent: #865d08; --sv-moss: #4a5f22; }
+body.survival.tools { --accent: #8fc4b8; --sv-moss: #c8be8c; }
+html.light body.survival.tools { --accent: #1f6357; --sv-moss: #5d5426; }
+body.survival.doors { --accent: #e7c27d; --sv-moss: #a3b77f; }
+html.light body.survival.doors { --accent: #7d5206; }
+
+/* こころの応急手当：動きを入れず、余白を広めに */
+.survival.kokoro .sv-sec { line-height: 1.95; }
+
+/* 道具箱の入力欄 */
+.survival .tk-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 10px 18px; margin: 12px 0 8px; }
+.survival .tk-form label { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 14px; color: var(--text-dim); }
+/* 説明の長さが違っても、横に並んだ入力欄の高さ（下の線）をそろえる */
+.survival .tk-form { align-items: end; }
+/* 窓口で相談するときのメモ：書き込める欄を縦に並べる */
+.survival .tk-memo { display: grid; gap: 4px; margin: 12px 0 8px; max-width: 46rem; }
+.survival .tk-memo label { font-size: 14px; color: var(--text-dim); margin-top: 8px; }
+.survival .tk-memo textarea { width: 100%; min-height: 4.5em; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: rgba(255, 255, 255, 0.04); color: var(--text); font: inherit; resize: vertical; }
+.survival .tk-memo textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.survival .tk-form input[type="number"] {
+  font: inherit; font-size: 16px; color: var(--text); background: var(--sv-paper);
+  border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 10px; min-height: 44px; width: 100%; box-sizing: border-box;
+}
+.survival .tk-form input:focus-visible, .survival .tk-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.survival .tk-out { list-style: none; margin: 10px 0 6px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--sv-paper); border-radius: 0 6px 6px 0; }
+.survival .tk-out li { margin: 2px 0; }
+.survival .tk-out output, .survival .tk-out .tk-num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); font-size: 1.15em; padding: 0 .15em; }
+
+/* 世界の時刻 */
+.survival .tk-clock { list-style: none; margin: 10px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 18px; }
+.survival .tk-clock li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted var(--line-strong); padding: 6px 0; }
+.survival .tk-clock time { font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+
+/* 自己点検 */
+.survival .tk-check { list-style: none; padding: 0; margin: 10px 0; }
+.survival .tk-check li { margin: 6px 0; }
+.survival .tk-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.survival .tk-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--accent); }
+
+/* 紙カード（財布サイズの印刷用。入力しても保存・送信はしない） */
+.survival .tk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 16px; margin-top: 12px; }
+.survival .tk-card { padding: 14px 16px; }
+.survival .tk-card p { margin: 0 0 6px; font-size: 13px; }
+.survival .tk-card label { display: block; font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+.survival .tk-card input {
+  font: inherit; font-size: 15px; color: var(--text); width: 100%; box-sizing: border-box;
+  background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding: 4px 2px; min-height: 32px;
+}
+
+/* 目的から探す：入口のタイル（枠を強く見せず、灯りの帯で区切る） */
+.survival .door-grid { list-style: none; margin: 18px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 14px; }
+.survival .door { position: relative; padding: 16px 16px 14px 18px; background: var(--sv-paper); border-radius: 8px; }
+.survival .door::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--door, var(--accent)); opacity: .85; }
+.survival .door h2 { font-size: 1.08rem; margin: 0 0 2px; letter-spacing: .04em; }
+.survival .door .door-sub { margin: 0 0 8px; font-size: 13px; color: var(--text-dim); }
+.survival .door ul { margin: 0; padding-left: 1.05em; }
+.survival .door li { margin: 3px 0; line-height: 1.6; }
+.survival .door-help { --door: #e58e7a; }
+.survival .door-safe { --door: #d9a548; }
+.survival .door-rebuild { --door: #e0a37a; }
+.survival .door-learn { --door: #8fc4b8; }
+.survival .door-world { --door: #9fb8d9; }
+.survival .door-tools { --door: #c8be8c; }
+.survival .door-art { --door: #c9a5d6; }
+.survival .door-quiet { --door: #a3b77f; }
+html.light .survival .door-help { --door: #a63d28; }
+html.light .survival .door-safe { --door: #8a5a06; }
+html.light .survival .door-rebuild { --door: #8a4a1f; }
+html.light .survival .door-learn { --door: #1f6357; }
+html.light .survival .door-world { --door: #2f5582; }
+html.light .survival .door-tools { --door: #5d5426; }
+html.light .survival .door-art { --door: #6b3f80; }
+html.light .survival .door-quiet { --door: #4d5e2c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .survival .door { transition: background-color .2s ease; }
+  .survival .door:hover { background: rgba(228, 224, 210, 0.06); }
+  html.light .survival .door:hover { background: rgba(255, 255, 255, 0.8); }
+}
+
+@media print {
+  .survival .tk-form input, .survival .tk-card input { border-color: #000; color: #000; }
+  .survival .tk-memo textarea { border: 1px solid #000; height: 27mm; min-height: 0; break-inside: avoid; color: #000; }
+  .survival .tk-memo #cm-place, .survival .tk-memo #cm-date { height: 12mm; }
+  .survival .tk-memo label { break-after: avoid; }
+  .survival .door::before { display: none; }
+  /* カードだけ印刷：2列に並べ、切り取り線（点線）つきで1枚に収める */
+  html.sv-print-card .survival .tk-cards { display: grid !important; grid-template-columns: repeat(2, 88mm); gap: 6mm; }
+  html.sv-print-card .survival .tk-card { break-inside: avoid; margin: 0; max-width: 88mm; }
+  html.sv-print-card .survival main, html.sv-print-card .survival .doc-wrap, html.sv-print-card .survival .sv-card-sec { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  html.sv-print-card .survival .tk-card { font-size: 11px; padding: 3mm 4mm !important; }
+  html.sv-print-card .survival .tk-card input { height: 6.5mm; min-height: 0; }
+}
+/* 入口の箱の並びは、左右の余白をそろえる（説明ページの箇条書きの字下げが当たって、スマホで全体が右へずれ、左寄りの見た目になっていた。2026-12-19 U-012） */
+body.survival .doc-wrap .door-grid { padding-left: 0; padding-right: 0; }
+@media (max-width: 480px) {
+  body.survival .doc-wrap .door { padding: 14px 14px 12px 16px; }
+  body.survival .doc-wrap .door ul { padding-left: 1.1em; }
+}

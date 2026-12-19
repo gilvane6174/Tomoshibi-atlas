@@ -3,11 +3,16 @@
 
 import { lang, t } from './i18n.js';
 
+// 2026-12-12：感染症を「警鐘」へ移し、「灯」に4分野（予防と医療の備え・新しい支援の制度・国際デーと啓発・助け合いとボランティア）を追加
 export const LAYERS = [
-  { id: 'outbreak', group: 'light', color: '#f0b45a' },
-  { id: 'research', group: 'light', color: '#6cc9b8' },
+  { id: 'research', group: 'light', color: '#f2c27a' },
   // こころと福祉：以前の「こころ」と「福祉」を一つにした分野（項目の sub に元の分類が入る）
   { id: 'care', group: 'light', color: '#b3a6ec' },
+  { id: 'prevent', group: 'light', color: '#6cc9b8' },
+  { id: 'programs', group: 'light', color: '#8fd18a' },
+  { id: 'observances', group: 'light', color: '#9cc8f0' },
+  { id: 'volunteer', group: 'light', color: '#f5a98a' },
+  { id: 'outbreak', group: 'caution', color: '#e5604f' },
   { id: 'security', group: 'caution', color: '#ee8593' },
   // 防犯：詐欺・闇バイトなど犯罪の注意喚起（手動掲載＋公的機関の新着の見出し）
   { id: 'crime', group: 'caution', color: '#e58fcf' },
@@ -41,21 +46,24 @@ async function getJson(path) {
 }
 
 export async function loadAll() {
-  // 公式リンク集は補助情報。読めなくても地球儀は表示する
-  const dirP = getJson('data/directory.json').catch(() => null);
   const [meta, countries, shapes, ...layerDocs] = await Promise.all([
     getJson('data/meta.json'),
     getJson('data/geo/country-index.json'),
     getJson('data/geo/countries-110m.json'),
     // 今日の動物たちは補助的な分野。読めなくても、ほかの分野は表示する
-    ...LAYERS.map((l) => (l.id === 'animals' ? getJson(`data/layers/${l.id}.json`).catch(() => ({ layer: 'animals', status: 'preparing', kind: 'daily', items: [] })) : getJson(`data/layers/${l.id}.json`))),
+    // 分野のデータは1つ読めなくても、ほかの分野と地球儀は表示する（読めなかった分野は、その分野を開いたときに案内する）
+    ...LAYERS.map((l) => getJson(`data/layers/${l.id}.json`).catch(() => ({ layer: l.id, status: l.id === 'animals' ? 'preparing' : 'loadFailed', kind: l.id === 'animals' ? 'daily' : 'auto', items: [] }))),
   ]);
   const layers = {};
   LAYERS.forEach((l, i) => (layers[l.id] = layerDocs[i]));
   const countryMap = new Map(countries.map((c) => [c.id, c]));
   // 公式リンク集は待たずに地球儀を出し、読めたら後から使う（国の欄を開いたときに参照する）
   const data = { meta, countries, countryMap, shapes, layers, directory: null };
-  data.directoryReady = dirP.then((d) => (data.directory = d));
+  // 公式リンク集は補助情報で大きいため、地球儀に要るデータを読み終えてから読み始める（2026-12-11。回線が遅いときにトップの表示を先にする）。
+  // 読めなくても地球儀は表示し、読めたら開いている国の欄を描き直す（main.js）
+  data.directoryReady = getJson('data/directory.json')
+    .catch(() => null)
+    .then((d) => (data.directory = d));
   return data;
 }
 
@@ -71,7 +79,7 @@ export function safeHttpsUrl(url) {
   }
 }
 
-const locale = () => (lang === 'en' ? 'en-GB' : 'ja-JP');
+const locale = () => (lang === 'en' ? 'en-US' : 'ja-JP');
 export const formatDate = (iso) =>
   iso ? new Intl.DateTimeFormat(locale(), { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—';
 export const formatDateTime = (iso) =>

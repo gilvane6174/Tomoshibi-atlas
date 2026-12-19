@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>A Breathing Painting | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A calm landscape in a gold frame. It breathes deeply: in, hold, and out. Press it and it dents like skin.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Breathing Painting | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A calm landscape in a gold frame. It breathes deeply: in, hold, and out. Press it and it dents like skin.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="paint" data-wing="poison">
+<canvas id="scene" role="img" aria-label="A moving picture of a landscape in a gold frame on a dark wall, lit from above by a brass picture light, with dust drifting in the beam. The painting breathes deeply. Breathing in, it comes a little closer and swells, and the dust is drawn into it. Holding, the dust stops in mid-air, the painting trembles faintly and red cracks rise. Breathing out, it shrinks and lets out a white breath. Between breaths, the figure in the painting stretches strangely for a moment, two hands press out from inside and slide down, leaving faint, glowing prints of fingertips and palm lines, and a dazzling sun rises in the painting. After four breaths the painting tips over backwards, and a little bird comes to the window in the room behind it. Once you save the bird, the figure in the painting walks towards you, steps out of the painting, the screen goes black and words appear. Drawn as if in white chalk on black. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>A Breathing Painting</h1><span>Wing of Poison P-06 · 呼吸する絵画</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">A Breathing Painting</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening, a large hand grabbing a little bird, a hand flying at the screen). The painting’s breathing is part of the work, not medical advice. Near the end the screen goes dark and the back buttons disappear for a little while (they come back within about fifteen seconds). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Press the painting</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-06 · An imaginary scene. The painting’s breathing is part of the work; if it feels uncomfortable, go back to breathing normally. Brightness changes slowly and nothing flashes. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: a landscape in a gold frame breathes slowly and deeply.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>An old landscape painting in a gold frame hangs on a dark wall: a hill, a single tree, a river and a soft evening sky. A brass picture light hangs above the frame, and fine dust drifts slowly in its beam. You are close enough to see the weave of the canvas and the fine crackle of old varnish. Everything is drawn as if redone in white chalk and pencil on black paper, and thin streaks of rain keep falling quietly from top to bottom.</p>
+  <p>The painting is breathing deeply. No words guide you; the movement shows it. Breathing in (for a count of 4), the painting comes a little closer and swells, the picture light brightens, and the dust in the beam is drawn into the painting. Holding (7), the dust stops dead in mid-air, the painting trembles faintly and red cracks rise beneath the paint. Breathing out (8), the painting shrinks and slowly lets out a white breath, and the dust scatters. Four brass studs under the frame light up one by one to show which breath it is. The four breaths go normal, a little faster, slow, then normal again. With sound on, the sounds of breathing in, the stillness of holding, and breathing out follow the painting.</p>
+  <p>In the first breath, someone stands on the hill. While the breath is held, that person stretches for a moment, arching back so far it looks painful, then returns as if nothing happened. In the second, two palms press out from inside the canvas and, with the out-breath, slide wetly down. They leave soft, glowing handprints with fingertip whorls and palm creases, and streaks of dragged paint. In the third, a sun rises in the painting and shines dazzlingly, lighting up even the wall of the room. Touch the painting and the spot dents like skin, then slowly recovers. Touch it while the hands are there and they slip back.</p>
+  <p>When the four breaths are over, the painting creaks, rocks a little, and slowly tips over backwards, hinged on the bottom edge of its frame. Behind it is the wall of a room with an open window: morning light, a blue sky, a distant hill and trees. Dust drifts as specks of light in the beam coming through the window. A little bird with a blue back and orange flanks flies in, lands on the sill, looks at you and spreads its wings. Then a huge hand, dark against the light, reaches up from below outside the window, grabs the bird and pulls it away. Real-looking feathers, each with a shaft and soft barbs, spin and flutter down. Another hand flies at you, sticks to the screen, and everything goes dark.</p>
+  <p>In the dark, “Save the little bird” and “Back to the top” appear. If you save the bird, the painting is back on the wall with a little bird in its corner. From the other side, the figure in the painting walks towards the bird. Before it arrives, drag the bird out of the painting with your finger (the “Press the painting” button frees it too). Free it four times and the bird sings sweetly and flies into the painting’s sky, and only the sky inside the painting clears to blue.</p>
+  <p>Then the figure in the painting walks towards you, still facing you. The thin, faceless figure in a long coat steps right out of the painting and keeps coming closer, until the screen goes completely black. In the dark, the words “You can help someone.” slowly appear, then fade. For a while the screen stays black, and every button that takes you back, such as “← Yoshioka Museum” and “Restart”, is gone (they always return within about fifteen seconds, and “Pause” brings them back at once). At last the words “And you — did you help yourself?” appear, and only then does “Back to the top” appear and the other buttons return.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> Paintings do not usually breathe.</p><p><b>Dose:</b> Do not press too hard.</p><p><b>Note:</b> The dents recover after a while.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Breathe with the painting</b>Breathe in as it comes closer and swells, hold when the dust stops, breathe out as the white breath flows</li><li><b>The studs under the frame</b>They light up one by one, one for each breath</li><li><b>Touch the painting</b>It squishes in like skin, then slowly comes back (the “Press the painting” button too)</li><li><b>First breath, while holding</b>Watch the person on the hill. Just for a moment…</li><li><b>Second breath</b>Two hands from inside. Touch them and they slip back</li><li><b>Third breath</b>A dazzling sun inside the painting</li><li><b>After four breaths</b>The painting tips over backwards. A little bird at the window behind it</li><li><b>“Save the little bird”</b>Drag the bird out of the painting before the figure arrives. Four times, and…</li><li><b>At the very end</b>While the screen is black, the buttons that take you back disappear for a little while. Wait for the words to the end (“Pause” brings them back at once)</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="paint"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

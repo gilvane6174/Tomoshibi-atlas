@@ -1,6 +1,7 @@
 // 地震（米国地質調査所 USGS）の1件を、このサイトの表示用の形に直す共通の処理。
 // 組み立て（scripts/fetch-usgs.mjs、Node）と、ブラウザでの直接取得（site/js/quake-live.js）の両方が同じ決まりで使う。
 // 外部への通信も画面への書き込みもしない純粋な関数（scripts/test.mjs で検査する）。
+// 日本の地震（気象庁）との重なりを除く処理（dropJapanDuplicates）も、組み立てとブラウザで共通に使う。
 
 export const MIN_MAG = 5.5;
 export const EVENT_ID = /^[a-z0-9]{4,24}$/;
@@ -67,13 +68,30 @@ export function normalizeQuakeWith(f, now, { keepDays, majorWithinDays, matchCou
   };
 }
 
+// 日本の地震は、気象庁（最大震度５弱以上。id が jmaquakes-）と USGS（マグニチュード5.5以上）の両方に出ることがある。
+// 発生時刻の差が3分以内で、USGS の場所が日本（国が JPN・表記に Japan・北方領土などの地名）なら、同じ地震として USGS の方を外す
+// （日本の地震は気象庁の方を出す。2026-12-10 運用者の決定 N-027）。比べるのは時刻と場所の大まかな表記だけ
+export const SAME_QUAKE_MS = 3 * 60000;
+const JAPAN_PLACE = /\bjapan\b|kuril|shikotan|etorofu|iturup|kunashir|habomai/i;
+export function dropJapanDuplicates(items) {
+  const jma = (items || []).filter((it) => typeof it?.id === 'string' && it.id.startsWith('jmaquakes-')).map((it) => Date.parse(it.publishedAt));
+  if (!jma.length) return items || [];
+  return items.filter((it) => {
+    if (typeof it?.id !== 'string' || !it.id.startsWith('usgs-')) return true;
+    const inJapan = (it.countries || []).includes('JPN') || JAPAN_PLACE.test(String(it.title?.original || ''));
+    if (!inJapan) return true;
+    const t = Date.parse(it.publishedAt);
+    return !jma.some((j) => Math.abs(j - t) <= SAME_QUAKE_MS);
+  });
+}
+
 // 新しい一覧（直接取得）と、組み立て時の一覧を、同じ地震（id）は新しい方を優先して一つにまとめる。
-// 掲載期間を過ぎたものは外し、新しい順に max 件まで。
+// 掲載期間を過ぎたものは外し、日本の地震の重なりを除いて、新しい順に max 件まで。
 export function mergeQuakes(fresh, previous, now, { keepDays, max }) {
   const byId = new Map();
   for (const it of previous || []) byId.set(it.id, it);
   for (const it of fresh || []) byId.set(it.id, it);
-  return [...byId.values()]
+  return dropJapanDuplicates([...byId.values()])
     .filter((it) => within(it.publishedAt, keepDays, now))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id))
     .slice(0, max);

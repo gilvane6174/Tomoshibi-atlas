@@ -1,0 +1,133 @@
+/* 電気もネットもない日の知識（オフライン・サバイバル）：野外の手帳のような、静かな見た目
+   いつもは暗い表示（夜の森と方眼の手帳）。明るい表示は、紙の手帳。外部の読み込み・画像なし */
+body.survival {
+  --bg: #0d110e;
+  --bg-2: #141a15;
+  --text: #e4e0d2;
+  --text-dim: #b3b09f;
+  --text-faint: #9b9888;
+  --line: rgba(196, 204, 170, 0.16);
+  --line-strong: rgba(196, 204, 170, 0.3);
+  --accent: #d9a548;      /* 非常灯の琥珀 */
+  --sv-moss: #a3b77f;     /* 苔の緑 */
+  --sv-paper: rgba(228, 224, 210, 0.035);
+  --sv-grid: rgba(163, 183, 127, 0.06);
+  background:
+    linear-gradient(var(--sv-grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--sv-grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(120% 80% at 70% 0%, #18211a 0%, var(--bg) 55%, #090c0a 100%);
+  background-attachment: fixed;
+}
+html.light body.survival {
+  --bg: #f3efe2;
+  --bg-2: #e9e3d2;
+  --text: #1b1e18;
+  --text-dim: #3b3f35;
+  --text-faint: #4f5347;
+  --line: rgba(60, 66, 44, 0.22);
+  --line-strong: rgba(60, 66, 44, 0.4);
+  --accent: #94580c;
+  --sv-moss: #4d5e2c;
+  --sv-paper: rgba(255, 255, 255, 0.5);
+  --sv-grid: rgba(77, 94, 44, 0.035);
+  background:
+    linear-gradient(var(--sv-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--sv-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
+}
+/* 明るい表示：本文の下は無地の紙にして、マス目と文字が重ならないようにする */
+html.light body.survival .doc-wrap { background: rgba(250, 248, 241, 0.9); border-radius: 10px; }
+.survival .sv-wrap { position: relative; }
+/* 右上の方位磁針（飾り。読み上げない） */
+.survival .sv-compass {
+  position: absolute; top: 84px; right: 22px; width: 64px; height: 64px; border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: repeating-conic-gradient(from 0deg, var(--line-strong) 0deg 1deg, transparent 1deg 30deg);
+  opacity: .8; pointer-events: none;
+}
+.survival .sv-compass::before {
+  content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 4px; margin-left: -2px;
+  background: linear-gradient(var(--accent) 0 50%, var(--text-faint) 50% 100%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: rotate(-9deg); /* 北日本の磁北のずれ（西へ約9度）にちなむ */
+}
+.survival .sv-n { position: absolute; top: -18px; left: 0; right: 0; text-align: center; font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .1em; }
+.survival .sv-eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .18em; color: var(--sv-moss); }
+.survival .sv-eyebrow-en { display: block; margin-top: 2px; font: 500 10.5px/1.4 var(--mono); letter-spacing: .32em; color: var(--text-faint); }
+.survival .doc-wrap h1 { padding-right: 84px; line-height: 1.45; }
+.survival .sv-note {
+  border: 1px dashed var(--line-strong); border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 10px 14px; margin: 0 0 18px; background: var(--sv-paper);
+}
+.survival .sv-note p { margin: 0; font-size: 14px; }
+.survival .sv-print { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.survival .sv-btn {
+  font: inherit; font-size: 13.5px; color: var(--text); background: var(--sv-paper);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer;
+}
+.survival .sv-btn:hover { border-color: var(--sv-moss); }
+.survival .sv-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* 目次：手帳の見出しの一覧 */
+.survival .sv-toc { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: 10px 0 12px; margin: 0 0 12px; }
+.survival .sv-toc-h { margin: 0 0 6px; font: 600 11.5px/1.4 var(--mono); letter-spacing: .24em; color: var(--sv-moss); }
+.survival .sv-toc ol { list-style: none; margin: 0; padding: 0; columns: 2 260px; column-gap: 24px; }
+.survival .sv-toc li { break-inside: avoid; margin: 0 0 4px; }
+.survival .sv-toc a { color: var(--text); text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
+.survival .sv-toc a:hover { color: var(--accent); }
+.survival .sv-num { font: 500 11.5px/1 var(--mono); color: var(--text-faint); min-width: 1.8em; }
+/* 章 */
+.survival .sv-sec { scroll-margin-top: 8px; } /* 上の帯の高さは html の scroll-padding-top で取っている（足し算で空きすぎないように） */
+.survival .sv-sec h2 { border-top: 1px dashed var(--line-strong); display: block; }
+.survival .sv-chap { display: block; font: 500 11px/1.6 var(--mono); letter-spacing: .26em; color: var(--sv-moss); margin-bottom: 2px; }
+.survival .sv-keys-h { margin: 6px 0 4px; font-size: 12px; letter-spacing: .16em; color: var(--accent); }
+.survival .sv-keys { list-style: none; padding-left: 0; margin: 0 0 10px; }
+.survival .sv-keys > li { position: relative; padding: 8px 0 8px 22px; border-bottom: 1px solid var(--line); line-height: 1.85; }
+.survival .sv-keys > li::before { content: ""; position: absolute; left: 4px; top: 1.05em; width: 8px; height: 8px; border: 1.5px solid var(--sv-moss); transform: rotate(45deg); }
+.survival .sv-steps { padding-left: 1.4em; margin: 6px 0 10px; }
+.survival .sv-steps li { line-height: 1.85; margin-bottom: 6px; }
+.survival .sv-steps li::marker { color: var(--accent); font-family: var(--mono); }
+.survival .sv-keys strong, .survival .sv-steps strong { color: var(--accent); font-weight: 600; }
+.survival .sv-src { font-size: 12.5px; color: var(--text-dim); line-height: 1.75; margin: 6px 0 0; }
+.survival .sv-src a { color: var(--text-dim); }
+.survival .sv-myths .sv-keys > li::before { border-color: var(--accent); border-radius: 50%; transform: none; }
+/* 持ち出し用の要点カード */
+.survival .sv-card {
+  border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 14px 16px 12px; background: var(--sv-paper);
+  box-shadow: inset 0 0 0 4px transparent, 0 0 0 1px var(--line);
+}
+.survival .sv-card-h { margin: 0 0 8px; font-weight: 600; letter-spacing: .06em; }
+.survival .sv-card ul { margin: 0; padding-left: 1.1em; }
+.survival .sv-card li { font-size: 14px; line-height: 1.75; }
+.survival .sv-card-foot { margin: 10px 0 0; font-size: 12px; color: var(--text-dim); }
+@media (max-width: 560px) {
+  .survival .sv-compass { width: 46px; height: 46px; top: 76px; right: 14px; }
+  .survival .doc-wrap h1 { padding-right: 56px; font-size: 23px; }
+  .survival .sv-toc ol { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .survival * { scroll-behavior: auto !important; } }
+
+/* 印刷：白い紙に黒い文字。ボタンや上の帯は出さない。「要点カードだけ」のときは、カードの枠だけを出す */
+@page { margin: 10mm; }
+@media print {
+  body.survival { background: #fff !important; color: #000; }
+  body.survival * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
+  .survival .doc-top, .survival .sv-print, .survival .kana-toggle, .survival .skip, .survival .sv-compass, .survival .to-top { display: none !important; }
+  .survival .doc-wrap { padding: 0; max-width: none; }
+  .survival .sv-sec { break-inside: auto; }
+  .survival .sv-keys > li, .survival .sv-steps > li, .survival .sv-card, .survival .sv-note, .survival table, .survival tr { break-inside: avoid; page-break-inside: avoid; }
+  /* 見出しだけがページの最後に残らないように（見出しと次の本文を同じページに） */
+  .survival h1, .survival h2, .survival h3, .survival .sv-chap { break-after: avoid; page-break-after: avoid; }
+  /* break-after が効かないブラウザ向け：見出しの下に見えない高さを置き、ページの最後に見出しだけが残ったら次のページへ送る */
+  .survival h2, .survival h3 { break-inside: avoid; page-break-inside: avoid; }
+  .survival h2::after, .survival h3::after { content: ""; display: block; height: 32mm; margin-bottom: -32mm; }
+  .survival p, .survival li { orphans: 3; widows: 3; }
+  .survival img, .survival svg { max-width: 100% !important; }
+  .survival a { text-decoration: none; }
+  .survival .sv-src a::after { content: " " attr(href); font-size: 10px; word-break: break-all; }
+  html.sv-print-card .survival main > *:not(.sv-card-sec) { display: none !important; }
+  html.sv-print-card .survival .sv-card-sec > :not(.sv-card):not(.tk-cards) { display: none !important; }
+  html.sv-print-card .survival .sv-card { border: 1.5px dashed #000; max-width: 180mm; }
+  /* ひとつの節だけを印刷（窓口で相談するときのメモ など） */
+  html.sv-print-sec .survival main > *:not(.sv-print-target) { display: none !important; }
+  html.sv-print-sec .survival .sv-print-target .sv-print { display: none !important; }
+}

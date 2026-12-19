@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>誰にも届かない灯台｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="夜の海に、小さな灯台が一つ。光は一定の速さで海を照らし続ける。船が一隻も来なくても。吉岡美術館 静寂の棟 S-03。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="誰にも届かない灯台｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="夜の海に、小さな灯台が一つ。光は一定の速さで海を照らし続ける。船が一隻も来なくても。吉岡美術館 静寂の棟 S-03。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="lighthouse.css">
+</head>
+<body data-work="lighthouse" data-wing="quiet" data-paint="off">
+<canvas id="scene" role="img" aria-label="月夜の凪いだ海と、岬の岩場に立つ赤い帯の白い灯台の動く絵。空には淡い天の川と、大きさも色もさまざまな星が、数秒かけてゆっくりまたたく。光の帯が霧の中をゆっくり回り、灯のあかりが海面に揺れて映る。岬の岩場は月に縁どられ、家から浜へ下る小道に小さな灯が三つ。家と灯台の窓のあかりが、岬の影とともに海に映る。ときどき水平線を、窓の灯った小さな客船がゆっくり通る。海に触れると小さな灯火が浮かんで沖へ流れ、灯台に触れると灯台守の石の部屋に入れる。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>誰にも届かない灯台</h1><span>静寂の棟 S-03 · A LIGHTHOUSE NO ONE SEES</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="lines" aria-hidden="true"></div><p id="lineSr" class="sr-only" aria-live="polite"></p><button id="roomBtn" class="skip-btn" type="button">灯台守の部屋に入る</button><button id="roomBack" type="button" hidden>外へ出る</button>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">灯火をひとつ</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 静寂の棟 S-03 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：夜の海で、小さな灯台の光がゆっくり回り続けます。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>月夜の海です。空には満月と、地平線から灯台の上へ斜めにのぼる淡い天の川。天の川には雲のようなむらと暗いちりの筋があり、そのまわりほど星が密に集まっています。星は、ごく小さな粒から、細い十字の光芒をもつ明るい星まで大きさがさまざまで、色も青白いもの、白いもの、淡い金色のものがあります。どの星も点滅はせず、数秒かけて明るさがゆっくり揺れるように、静かにまたたきます。月のそばでは星が少しかすみ、月のまわりには淡い光の輪がかかっています。月に縁どられた薄い雲も浮かんでいます。凪いだ海面には、月の光がこまかくきらめく道をつくっています。右手の岬は、段になって重なった岩場です。月に向いた岩の縁は青白く光り、影の側は夜の暗さに沈み、ところどころに苔や錆色のむらがあります。濡れた裾の岩には、月と灯がこまかくきらめきます。波打ちぎわに白い泡が寄せては返し、静かな海面には岬の暗い影と、家と灯台の窓のあかりが、縦にゆらめいて映ります。岬には灯台守の小さな家があり、窓にあたたかい明かりがつき、足もとの草にも明かりがこぼれ、煙突から細い煙がのぼっています。家から浜へ下る小道には、小さな灯が三つ、ゆっくりゆらいでいます。</p><p>岬の先に、赤い帯の入った白い灯台が立っています。少し裾の広がったなめらかな塔で、ずらして積んだ石の目地や、雨だれの細い筋、風雨で少しあせた赤い帯が、左から差す月の光に浮かびます。アーチ形の小窓には、あたたかい明かり。上のほうでは石の腕が張り出して回廊を支え、細い手すりが灯室の光を背に、影絵のように並びます。ガラス張りの灯室の中では、横に重なるプリズムの環をもつレンズが金色に光り、緑青の浮いた銅の丸屋根の上に、通風の玉と細い針が立っています。灯室から二本の光の帯が、薄い霧の中をゆっくり回り、海と空を順番に照らしていきます。帯がこちらを向くと、灯のまわりの光暈がゆっくりふくらみます。灯のあかりは、海面に揺れる光の柱になって映り、岬のふもとには低い霧がたなびいて、光をやわらかく受けています。ときどき、水平線に小さな客船が現れて、ゆっくり通り過ぎます。前と後ろが同じ形にそりあがった船で、甲板の縁が月に光り、丸窓と甲板室の窓にはあたたかい明かりがともり、前後の帆柱の先にも小さな灯があります。窓の明かりは海に落ちて、細くゆれます。</p><p>海に触れると、その場所に小さな灯火が浮かび、波に揺られながら沖へ流れていきます。沖まで流れた灯火は空にのぼって小さな星になり、少しずつ見知らぬ星座をつくります。船が通っているときに灯火が沖へ着くと、遠くの船が一度だけ、ゆっくり光って応えます。</p><p>灯台に触れると、灯台守の部屋に入れます。石を積んで白く塗った丸い部屋で、厚めに塗ったしっくいのところどころから石がのぞき、天井には梁が渡り、窓からは青い月あかりが筋になって差しこみ、板の床に落ちています。アーチ形の窓の向こうには海と月、回る光の帯が見えます。天井から下がった真鍮のオイルランプがゆっくり揺れ、ランプのあかりは壁にやわらかくにじみ、火屋の枠がうっすらと放射状の影を落とします。机の上には開いた航海日誌と、湯気の立つマグカップと、小さな炎がゆっくりゆらぐろうそく。壁には真鍮の気圧計と、本の並ぶ棚があります。ランプに触れると芯が下がって、部屋が月あかりの青い色になり、窓の外の星がよく見えます。もう一度触れると、あかりが戻ります。日誌に触れると、灯台守の書いた一行を、一日分ずつ読めます。「外へ出る」で海に戻ります。ランプを下げたまま外へ出ると、灯台の窓の明かりも落ちて、夜空の星と天の川がいっそうくっきり見えます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　光の帯が何周するか、数えなくて大丈夫です。</p><p><b>用量</b>　誰にも見られていない光にも、光であるという事実は残ります。</p><p><b>注意</b>　船が来なくても、あなたのせいではありません。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>海に触れる</b>小さな灯火が浮かんで、波に揺られながら沖へ流れていきます。「灯火をひとつ」でも浮かべられます。</li><li><b>灯火が沖に着くのを待つ</b>灯火は空にのぼって星になり、少しずつ、見たことのない星座になります。</li><li><b>船が通るときに灯火を流す</b>遠くの船が一度だけ、ゆっくり光って応えてくれます。</li><li><b>灯台に触れる</b>灯台守の部屋に入れます。「灯台守の部屋に入る」からも入れます。</li><li><b>部屋のランプに触れる</b>芯を下げると、部屋が月あかりの色になって、窓の星がよく見えます。もう一度触れると、元に戻ります。</li><li><b>机の日誌に触れる</b>灯台守の書いた一行を、一日分ずつ読めます。</li><li><b>「外へ出る」を押す</b>夜の海に戻ります。</li><li><b>ランプを下げたまま外へ出る</b>灯台の窓の明かりも落ちて、夜空の星と天の川が、いっそうくっきり見えます。</li><li><b>夜空をしばらく眺める</b>大きさも色もちがう星が、それぞれの速さで、数秒かけてゆっくりまたたきます。光の帯がこちらを向くと、灯のまわりの光がふわりとふくらみます。</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="fallback.js"></script>
+<script src="../museum-bgm.js" data-preset="lighthouse"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

@@ -16,6 +16,7 @@ export function statusModel({ layer, doc, meta, mode, now = Date.now() }) {
   // 自動取得だけの分野（ITセキュリティの JPCERT/CC など）も、取得元ごとの状態があれば同じように知らせる
   const failed = mode === 'live' && (m.kind === 'mixed' || m.kind === 'auto') ? Object.entries(m.feeds || {}).filter(([, f]) => FAILED.has(f?.status)).map(([k]) => k) : [];
   const failNote = failed.length ? [{ key: 'status.feedsMissing', sources: failed }] : [];
+  if (doc?.status === 'loadFailed') return { key: 'status.loadFailedShort', params: { layer }, notes: [] };
   if (doc?.status === 'notFetched') return { key: 'status.notFetchedShort', params: { layer }, notes: failNote };
   if (doc?.status === 'fetchFailed') return { key: 'status.fetchFailedShort', params: { layer }, notes: failNote };
   if (doc?.status === 'preparing') return { key: 'status.preparingShort', params: { layer }, notes: failNote };

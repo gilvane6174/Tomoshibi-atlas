@@ -334,6 +334,27 @@
         "mental-2025-who-mental-health-atlas",
         "mental-2025-who-cross-sector-guidance"
       ]
+    },
+    {
+      "id": "ai-rules-and-use",
+      "title": {
+        "ja": "AIのルールと活用：国・地域ごとの進め方",
+        "en": "AI rules and use: how countries and regions approach it"
+      },
+      "summary": {
+        "ja": "AIについて、リスクに応じたルールを先に整える地域と、研究開発や活用の推進を先に打ち出す国の、公式の取り組みを並べました。",
+        "en": "Official approaches to AI: some regions set risk-based rules first, while some countries put promoting research and use first."
+      },
+      "note": {
+        "ja": "どちらの進め方が良いかを比べるものではありません。どの国も、ルールと活用の両方に取り組んでいます。制度は変わることがあるので、最新は原典で確かめてください。",
+        "en": "This is not a judgement of which approach is better; every country works on both rules and use. Policies change, so check the original sources for the latest."
+      },
+      "items": [
+        "research-2026-eu-ai-act-timeline",
+        "research-2026-jpn-ai-basic-plan",
+        "research-2025-usa-ai-eo-14179",
+        "research-2026-gbr-ai-opportunities-one-year"
+      ]
     }
   ]
 }

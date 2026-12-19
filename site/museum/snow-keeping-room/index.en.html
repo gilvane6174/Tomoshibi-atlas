@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>A Room That Keeps the Snow | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A dark log-cabin room on a snowy night, lit only by the stone fireplace, candles and lanterns.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Room That Keeps the Snow | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A dark log-cabin room on a snowy night, lit only by the stone fireplace, candles and lanterns.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="snow-room.css">
+</head>
+<body data-work="snowroom2" data-wing="quiet">
+<canvas id="scene" role="img" aria-label="A moving picture of a log-cabin room on a snowy night, with heavy beams overhead. The room sinks into night-time dark; the only light comes from the stone fireplace, the candles on the mantel and two lanterns, and only the places near them glow a warm orange. On the right wall a large frosted window looks out on a pale, bright snowy forest where snow falls softly. In front of the window stands a deep-red armchair draped with a sheepskin, turned towards the fire. The fire is reflected in the floorboards; a book lies open on the floor in front of the fireplace, with colourful books scattered around it. A bookcase stands against the wall. No one is in the room."></canvas>
+<div class="ui st-title"><h1>A Room That Keeps the Snow</h1><span>Wing of Stillness S-02 · 雪の保管部屋</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<button id="bookBtn" class="hot-btn" type="button"><span>Read the book open on the floor</span></button><div id="book" hidden role="dialog" aria-modal="true" aria-label="The book open on the floor"><div class="book-sheet"><div class="book-page l"><div class="book-orn" aria-hidden="true"></div></div><div class="book-page r"><p id="bookText" aria-live="polite"></p></div><div class="book-turn" aria-hidden="true"></div><button id="bookClose" type="button" aria-label="Close the book">×</button><p class="book-link"><a href="../../safety.en.html">Places to talk when things are hard (Tomoshibi Atlas)</a></p></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Add a log</button>
+  <button id="shelve" type="button">Shelve a book</button>
+  <button id="shake" type="button">Shake the bookcase</button>
+  <button id="lightBtn" type="button" aria-pressed="false">Light switch</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Stillness S-02 · An imaginary room. Brightness changes slowly. Press “Sound: off” for music (no lyrics) and the sound of the fire. Silent at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: a cabin room on a snowy night, the fire and candles flickering, a snowy forest beyond the frosted window.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>A log-built cabin room on a snowy night. Heavy, hand-hewn beams run across the ceiling into the distance. The room sinks into night-time dark; the only light comes from the fire, the candles and two lanterns, and only the places near them glow a warm orange. The fire is reflected as long, wavering streaks in the polished floorboards. No one is in the room.</p><p>A little left of centre stands a large fireplace of rounded stones. Under its arch, large deep-red movements, orange flames and thin golden tongues sway slowly together, while embers glow red in the cracks of the charred logs, as if breathing. Now and then a log gives a small crackle. A low iron fire guard stands in front. A small lantern sits at the edge of the hearth, beside a woven basket of logs. On the thick wooden mantel: four candles of different heights, and just a few sprigs of fir and red berries.</p><p>On the right wall is one large window in a heavy wooden frame. Outside is a snowy night, pale blue and bright. A forest of spruces heavy with snow melts into the mist the farther away it is, and moonlight glows faintly behind the snow clouds. Snow falls softly and steadily, at three depths. Fern-like frost crystals gather at the edges of the glass. Past the forest, the light of one distant cabin. On the sill, two candles in glass jars.</p><p>In front of the window is a deep-red velvet armchair, turned towards the fire, with a white sheepskin draped over its back and arm, and one small patterned cushion. On the floor in the right foreground stands a second lantern.</p><p>On the floor in front of the fireplace a book lies open, with two handwritten sheets beside it; fine lines of text show on its pages. Around it, colourful cloth- and leather-bound books lie scattered across the floor. Against the wall stands a walnut bookcase with a globe, a potted plant and a few books. Each book has the edges of its pages, a rounded spine and a gold-stamped title, and each has its own shape: some stand upright, some show their covers, thin ones hang on hooks on the wall, some fit only in the gaps between books, and one fits only beside the globe.</p><p>Left alone, the fire slowly dies down and goes out, and the room grows dark. A log from the basket makes it blaze again. On the wall between the fireplace and the window is a switch; press it and the chandelier lights up, the whole room grows softly bright, and specks of light drift through it.</p>
+  <div class="rx"><p><b>Prescription</b></p><p><b>Use</b>　You do not have to fill the shelf. A messy room is still a warm room.</p><p><b>Dose</b>　Time spent just watching the fire is your time too.</p><p><b>Caution</b>　You may read the book open on the floor as many times as you like.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Carry a book to the shelf</b>Pick up a book and bring it to the bookcase; the places it fits glow softly with specks of light, and when you put it away, the specks drift up. Some books stand upright, some show their covers, thin ones hang on the wall hooks, some fit only in the gaps between books, and one fits only beside the globe. A book goes only where its size fits.</li><li><b>Shake the bookcase</b>When the shelf is full, grab the bookcase and shake it from side to side a few times: the books fall back near where they were. If it is not full, a big, repeated shake does the same. A light touch will not shake them down. The “Shake the bookcase” button works too.</li><li><b>Carry a log to the fireplace</b>A log from the basket beside the fireplace makes the fire flare up. Left alone, the fire slowly dies down and goes out; a log lights it again. The “Add a log” button works too.</li><li><b>The wall switch</b>When the logs are gone, press the switch on the wall between the fireplace and the window (on a tall screen, below the window, between the fireplace and the bookcase). The chandelier lights up.</li><li><b>Touch the open book on the floor</b>Touch the book lying open in front of the fireplace to read one short line. Close it with “×”.</li><li><b>Touch the fire</b>Sparks fly up.</li><li><b>Sound</b>Press “Sound: off” for gentle music and the soft, occasional crackle of the logs.</li></ul></section>
+
+<script src="book-lines.js"></script>
+<script src="snow-room.js"></script>
+<script src="bgm.js" data-preset="snowroom"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

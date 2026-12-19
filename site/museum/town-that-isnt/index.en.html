@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>A Town That Isn’t | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="An empty street at dusk. However far you walk, the same street goes on. Far ahead, someone always stands at the same distance.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Town That Isn’t | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="An empty street at dusk. However far you walk, the same street goes on. Far ahead, someone always stands at the same distance.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="town" data-wing="poison">
+<canvas id="scene" role="img" aria-label="A moving picture: walking down an empty street at dusk after the rain. Brick walls, balconies, air-conditioner units and the glow of unreadable vertical signs line both sides, and the wet road reflects the streetlights and the sky. Touch the small figure at the end of the road and it walks toward you, while the streetlights behind it go out one by one. Drawn as if in white chalk on black. Now and then a face appears in a window for a moment, the sign lettering turns into characters that almost but never quite read, a shadow on the wall moves later than it should, and the same person stands several times over at the same distance. Countless hands reach up out of the ground, seize the ankles of the people in the row, and drag every one of them, struggling, down into the ground; after a while, the people appear again. Now and then, words that question life, such as “WHY LIVE” or “WHO AM I”, float somewhere in the town. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>A Town That Isn’t</h1><span>Wing of Poison P-08 · 存在しない街</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">A Town That Isn’t</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening, people being dragged into the ground by hands reaching up from it). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<p id="twLine" class="tw-say" aria-hidden="true"></p>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Take a step</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-08 · An imaginary scene. Brightness changes slowly. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: an empty street at dusk goes on forever.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>An empty street at dusk after the rain. The wet road runs straight into the distance, reflecting the windows and the sky. Old buildings line both sides: brick joints and rain stains, window frames and sills, curtains, balcony railings, air-conditioner units and drainpipes, with lights on here and there in the windows. Water tanks stand on the roofs. Tall vertical signs glow and blur, but none of the writing on them can be read. Only the edges of the low clouds are lit by the sunset, and at the end of the street the outline of a distant town runs low along the horizon. Utility poles and wires go on and on into the distance, and under each streetlight the damp air makes a cone of light. There is a crosswalk and manholes on the road, and rings of rain spread across the puddles. Everything is drawn as if redone in white chalk and pencil on black paper, with almost all colour gone. Thin streaks of rain keep falling quietly from top to bottom.</p><p>Touch the screen to step forward. But however far you go the same street continues, and the small figure standing at the end of the road never gets any closer. Keep walking and now and then the words “You passed here a moment ago.” appear.</p><p>Touch the small figure at the end of the road and it starts walking toward you, in jerky, stop-motion steps, stopping now and then. As it comes closer, the streetlights behind it go out one by one and the far end of the street sinks into darkness. It wears a long coat with sloping shoulders; its arms are so long they reach below its knees, and its face cannot be seen. When it stops in the light of a streetlight, it slowly tilts its head, raises one long arm and waves. Then it is gone, the lamps come back on from the nearest one outward, and at the end of the road a small figure is standing again. While it comes closer, its shadow falls on the right-hand wall, but the shadow is always where the figure was a moment before, following late.</p><p>Other things go wrong on this street too. The light in a low window suddenly goes out, a pale face peers out for an instant and is gone. The lettering on the tall sign, “CAFE”, slowly blurs into characters stitched from halves of two different letters, nearly readable but never quite, and now and then words such as “STAY” or “HOME” surface and crumble again. The same sign appears again and again on both sides of the road. When you take a step, your shadow on the left-hand wall is left behind for a moment and then walks to catch up, late. If you stand still, sometimes only the shadow tilts its head, waves, and walks on ahead by itself. Further down the street, the same person sometimes stands several times over in a row, all at the same distance. Walking does not change that distance, and in time they all tilt their heads the same way. When the words “They have all kept the same distance, all along.” rise and fade, grey hands reach up from all over the wet ground, dozens of them. Their fingers are long and bony, and where they meet the ground they melt into the dark. The hands seize the ankles and coat hems of the people in the row. The people try to get away: they lean forward, arms flailing, but their feet are not let go. One by one, in jerks, they are dragged down into the ground. Last, only their raised arms remain, and then those sink too. Only a dark stain and spreading ripples are left on the ground, and the hands sink back as well. After a while, the same people are standing in a row down the street again. No blood or wounds are shown. In a puddle nearby, a person’s reflection sometimes appears with no one standing above it. Now and then, somewhere in the town (on a building wall, or in the sky at the far end of the street), a cluster of words that questions life, such as “WHY LIVE”, “WHO AM I”, “EMPTINESS”, “THE REAL ME”, “FOR WHOM” or “THE LIFE NOT CHOSEN”, quietly surfaces with a few small words around it, and fades. The words that appear rise one letter at a time out of a blur and melt away unevenly. Far off, a child can sometimes be heard laughing (when the sound is on).</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> For when you have lost your way home.</p><p><b>Dose:</b> The distance you walk is not recorded anywhere.</p><p><b>Note:</b> You cannot walk up to the figure at the end of the road yourself.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the screen / “Take a step”</b> — One step forward… but the street just keeps going.</li><li><b>Touch the small figure at the end of the road</b> — It walks toward you. The streetlights behind it go out, one by one.</li><li><b>Look closely at the windows and the sign</b> — Was someone there? Can you read the sign?</li><li><b>Take a step, then stop</b> — Your shadow on the wall follows late. And if you stay still…</li><li><b>When people stand in a row down the street</b> — After the words fade, watch their feet.</li><li><b>Look around the town</b> — Now and then, words surface somewhere.</li><li><b>Walk a lot</b> — “You passed here a moment ago.” …Did you?</li><li><b>“Pause”</b> — Everything stops, any time.</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="town"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

@@ -11,19 +11,17 @@ import { groupIcon } from './icons.js';
 import { setupSearch } from './search.js';
 import { statusModel } from './status.js';
 import { refreshQuakes } from './quake-live.js';
+// 地震の分野で USGS から直接読み込むか（2026-12-18。?usgs=0 で最初からオフ。保存しない）
+let usgsOn = new URLSearchParams(location.search).get('usgs') !== '0';
 
 const $ = (id) => document.getElementById(id);
 const d3 = window.d3;
 const PANELS = ['detail-panel', 'list-panel', 'guide-panel'];
-const isNarrow = () => window.innerWidth <= 860;
+// スマホの画面か（縦向き、または横向きの大きいスマホ：幅960px以下で高さ500px以下）。CSS の @media と同じ条件
+const isNarrow = () => window.innerWidth <= 860 || (window.innerWidth <= 960 && window.innerHeight <= 500);
 
-// 読み込み中の表示を消す／読み込めなかったときの表示を出す
-const slowTimer = setTimeout(() => {
-  const s = $('loading-slow');
-  if (s) s.hidden = false;
-}, 12000);
+// 読み込み中の表示を消す／読み込めなかったときの表示を出す（12秒後の案内は CSS だけで出す。style.css の .loading-slow）
 function hideLoading() {
-  clearTimeout(slowTimer);
   const l = $('loading');
   if (l) l.hidden = true;
 }
@@ -133,11 +131,13 @@ async function start() {
     applyStatic();
     // メニュー内の「灯／警鐘」見出しに印を付ける（applyStatic で文字が入れ替わるため毎回付け直す）
     for (const p of document.querySelectorAll('.drawer-group')) p.prepend(groupIcon(['caution', 'calm'].find((g) => p.classList.contains(g)) || 'light'));
-    document.title = lang === 'en' ? 'Tomoshibi Atlas | Outbreaks, welfare, disasters, earthquakes, crime prevention and cyber threats on a globe — Yutaka Yoshioka' : 'Tomoshibi Atlas（ともしびアトラス）｜感染症・福祉情報・防災・地震・防犯・サイバー脅威を地球儀で — Yutaka Yoshioka（吉岡有隆）';
+    document.title = lang === 'en' ? 'Tomoshibi Atlas | Welfare, prevention, volunteering, outbreaks, disasters, earthquakes and cyber threats on a globe — Yutaka Yoshioka' : 'Tomoshibi Atlas（ともしびアトラス）｜福祉・予防・助け合いと、感染症・防災・地震・サイバー脅威を地球儀で — Yutaka Yoshioka（吉岡有隆）';
     const aboutHref = lang === 'en' ? 'about.en.html' : 'about.html';
     for (const id of ['disclaimer-link']) $(id).href = aboutHref + '#disclaimer';
     $('operator-link').href = aboutHref;
-    $('text-guide-link').href = lang === 'en' ? 'welfare-guide.en.html' : 'safety.html';
+    // 文字だけの案内は「あなたは今、何を必要としていますか」（目的から探す）へ（2026-12-18 運用者の決定）
+    $('text-guide-link').href = lang === 'en' ? 'start.en.html' : 'start.html';
+    if ($('mq-safety')) $('mq-safety').href = lang === 'en' ? 'start.en.html' : 'start.html';
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
     $('drawer-about').href = aboutHref;
     $('quick-about').href = aboutHref;
@@ -146,13 +146,19 @@ async function start() {
     for (const id of ['quick-welfare', 'drawer-welfare']) $(id).href = lang === 'en' ? 'welfare-guide.en.html' : 'welfare-guide.html';
     for (const id of ['quick-security', 'drawer-security']) $(id).href = lang === 'en' ? 'security-basics.en.html' : 'security-basics.html';
     for (const id of ['quick-heritage', 'drawer-heritage']) $(id).href = lang === 'en' ? 'world-heritage.en.html' : 'world-heritage.html';
+    for (const id of ['quick-museum', 'drawer-museum']) $(id).href = lang === 'en' ? 'museum/index.en.html' : 'museum/index.html';
+    $('welcome-text1').href = lang === 'en' ? 'safety.en.html' : 'safety.html'; // 地球儀を使わずに読めるページ（読み込みが遅いときの案内と同じ先）
+    $('welcome-text2').href = lang === 'en' ? 'emergency-care.en.html' : 'emergency-care.html';
+    if ($('welcome-text3')) $('welcome-text3').href = lang === 'en' ? 'start.en.html' : 'start.html'; // 2026-12-17：目的から探す（全ページの案内）
     // ボタンは短い名前、正式な名前は title に
     $('quick-security').title = t('quick.security');
     $('quick-compare').title = t('quick.compare');
     $('quick-connections').title = t('quick.connections');
     for (const id of ['quick-compare', 'drawer-compare']) $(id).href = lang === 'en' ? 'compare.en.html' : 'compare.html';
     for (const id of ['quick-connections', 'drawer-connections']) $(id).href = lang === 'en' ? 'connections.en.html' : 'connections.html';
-    $('welcome-x').setAttribute('aria-label', t('welcome.closeX'));
+    for (const id of ['quick-learning', 'drawer-learning']) $(id).href = lang === 'en' ? 'learning.en.html' : 'learning.html';
+    $('quick-learning').title = t('quick.learning');
+    setWelcomeMode(lang === 'en' ? 'en' : 'ja'); // 最初のお知らせの文（ひらがな・別の言語の表示はいったん戻す）
     document.querySelector('.cosmos-ja')?.setAttribute('lang', lang); // 英語版では、宇宙の文も英語
     // 宇宙・地球を切り替えるボタン：言語を変えたときも、今の状態に合った言葉に（宇宙の処理を読み込む前でも）
     if ($('btn-space')) $('btn-space').textContent = t(document.body.classList.contains('cosmic') ? 'cosmos.back' : 'cosmos.go');
@@ -212,6 +218,7 @@ async function start() {
     let text;
     if (s.key === 'status.notFetchedShort') text = `${name}: ${t('status.notFetched')}`;
     else if (s.key === 'status.fetchFailedShort') text = `${name}: ${t('status.fetchFailed')}`;
+    else if (s.key === 'status.loadFailedShort') text = `${name}: ${t('status.loadFailed')}`;
     else if (s.key === 'status.preparingShort') text = `${name}: ${t('status.preparing')}`;
     else {
       const p = s.params;
@@ -228,7 +235,9 @@ async function start() {
           ? t(n.key, { sources: n.sources.map((k) => t('feed.' + k)).join(lang === 'ja' ? '・' : ', ') })
           : t(n.key));
     if (state.current === 'quake' && quakeLiveFailed) text += ' ' + t('status.liveFailed');
+    if (state.current === 'quake' && data.meta.mode === 'live' && !usgsOn) text += ' ' + t('quake.usgsPaused');
     $('status-text').textContent = text;
+    syncUsgsButton();
   }
 
   // 共有用のURL：?country=JPN&layer=care（国と分野だけ。個人に関わる情報は入れない）
@@ -238,8 +247,11 @@ async function start() {
       u.searchParams.delete('country');
       u.searchParams.delete('layer');
       u.searchParams.delete('list');
+      u.searchParams.delete('open');
       if (state.country && !$('detail-panel').hidden && !state.countryFromLocate) u.searchParams.set('country', state.country);
       if (state.current !== DEFAULT_LAYER) u.searchParams.set('layer', state.current);
+      if (!usgsOn) u.searchParams.set('usgs', '0');
+      else u.searchParams.delete('usgs');
       history.replaceState(null, '', './' + u.pathname.split('/').pop() + u.search);
     } catch {
       /* URL を変えられない環境では何もしない */
@@ -251,8 +263,27 @@ async function start() {
   let quakeAt = 0;
   let quakeBusy = false;
   let quakeLiveFailed = false; // 最新の読み込みに失敗して、組み立て時の一覧を出しているあいだ（画面下に知らせる）
+  // USGS から直接読み込むかどうか（2026-12-18）。画面下のボタンで切り替える。ブラウザには保存しない。
+  // ?usgs=0 で開くと、最初から読み込まない（ブックマークしておけば毎回オフで使える）。オフのあいだは、組み立て時の一覧だけを出す
+  function syncUsgsButton() {
+    const b = $('usgs-toggle');
+    if (!b) return;
+    b.hidden = !(data.meta.mode === 'live' && state.current === 'quake');
+    b.textContent = t(usgsOn ? 'quake.usgsOn' : 'quake.usgsOff');
+    b.title = t('quake.usgsTitle');
+    b.setAttribute('aria-pressed', String(usgsOn));
+  }
+  $('usgs-toggle')?.addEventListener('click', () => {
+    usgsOn = !usgsOn;
+    if (usgsOn) quakeAt = 0; // オンに戻したら、すぐ最新を読みにいく
+    else quakeLiveFailed = false;
+    syncUsgsButton();
+    updateStatus();
+    syncUrl();
+    if (usgsOn) liveQuakes();
+  });
   async function liveQuakes() {
-    if (data.meta.mode !== 'live' || state.current !== 'quake' || quakeBusy || document.hidden || Date.now() - quakeAt < 10 * 60000) return;
+    if (!usgsOn || data.meta.mode !== 'live' || state.current !== 'quake' || quakeBusy || document.hidden || Date.now() - quakeAt < 10 * 60000) return;
     quakeBusy = true;
     quakeAt = Date.now();
     try {
@@ -276,6 +307,7 @@ async function start() {
   document.addEventListener('visibilitychange', liveQuakes);
 
   function setLayer(id) {
+    const changed = state.current !== id;
     state.current = id;
     if (id === 'quake') liveQuakes();
     syncCurrent();
@@ -283,6 +315,11 @@ async function start() {
     if (tab.offsetParent) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     labels.setItems(data.layers[id].items, data.countryMap, layerById(id));
     refreshPanels();
+    // 一覧を開いたまま分野を切り替えたら、一覧の一番上へゆっくり戻す（動きを減らす設定では一瞬で）
+    if (changed && !$('list-panel').hidden) {
+      const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      for (const el of [$('list-body'), $('list-panel')]) if (el.scrollTop > 0) el.scrollTo({ top: 0, behavior: smooth });
+    }
     syncUrl();
   }
 
@@ -457,7 +494,10 @@ async function start() {
     $('menu-backdrop').hidden = false;
     for (const e of document.body.children) if (e.id !== id && e.id !== 'menu-backdrop' && e.tagName !== 'SCRIPT') e.inert = true;
     $(opener).setAttribute('aria-expanded', 'true');
-    (focusEl || $(id).querySelector('.close')).focus({ preventScroll: true });
+    // 最初のフォーカスは引き出しの見出しに置く（×に光る枠が出て、押す前から選ばれて見えないように。Tab で×や各項目へ進める。2026-12-19）
+    const head = $(id).querySelector('h2');
+    if (!focusEl && head) head.tabIndex = -1;
+    (focusEl || head || $(id).querySelector('.close')).focus({ preventScroll: true });
     $(id).querySelector('.drawer-body').scrollTop = 0;
   }
   function closeDrawers(restore = true) {
@@ -480,11 +520,25 @@ async function start() {
   $('layer-sheet-close').addEventListener('click', closeSheet);
   $('menu-backdrop').addEventListener('click', closeDrawers);
   // 「宇宙へ」の演出（地球儀の外側へ引いていき、また戻る）
+  // 宇宙へ画面の宇宙天気（米国 NOAA SWPC の尺度のいまの値）。公開時に取得できたときだけ出す。文字は textContent、リンクは作ったものだけ
+  const renderSpaceWeather = (sw) => {
+    const el = $('cosmos-sw');
+    const lvl = (v) => (Number.isInteger(v) && v >= 0 && v <= 5 ? v : null);
+    if (!el || !sw || [sw.r, sw.s, sw.g].some((v) => lvl(v) === null) || sw.url !== 'https://www.spaceweather.gov/noaa-scales-explanation') return;
+    el.replaceChildren(document.createTextNode(t('cosmos.sw', { date: formatDateTime(sw.observedAt), r: sw.r, s: sw.s, g: sw.g }) + ' '));
+    const a = document.createElement('a');
+    a.href = sw.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = t('cosmos.swLink');
+    el.append(a);
+    el.hidden = false;
+  };
   // 宇宙の演出の処理（cosmos.js）は重いので、「宇宙へ」を初めて押したときに読み込む。押さなければ読み込まない
   let cosmosLoading = null;
   const loadCosmos = () =>
     (cosmosLoading ||= import('./cosmos.js')
-      .then((m) => m.setupCosmos(globe, t))
+      .then((m) => (renderSpaceWeather(data.meta.spaceWeather), m.setupCosmos(globe, t)))
       .catch(() => {
         cosmosLoading = null; // 読み込めなかったときは、次に押したときにもう一度
         toast(t('cosmos.loadError')); // 押しても何も起きないように見えないよう、理由を出す
@@ -503,9 +557,14 @@ async function start() {
   // 「ほっとする」の中の「宇宙へ」（トップ・メニュー）
   const goSpace = () => {
     closeDrawers(false);
-    loadCosmos().then((c) => {
-      if (c && !c.active) c.go();
-    });
+    // 光の明るさが変わる演出なので、やさしい注意を出してから始める（窓を出せない環境では、そのまま始める）
+    const start = () =>
+      loadCosmos().then((c) => {
+        // 地球へ戻る途中（dir が -1）にもう一度押されたときも、宇宙へ向かい直す（戻りきるのを待つと、押しても何も起きないように見える）
+        if (c && (!c.active || c.dir === -1)) c.go();
+      });
+    if (window.TomoshibiDialog) window.TomoshibiDialog.confirmSpace(start);
+    else start();
   };
   for (const id of ['quick-space', 'drawer-space']) $(id)?.addEventListener('click', goSpace);
   // 現在の時刻（秒まで表示。外部への通信はしない）
@@ -529,7 +588,7 @@ async function start() {
   const clockFmt = (timeZone) => {
     const key = `${lang}|${timeZone || ''}`;
     if (!fmtCache.has(key))
-      fmtCache.set(key, new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ja-JP', { timeZone, year: 'numeric', month: lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      fmtCache.set(key, new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'ja-JP', { timeZone, year: 'numeric', month: lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     return fmtCache.get(key);
   };
   let lastCountry = null;
@@ -673,11 +732,15 @@ async function start() {
     return best && best.d <= maxKm ? best.id : null;
   }
 
+  // 現在地ボタンを続けて押したときは、最後に押した分の結果だけを画面に反映する（古い結果で国の詳細が開き直らないように）
+  let locateSeq = 0;
   function locate() {
     if (!('geolocation' in navigator)) return toast(t('locate.unsupported'));
+    const seq = ++locateSeq;
     toast(t('locate.working'));
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        if (seq !== locateSeq) return;
         // 精度を落とす（約10km単位に丸める）。この値は変数に置くだけで、どこにも送らない
         const lon = Math.round(pos.coords.longitude * 10) / 10;
         const lat = Math.round(pos.coords.latitude * 10) / 10;
@@ -704,11 +767,23 @@ async function start() {
           // 位置は丸めて推定しているため、国境や島の近くでは別の国になることがある
           toast(t('locate.estimated', { country: countryName(data.countryMap.get(id)) }));
         }
-        else toast(`${t('locate.outside')} ${t('sun.' + phase)}`);
+        else {
+          // 海の上など国・地域を推定できないとき：前に開いていた国の詳細を閉じ、選択も外す（現在地の国と誤解されないように）
+          state.country = null;
+          state.countryFromLocate = false;
+          globe.setSelected(null);
+          if (!$('detail-panel').hidden) hidePanel('detail-panel');
+          syncUrl();
+          toast(`${t('locate.outside')} ${t('sun.' + phase)}`);
+        }
         syncRotateButton();
       },
-      (err) => toast(err.code === 1 ? t('locate.denied') : t('locate.failed')),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
+      (err) => {
+        if (seq !== locateSeq) return;
+        toast(err.code === 1 ? t('locate.denied') : t('locate.failed'));
+      },
+      // 端末に残っている位置は1分以内のものだけ使う（船や列車で移動中に古い位置が出ないように）
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
     );
   }
   $('btn-locate').addEventListener('click', locate);
@@ -799,15 +874,18 @@ async function start() {
   // 「テーマで読む」からのリンク（?theme=…）：同じテーマの国どうしを、地球儀の上に光の弧で結ぶ（線は「同じテーマ」という意味だけ）
   const pt = params.get('theme');
   if (pt && /^[a-z0-9-]{1,60}$/.test(pt)) showThemeArcs(pt);
+  // ほかのページのメニューの「目的と使い方」（?open=guide）：地球儀の上で目的と使い方の案内を開く（値は guide だけ受け付ける）
+  const openGuide = params.get('open') === 'guide';
   if (pc && data.countryMap.has(pc)) openCountry(pc, { fly: true });
   // 「このサイトについて」などからのリンク（?layer=animals&list=1）：その分野の一覧を開いた状態で表示する
   else if (params.get('list') === '1' && $('list-panel').hidden) toggleList();
+  else if (openGuide && $('guide-panel').hidden) toggleGuide();
   // 地球儀が描かれてから、読み込み中の表示を消す
   requestAnimationFrame(() => requestAnimationFrame(() => {
     hideLoading();
     // 最初のお知らせは「新しく開いたとき」だけ出す（ブラウザに何も保存しない方式。2026-11-03 運用者の決定）
     //   出さない：再読み込み・戻る/進む・サイト内のページから地球儀へ戻ったとき（#return）・言語の切り替え・共有された分野や国の URL
-    if (!pl && !pc && !pt && params.get('list') !== '1' && !fromSite && !['reload', 'back_forward'].includes(navType())) showWelcome();
+    if (!pl && !pc && !pt && !openGuide && params.get('list') !== '1' && !fromSite && !['reload', 'back_forward'].includes(navType())) showWelcome();
   }));
 }
 
@@ -818,6 +896,57 @@ function navType() {
   } catch {
     return 'navigate';
   }
+}
+
+// 最初のお知らせの「ひらがなで よむ」「English／日本語」：お知らせの中の文だけを入れ替える（ページの言語・表示は変えない。記録は残さない）。
+// mode は 'ja'（漢字）・'kana'（ひらがな）・'en'（英語）。ページと違う言語の文は、同じサイトの言語ファイルを押したときだけ読む（外部通信なし）
+let welcomeOther = null;
+async function welcomeOtherDict() {
+  if (welcomeOther) return welcomeOther;
+  const res = await fetch(`i18n/${lang === 'en' ? 'ja' : 'en'}.json`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error('i18n load failed');
+  welcomeOther = await res.json();
+  return welcomeOther;
+}
+const WELCOME_PAGES = { 'welcome-text1': ['safety.html', 'safety.en.html'], 'welcome-text2': ['emergency-care.html', 'emergency-care.en.html'], 'welcome-text3': ['start.html', 'start.en.html'] };
+function setWelcomeMode(mode) {
+  const d = document.getElementById('welcome');
+  const b = document.getElementById('welcome-kana');
+  const l = document.getElementById('welcome-lang');
+  if (!d || !b) return;
+  const en = mode === 'en';
+  const own = en === (lang === 'en'); // ページと同じ言語なら、読み込み済みの文を使う
+  const src = own ? null : welcomeOther;
+  if (!own && !src) return;
+  const get = (key) => {
+    const k = mode === 'kana' ? key + '.kana' : key;
+    return own ? t(k) : (src[k] ?? src[key] ?? t(key));
+  };
+  for (const el of d.querySelectorAll('[data-i18n]')) el.textContent = get(el.dataset.i18n);
+  document.getElementById('welcome-x').setAttribute('aria-label', get('welcome.closeX'));
+  for (const [id, [ja, enHref]] of Object.entries(WELCOME_PAGES)) if (document.getElementById(id)) document.getElementById(id).href = en ? enHref : ja;
+  d.querySelector('.dlg-body')?.setAttribute('lang', en ? 'en' : 'ja');
+  b.hidden = en;
+  b.setAttribute('aria-pressed', String(mode === 'kana'));
+  b.textContent = mode === 'kana' ? 'かんじで よむ' : 'ひらがなで よむ';
+  if (l) {
+    l.textContent = en ? '日本語' : 'English';
+    l.lang = en ? 'ja' : 'en';
+    l.setAttribute('aria-pressed', String(lang === 'en' ? !en : en));
+  }
+  d.dataset.mode = mode; // ページ全体の「ひらがな表示」（.kana-on）とは別に持つ
+}
+async function toggleWelcomeLang() {
+  const d = document.getElementById('welcome');
+  const next = d?.dataset.mode === 'en' ? 'ja' : 'en';
+  if ((next === 'en') !== (lang === 'en')) {
+    try {
+      await welcomeOtherDict();
+    } catch {
+      return; // 読めないときは、今の言語のまま
+    }
+  }
+  setWelcomeMode(next);
 }
 
 // 最初のお知らせ：閉じやすさを優先（大きな「閉じる」ボタン・右上の×・Esc・外側を押す、のどれでも閉じる）。
@@ -837,6 +966,11 @@ function showWelcome() {
   );
   document.getElementById('welcome-close').addEventListener('click', close, { once: true });
   document.getElementById('welcome-x').addEventListener('click', close, { once: true });
+  document.getElementById('welcome-kana')?.addEventListener('click', () => {
+    const m = d.dataset.mode;
+    if (m !== 'en') setWelcomeMode(m === 'kana' ? 'ja' : 'kana');
+  });
+  document.getElementById('welcome-lang')?.addEventListener('click', toggleWelcomeLang);
   // 外側（背景）を押したときも閉じる。文字を選ぶ操作で閉じないよう、押した場所と離した場所の両方が外側のときだけ
   let downOutside = false;
   const outside = (e) => {
@@ -850,7 +984,8 @@ function showWelcome() {
   });
   try {
     d.showModal();
-    document.getElementById('welcome-close').focus();
+    // 最初は見出しにフォーカスを置く（閉じるボタンに光る枠が出て、押す前から選ばれて見えるのを防ぐ。Tab で各ボタンへ進める。2026-12-19）
+    document.getElementById('welcome-title').focus({ preventScroll: true });
   } catch {
     /* 表示できない環境では出さない（地球儀はそのまま使える） */
   }

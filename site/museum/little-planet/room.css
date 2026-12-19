@@ -1,0 +1,4 @@
+/* 小さな惑星：絵は 2D の canvas。星は上寄りに大きく描く */
+body[data-work="little-planet"] { background: #04050c; }
+body[data-work="little-planet"] #scene { touch-action: manipulation; cursor: pointer; }
+@media (max-width: 640px) { body[data-work="little-planet"] .st-nav { top: 104px; } }

@@ -4,7 +4,7 @@
 import { revealResults } from './reveal.js';
 
 const isEn = document.documentElement.lang === 'en';
-const locale = isEn ? 'en-GB' : 'ja-JP';
+const locale = isEn ? 'en-US' : 'ja-JP';
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -36,7 +36,7 @@ export const KIND = {
 };
 export const STATUS = {
   done: { ja: '対応済み', en: 'Done' },
-  'operator-check': { ja: '運用者が確認中', en: 'Being checked by the operator' },
+  'operator-check': { ja: '続けて点検中', en: 'Ongoing checks' },
   proposed: { ja: '提案（取り込み前）', en: 'Proposed (not yet merged)' },
 };
 

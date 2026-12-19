@@ -1,0 +1,55 @@
+/* 吉岡美術館の入口だけで使う、サイト共通の窓（メニュー・外のサイトの確認）の見た目（2026-12-19 U-015）。
+   入口は軽くするため説明ページ用の大きな style.css を読まないので、窓に要る分だけをここに置く。展示のページでは読まない */
+body.museum .doc-menu-btn { display: none; }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+  body.museum .mu-top { gap: 8px; }
+  body.museum .mu-brand { flex: 1 1 auto; min-width: 0; }
+  body.museum .doc-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 40px; min-height: 40px; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--mu-line, rgba(226, 189, 127, 0.3)); background: rgba(255, 255, 255, 0.04); color: inherit; cursor: pointer; font: inherit; font-size: 13px;
+  }
+  body.museum .doc-menu-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.museum .doc-menu-ic, body.museum .doc-menu-ic::before, body.museum .doc-menu-ic::after { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; position: relative; }
+  body.museum .doc-menu-ic::before, body.museum .doc-menu-ic::after { content: ""; position: absolute; left: 0; }
+  body.museum .doc-menu-ic::before { top: -5px; }
+  body.museum .doc-menu-ic::after { top: 5px; }
+}
+body.museum .welcome.site-dialog {
+  max-width: min(440px, calc(100vw - 32px)); width: 100%; max-height: min(calc(100dvh - 32px), 760px); overflow: hidden; padding: 22px 20px 18px;
+  border: 1px solid rgba(226, 189, 127, 0.4); border-radius: 14px; background: #14120f; color: #efe6d6; line-height: 1.7;
+}
+body.museum .welcome.site-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); column-gap: 2px; }
+body.museum .welcome.site-dialog::backdrop { background: rgba(5, 6, 8, 0.6); }
+body.museum .site-dialog .welcome-x { grid-column: 2; grid-row: 1; align-self: start; margin: -10px -12px 0 0; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+body.museum .site-dialog .dlg-body { grid-column: 1; grid-row: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 6px 2px 2px; }
+body.museum .site-dialog h2 { margin: 2px 0 10px; font-size: 18px; color: #e2bd7f; font-weight: 600; }
+body.museum .site-dialog h2[tabindex="-1"]:focus { outline: none; }
+body.museum .site-dialog p { margin: 0 0 10px; }
+body.museum .site-dialog .dlg-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 12px; }
+body.museum .site-dialog .dlg-kana { min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(226, 189, 127, 0.4); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+body.museum .site-dialog .site-dialog-url { padding: 10px 12px; border: 1px solid rgba(226, 189, 127, 0.35); border-radius: 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+body.museum .site-dialog .site-dialog-label, body.museum .site-dialog .welcome-sub { font-size: 12.5px; color: rgba(239, 230, 214, 0.7); }
+body.museum .site-dialog .welcome-sub a, body.museum .site-dialog a { color: #e2bd7f; }
+body.museum .site-dialog .site-dialog-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+body.museum .site-dialog .welcome-close { flex: 1 1 100%; min-height: 48px; border: 1px solid rgba(226, 189, 127, 0.55); border-radius: 10px; background: rgba(226, 189, 127, 0.14); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+body.museum .site-dialog .site-dialog-sub { flex: 1 1 auto; min-height: 44px; padding: 0 12px; border: 1px solid rgba(226, 189, 127, 0.35); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+body.museum .site-menu-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+body.museum .site-menu-item { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(226, 189, 127, 0.22); background: rgba(255, 255, 255, 0.03); color: inherit; text-decoration: none; line-height: 1.45; }
+body.museum .site-menu-item.main { border-color: rgba(226, 189, 127, 0.45); }
+body.museum .site-menu-item[aria-current="page"] { border-color: #e2bd7f; font-weight: 600; }
+body.museum .site-menu-group { margin: 12px 0 2px; font-size: 13px; color: rgba(239, 230, 214, 0.7); }
+body.museum .site-menu-note { margin: 4px 2px 0; font-size: 12px; color: rgba(239, 230, 214, 0.7); line-height: 1.6; }
+html.light body.museum .welcome.site-dialog { background: #fbf7ee; color: #2f2a22; border-color: rgba(138, 106, 52, 0.4); }
+html.light body.museum .site-dialog h2, html.light body.museum .site-dialog a { color: #7a5a24; }
+html.light body.museum .site-menu-item { background: rgba(255, 255, 255, 0.8); border-color: rgba(138, 106, 52, 0.3); }
+body.museum .site-dialog :focus-visible, body.museum .doc-menu-btn:focus-visible { outline: 2px solid #e2bd7f; outline-offset: 2px; }
+@media print { body.museum .doc-menu-btn { display: none !important; } }
+/* メニューの≡が増えても、上の帯が2行にならないように（名前は1行、ボタンの文字は折り返さない） */
+@media (max-width: 480px) {
+  body.museum .mu-top { padding-left: 14px; padding-right: 12px; }
+  body.museum .mu-brand { gap: 8px; overflow: hidden; }
+  body.museum .mu-brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15.5px; letter-spacing: 0.03em; }
+  body.museum .mu-top .theme-btn, body.museum .mu-top .mu-lang { white-space: nowrap; }
+  body.museum .mu-top .doc-tools { display: flex; gap: 6px; flex: none; }
+}
+@media (max-width: 370px) { body.museum .mu-brand-name { font-size: 14px; letter-spacing: 0; } body.museum .mu-brand .brand-logo { width: 24px; height: 24px; } }

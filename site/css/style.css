@@ -12,8 +12,8 @@
   --accent: #f2c27a;            /* 灯の色 */
   --focus: #9cc6ff;
 
-  --c-outbreak: #f0b45a;
-  --c-research: #6cc9b8;
+  --c-outbreak: #e5604f;
+  --c-research: #f2c27a;
   --c-mental: #aaa2ee;
   --c-welfare: #9ccf8c;
   --c-security: #ee8593;
@@ -75,10 +75,11 @@ button, input { font: inherit; color: inherit; }
 .tab[aria-selected="true"]::before { opacity: 1; box-shadow: 0 0 8px var(--dot); }
 .tab .count { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
 
-.tools { display: flex; align-items: center; gap: 8px; }
+/* トップの上の帯のボタンの並び。.topbar の中だけに当てる（ともしび道具箱のページの body にも tools という名前があり、ページ全体が中央寄せになって上が切れていた。2026-12-19 U-007） */
+.topbar .tools { display: flex; align-items: center; gap: 8px; }
 .search { position: relative; }
 .search input {
-  width: 230px; padding: 7px 12px; border-radius: 999px;
+  width: 230px; padding: 5px 12px; border-radius: 999px; line-height: 1.4;
   border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.03);
   color: var(--text);
 }
@@ -232,6 +233,7 @@ body.list-open .purpose-card { display: none; }
   background: linear-gradient(to top, rgba(10, 15, 22, 0.95), rgba(10, 15, 22, 0));
 }
 .statusbar a { color: var(--text-dim); }
+@media (pointer: coarse) { .statusbar a { display: inline-block; padding-block: 2px; } } /* 指で押しやすい高さ（24px以上） */
 .noscript { position: fixed; inset: 15% 6% auto; max-width: 640px; margin: 0 auto; text-align: left; line-height: 1.7; background: rgba(10, 16, 28, 0.94); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; z-index: 50; }
 .noscript ul { margin: 8px 0; padding-left: 1.2em; }
 
@@ -248,7 +250,7 @@ body.doc { overflow: auto; }
 .doc-wrap th, .doc-wrap td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .doc-wrap th { color: var(--text-dim); font-weight: 500; }
 .callout { border: 1px solid rgba(242, 194, 122, 0.3); background: rgba(242, 194, 122, 0.06); border-radius: var(--radius); padding: 14px 16px; }
-.doc-top { position: fixed; inset: 0 0 auto 0; padding: 14px 22px; background: rgba(10, 15, 22, 0.92); border-bottom: 1px solid var(--line); z-index: 5; }
+.doc-top { position: fixed; inset: 0 0 auto 0; padding: 14px 22px; background: #0b1118; border-bottom: 1px solid var(--line); z-index: 5; }
 
 /* ── タブレット（iPad など） ───────────────────────── */
 /* タブが1行に収まらないとき（画面幅や言語による）は、タブを2段目に回す（JSが判定して body に付ける） */
@@ -258,6 +260,14 @@ body.doc { overflow: auto; }
   body.tabs-wrap .layers { flex-wrap: wrap; row-gap: 6px; overflow: visible; }
   body.tabs-wrap .layer-group { flex-wrap: wrap; }
   body.tabs-wrap .tools { margin-left: auto; }
+  /* 分野が増えたので（2026-12-12）、2段のときは「灯」を1段目、「警鐘」と「ほっとする」を2段目にそろえ、すき間を詰める */
+  body.tabs-wrap .topbar { row-gap: 2px; padding-bottom: 8px; }
+  body.tabs-wrap .layers { row-gap: 2px; column-gap: 8px; margin-top: -2px; }
+  body.tabs-wrap #tabs-light { flex-basis: 100%; }
+  body.tabs-wrap #tabs-light + .layer-divider { display: none; }
+  body.tabs-wrap .layer-group { gap: 2px; }
+  body.tabs-wrap .tab { padding: 4px 11px; font-size: 13.5px; gap: 6px; }
+  body.tabs-wrap .tab .count { font-size: 10.5px; }
 }
 @media (max-width: 1180px) and (min-width: 861px) {
   .topbar { gap: 12px; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
@@ -268,24 +278,24 @@ body.doc { overflow: auto; }
   .panel { width: min(360px, calc(100vw - 32px)); }
 }
 
-/* ── スマートフォン（iPhone・Android） ───────────────────────── */
-@media (max-width: 860px) {
+/* ── スマートフォン（iPhone・Android）。横向きの大きいスマホ（幅861〜960px・高さ500px以下）も同じ扱いにする（2026-12-19） ─── */
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   body { font-size: 14px; }
   .desktop-only { display: none !important; }
   .mobile-only { display: revert !important; }
   .topbar {
-    display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
-    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 7px max(12px, env(safe-area-inset-left));
     background: rgba(10, 15, 22, 0.96); border-bottom: 1px solid var(--line);
   }
   .layers { display: none; }
-  .tools { display: contents; }
+  .topbar .tools { display: contents; }
   .brand { grid-column: 1; grid-row: 1; }
   .brand-sub { display: none; }
   .brand-name { font-size: 17px; }
   #btn-menu { grid-column: 2; grid-row: 1; }
   .search { grid-column: 1; grid-row: 2; }
-  #btn-locate { grid-column: 2; grid-row: 2; }
+  #btn-locate { grid-column: 2; grid-row: 2; min-height: 36px; padding-top: 4px; padding-bottom: 4px; }
   .search input { width: 100%; }
   .search-results { left: 0; right: auto; width: min(100%, 420px); }
   .menu-btn {
@@ -338,7 +348,7 @@ body.doc { overflow: auto; }
   #drawer-connections { grid-column: 1 / -1; border: 2px solid #e6ebf2; }
   .drawer-tagline { margin: 18px 0 0; font-family: var(--font-serif); font-size: 13px; color: var(--text-dim); }
   .purpose-card { display: none; }
-  .sample-banner { top: calc(var(--header-h, 104px) + 88px); pointer-events: none; left: 8px; right: 8px; transform: none; padding: 3px 10px; font-size: 11px; text-align: center; border-radius: 8px; }
+  .sample-banner { top: calc(var(--header-h, 104px) + 106px); pointer-events: none; left: 8px; right: 8px; transform: none; padding: 3px 10px; font-size: 11px; text-align: center; border-radius: 8px; }
   .panel, .panel-list { top: auto; left: 8px; right: 8px; bottom: calc(62px + env(safe-area-inset-bottom)); width: auto; max-height: 56vh; }
   .globe-controls { right: 12px; bottom: calc(var(--status-h, 66px) + 10px); }
   .statusbar { flex-direction: column; gap: 2px; padding-top: 8px; }
@@ -352,7 +362,7 @@ body.doc { overflow: auto; }
 @media (pointer: coarse) {
   .icon-btn, .ctrl, .tab { min-height: 40px; }
   .close { width: 40px; height: 40px; }
-  .search input { min-height: 40px; font-size: 16px; } /* 16px未満だと iOS が拡大してしまう */
+  .search input { min-height: 36px; padding-top: 4px; padding-bottom: 4px; font-size: 16px; } /* 16px未満だと iOS が拡大してしまう。高さは2026-12-12に40→36px */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -452,6 +462,7 @@ body.doc { overflow: auto; }
 .kana-on .kana-alt { display: revert; }
 .kana-on .kana-std { display: none; }
 .kana-on p, .kana-on li { line-height: 1.95; letter-spacing: 0.03em; }
+.kana-on .kana-alt { word-break: keep-all; overflow-wrap: anywhere; } /* ひらがな表示は分かち書きなので、語の途中で改行しない（長い語だけは折り返す） */
 
 /* 過去の記録の一覧（archive.html） */
 .archive-filter { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 12px; }
@@ -480,8 +491,9 @@ body.doc { overflow: auto; }
 
 .safety-japan-head { margin: 10px 0 4px; font-weight: 600; }
 
-/* 読み込み中の表示：小さな地球儀がゆっくり回る（動きを減らす設定では止める） */
-.loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(6, 10, 18, 0.88); z-index: 60; text-align: center; color: var(--text-dim); font-size: 13px; padding: 16px; }
+/* 読み込み中の表示：小さな地球儀がゆっくり回る（動きを減らす設定では止める）。
+   上の帯・スマホの分野バーより前に出す（2026-12 N-066：スマホ横向きで帯の下に隠れていたため） */
+.loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(6, 10, 18, 0.88); z-index: 89; overflow-y: auto; text-align: center; color: var(--text-dim); font-size: 13px; padding: 16px; }
 .loading[hidden], .load-error[hidden] { display: none; }
 .loading-globe { width: 64px; height: 64px; border-radius: 50%; position: relative; overflow: hidden; background: radial-gradient(circle at 35% 35%, #5b86b8 0%, #2c4a72 55%, #13233b 100%); box-shadow: 0 0 24px rgba(242, 194, 122, 0.35), inset -8px -8px 16px rgba(0, 0, 0, 0.35); }
 .loading-globe::before, .loading-globe::after, .loading-globe span { content: ''; position: absolute; top: 0; bottom: 0; width: 64px; border-radius: 50%; border: 1.5px solid rgba(255, 246, 226, 0.45); animation: tomoshibi-spin 3.2s linear infinite; }
@@ -490,19 +502,38 @@ body.doc { overflow: auto; }
 .loading-globe::before { box-shadow: inset 0 0 0 0 transparent; }
 @keyframes tomoshibi-spin { from { transform: translateX(-64px) scaleX(0.25); } 50% { transform: translateX(0) scaleX(1); } to { transform: translateX(64px) scaleX(0.25); } }
 .loading-text { margin: 0; line-height: 1.7; }
-.loading-slow { margin: 0; max-width: 420px; font-size: 12px; }
+/* 12秒たっても読み込み中なら、文字だけのページへの案内を出す。プログラムが動かない（読み込めない）ときにも出るよう、CSS だけで出す */
+.loading-slow { margin: 0; max-width: 420px; font-size: 12px; visibility: hidden; animation: loading-slow-show 0s linear 12s forwards; }
+@keyframes loading-slow-show { to { visibility: visible; } }
+/* 40秒たっても終わらないとき（プログラムそのものが読み込めないときなど）は、待たせ続けず、失敗の可能性と次の行動を出す（CSS だけ。2026-12-17） */
+.loading-stuck { margin: 0; max-width: 420px; font-size: 12px; color: #f2c27a; visibility: hidden; animation: loading-slow-show 0s linear 40s forwards; }
 @media (prefers-reduced-motion: reduce) { .loading-globe::before, .loading-globe::after, .loading-globe span { animation: none; transform: none; width: 32px; left: 16px; } }
 
 /* 読み込めなかったときの表示 */
-.load-error { position: fixed; inset: 18% 6% auto; max-width: 560px; margin: 0 auto; z-index: 61; background: rgba(10, 16, 28, 0.96); border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); border-radius: 12px; padding: 18px 20px; line-height: 1.7; font-size: 14px; }
+.load-error { position: fixed; inset: 18% 6% auto; max-width: 560px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; margin: 0 auto; z-index: 90; box-shadow: 0 0 0 100vmax rgba(6, 10, 18, 0.6); background: rgba(10, 16, 28, 0.96); border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); border-radius: 12px; padding: 18px 20px; line-height: 1.7; font-size: 14px; }
 .load-error h2 { margin: 0 0 8px; font-size: 17px; }
 .load-error ul { margin: 8px 0 0; padding-left: 1.2em; }
+/* スマホ：画面の上の端から出し、縦横どちらでも画面に収める（入りきらないときは箱の中でスクロール）。
+   後ろの地球儀の操作ボタンは隠す（2026-12 N-066：見出しが上の帯に隠れ、下の文字がボタンと重なっていたため） */
+@media (max-width: 960px), (max-height: 520px) {
+  .load-error { inset: max(12px, env(safe-area-inset-top)) 12px auto; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; }
+  .load-error h2 { font-size: 16px; }
+}
+body:has(#load-error:not([hidden])) .globe-controls { visibility: hidden; }
+/* 読み込み中・読み込めなかったときの表示は .stage（position: fixed で重なりの単位になる）の中にあるため、
+   その間だけ .stage ごと上の帯・分野バーより前に出す（帯の z-index は 20 前後） */
+body:has(#loading:not([hidden])) .stage, body:has(#load-error:not([hidden])) .stage { z-index: 30; }
 
 /* 一覧の「さらに表示」（30件ずつ） */
 .more-btn { display: block; width: 100%; margin: 8px 0 14px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; background: rgba(255, 255, 255, 0.05); cursor: pointer; font-size: 14px; }
 .more-btn:hover, .more-btn:focus-visible { background: rgba(255, 255, 255, 0.1); }
 .more-btn[hidden] { display: none; }
 /* 福祉の探し方：分野別に全国の窓口をさがす */
+.guide-pick { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.guide-pick select { font: inherit; color: var(--text); background: #121a25; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 12px; min-height: 44px; min-width: 12em; }
+.guide-pick .note { flex-basis: 100%; margin: 0; }
+/* ページの冒頭の「どんなときに開くページか」の一行（2026-12 N-054） */
+.page-oneline { margin: 0 0 6px; font-weight: 600; font-size: 1.05em; line-height: 1.7; }
 .guide-areas { margin: 4px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
 .guide-areas h3 { margin: 4px 0 6px; font-size: 15px; }
 /* 一覧の絞り込み（AI関連だけ表示） */
@@ -544,13 +575,20 @@ body.doc { overflow: auto; }
 .next-section { border-left: 3px solid var(--c-research); }
 
 /* 最初のお知らせ（閉じやすさ優先：大きな閉じるボタン・右上の×・Esc・外側を押す） */
-.welcome { max-width: min(440px, calc(100vw - 32px)); width: 100%; padding: 22px 20px 18px; border: 1px solid rgba(244, 198, 220, 0.45); border-radius: 14px; background: var(--surface-solid); color: var(--text); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.welcome { max-width: min(440px, calc(100vw - 32px)); width: 100%; padding: 22px 20px 18px; border: 1px solid rgba(124, 196, 178, 0.5); border-radius: 14px; background: linear-gradient(160deg, rgba(36, 74, 70, 0.35), rgba(24, 48, 86, 0.35)), var(--surface-solid); color: var(--text); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
 .welcome::backdrop { background: rgba(5, 8, 12, 0.55); }
-.welcome h2 { margin: 0 34px 10px 0; font-size: 18px; color: #f4c6dc; }
+.welcome h2 { margin: 0 34px 10px 0; font-size: 18px; color: #a8dcc8; }
 .welcome p { margin: 0 0 10px; line-height: 1.75; }
 .welcome .welcome-sub { font-size: 13px; color: var(--text-dim); }
-.welcome-close { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid rgba(244, 198, 220, 0.6); border-radius: 10px; background: rgba(244, 198, 220, 0.16); color: var(--text); font-size: 16px; cursor: pointer; }
-.welcome-close:hover { background: rgba(244, 198, 220, 0.26); }
+.welcome .welcome-quick { margin: 8px 0 14px; padding: 10px 12px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 10px; background: rgba(255,255,255,.03); }
+.welcome .welcome-quick-label { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; letter-spacing: .04em; }
+.welcome .welcome-quick ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.welcome .welcome-quick li a { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 6px; border-radius: 6px; color: #a8dcc8; font-size: 14px; text-decoration: none; }
+.welcome .welcome-quick li a::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75; }
+.welcome .welcome-quick li a::after { content: "›"; margin-left: auto; opacity: .6; }
+.welcome .welcome-quick li a:hover, .welcome .welcome-quick li a:focus-visible { background: rgba(168,220,200,.08); text-decoration: underline; }
+.welcome-close { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid rgba(132, 204, 190, 0.62); border-radius: 10px; background: linear-gradient(120deg, rgba(92, 168, 132, 0.24), rgba(78, 138, 200, 0.24)); color: var(--text); font-size: 16px; cursor: pointer; }
+.welcome-close:hover { background: linear-gradient(120deg, rgba(92, 168, 132, 0.36), rgba(78, 138, 200, 0.36)); }
 .welcome-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
 .welcome-x:hover { background: rgba(255, 255, 255, 0.08); }
 .welcome :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -590,6 +628,9 @@ body.doc { overflow: auto; }
 .quick-chip.q-security { border-color: var(--c-security); }
 .quick-chip.q-compare { border-color: #86b6ea; }
 .quick-chip.q-connections { border-color: #e6ebf2; }
+.quick-chip.q-learning { border-color: #a9d38a; }
+/* 吉岡美術館（2026-12 追加）：目立たせない。「世界を知る」のリンクのボタンと同じ形（半分の幅）で、白の細い枠（2026-12-12 運用者の希望） */
+.qe-links .quick-chip.q-museum, .quick-chip.q-museum { grid-column: auto; border-color: rgba(230, 235, 242, 0.55); color: var(--text); background: rgba(255, 255, 255, 0.03); }
 /* 福祉の探し方：市区町村・社会福祉協議会の相談ページ（都道府県のリンクの下に小さく並べる） */
 .guide-links .guide-local { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--line-strong); }
 .guide-links .guide-local li { padding: 4px 0; border-bottom: 0; }
@@ -598,7 +639,7 @@ body.doc { overflow: auto; }
 html { scroll-padding-top: 84px; } /* 上の固定の帯に、移動先の見出しやフォーカスが隠れないように */
 body.doc .doc-wrap { font-size: 16px; line-height: 1.8; }
 body.doc .doc-wrap .note { font-size: 14px; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   /* 押しやすさ：ボタン・リンクの高さを44px以上に */
   .link-chip, .filter-btn, .more-btn, .cmp-tab, .kana-toggle, .quick-chip { min-height: 44px; }
   .guide-links li > a, .guide-links .guide-local a { display: inline-block; padding: 10px 0; }
@@ -611,6 +652,8 @@ body.doc .doc-wrap .note { font-size: 14px; }
 .site-updated { margin: 0 0 6px; font-size: 12px; color: var(--text-dim); letter-spacing: 0.02em; }
 .site-updated:empty { display: none; }
 .mobile-bar .site-updated { margin: 5px 4px 0; font-size: 11.5px; }
+.mobile-quick { margin: 3px 4px 0; font-size: 11.5px; color: var(--text-dim); }
+.mobile-quick a { color: var(--accent); text-underline-offset: 3px; }
 .quick-chip.q-weekly { grid-column: 1 / -1; border-color: rgba(242, 194, 122, 0.85); background: rgba(242, 194, 122, 0.1); color: var(--accent); font-weight: 600; }
 .quick-chip.q-world3d { border-color: #b39ddb; }
 .quick-chip.q-site-security { border-color: #9fb3c8; }
@@ -659,6 +702,7 @@ body.doc .doc-wrap .note { font-size: 14px; }
 .hs-item { border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 14px; }
 .hs-item h3 { margin: 0 0 4px; font-size: 1.02em; }
 .hs-item.hs-urgent { border-left: 4px solid var(--accent); }
+.hs-119 { font-weight: 600; margin: 4px 0 6px; }
 .hs-item ul { margin: 6px 0 0; }
 .er-table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
 .er-table th, .er-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
@@ -704,7 +748,7 @@ body.list-open .quick-panel { display: none; }
 .link-pending small { color: var(--text-dim); margin-left: 2px; }
 .drawer-action.drawer-welfare { border-color: var(--c-mental); color: #d8d2f2; font-weight: 600; background: rgba(140, 130, 210, 0.08); }
 
-/* ── v1.7 第4版：ボタンの見た目をそろえる（色は控えめに、文字の太さは全部同じ） ───────── */
+/* ── ボタンの見た目をそろえる（色は控えめに、文字の太さは全部同じ） ───────── */
 .quick-chip, .quick-panel .quick-chip, .quick-chip.q-weekly, .quick-chip.q-welfare, .quick-panel .quick-chip.q-care, .quick-chip.q-care { font-weight: 500; }
 .quick-panel .quick-chip { border-color: var(--line-strong); color: var(--text); background: rgba(255, 255, 255, 0.025); min-height: 38px; }
 .quick-panel .quick-chip.q-weekly { border-color: rgba(242, 194, 122, 0.55); color: var(--accent); background: rgba(242, 194, 122, 0.06); }
@@ -717,7 +761,7 @@ body.list-open .quick-panel { display: none; }
 .quick-panel .q-crime { --chip-dot: #c98fa0; }
 .quick-panel .q-security { --chip-dot: var(--c-security); }
 .quick-panel .q-weekly::before, .quick-panel .q-purpose::before, .quick-panel .q-about::before { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .drawer-body > .drawer-action, .drawer-pages > .drawer-action { width: 100%; }
   .drawer-body > .drawer-action + .drawer-action { margin-top: 8px; }
   .drawer-tagline { margin: 10px 0 14px; line-height: 1.7; }
@@ -747,7 +791,8 @@ body.doc .doc-wrap { padding-bottom: 64px; }
 body.doc .doc-wrap section { margin: 28px 0; }
 body.doc .doc-wrap h2 { margin: 0 0 12px; }
 body.doc .doc-wrap h3 { margin: 20px 0 8px; }
-body.doc .doc-wrap ul { padding-left: 1.3em; }
+/* 箇条書きの字下げは、ほかで余白を決めていないリストだけに当てる（:where で強さを0にし、印のない並び（◇の一覧・時計・チェック欄など）の余白を上書きしない。スマホで左右が偏って見えた原因。2026-12-19） */
+:where(body.doc .doc-wrap ul) { padding-left: 1.3em; }
 body.doc .doc-wrap li { margin: 6px 0; }
 body.doc .doc-wrap p { margin: 10px 0; }
 .hs-words button, .er-tel { font-size: 14px; font-weight: 500; line-height: 1.35; min-height: 36px; }
@@ -783,7 +828,7 @@ body.doc .doc-wrap .toc ul { padding-left: 0; }
 body.doc .doc-wrap, body.doc .doc-wrap p, body.doc .doc-wrap li { font-size: var(--fs-body); }
 body.doc .doc-wrap a { font-size: inherit; }
 body.doc .doc-wrap .item-meta { font-size: var(--fs-small); }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .drawer-action, .drawer-action.drawer-main { font-size: var(--fs-btn); border-width: var(--bw); }
 }
 
@@ -805,7 +850,7 @@ body.doc .doc-wrap .item-meta { font-size: var(--fs-small); }
 .statusbar { align-items: baseline; }
 .status-right { order: 3; margin-left: auto; display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
 .clock { font-variant-numeric: tabular-nums; color: var(--text-dim); }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .status-right { order: 0; margin-left: 0; flex-direction: column; gap: 1px; align-items: flex-start; }
 }
 .purpose-card p { -webkit-line-clamp: 3 !important; }
@@ -839,14 +884,20 @@ body.cosmic #globe { pointer-events: none; }
 .cosmos-ja { font-family: var(--font-display, serif); font-size: clamp(22px, 3.6vw, 40px); letter-spacing: 0.18em; margin: 0 0 12px; color: rgba(245, 240, 230, 0.92); text-shadow: 0 0 24px rgba(242, 194, 122, 0.25); }
 .cosmos-en { font-size: clamp(13px, 1.6vw, 17px); letter-spacing: 0.12em; margin: 0; color: rgba(220, 228, 245, 0.72); font-style: italic; }
 .cosmos-note { position: absolute; bottom: calc(var(--status-h, 44px) + 14px); left: 0; right: 0; font-size: 11.5px; color: var(--text-faint); margin: 0; }
+/* 宇宙天気の一行（NOAA の尺度）。リンクだけは押せるようにする */
+.cosmos-sw { display: none; }
+body.cosmic .cosmos-sw:not([hidden]) { display: block; position: fixed; z-index: 16; top: calc(var(--header-h, 64px) + 12px); left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 32px)); margin: 0; text-align: center; font-size: 11.5px; line-height: 1.6; color: var(--text-faint); animation: cosmos-sw-in 1.2s ease 2s both; }
+@keyframes cosmos-sw-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body.cosmic .cosmos-sw:not([hidden]) { animation: none; } }
+.cosmos-sw a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .cosmos-text { transition: none; } }
 body.cosmic .purpose-card, body.cosmic .quick-panel, body.cosmic #labels, body.cosmic .globe-controls, body.cosmic .layers, body.cosmic .sample-banner, body.cosmic .theme-note, body.cosmic .mobile-bar, body.cosmic .panel, body.cosmic .site-updated { animation: none !important; opacity: 0 !important; visibility: hidden; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .space-btn { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(var(--status-h, 64px) + 16px); z-index: 25; min-height: 34px; padding: 4px 12px; font-size: 13px; background: rgba(10, 15, 22, 0.7); }
 }
 .cosmos-text { justify-content: flex-start; padding-top: 58vh; }
 .cosmos-ja { word-break: keep-all; overflow-wrap: anywhere; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .cosmos-ja { font-size: 21px; letter-spacing: 0.1em; line-height: 1.8; }
   .cosmos-note { bottom: calc(var(--status-h, 64px) + 60px); padding: 0 16px; }
 }
@@ -855,7 +906,7 @@ body.cosmic .purpose-card, body.cosmic .quick-panel, body.cosmic #labels, body.c
 .welcome-back.on { opacity: 1; }
 .welcome-back span[lang="en"] { font-style: italic; color: rgba(220, 228, 245, 0.6); margin-left: 6px; }
 .cosmos-text { justify-content: flex-start; padding-top: 56vh; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .cosmos-text { justify-content: center; padding-top: 6vh; }
   .welcome-back { bottom: calc(var(--status-h, 64px) + 64px); }
 }
@@ -868,7 +919,7 @@ body.cosmic .purpose-card, body.cosmic .quick-panel, body.cosmic #labels, body.c
 .hub-cards p { margin: 6px 0 0 !important; font-size: var(--fs-small) !important; color: var(--text-dim); line-height: 1.6; }
 .qe-hubs { grid-column: 1 / -1; display: flex; gap: 6px 14px; flex-wrap: wrap; margin: 0 0 2px; font-size: 12.5px; }
 .qe-hubs a { color: var(--accent); }
-@media (max-width: 860px) { .drawer-pages .qe-hubs { margin: 0 0 4px; font-size: 13.5px; } }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) { .drawer-pages .qe-hubs { margin: 0 0 4px; font-size: 13.5px; } }
 
 /* ── 福祉のページ：読みやすさ・探しやすさを優先した見た目（文字を大きく、行間を広く、色と文字の両方で分野を示す） ───────── */
 body.care-ui {
@@ -908,6 +959,9 @@ body.care-ui .hub-cards a, body.doc .hub-cards a { display: block; font-size: 17
 
 /* ── v1.9.3：ほっとする（動物たち・宇宙へ）、宇宙へのご注意、おかえりなさい、ようこそのサイト説明 ───────── */
 .quick-chip.q-calm { border-color: rgba(244, 198, 220, 0.6); }
+.quick-chip.q-calm.q-museum { border-color: rgba(230, 235, 242, 0.55); }
+/* スマホのメニューの「宇宙へ」もパソコンの「ほっとする」と同じ色の枠に */
+#drawer-space, .drawer-action#drawer-space { border-color: rgba(244, 198, 220, 0.6); }
 .space-caution { grid-column: 1 / -1; margin: 2px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-faint); }
 .drawer-pages .space-caution { padding: 0 4px; font-size: 12px; }
 .welcome .welcome-lead { font-size: 14px; color: var(--text); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
@@ -922,12 +976,12 @@ body.care-ui .hub-cards a, body.doc .hub-cards a { display: block; font-size: 17
 /* 「おかえりなさい。」の場所：パソコンは地球儀の左の空いたところ、スマホは上のメニューの下 */
 .welcome-back { left: max(28px, 5vw); bottom: auto; top: calc(var(--header-h, 60px) + 22vh); align-items: flex-start; transform: translateY(10px); }
 .welcome-back.on { transform: translateY(0); }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .welcome-back { left: 50%; top: calc(var(--header-h, 104px) + 118px); bottom: auto; align-items: center; transform: translate(-50%, 10px); }
   .welcome-back.on { transform: translate(-50%, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .welcome-back, .welcome-back.on { transform: none; } }
-@media (prefers-reduced-motion: reduce) and (max-width: 860px) { .welcome-back, .welcome-back.on { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) and (max-width: 860px), (prefers-reduced-motion: reduce) and (max-width: 960px) and (max-height: 500px) { .welcome-back, .welcome-back.on { transform: translateX(-50%); } }
 /* テーマで読む：一覧が本文より右にずれていたのと、テーマ名が小さかったのを直す */
 .doc-wrap .conn-list { padding-left: 0; }
 .conn-item h3 .text-btn { font-size: 15px; font-weight: 500; text-align: left; }
@@ -1036,15 +1090,17 @@ body.wb-on .labels { opacity: 0.25; }
 @media (prefers-reduced-motion: reduce) { .just-updated { animation-duration: 0.01s; } }
 .just-updated:focus { outline-style: solid; }
 #conn-head, #cmp-table, #hs-count, #archive-list { scroll-margin-top: 84px; }
-@media (max-width: 860px) { .just-updated { outline-offset: 8px; } } /* スマホは左右の余白が狭いので、枠を少し内側に */
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) { .just-updated { outline-offset: 8px; } } /* スマホは左右の余白が狭いので、枠を少し内側に */
 /* スマホ：テーマや指標を選ぶボタンを小さめにして、選んだ結果が画面に入りやすくする */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .cmp-tabs { gap: 5px; }
   .cmp-tabs .cmp-tab { font-size: 13px; padding: 6px 10px; }
 }
 /* パソコン：説明ページの上に、同じ入口（困ったとき・世界を知る）のほかのページへの案内を小さく並べる（スマホでは出さない） */
 .sib-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; margin: 0 0 26px; font-size: 12.5px; line-height: 1.4; }
 .sib-nav .sib-label { color: var(--text-faint); margin-right: 4px; letter-spacing: 0.04em; }
+/* 「暮らし」「安全」のまとまりごとに行を分ける */
+.sib-nav .sib-break { flex-basis: 100%; height: 0; }
 .sib-nav a { color: rgba(226, 232, 242, 0.82); text-decoration: none; padding: 4px 11px; border: 1px solid rgba(160, 180, 210, 0.22); border-radius: 999px; background: rgba(255, 255, 255, 0.025); transition: border-color 0.2s ease, color 0.2s ease; }
 .sib-nav a:hover, .sib-nav a:focus-visible { color: #fff; border-color: rgba(242, 194, 122, 0.6); }
 .sib-nav a[aria-current="page"] { color: #f2c27a; border-color: rgba(242, 194, 122, 0.55); background: rgba(242, 194, 122, 0.08); }
@@ -1063,25 +1119,29 @@ body.doc .doc-top .brand-name { overflow: hidden; text-overflow: ellipsis; white
 }
 html.light {
   color-scheme: light;
-  --bg: #f5f3ee;
-  --bg-2: #ece9e2;
-  --surface: rgba(255, 255, 255, 0.94);
+  /* 2026-12-15 見やすさの調整：背景を少し明るく、文字を少し濃く、区切り線をはっきり */
+  --bg: #f8f7f3;
+  --bg-2: #eeebe4;
+  --surface: rgba(255, 255, 255, 0.96);
   --surface-solid: #ffffff;
-  --line: rgba(40, 52, 72, 0.15);
-  --line-strong: rgba(40, 52, 72, 0.3);
-  --text: #1e2632;
-  --text-dim: #475264;
-  --text-faint: #5c6677;
+  --line: rgba(40, 52, 72, 0.2);
+  --line-strong: rgba(40, 52, 72, 0.38);
+  --text: #18202b;
+  --text-dim: #3d4858;
+  --text-faint: #4f5a6b;
   --accent: #9a5a12;
   --focus: #1f5fc4;
-  --c-outbreak: #985509;
-  --c-research: #116e5f;
+  --c-outbreak: #a8321f;
+  --c-research: #9a5a12;
   --c-mental: #5547b8;
   --c-welfare: #3a7a2a;
   --c-security: #b8344a;
 }
 html.light body { background: var(--bg); }
-html.light .doc-top { background: rgba(245, 243, 238, 0.95); }
+html.light .doc-top { background: #f8f7f3; border-bottom: 1px solid var(--line); }
+/* 説明ページの見出しと区切り：明るい表示では線を少し濃くして、まとまりが分かるように */
+html.light .doc-wrap h2 { border-top-color: var(--line-strong); }
+html.light .doc-wrap hr { border-color: var(--line-strong); }
 html.light .brand-name { color: var(--text); }
 html.light .sib-nav a { color: var(--text-dim); border-color: var(--line-strong); background: #fff; }
 html.light .sib-nav a:hover, html.light .sib-nav a:focus-visible { color: var(--text); border-color: var(--accent); }
@@ -1107,6 +1167,7 @@ html.light .log-kind.k-audit { border-color: #3f78b8; color: #285b94; }
 html.light .er-alert { border-color: rgba(190, 80, 60, 0.45); background: rgba(232, 140, 120, 0.1); }
 html.light .er-alert-police { border-color: rgba(70, 80, 95, 0.35); background: rgba(70, 80, 95, 0.05); }
 html.light .w3d-controls select, html.light .w3d-controls button { background: var(--surface-solid); }
+html.light .guide-pick select { background: var(--surface-solid); }
 /* 3Dのグラフは、点と線が見やすいよう、明るい表示でも暗い背景のままにする */
 html.light .w3d-wrap { background: #0f1620; border-color: var(--line-strong); }
 /* 幅の狭いスマホ：上の帯に「明るい表示」と言語のボタンが並ぶので、ロゴ横の「地球儀へ戻る」を省く（ロゴを押せば戻れる） */
@@ -1148,7 +1209,7 @@ html.framed body::before { content: "このページは、ほかのサイトの�
 .loading-slow a { pointer-events: auto; color: var(--accent); }
 /* スマホ：宇宙の言葉と注意書きを、下から順に積む（英語の行が2行に折り返しても、注意書きと重ならないように）。
    「地球へもどる」のボタンの上にそろえ、銀河の絵とも離す */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
   .cosmos-text { justify-content: flex-end; padding-top: 0; padding-bottom: calc(var(--status-h, 64px) + 64px); }
   .cosmos-en { line-height: 1.6; }
   .cosmos-note { position: static; margin-top: 14px; padding: 0; line-height: 1.6; }
@@ -1162,10 +1223,14 @@ html.framed body::before { content: "このページは、ほかのサイトの�
 }
 /* スマホの「おかえりなさい。」も、パソコンと同じく、うしろを暗くして読みやすく。
    スマホは横幅が狭く、ぼかしの縁取り（mask）を使うと文字の両端まで薄くなるため、暗さのグラデーションだけで縁を消す */
-@media (max-width: 860px) {
-  .welcome-back {
-    z-index: 26; padding: 26px 40px; border-radius: 0;
-    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.9), rgba(6, 10, 18, 0.82) 55%, rgba(6, 10, 18, 0.45) 80%, rgba(6, 10, 18, 0));
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+  /* 2026-12：暗さを、文字のまわりの小さな塊ではなく、画面の横いっぱいまで広い楕円にして、ふちへなだらかに消す（パソコン版のように自然に） */
+  .welcome-back { z-index: 26; padding: 26px 40px; border-radius: 0; background: none; }
+  .welcome-back::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -90px -38vw;
+    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.72), rgba(6, 10, 18, 0.56) 34%, rgba(6, 10, 18, 0.3) 62%, rgba(6, 10, 18, 0.1) 84%, rgba(6, 10, 18, 0));
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: radial-gradient(closest-side, #000 36%, rgba(0, 0, 0, 0.55) 66%, transparent); mask: radial-gradient(closest-side, #000 36%, rgba(0, 0, 0, 0.55) 66%, transparent);
   }
   body.wb-on .labels { opacity: 0.12; }
 }
@@ -1181,8 +1246,8 @@ html.framed body::before { content: "このページは、ほかのサイトの�
   /* 説明のカードがあった左側に、案内のボタンを置く（地球儀と重ならないように） */
   .quick-panel { left: max(20px, env(safe-area-inset-left)); right: auto; top: calc(var(--header-h, 60px) + 8px); bottom: auto; width: min(280px, 30vw); max-height: calc(100dvh - var(--header-h, 60px) - var(--status-h, 44px) - 20px); overflow-y: auto; }
 }
-/* 横向きのスマホ（幅860px以下で、高さが500px以下）：上の帯を1段にまとめ、下の帯を短くして、地球儀と宇宙の文字の場所を取る */
-@media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
+/* 横向きのスマホ（幅960px以下で、高さが500px以下。大きいスマホの横向き（幅932pxなど）も含める。2026-12-19）：上の帯を1段にまとめ、下の帯を短くして、地球儀と宇宙の文字の場所を取る */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto auto; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; column-gap: 10px; }
   .brand { grid-column: 1; grid-row: 1; }
   .brand-name { font-size: 15px; }
@@ -1199,4 +1264,220 @@ html.framed body::before { content: "このページは、ほかのサイトの�
   .welcome { max-height: calc(100dvh - 16px); overflow-y: auto; padding: 14px 18px 12px; }
   .welcome-back { top: calc(50% - 20px); }
   .cosmos-text { padding-bottom: calc(var(--status-h, 40px) + 48px); }
+}
+
+/* 「このページの上へ」ボタン：パソコンの幅だけ。右下で、ゆっくりやわらかく揺れる（動きを減らす設定では止まる）。2026-12 */
+.to-top { display: none; }
+@media (min-width: 861px) {
+  .to-top:not([hidden]) {
+    position: fixed; right: 28px; bottom: 32px; z-index: 50; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(160, 200, 230, 0.42);
+    background: radial-gradient(circle at 38% 32%, rgba(64, 104, 150, 0.95), rgba(22, 38, 62, 0.95)); color: #eef3fa;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(120, 170, 220, 0.08); cursor: pointer; font: inherit;
+    animation: to-top-sway 4.8s ease-in-out infinite, to-top-in 0.5s ease-out both;
+  }
+  .to-top-arrow { font-size: 18px; line-height: 1; }
+  .to-top-text { font-size: 10.5px; letter-spacing: 0.08em; line-height: 1.2; }
+  .to-top:hover { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 0 5px rgba(120, 170, 220, 0.16); animation-play-state: paused; }
+  .to-top:focus-visible { outline: 2px solid var(--focus, #ffd27a); outline-offset: 3px; }
+  html.light .to-top:not([hidden]) { background: radial-gradient(circle at 38% 32%, #ffffff, #e8efe9); color: #1f3a2e; border-color: rgba(47, 106, 82, 0.45); box-shadow: 0 6px 18px rgba(40, 60, 50, 0.18); }
+}
+@keyframes to-top-sway { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-4px) rotate(-3deg); } 50% { transform: translateY(-1px) rotate(0deg); } 75% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes to-top-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .to-top:not([hidden]) { animation: none; } }
+@media print { .to-top { display: none !important; } html, body { height: auto !important; } }
+/* 印刷では、スクロールに合わせて浮かび上がる演出を止めて全部を表示する（画面外の節が白紙で印刷されるのを防ぐ。2026-12-17） */
+@media print { body.doc .doc-wrap > *, body.doc .doc-wrap section, .hs-item, .connections-card { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* サイト共通のお知らせの窓（外のリンクの確認・宇宙へ。見た目は .welcome と同じ。site-dialog.js） */
+.site-dialog .site-dialog-label { margin: 4px 0 4px; font-size: 12.5px; color: var(--text-dim); }
+.site-dialog .site-dialog-url { margin: 0 0 12px; padding: 10px 12px; border: 1px solid rgba(124, 196, 178, 0.45); border-radius: 10px; background: rgba(8, 18, 26, 0.55); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; word-break: break-all; user-select: all; -webkit-user-select: all; }
+.site-dialog .site-dialog-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.site-dialog .site-dialog-row .welcome-close { flex: 1 1 100%; margin-top: 0; }
+.site-dialog-sub { flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 1px solid rgba(132, 204, 190, 0.42); border-radius: 10px; background: transparent; color: var(--text); font-size: 14px; cursor: pointer; }
+.site-dialog-sub:hover { background: rgba(132, 204, 190, 0.12); }
+.site-dialog .site-dialog-status { min-height: 1.2em; margin: 2px 0 6px; font-size: 13px; color: #a8dcc8; }
+.site-dialog .welcome-sub a { color: #a8dcc8; overflow-wrap: anywhere; }
+/* 明るい表示の説明ページでの、お知らせの窓（文字の色の差を保つ） */
+html.light .site-dialog h2, body.heritage .site-dialog h2 { color: #2f6b5a; }
+html.light .site-dialog .site-dialog-url, body.heritage .site-dialog .site-dialog-url { background: rgba(255, 255, 255, 0.75); }
+html.light .site-dialog .site-dialog-status, html.light .site-dialog .welcome-sub a, body.heritage .site-dialog .site-dialog-status, body.heritage .site-dialog .welcome-sub a { color: #2f6b5a; }
+html.light .site-dialog-sub, body.heritage .site-dialog-sub { border-color: rgba(47, 107, 90, 0.45); }
+html.light .site-dialog, body.heritage .site-dialog { background: #fbfdfc; color: #1d2b26; border-color: rgba(47, 107, 90, 0.45); box-shadow: 0 12px 40px rgba(30, 50, 40, 0.22); }
+html.light .site-dialog p, html.light .site-dialog .site-dialog-label, body.heritage .site-dialog p, body.heritage .site-dialog .site-dialog-label { color: #2a3a34; }
+html.light .site-dialog .welcome-close, body.heritage .site-dialog .welcome-close { background: linear-gradient(120deg, rgba(47, 107, 90, 0.16), rgba(52, 96, 150, 0.16)); border-color: rgba(47, 107, 90, 0.6); color: #14302a; }
+html.light .site-dialog .welcome-close:hover, body.heritage .site-dialog .welcome-close:hover { background: linear-gradient(120deg, rgba(47, 107, 90, 0.26), rgba(52, 96, 150, 0.26)); }
+html.light .site-dialog-sub, html.light .site-dialog .welcome-x, body.heritage .site-dialog-sub, body.heritage .site-dialog .welcome-x { color: #1d2b26; }
+html.light .site-dialog .site-dialog-url, body.heritage .site-dialog .site-dialog-url { color: #14302a; border-color: rgba(47, 107, 90, 0.45); }
+/* 世界遺産のページはいつも明るい見た目なので、外のリンクの窓も明るい版にそろえる（2026-12-12） */
+body.heritage .site-dialog::backdrop { background: rgba(30, 40, 35, 0.35); }
+/* 指で操作する端末では、表の中の都道府県のリンクと、左上のロゴのリンクを押しやすい高さに（24px以上。2026-12-11） */
+@media (pointer: coarse) { .er-table th a { display: inline-block; padding-block: 4px; } .doc-top .brand { min-height: 32px; } }
+
+/* 宇宙へ（文字は銀河のすぐ下。位置は cosmos.js の #layout が画面ごとに決める）。説明の小さな文字も文字のまとまりに入れて、重ならないようにする */
+.cosmos-text .cosmos-note { position: static; margin: 14px auto 0; max-width: 640px; padding: 0 8px; line-height: 1.6; }
+
+/* 世界をくらべる：働く人の暮らしとAI（2つの指標の散布図。N-026。2026-12-13） */
+.view-tabs { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.wk-chart { border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.02); }
+.wk-svg { display: block; width: 100%; height: auto; }
+.wk-grid line { stroke: var(--line, rgba(255,255,255,.12)); stroke-width: 1; }
+.wk-tick { fill: var(--text-dim, #9aa6b2); font-size: 11px; }
+.wk-axis { fill: var(--text, #e8eef5); font-size: 12.5px; }
+.wk-pt { fill: #86b6ea; fill-opacity: 0.75; stroke: #0d1520; stroke-width: 1; cursor: pointer; }
+.wk-pt.jp { fill: #f2a65a; fill-opacity: 1; stroke: #fff6e2; stroke-width: 1.5; }
+.wk-pt:hover, .wk-pt.on { stroke: #fff; stroke-width: 2; fill-opacity: 1; }
+.wk-pt:focus { outline: none; }
+.wk-pt:focus-visible { stroke: var(--focus, #ffd27a); stroke-width: 3; }
+.wk-table td:nth-child(2), .wk-table td:nth-child(3) { width: auto; font-variant-numeric: tabular-nums; }
+html.light .wk-pt { fill: #3d6fa8; stroke: #f7f4ee; }
+html.light .wk-pt.jp { fill: #c46a1c; stroke: #3d3832; }
+html.light .wk-pt:hover, html.light .wk-pt.on { stroke: #222; }
+/* トップページへのリンクの印（2026-12-15） */
+.dir-top { display: inline-block; margin-right: 10px; padding: 0 6px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.7rem; color: var(--text-dim); }
+
+/* ポップアップ（.welcome・.site-dialog）の「ひらがなで よむ」ボタンと、長くなったときの形（2026-12-17）
+   ひらがなの文は長くなるので、窓の高さを画面に収め、はみ出す分は窓の中だけをスクロールする（後ろの画面は動かさない） */
+.welcome { max-height: min(calc(100dvh - 32px), 760px); overflow: hidden; }
+.welcome[open] { display: flex; flex-direction: column; }
+.welcome .dlg-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -8px 0 0; padding: 2px 8px 2px 2px; }
+/* ×を本文の上の一段に置き、スクロールした本文の上に重ならないようにする（2026-12-17。×の押せる大きさ44pxはそのまま） */
+.welcome[open] > .welcome-x { position: static; flex: none; align-self: flex-end; margin: -10px -12px 0 0; }
+.welcome[open] .dlg-body h2 { margin-right: 0; }
+.site-dialog .site-dialog-row .site-dialog-sub { flex: 1 1 auto; white-space: nowrap; }
+.welcome p, .welcome h2 { overflow-wrap: anywhere; }
+.welcome .dlg-kana { display: inline-flex; align-items: center; margin: -2px 0 12px; min-height: 36px; padding: 4px 14px; font-size: 13px; letter-spacing: .04em; border-color: rgba(124, 196, 178, 0.5); background: rgba(124, 196, 178, 0.08); }
+.welcome .dlg-kana[aria-pressed="true"] { color: #a8dcc8; border-color: rgba(168, 220, 200, 0.7); background: rgba(124, 196, 178, 0.16); }
+.welcome .dlg-kana[hidden] { display: none; }
+html.light .site-dialog .dlg-kana, body.heritage .site-dialog .dlg-kana, html.light .welcome .dlg-kana { color: #1d2b26; border-color: rgba(47, 107, 90, 0.5); background: rgba(47, 107, 90, 0.06); }
+html.light .site-dialog .dlg-kana[aria-pressed="true"], body.heritage .site-dialog .dlg-kana[aria-pressed="true"], html.light .welcome .dlg-kana[aria-pressed="true"] { color: #2f6b5a; background: rgba(47, 107, 90, 0.14); }
+@media (max-width: 860px), (max-height: 560px) { .welcome { max-height: calc(100dvh - 16px); } }
+
+/* ポップアップの「ひらがなで よむ」「English／日本語」を横に並べる（2026-12-18）。
+   横向きで高さの低い画面では、窓を横に広げて、縦のスクロールを減らす（回転しても dvh と幅の指定で作り直さずに収まる） */
+.welcome .dlg-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 12px; }
+.welcome .dlg-tools .dlg-kana { margin: 0; }
+.welcome .dlg-lang { letter-spacing: .02em; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .welcome { max-width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 12px); padding: 14px 18px 12px; }
+  .welcome p { line-height: 1.6; }
+  .welcome .welcome-quick ul { flex-direction: row; flex-wrap: wrap; gap: 2px 14px; }
+  .welcome-close { min-height: 44px; }
+}
+
+/* 福祉・住まい・支援制度のことばの説明（2026-12-18。scripts/lib/terms.mjs から組み立て）。ふだんはたたんで、見出しだけ見せる */
+details.terms { margin: 14px 0 18px; padding: 0 14px; border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+/* 見出しの行は上下の余白をそろえ、印（▶）と文字を縦のまんなかで合わせる（2026-12-19） */
+details.terms > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 0.55em; padding: 8px 0; font-weight: 600; line-height: 1.5; list-style: none; }
+details.terms > summary::-webkit-details-marker { display: none; }
+details.terms > summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; transition: transform .15s ease; }
+details.terms[open] > summary::before { transform: rotate(90deg); }
+details.terms[open] { padding-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { details.terms > summary::before { transition: none; } }
+details.terms > summary:focus-visible { outline: 2px solid var(--focus, #ffd27a); outline-offset: 2px; border-radius: 6px; }
+details.terms .terms-list { margin: 8px 0 0; }
+details.terms .terms-list dt { margin: 12px 0 2px; font-weight: 600; }
+details.terms .terms-list dd { margin: 0 0 0 1em; line-height: 1.8; }
+html.light details.terms { background: rgba(0, 0, 0, 0.02); }
+@media print { details.terms .terms-list { display: block; } }
+/* 地震の分野：USGS から直接読み込むかの切り替え（2026-12-18。画面下の一行の中の小さなボタン） */
+.status-toggle { min-height: 24px; padding: 0 10px; border: 1px solid var(--line-strong, rgba(255,255,255,.3)); border-radius: 999px; background: transparent; color: var(--text-dim); font: inherit; font-size: 0.95em; cursor: pointer; }
+.status-toggle[aria-pressed="false"] { color: var(--text); border-color: var(--accent, #f2c27a); }
+.status-toggle:focus-visible { outline: 2px solid var(--focus, #ffd27a); outline-offset: 2px; }
+@media (pointer: coarse) { .status-toggle { min-height: 32px; } }
+
+/* ポップアップの×は、どの画面でも右の列に置く（×だけの一段ができて上が空かないように。本文をスクロールしても×と重ならない。2026-12-19） */
+.welcome[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); column-gap: 2px; }
+.welcome[open] > .welcome-x { grid-column: 2; grid-row: 1; align-self: start; margin: -10px -12px 0 0; }
+.welcome[open] > .dlg-body { grid-column: 1; grid-row: 1; }
+.welcome[open] .dlg-body h2:first-child, .welcome[open] .dlg-body > h2 { margin-top: 2px; }
+.welcome h2[tabindex="-1"]:focus, .site-dialog h2[tabindex="-1"]:focus { outline: none; }
+
+/* 印刷のはみ出し防止（スマホやタブレットから印刷すると、画面の幅のまま紙に載って左右が切れることがある。2026-12-19）
+   紙の幅に合わせて組み直し、横の余白・ずらし・固定の帯をなくす */
+@page { margin: 10mm; }
+@media print {
+  html, body { width: auto !important; min-width: 0 !important; max-width: none !important; overflow: visible !important; }
+  /* 紙の端に文字や箇条書きの印が掛からないよう、余白は本文の側でも必ず取る（印刷画面で余白を「なし」や小さくしても切れないように。全ページ共通。2026-12-19） */
+  body { margin: 0 !important; padding: 0 7mm !important; box-sizing: border-box; }
+  body > main, body > .doc-wrap, body main { margin-left: 0 !important; margin-right: 0 !important; }
+  ol, ul { list-style-position: outside; }
+  main ol:not([class]), main ul:not([class]), main .sv-steps { padding-left: 1.6em !important; }
+  main, .doc-wrap, body.doc .doc-wrap { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; max-width: 100% !important; transform: none !important; }
+  .doc-wrap ol:not([class]), .doc-wrap ul:not([class]) { padding-left: 1.4em !important; }
+  .doc-wrap table { width: 100% !important; table-layout: auto; }
+  .doc-wrap pre, .doc-wrap code, .doc-wrap a { overflow-wrap: anywhere; word-break: normal; white-space: normal; }
+  .doc-wrap img, .doc-wrap svg, .doc-wrap canvas, .doc-wrap video { max-width: 100% !important; height: auto; }
+  .site-head, .doc-top, .menu-btn, .hamburger, .to-top, .skip { position: static !important; }
+}
+
+/* 説明ページの上の帯（スマホ）：右上の「メニュー」（≡）。広い画面では出さない（2026-12-19 運用者の依頼） */
+.doc-menu-btn { display: none; }
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+  .doc-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 40px; min-height: 40px; padding: 6px 12px;
+    border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.04); color: var(--text); cursor: pointer; font: inherit; font-size: 13px;
+  }
+  .doc-menu-ic, .doc-menu-ic::before, .doc-menu-ic::after { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; position: relative; }
+  .doc-menu-ic::before, .doc-menu-ic::after { content: ""; position: absolute; left: 0; }
+  .doc-menu-ic::before { top: -5px; }
+  .doc-menu-ic::after { top: 5px; }
+  body.doc .doc-top { gap: 8px; }
+  body.doc .doc-top .brand { flex: 1 1 auto; }
+  /* 上の帯は透けない色にする（下へ読み進めたとき、本文の文字が帯の後ろに透けて見えないように。U-016） */
+  body.doc .doc-top { background: #0b1118; }
+  html.light body.doc .doc-top { background: #f8f7f3; }
+}
+/* 幅の狭いスマホでは、メニューは≡の印だけにする（文字は読み上げ用の名前で伝える） */
+@media (max-width: 480px) {
+  .doc-menu-btn { padding: 6px 10px; }
+  .doc-menu-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+html.light .doc-menu-btn { background: rgba(255, 255, 255, 0.7); }
+/* メニューの窓：トップのメニューと同じ並び。押しやすい高さの行にする */
+.site-menu-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.site-menu-item { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--text); text-decoration: none; line-height: 1.45; }
+.site-menu-item.main { border-color: color-mix(in srgb, #a8dcc8 40%, transparent); }
+.site-menu-item[aria-current="page"] { border-color: #a8dcc8; font-weight: 600; }
+.site-menu-group { margin: 12px 0 2px; font-size: 13px; color: var(--muted); }
+.site-menu-note { margin: 4px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+html.light .site-menu-item { background: rgba(255, 255, 255, 0.75); }
+@media print { .doc-menu-btn { display: none !important; } }
+
+/* 急な病気・けがのページ：命に関わる案内（119など）は出したまま、補足だけをタップで開く形にたたむ（2026-12-19 U-010） */
+details.er-fold { margin: 10px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+details.er-fold > summary { display: flex; align-items: center; gap: 0.55em; min-height: 44px; padding: 8px 14px; cursor: pointer; list-style: none; font-size: 14px; line-height: 1.5; }
+details.er-fold > summary::-webkit-details-marker { display: none; }
+details.er-fold > summary::before { content: ""; flex: none; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; transition: transform .15s ease; }
+details.er-fold[open] > summary::before { transform: rotate(90deg); }
+details.er-fold > p { margin: 0 14px 12px; }
+html.light details.er-fold { background: rgba(255, 255, 255, 0.7); }
+@media (prefers-reduced-motion: reduce) { details.er-fold > summary::before { transition: none; } }
+@media print { details.er-fold > *:not(summary) { display: block !important; } }
+
+/* スマホのトップ「災害のとき：」の行：リンクの途中で折り返さず、1行に収める（入らない幅では、リンク単位で次の行へ。2026-12-19 U-014） */
+@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+  .mobile-quick { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2px; row-gap: 2px; line-height: 1.5; }
+  .mobile-quick > a, .mobile-quick > span { white-space: nowrap; }
+}
+@media (max-width: 359px) { .mobile-quick { font-size: 11px; } }
+.drawer h2[tabindex="-1"]:focus { outline: none; }
+
+/* 急な病気・けがのページ：冒頭の一文の「119番に電話」も押せる電話のリンクにする（低い横向きの画面では、下の電話ボタンが最初の画面に入らないことがあるため。2026-12-19） */
+.er-inline-tel { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: #ff8a7a; white-space: nowrap; }
+@media (max-height: 500px) and (orientation: landscape) {
+  body.doc .doc-wrap h1 + p:has(.kana-toggle) { margin: 4px 0; }
+}
+
+/* 2026-12-19：読み込み中でも、急な病気・けがと文字だけのページへはすぐ行けるように（12秒待たない） */
+.loading-quick { margin: 0; max-width: 420px; font-size: 12px; line-height: 1.7; }
+.loading-quick a { pointer-events: auto; color: var(--accent); }
+
+/* 2026-12-19：印刷の最後に白紙のページが1枚出ることがある（外部の確認で5件。Chrome の手元の確認では出なかった）ため、
+   ページの最後の余白・画面の高さに合わせた最小の高さ・固定の飾りを、印刷のときだけ外す */
+@media print {
+  html, body, main, .doc-wrap { min-height: 0 !important; }
+  main, .doc-wrap { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+  main > :last-child, .doc-wrap > :last-child, main > section:last-of-type > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  body > canvas, body > footer:empty, dialog:not([open]), [hidden] { display: none !important; }
 }

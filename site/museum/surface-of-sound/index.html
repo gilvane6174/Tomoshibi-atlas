@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>音の水面｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="音のない、暗い水面。触れると、音の形をした波紋が広がり、しばらくすると逆向きに戻ってくる。水の下では魚が少しずつ増え、ある時いっせいにこちらを向く。触れた所からは目が見上げ、湖より大きな影が横切っていく。吉岡美術館 毒の棟 P-07。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="音の水面｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="音のない、暗い水面。触れると、音の形をした波紋が広がり、しばらくすると逆向きに戻ってくる。水の下では魚が少しずつ増え、ある時いっせいにこちらを向く。触れた所からは目が見上げ、湖より大きな影が横切っていく。吉岡美術館 毒の棟 P-07。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="sound" data-wing="poison">
+<canvas id="scene" role="img" aria-label="低い位置から見た、夜の暗い湖面の動く絵。空には何もないのに、水面には月と星が映る。触れた所から虹色の波紋が広がり、しばらくすると外側から逆向きに戻ってくる。水の下には大きな黒い影が泳いでいて、指やマウスのあとをゆっくりついてくる。水面のすぐ下には黒い魚が少しずつ増えていき、ときどき群れがいっせいにこちらを向いて、目だけが光る。触れた所の水の下から、目がふたつ見上げることがある。湖より大きな影が、水の下をゆっくり横切ることもある。遠くの水面には、誰もいないのに人の姿が映っている。手前の左右には葦。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>音の水面</h1><span>毒の棟 P-07 · A SURFACE OF SOUND</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">音の水面</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面、暗い水の下の生きもの、水の中からこちらを見る目など）。深い水や海が苦手な方は、ご注意ください。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">音をひとつ落とす</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-07 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：暗い水面に、音の形の波紋が広がります。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>音のない、暗い湖面を、低い位置から見ています。遠い対岸には低い山なみが黒く横たわり、その影も水に映っています。手前の左右には葦が生えていて、ゆっくりそよいでいます。空には何もないのに、水面には月と星が映っていて、月の光は細かいさざ波に砕けて揺れています。地平線に近い水面には、人の姿がひとつ逆さに映っていますが、その上の岸には誰も立っていません。触れると、その場所から波紋が広がります。上の方に触れるほど細かい波、下の方ほどゆったりした波になります。波紋は、虹のような色をしています。全体が、黒い紙に白いチョークと鉛筆で描き直したような線で描かれ、色はほとんど抜けています。細い雨の筋が、上から下へ静かに降り続いています。</p><p>しばらくすると、広がりきったはずの波が、外側から逆向きに戻ってきて、触れた場所に集まります。ときどき、誰も触れていないのに、波紋が生まれます。</p><p>少しすると、水の下に、小舟よりも大きな細長い影が現れます。ひれのようなものと細い尾があり、影の縁だけが、水を通した月の光でかすかに青白く見えます。影の上の水面はわずかに盛り上がり、月の映り込みも、そこだけ呑みこまれます。影は、指やマウスの動いたあとを、ゆっくりついてきます。何もしないでいると、月の光の道のまわりを回っています。影の真上に触れると、影は深く潜って見えなくなり、そこへ向かって波が集まってきます。しばらくすると、また別の場所に現れます。</p><p>水面のすぐ下には、黒い魚がいます。はじめは一匹もいませんが、時間がたつにつれて、また水面に触れるたびに、少しずつ増えていきます。魚は細長い黒い背を見せて、ゆっくり泳ぎ、触れた所へ寄ってきます。ときどき、魚の群れがいっせいに泳ぐのをやめ、ほとんど同時に、こちらを向きます。そのあいだ、葦のそよぎも、水滴の音も止まり、黒い水の上に、魚の目だけが、ふたつずつ、ぼんやりと光ります。しばらくすると、魚たちはまた向きを変えて、泳ぎ去っていきます。</p><p>何度か水面に触れていると、触れた所の水の下で、目がふたつ、ゆっくり開くことがあります。白目はなく、くすんだ黄緑色の目に、山羊や蛸のような横に長い瞳があり、こちらを見上げています。顔は見えず、目のまわりだけが暗く沈んでいます。目はしばらくして閉じ、深く沈んでいきます。</p><p>ときどき、湖ぜんたいより大きな影が、水の下をゆっくり横切ります。月の光の道も、星の映り込みも、その上だけ黒く呑みこまれます。影のふちは水を通した月の光で青白くなぞられ、背の真ん中にはうっすら明るみがあって、長い胴の丸みと、頭から尾への向きが分かります。脇腹には青白い点が一列に並んで、ゆっくり明滅しています。頭が真ん中を通るとき、大きな目がひとつ開きます。そのあいだ、魚たちは散って深く潜り、いつもの影も沈んで見えなくなります。</p><p>また、遠くの水面から、泡の列が、まっすぐこちらへ近づいてくることがあります。泡は見ている人の足もとで止まり、しばらく何も起きません。それから、大きな泡がひとつ、ゆっくりふくらんで、はじけます。手前の水の中では、白い粒が、ゆっくり深みへ沈んでいきます。どれも明るさはゆっくり変わり、点滅はしません。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　この展示は、音が出ません。</p><p><b>用量</b>　聞こえない音を、目で聞いてください。</p><p><b>注意</b>　誰も触れていないのに生まれる波紋のことは、気にしないでください。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>水面に触れる</b>音の形の波紋がひろがる。上ほど細かく、下ほどゆったり</li><li><b>「音をひとつ落とす」</b>ボタンからも、波紋をひとつ</li><li><b>少し待つ</b>ひろがったはずの波が、外から逆向きに戻ってくる</li><li><b>水の上でマウスを動かす（指でなぞる）</b>水の下の大きな影が、のっそりついてくる</li><li><b>影の真上に触れる</b>影がずぶりと潜り、波がそこへ吸いこまれていく</li><li><b>地平線のあたりを見る</b>水に人の姿が映っている。でも、岸には誰もいない</li><li><b>放っておく</b>誰も触れていないのに、波紋が生まれる</li><li><b>しばらく見ている</b>水の下の魚が、少しずつ増えていく。触れるたびにも増える</li><li><b>魚が増えてきたら</b>ある時、群れがいっせいに、こちらを向く</li><li><b>何度か触れる</b>触れた所の水の下から、何かが見上げることがある</li><li><b>もっと待つ</b>湖より大きな影が、水の下を横切っていく。遠くから泡の列が近づいてくることも</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="sound"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

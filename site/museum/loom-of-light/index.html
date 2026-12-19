@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>光を織る部屋｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="夜の工房で、大きな機（はた）が光の糸で布を織り、布は窓の外へ出荷されていく。足もとの七人の織り手は、急がされるほど薄くなっていく。四度目、織り手のいた場所には「だれかたすけて」の文字。やがて人のかわりにロボットが並んで織りはじめる。吉岡美術館 毒の棟 P-14。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="光を織る部屋｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="夜の工房で、大きな機（はた）が光の糸で布を織り、布は窓の外へ出荷されていく。足もとの七人の織り手は、急がされるほど薄くなっていく。四度目、織り手のいた場所には「だれかたすけて」の文字。やがて人のかわりにロボットが並んで織りはじめる。吉岡美術館 毒の棟 P-14。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="loom-of-light" data-wing="poison" data-mood="odd" data-paint="film">
+<canvas id="scene" role="img" aria-label="夜の工房。大きな機が光の糸で布を織り、布は高い窓の外へ出ていく。機の足もとに七人の織り手が後ろ向きに座り、光の糸を引いている。急がせるほど織り手は薄くなり、四度目には織り手のかわりに「だれかたすけて」の文字が浮かぶ。そのあと、横から来たロボットが並んで織る。人を戻したあと、また急がせて人が消えると、もう誰も来ず、布は穴のあいた茶色と黒の塊になる。"></canvas>
+<div class="ui st-title"><h1>光を織る部屋</h1><span>毒の棟 P-14 · LOOM OF LIGHT</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">光を織る部屋</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。織り手たちがだんだん薄くなって消えていく表現、助けを求める文字、布が腐って崩れる表現があります。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">もっと速く</button>
+  <button id="human" type="button" hidden>人間に戻る</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-14 · 架空の景色です。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：夜の工房。大きな機が光の糸で布を織り、布は高い窓の外へ出ていく。機の足もとに七人の織り手が後ろ向きに座り、光の糸を引いている。急がせるほど織り手は薄くなり、四度目には織り手のかわりに「だれかたすけて」の文字が浮かぶ。そのあと、横から来たロボットが並んで織る。人を戻したあと、また急がせて人が消えると、もう誰も来ず、布は穴のあいた茶色と黒の塊になる。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>夜の工房。大きな機（はた）が、光の糸で布を織っています。杼（ひ）が左右に走るたびに一段ずつ織れて、布は上へ伸び、高い窓の外へ「出荷」されていきます。窓の横に、出荷した数が出ます。</p><p>機の足もとには、七人の織り手が後ろ向きに座っています。両手に光の糸を持ち、交互に引いて、踏み木を踏んでいます。手から出た光の粒は、糸を伝って布へ吸いこまれていきます。</p><p>「もっと速く」を押すと、機は速くなり、布はますますきれいになります。けれど織り手は押すたびに薄く、細くなっていきます。四度目、織り手はいなくなり、そのいた場所に、人のかわりに「だれかたすけて」という文字が一文字ずつ浮かびます。</p><p>文字が消えると、横からロボットたちが歩いてきて同じ場所に並び、人のかわりに織りはじめます。白い殻の背中に細い光の筋があり、みんなぴたりと同じ速さで糸を引きます。布は冷たく、整った色になります。このあいだ、「もっと速く」のかわりに「人間に戻る」があります。押すと、ロボットは去り、織り手たちが戻って、最初の画面から織りはじめます。</p><p>そのあと、また「もっと速く」を押しつづけて織り手が消えると、もう文字もロボットも出てきません。杼は床に落ち、糸はゆるみ、織りかけの布はしぼんで、穴のあいた、汚い茶色と黒の塊になります。音楽は流れつづけますが、展示の仕掛けはもう何も動きません。「最初から」を押すと、すべてが元に戻ります。</p><p>織り手がいるあいだ、しばらく何もしないでいると、機が止まります。織り手たちは手を下ろし、出荷されなかった最後の一枚を見あげます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　急がされていると感じるときに。手を止めて、自分の織ったものを眺めてください。</p><p><b>用量</b>　速さは、一つまで。</p><p><b>注意</b>　きれいな布の裏には、たいてい誰かの手があります。代わりがきくと言われても、その手は一つずつ違います。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>「もっと速く」</b>布は速くきれいになり、織り手は薄くなっていく（四回まで）</li><li><b>「人間に戻る」</b>ロボットが並んだら、人の織り手に戻せる</li><li><b>布に触れる</b>その位置の色の糸に変わる</li><li><b>しばらく何もしない</b>機が止まり、織り手が最後の一枚を見あげる</li></ul></section>
+
+<script src="../museum-paint.js"></script>
+<script src="exhibit.js"></script>
+<script src="../museum-bgm.js" data-preset="demo"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

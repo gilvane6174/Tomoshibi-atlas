@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-16",
+  "_note": "探したが、いまは載せていないもの。公開の画面には、理由の種類（reason）に応じた決まった文だけを出す（相手のサイトや団体を悪く書かない）。くわしい事情はリポジトリに書かず、運用者の手元（Drive の運用マニュアル）に残す",
+  "items": [
+    {
+      "id": "nl-site-nhk-bousai",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "NHK の防災のページ",
+        "en": "NHK disaster pages"
+      },
+      "reason": "policy",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-nzl-health-nz",
+      "scope": "country",
+      "target": "NZL",
+      "name": {
+        "ja": "ニュージーランド保健庁（Health New Zealand）の発表のページ",
+        "en": "Health New Zealand publication page"
+      },
+      "reason": "unverified",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-ita",
+      "scope": "country",
+      "target": "ITA",
+      "name": {
+        "ja": "イタリアの国家サイバーセキュリティ庁",
+        "en": "Italy: National Cybersecurity Agency"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-som",
+      "scope": "country",
+      "target": "SOM",
+      "name": {
+        "ja": "ソマリアの保健・福祉の公式ページ",
+        "en": "Somalia: official health and welfare pages"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-zaf",
+      "scope": "country",
+      "target": "ZAF",
+      "name": {
+        "ja": "南アフリカの社会保障庁（SASSA）",
+        "en": "South Africa: SASSA"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-phl",
+      "scope": "country",
+      "target": "PHL",
+      "name": {
+        "ja": "フィリピン保健省",
+        "en": "Philippines: Department of Health"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-vnm",
+      "scope": "country",
+      "target": "VNM",
+      "name": {
+        "ja": "ベトナムの保健・福祉の公式ページ",
+        "en": "Viet Nam: official health and welfare pages"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-npl",
+      "scope": "country",
+      "target": "NPL",
+      "name": {
+        "ja": "ネパールの女性・子ども・高齢者省",
+        "en": "Nepal: Ministry of Women, Children and Senior Citizens"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-twn",
+      "scope": "country",
+      "target": "TWN",
+      "name": {
+        "ja": "台湾の社会及家庭署",
+        "en": "Taiwan: Social and Family Affairs Administration"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-prt",
+      "scope": "country",
+      "target": "PRT",
+      "name": {
+        "ja": "ポルトガル国民保健サービス（SNS）",
+        "en": "Portugal: National Health Service (SNS)"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-fji",
+      "scope": "country",
+      "target": "FJI",
+      "name": {
+        "ja": "フィジー保健・医療サービス省",
+        "en": "Fiji: Ministry of Health and Medical Services"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-wsm",
+      "scope": "country",
+      "target": "WSM",
+      "name": {
+        "ja": "サモアの女性・地域・社会開発省",
+        "en": "Samoa: Ministry of Women, Community and Social Development"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-jp-42-main",
+      "scope": "prefecture",
+      "target": "42",
+      "name": {
+        "ja": "長崎県の生活に困ったときの相談のページ",
+        "en": "Nagasaki Prefecture: livelihood consultation page"
+      },
+      "reason": "notfound",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-jp-35-bousai",
+      "scope": "prefecture",
+      "target": "35",
+      "name": {
+        "ja": "山口県の防災のページ",
+        "en": "Yamaguchi Prefecture: disaster prevention page"
+      },
+      "reason": "unverified",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-jp-37-takamatsu-bousai",
+      "scope": "prefecture",
+      "target": "37",
+      "name": {
+        "ja": "高松市の防災のページ",
+        "en": "Takamatsu City: disaster prevention page"
+      },
+      "reason": "notfound",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-jp-35-yamaguchi-city-bousai",
+      "scope": "prefecture",
+      "target": "35",
+      "name": {
+        "ja": "山口市の防災のページ",
+        "en": "Yamaguchi City: disaster prevention page"
+      },
+      "reason": "notfound",
+      "decidedAt": "2026-12-07"
+    },
+    {
+      "id": "nl-chl-ispch",
+      "scope": "country",
+      "target": "CHL",
+      "name": {
+        "ja": "チリ公衆衛生研究所",
+        "en": "Chile: Institute of Public Health (ISP)"
+      },
+      "reason": "safety",
+      "decidedAt": "2026-12-09"
+    },
+    {
+      "id": "nl-learn-kyoto-ocw",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "京都大学オープンコースウェア（学び直しのページ）",
+        "en": "Kyoto University OpenCourseWare (learning page)"
+      },
+      "reason": "unverified",
+      "decidedAt": "2026-12-12"
+    },
+    {
+      "id": "nl-learn-shindanshi",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "中小企業診断士試験の公式案内（学び直しのページ）",
+        "en": "SME management consultant exam, official guide (learning page)"
+      },
+      "reason": "unverified",
+      "decidedAt": "2026-12-12"
+    },
+    {
+      "id": "nl-learn-hosei-tsushin",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "法政大学 通信教育部（学び直しのページ）",
+        "en": "Hosei University distance learning (learning page)"
+      },
+      "reason": "unverified",
+      "decidedAt": "2026-12-12"
+    },
+    {
+      "id": "nl-learn-tamagawa-tsushin",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "玉川大学 通信教育課程（学び直しのページ）",
+        "en": "Tamagawa University distance learning (learning page)"
+      },
+      "reason": "unverified",
+      "decidedAt": "2026-12-12"
+    },
+    {
+      "id": "nl-learn-nhk",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "NHKの学習サイト（NHKゴガク・NHK for School。学び直しのページ）",
+        "en": "NHK learning sites (NHK Gogaku, NHK for School; learning page)"
+      },
+      "reason": "policy",
+      "decidedAt": "2026-12-12"
+    },
+    {
+      "id": "nl-disability-nhk-shuwa",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "NHK「みんなの手話」（障がいのページ）",
+        "en": "NHK \"Minna no Shuwa\" sign language lessons (disability services page)"
+      },
+      "reason": "policy",
+      "decidedAt": "2026-12-16"
+    }
+  ]
+}

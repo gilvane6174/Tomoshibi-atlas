@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>Uncatalogued Constellations | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="Only the first time: one line on a black screen. Then, in a cosmos of many-coloured smoke, made-up constellations are slowly born, fade and wander.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="Uncatalogued Constellations | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="Only the first time: one line on a black screen. Then, in a cosmos of many-coloured smoke, made-up constellations are slowly born, fade and wander.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="constellations" data-wing="poison">
+<canvas id="scene" role="img" aria-label="A moving picture of a dark cosmos where many-coloured, smoke-like nebulae drift and made-up constellations in many colours form by themselves, fade away and slowly wander. After a long time the constellations join into a throbbing, dark-red ring, and white-faced clowns line it, hand in hand: impossible figures with hollow black eye sockets holding tiny red points and red mouths split to the cheeks, showing teeth. The ring turns slowly and spirals into the blurred black hole. The hole opens its mouth and swallows them; inside it an eye opens, glances sideways, then suddenly opens wide, bloodshot, staring at you, and closes. The holes slowly multiply until they fill the screen and everything goes dark. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>Uncatalogued Constellations</h1><span>Wing of Poison P-01 · 誰も知らない星座</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Uncatalogued Constellations</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Place a star</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-01 · An imaginary scene. Brightness changes slowly, with no flashing. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: in a cosmos of many-coloured smoke, constellations are born and fade, and in time a ring of clowns is pulled into a black hole, and the holes slowly multiply.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>Only the first time, one line of text rises faintly on a pitch-black screen: “This is an antithesis to people who cannot wait.” When it fades, dark space appears.</p><p>In dark space, nebulae like smoke in green, pink, teal, orange, yellow and violet spread like bleeding ink. Somewhere within them is a black hole with no stars at all. Around it everything is blurred and murky, and the starlight twists and spirals down into it. Constellations that appear in no star chart slowly link themselves together, each glowing in its own colour: red, yellow, green, blue, violet. After a while a constellation may fade away star by star, or drift slowly somewhere else, keeping its shape. Touch the screen to place a star; stars placed within a short time become one constellation. Everything is drawn as if redone in white chalk on black paper. Touch the black hole and the stars around it spiral in, and in time a constellation shaped like a clown’s face is spat out.</p><p>For a long time, constellations only form, fade and wander. Then the ends of every constellation stick together into one ring. Its lines swell, warp and slowly throb, the colour of dark red flesh. Clowns have appeared around the ring, joined hand to hand by a damp, dark-red cord. They wear pointed hats, big ruffs, faded baggy suits, white gloves and long shoes. Their greyish white-painted faces are long and gaunt, with hollow black eye sockets and a tiny red point deep inside each, looking at you. Now and then a head jerks to one side. Their eye make-up runs down in black drips, and their red mouths are split to the cheeks, showing uneven yellowed teeth. Each is impossible: a head tilted far too far, a head far too big, a neck stretched long, a head upside down, a mouth split far too wide. Turning slowly, the ring and all the clowns are stretched thin and pulled into the black hole.</p><p>At that moment the black hole opens its mouth, swallows the clowns, and shrinks again. Then, inside the black hole, a narrow eye opens. For a while it looks sideways, trembling slightly, then suddenly opens wide and stares at you. The white is yellowed and bloodshot, the iris a murky amber, the pupil shrunk to a pinpoint. After staring for a while, the eye slowly closes and becomes a black hole again.</p><p>After the ring has formed five times, there is one more black hole. After that, one more appears with every ring, and as many eyes open. In the end the black holes fill the screen, eyes open everywhere until it is full of eyes, and everything goes black.</p><p>In the darkness, three words faintly appear: “Fun”, “Fun”, “Not fun”. Whichever you choose, a clown so big it overflows the screen, eerie, opens its huge mouth, laughs out loud, and swallows you. After “Fun”, the words “Let’s meet again.” and “Go home” appear. After “Not fun”, the words “I had fun.” and “See you again” / “Never again” appear. Whatever you press, you return to the first space, but now it is full of black-hole eyes, the giant clown soon appears again, and “Let’s meet again.” and “Go home” appear. It repeats. The only way out is to leave the page as usual from “Yoshioka Museum” at the top left.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> Wait. The first ring takes about a minute; seeing it to the end takes about twelve minutes.</p><p><b>Dose:</b> The constellations form a ring five times before a new hole appears; after that, one with every ring.</p><p><b>Note:</b> Once you are in, the only way home is at the top left.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Wait</b>It starts pitch black. Wait until the line of text fades</li><li><b>Touch the screen</b>A star appears there. Place more in a row and they link up into a constellation</li><li><b>Touch the black hole</b>It gulps down the stars around it. Wait a little and it spits something out</li><li><b>Just watch</b>Constellations are born, fade and wander. Don’t hurry</li><li><b>Wait longer</b>Some time, the constellations become a ring and the clowns are pulled into the black hole. When it opens its mouth, look inside</li><li><b>Keep waiting</b>From the fifth time on, one more hole appears each time. When they are all there…</li><li><b>“Pause”</b>Everything stops, any time</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="constellations"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

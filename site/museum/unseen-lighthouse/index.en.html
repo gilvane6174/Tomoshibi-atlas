@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>A Lighthouse No One Sees | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="One small lighthouse on a night sea. Its light keeps sweeping the water at the same pace, even if no ship ever comes. Yoshioka Museum, Wing of Stillness S-03.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Lighthouse No One Sees | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="One small lighthouse on a night sea. Its light keeps sweeping the water at the same pace, even if no ship ever comes. Yoshioka Museum, Wing of Stillness S-03.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="lighthouse.css">
+</head>
+<body data-work="lighthouse" data-wing="quiet" data-paint="off">
+<canvas id="scene" role="img" aria-label="A moving picture of a calm, moonlit sea and a white lighthouse with a red band on a rocky headland. A faint Milky Way crosses the sky, and stars of many sizes and colours twinkle slowly, over several seconds. Its beams turn slowly through the mist, its light shimmers on the water, The rocky headland is edged with moonlight, three small lamps line the path down to the shore, and the windows of the cottage and the lighthouse are mirrored in the sea with the headland’s shadow. Now and then a small passenger ship with lit windows slowly crosses the horizon. Touch the sea and a small light floats out; touch the lighthouse to enter the keeper’s stone room. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>A Lighthouse No One Sees</h1><span>Wing of Stillness S-03 · 誰にも届かない灯台</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="lines" aria-hidden="true"></div><p id="lineSr" class="sr-only" aria-live="polite"></p><button id="roomBtn" class="skip-btn" type="button">Enter the keeper’s room</button><button id="roomBack" type="button" hidden>Go back outside</button>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Float a light</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Stillness S-03 · An imaginary scene. Brightness changes slowly. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: the light of a small lighthouse keeps turning slowly over a night sea.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>A sea under the moon. In the sky are a full moon and a faint Milky Way rising at a slant from the horizon to above the lighthouse. The Milky Way is mottled like cloud and split by dark lanes of dust, and the stars crowd more thickly around it. The stars range from the tiniest grains to bright ones with thin cross-shaped rays, and their colours vary from blue-white to white to pale gold. None of them blink; each one twinkles quietly, its brightness swaying slowly over several seconds. Near the moon the stars fade a little, and a faint ring of light circles the moon. Thin clouds edged with moonlight drift by as well. On the calm water the moonlight makes a road of fine glitter. On the right is a headland of rock in stepped layers. The edges that face the moon glow a pale blue, the shadowed sides sink into the night, and there are patches of moss and rust-coloured stain. On the wet rocks at its foot the moon and the lamplight glitter finely. White foam comes and goes at the waterline, and on the still water the dark shadow of the headland and the window lights of the cottage and the lighthouse are mirrored as slender, wavering streaks. On the headland is the keeper’s small cottage; its windows glow warmly, their light spills onto the grass at its feet, and a thin thread of smoke rises from the chimney. Along the path from the cottage down to the shore, three small lamps sway gently.</p><p>At the tip of the headland stands a white lighthouse with a red band. It is a smooth tower that flares a little at its foot; in the moonlight from the left you can see the staggered joints of its stones, thin streaks left by rain, and a red band slightly faded by the weather. Its small arched window glows warmly. Near the top, stone brackets jut out to hold the gallery, and its thin railing stands in silhouette against the light of the lantern room. Inside the glazed lantern a lens ringed with stacked prisms glows gold, and on top of the copper dome, green with patina, stand a ventilator ball and a slender rod. Two beams turn slowly from the lantern through a thin mist, lighting the sea and the sky in turn. When a beam turns towards you, the glow around the light swells slowly. The light is mirrored on the water as a shimmering column, and a low mist trails around the foot of the headland, softly catching the light. Now and then a small passenger ship appears on the horizon and slowly passes: a ship that curves up the same way at both ends, its deck edge catching the moon, warm light in its portholes and deckhouse windows, and a small lamp at the top of each mast. Its window lights fall on the water and waver.</p><p>Touch the sea and a small light floats there, rocking on the waves as it drifts out. When a light reaches the open sea it rises into the sky as a small star, and little by little the stars form an unfamiliar constellation. If a light arrives while a ship is passing, the distant ship answers once with a slow glow.</p><p>Touch the lighthouse to enter the keeper’s room: a round room of thickly limewashed stone, with stones showing through here and there, beams across the ceiling, and a shaft of blue moonlight from the window falling on the plank floor. Through the arched window you see the sea, the moon and the turning beam. A brass oil lamp hangs from the ceiling and sways slowly; its light blurs softly on the walls, and the frame of its glass casts faint radiating shadows. On the desk lie an open logbook, a steaming mug and a candle whose small flame sways slowly, and on the wall are a brass barometer and a shelf of books. Touch the lamp to turn the wick down: the room takes on the blue of moonlight and the stars outside show more clearly. Touch it again to bring the light back. Touch the logbook to read the keeper’s entries, one day at a time. “Go back outside” takes you back to the sea. If you go outside with the lamp still turned down, the lighthouse window dims too, and the stars and the Milky Way show even more clearly.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> You do not need to count how many times the beam goes round.</p><p><b>Dose:</b> A light no one sees is still, in fact, a light.</p><p><b>Note:</b> If no ship comes, it is not your fault.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the sea</b>A small light floats there and drifts out on the waves. “Float a light” floats one too.</li><li><b>Wait for a light to reach the open sea</b>It rises into the sky as a star, and slowly the stars become a constellation no one has seen.</li><li><b>Send a light while a ship passes</b>The distant ship answers once with a slow glow.</li><li><b>Touch the lighthouse</b>You enter the keeper’s room. The “Enter the keeper’s room” button works too.</li><li><b>Touch the lamp in the room</b>Turn the wick down and the room takes on the colour of moonlight, so the stars in the window show. Touch again to bring it back.</li><li><b>Touch the logbook on the desk</b>Read one line the keeper wrote, one day at a time.</li><li><b>Press “Go back outside”</b>Back to the night sea.</li><li><b>Go outside with the lamp turned down</b>The lighthouse window dims too, and the stars and the Milky Way show even more clearly.</li><li><b>Watch the night sky for a while</b>Stars of different sizes and colours each twinkle at their own pace, slowly, over several seconds. When a beam turns towards you, the glow around the light gently swells.</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="fallback.js"></script>
+<script src="../museum-bgm.js" data-preset="lighthouse"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>
