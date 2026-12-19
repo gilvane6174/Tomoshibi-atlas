@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>Little Alien Planet | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A small planet floating in space: blue seas and green land, drifting clouds, city lights on its night side.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="Little Alien Planet | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A small planet floating in space: blue seas and green land, drifting clouds, city lights on its night side.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="little-planet" data-wing="poison" data-mood="dark" data-paint="film">
+<canvas id="scene" role="img" aria-label="A small planet floating in space: blue seas and green land, drifting clouds, city lights on its night side. Tiny people walking along its rim build houses and plant trees. Then they draw glowing lines across the ground, split into colors, raise walls, and smoke rises. Cracks run through the planet; it breaks into pieces that drift apart, then gather into the next planet, where someone is once again planting a single flower."></canvas>
+<div class="ui st-title"><h1>Little Alien Planet</h1><span>Wing of Poison P-15 · 小さな惑星</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Little Alien Planet</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Tiny people quarrel and the planet shatters. It repeats again and again. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Erase the lines</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-15 · An imaginary scene. Brightness changes slowly; nothing flashes. Press “Sound: off” to play music (no lyrics). Silent at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: A small planet floating in space: blue seas and green land, drifting clouds, city lights on its night side. Tiny people walking along its rim build houses and plant trees. Then they draw glowing lines across the ground, split into colors, raise walls, and smoke rises. Cracks run through the planet; it breaks into pieces that drift apart, then gather into the next planet, where someone is once again planting a single flower.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>High in the starry sky floats a small blue planet. Sunlight falls from the upper left: the sea shades from deep indigo to blue-green shallows, the land from green fields to ochre dry ground and white snowy peaks. White clouds drift a little faster than the ground, and on the night side at lower right, city lights come on as more houses are built. A small moon circles the planet.</p><p>Tiny people walk along the planet’s rim. One of them crouches beside a single flower. The people build houses and plant trees on their own. Touch the planet and a house or tree appears there, and one more person arrives. Touch the empty night sky and a shooting star crosses it.</p><p>After a while, the people begin drawing glowing lines across the ground. The land between the lines is faintly tinted, the people split into those colors, and at the rim the lines rise up as walls. Then gray smoke rises here and there; people near the smoke turn gray, and the city lights go out. Press “Erase the lines” and the lines vanish, but the people soon start drawing them again.</p><p>After about a minute, glowing cracks run out from inside the planet, and it breaks into pieces that drift apart, with warm light between them. Then the pieces gather again into the next planet, where someone is once again planting a single flower. The planet’s number is shown below.</p>
+  <p>The music (no lyrics) is bright and bouncy. Even when the planet breaks, it keeps playing cheerfully.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> On days when the news makes you sigh.</p><p><b>Dose:</b> No more than one line.</p><p><b>Note:</b> There is always someone who plants the flower.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the planet</b>A house or tree appears and one more person arrives; city lights grow on the night side</li><li><b>Touch the night sky</b>A shooting star crosses it</li><li><b>“Erase the lines”</b>The lines vanish, but are soon drawn again</li><li><b>Watch to the end</b>The planet breaks, and its pieces gather into the next planet (it repeats)</li><li><b>Sound: off</b>Press it to play a bright, bouncy tune</li></ul></section>
+
+<script src="../museum-paint.js"></script>
+<script src="exhibit.js"></script>
+<script src="bgm.js" data-preset="planet"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

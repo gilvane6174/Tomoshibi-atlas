@@ -1,0 +1,99 @@
+/* 吉岡美術館の展示に共通の操作まわり。多くは museum-ui.js が body に .mui を付けたときだけ効く */
+
+/* 「やってみてね」の説明 */
+#how { position: fixed; z-index: 6; left: 50%; bottom: 84px; transform: translateX(-50%); width: min(460px, 92vw); max-height: min(62vh, 520px); overflow: auto;
+  padding: 18px 20px 14px; border-radius: 12px; background: rgba(8, 6, 14, 0.9); border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6); color: #eee6f2; font-size: 13.5px; line-height: 1.8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#how[hidden] { display: none; }
+#how h2 { margin: 0 0 8px; font-size: 15px; font-weight: 500; letter-spacing: 0.08em; }
+#how ul { margin: 0; padding: 0 0 0 1.1em; }
+#how li { margin: 0 0 8px; }
+#how li b { font-weight: 500; color: #f4e2b0; }
+/* 説明のどこに触れても閉じる。右上の×は大きく、はっきり */
+#how.how-tap { cursor: pointer; padding-right: 58px; }
+#how .how-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #fff; font: inherit; font-size: 24px; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+#how .how-close span { display: block; transform: translateY(-1px); }
+#how .how-close:hover, #how .how-close:focus-visible { background: rgba(255, 255, 255, 0.28); border-color: #fff; }
+body.immersive #how { display: none; }
+
+/* パソコン：しばらく動かないと、操作ボタンと小さな説明文を消す（マウスを動かすと戻る） */
+body.mui #ctrl, body.mui .st-hint, body.mui .st-note, body.mui .st-nav, body.mui #wx { transition: opacity 0.9s ease; }
+body.mui.ui-idle #ctrl, body.mui.ui-idle .st-nav, body.mui.ui-idle #wx { opacity: 0; pointer-events: none; }
+body.mui.hint-done .st-hint, body.mui.hint-done .st-note { opacity: 0; }
+body.mui.ui-idle .st-title { opacity: 0.35; }
+/* 操作ボタンは景色の邪魔にならない、細い帯に */
+body.mui:not(.compact) #ctrl { gap: 6px; padding: 6px; border-radius: 12px; background: rgba(6, 4, 10, 0.35); }
+body.mui:not(.compact) #ctrl button, body.mui:not(.compact) #ctrl select { min-height: 32px; padding: 5px 11px; font-size: 12px; background: rgba(10, 6, 16, 0.55); }
+
+/* メニューボタン（三本線）。スマホ・タブレットだけ出す */
+#menuBtn { display: none; }
+body.mui.compact #menuBtn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; position: fixed; z-index: 7;
+  right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 48px; height: 48px; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(8, 6, 14, 0.62); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body.mui.compact #menuBtn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #eee6f2; transition: transform 0.25s ease, opacity 0.25s ease; }
+body.mui.compact.menu-open #menuBtn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+body.mui.compact.menu-open #menuBtn span:nth-child(2) { opacity: 0; }
+body.mui.compact.menu-open #menuBtn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+body.mui.compact.immersive #menuBtn { display: none; }
+
+/* スマホ・タブレット：操作ボタンは、メニューを開いたときだけ縦に並べて出す */
+body.mui.compact #ctrl { display: none !important; }
+body.mui.compact.menu-open #ctrl { display: flex !important; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px;
+  left: auto !important; right: max(14px, env(safe-area-inset-right)) !important; top: auto !important; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px) !important;
+  transform: none !important; width: min(240px, 72vw) !important; max-width: none !important; max-height: calc(100vh - 150px); overflow: auto;
+  padding: 8px; border-radius: 14px; background: rgba(8, 6, 14, 0.88); border: 1px solid rgba(255, 255, 255, 0.14); z-index: 7; opacity: 1 !important; pointer-events: auto !important;
+  grid-template-columns: none !important; }
+body.mui.compact.menu-open #ctrl button, body.mui.compact.menu-open #ctrl select { width: 100% !important; min-height: 42px; font-size: 13.5px !important; padding: 8px 12px !important; text-align: left; white-space: normal; }
+body.mui.compact #how { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px); left: 4vw; right: 4vw; width: auto; transform: none; max-height: 64vh; }
+/* スマホ・タブレットでは、下の小さな説明文を出さず、上の題名も小さく */
+body.mui.compact .st-note { display: none; }
+body.mui.compact .st-hint { top: auto !important; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 8px) !important; left: 14px !important; right: 72px !important; transform: none !important;
+  width: auto !important; max-width: none !important; text-align: left !important; font-size: 11.5px; }
+body.mui.compact #restore { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
+@media (max-width: 720px) {
+  body.mui .st-title h1 { font-size: 19px; letter-spacing: 0.12em; }
+  body.mui .st-title span { font-size: 9.5px; letter-spacing: 0.24em; }
+  body.mui .st-nav { top: 66px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { body.mui #ctrl, body.mui .st-hint, body.mui .st-note, body.mui #menuBtn span { transition: none; } }
+
+/* 光の絵筆（深呼吸の間と同じ描き方の層）：絵の上に重ね、操作は下の絵に通す */
+#paint { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+body.mu-paint #fx { visibility: hidden; }
+body.no-gl #paint { display: none; }
+
+
+/* 仕掛けごとの説明の吹き出し（#notice）は画面に出さない。読み上げ（role=status）のためだけに残す */
+#notice { position: fixed !important; width: 1px !important; height: 1px !important; max-width: none !important; margin: -1px !important; padding: 0 !important; border: 0 !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; transform: none !important; pointer-events: none !important; }
+
+/* 毒の棟の入口の注意：背景を少し薄くして、後ろの景色が見えるように。どこに触れても入れる */
+#gate.mu-gate { background: rgba(4, 2, 8, 0.72); cursor: pointer; }
+#gate.mu-gate .gate-box { cursor: auto; background: rgba(16, 8, 20, 0.9); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#gate.mu-gate .gate-btns .gate-snd { background: rgba(240, 138, 208, 0.3); border-color: #f4a6dc; color: #fff; }
+#gate.mu-gate .gate-btns #gateEnter { background: rgba(10, 6, 16, 0.6); border-color: rgba(240, 138, 208, 0.55); }
+#gate.mu-gate .gate-btns button { min-height: 44px; }
+
+/* 注意のない展示：入ったときの「音を出して見ますか？」。景色をなるべく隠さない小さなカード */
+.mu-ask { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; padding: 20px 20px calc(max(14px, env(safe-area-inset-bottom)) + 84px); background: rgba(2, 2, 6, 0.14); }
+.mu-ask-card { width: min(320px, 88vw); padding: 16px 18px 14px; border-radius: 12px; background: rgba(8, 6, 14, 0.84); border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5); color: #eee6f2; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+.mu-ask-q { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.06em; }
+.mu-ask-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.mu-ask-btns button { flex: 1 1 120px; min-height: 44px; padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.06);
+  color: #eee6f2; font: inherit; font-size: 14px; cursor: pointer; }
+.mu-ask-btns .mu-ask-yes { background: rgba(244, 226, 176, 0.2); border-color: rgba(244, 226, 176, 0.75); color: #fff8e6; }
+.mu-ask-btns button:hover { border-color: #fff; }
+.mu-ask-btns button:focus-visible { outline: 2px solid #f4e2b0; outline-offset: 2px; }
+
+/* 2026-12-19：横向きのスマホ（高さが低い画面）で、毒の棟の入口の確認が切れないように */
+#gate:not([hidden]) { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+@media (max-height: 500px) {
+  #gate { align-items: flex-start; padding: 10px 16px; }
+  #gate .gate-box { margin: auto 0; padding: 14px 18px 12px; }
+  #gate .gate-box h2 { font-size: 18px; margin-bottom: 6px; }
+  #gate .gate-box p { font-size: 13px; line-height: 1.6; margin-bottom: 6px; }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-19",
+  "reviewedAt": "2026-12-07",
   "_note": "「急な病気・けがのとき」のページの検索（症状名・病名）で使う。説明は出典の公式ページの要点を、このサイトが短くまとめたもの。リンクは許可リストの公的機関だけ。診断や治療の代わりにはならない。運用者だけが変更する。",
   "items": [
     {
@@ -28,11 +28,19 @@
       "urgent": true,
       "links": [
         {
+          "name": "消防庁 応急手当WEB講習「心肺蘇生の一連の流れ」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/01/05_01_26.html"
+        },
+        {
+          "name": "消防庁 応急手当WEB講習「AEDの基本的な使い方」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/01/05_01_21.html"
+        },
+        {
           "name": "消防庁「一般市民向け応急手当WEB講習」",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/"
         },
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -59,6 +67,10 @@
       "urgent": true,
       "links": [
         {
+          "name": "消防庁 応急手当WEB講習「けいれん」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_04.html"
+        },
+        {
           "name": "国立精神・神経医療研究センター病院「発作時の対応について」",
           "url": "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=53"
         },
@@ -67,7 +79,7 @@
           "url": "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=52"
         },
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -184,7 +196,11 @@
       "urgent": false,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「低血糖」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_05.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -208,7 +224,11 @@
       "urgent": false,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「失神」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_06.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         },
         {
@@ -240,7 +260,11 @@
       "urgent": true,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「アナフィラキシー」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_07.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -265,7 +289,11 @@
       "urgent": false,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「気管支喘息」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_03.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -297,7 +325,11 @@
       "urgent": true,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「気道異物の除去（反応がある場合）」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/01/05_01_22.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -323,7 +355,11 @@
       "urgent": false,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「直接圧迫止血法」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/02/05_02_02.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -348,7 +384,11 @@
       "urgent": true,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「溺水への対応」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_10.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         },
         {
@@ -374,7 +414,11 @@
       "urgent": false,
       "links": [
         {
-          "name": "消防庁「応急手当WEB講習」個別の動画",
+          "name": "消防庁 応急手当WEB講習「低体温症」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_11.html"
+        },
+        {
+          "name": "消防庁「応急手当WEB講習」個別の動画の一覧",
           "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html"
         }
       ]
@@ -398,6 +442,10 @@
       ],
       "urgent": false,
       "links": [
+        {
+          "name": "消防庁 応急手当WEB講習「熱中症への対応」",
+          "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/02/05_02_24.html"
+        },
         {
           "name": "環境省「熱中症予防情報サイト」",
           "url": "https://www.wbgt.env.go.jp/"

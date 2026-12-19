@@ -626,27 +626,38 @@ export class Globe {
       ctx.beginPath();
       for (const f of this.shapes.features) path(f);
       ctx.clip();
-      // 1つの地域を、中心ほど濃い円を何重にも重ねて描く（ふちがぼやけて、自然な境目になる）
-      // ぼかしが使えるブラウザでは、ぼかして1回で。使えないときは、円を何重にも重ねてぼかしの代わりにする
-      const canBlur = typeof ctx.filter === 'string';
-      if (canBlur) ctx.filter = `blur(${Math.max(1, r * 0.03).toFixed(1)}px)`;
-      const rings = canBlur ? [1] : [1, 0.88, 0.76, 0.64, 0.52, 0.4];
-      for (const [lon, lat, rad, col, a] of CLIMATE) {
-        ctx.fillStyle = col;
-        for (const k of rings) {
-          ctx.globalAlpha = (a * rl) / rings.length;
+      // 1つの地域を、中心ほど濃く、ふちへ向かって消えていく色（放射状のグラデーション）で塗る。
+      // ぼかしの機能（ctx.filter）は使わない：対応していないスマホ（iPhone の Safari など）では、ふちのくっきりした
+      // 黄色の円がそのまま点々と見えてしまうため（2026-12 スマホの実機で確認された見え方の修正）。どの端末でも同じ見え方になる
+      // 円の形が見えないよう、1つの地域を少しずらした3つの小さな塊に分け、ふちに向かってなだらかに消える色で重ねる（2026-12）
+      const view = this.center || [0, 0];
+      for (let i = 0; i < CLIMATE.length; i++) {
+        const [lon, lat, rad, col, a] = CLIMATE[i];
+        if (d3.geoDistance([lon, lat], view) > Math.PI / 2 + (rad * Math.PI) / 180) continue; // 地球の裏側は描かない
+        for (let k = 0; k < 3; k++) {
+          // ずらし方は地域ごとに決まった値（毎回同じ形）。東西に長く、南北に短く散らす
+          const ang = (i * 2.399 + k * 2.094) % (Math.PI * 2);
+          const clon = lon + Math.cos(ang) * rad * 0.42;
+          const clat = Math.max(-85, Math.min(85, lat + Math.sin(ang) * rad * 0.22));
+          if (d3.geoDistance([clon, clat], view) > Math.PI / 2 - 0.02) continue;
+          const pc = projection([clon, clat]);
+          if (!pc) continue;
+          const reach = rad * (k === 0 ? 1.55 : 1.15); // 色が消えきるところまで広げて塗る
+          const rr = r * Math.sin((Math.min(reach, 80) * Math.PI) / 180);
+          const gr = ctx.createRadialGradient(pc[0], pc[1], 0, pc[0], pc[1], Math.max(1, rr));
+          const alpha = a * rl * (k === 0 ? 0.6 : 0.4);
+          // 中心からなだらかに消える（つり鐘のような形）。くっきりした輪が出ないよう段を細かくする
+          gr.addColorStop(0, rgba(col, alpha));
+          gr.addColorStop(0.3, rgba(col, alpha * 0.82));
+          gr.addColorStop(0.55, rgba(col, alpha * 0.48));
+          gr.addColorStop(0.78, rgba(col, alpha * 0.18));
+          gr.addColorStop(1, rgba(col, 0));
+          ctx.fillStyle = gr;
           ctx.beginPath();
-          path(
-            d3
-              .geoCircle()
-              .center([lon, lat])
-              .radius(rad * (canBlur ? 0.85 : k))
-              .precision(6)(),
-          );
+          path(d3.geoCircle().center([clon, clat]).radius(reach).precision(8)());
           ctx.fill();
         }
       }
-      ctx.filter = 'none';
       // 地表の細かな凹凸のむら（山や谷の陰影の代わり。小さな模様を敷き詰めて重ねる）
       if (!this.landGrain) this.landGrain = makeGrain(160, 7);
       ctx.globalAlpha = 0.5 * rl;
@@ -1169,6 +1180,12 @@ function makeCloudSprite(shadow = false) {
   g.fillStyle = gr;
   g.fillRect(0, 0, S, S);
   return c;
+}
+
+// 「#rrggbb」と濃さ（0〜1）から「rgba(…)」を作る（気候の色のグラデーション用）
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 }
 
 // 陸の気候のおおまかな色分け（中心の経度・緯度、半径（度）、色、濃さ）。写真寄りの絵柄のときだけ使う。

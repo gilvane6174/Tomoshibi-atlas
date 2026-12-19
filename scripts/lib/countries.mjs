@@ -18,8 +18,6 @@ export function matchCountry(name) {
   return BY_NAME.get(key) || BY_NAME.get('the ' + key) || null;
 }
 
-export const countryById = (id) => INDEX.find((c) => c.id === id) || null;
-
 // 「A, B and C」のような列挙を分解して ISO3 の配列にする。1つでも不明なら null（部分一致で置かない）
 export function matchCountryList(text) {
   const parts = text.split(/,\s*|\s+and\s+|\s*;\s*/).map((s) => s.trim()).filter(Boolean);

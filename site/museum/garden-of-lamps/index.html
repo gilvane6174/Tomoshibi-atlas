@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>ともしびの庭｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="夜の庭に、目玉のある電球の花がひとりでに咲いていく。目はひとつずつ勝手な方を見て、ときどきこちらをにらむ。光の粒の炎に庭は燃え、雨がやみ、花はそのたびに恐ろしく生まれ変わる。吉岡美術館 毒の棟 P-05。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="ともしびの庭｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="夜の庭に、目玉のある電球の花がひとりでに咲いていく。目はひとつずつ勝手な方を見て、ときどきこちらをにらむ。光の粒の炎に庭は燃え、雨がやみ、花はそのたびに恐ろしく生まれ変わる。吉岡美術館 毒の棟 P-05。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="lamps.css">
+</head>
+<body data-work="lamps" data-wing="poison" data-paint="hearth">
+<canvas id="scene" role="img" aria-label="月のない夜の庭の動く絵。白熱電球の形をした花が、庭じゅうにひとりでに、ばらばらに咲いていく。電球のガラスの中には目玉があり、目はひとつずつ、ばらばらの方向を、ばらばらの速さで見回し、まばたきし、ときどき一つ、また一つと、画面のこちらをぎょろりとにらむ。ときどき奥の景色がカラフルにまぶしく照らされ、次に光の粒の塊でできた地獄の炎が燃え上がって、火の粉が舞い、花も画面も燃える。雨がやみ、ぼろぼろのアーチが奥へ下がり、もっと気味の悪い電球の花が生える。くり返すたびに、色と動きは病んでいく。最後にアーチは崩れて消え、上から目玉が降ってきて積もり、画面を覆い、暗くなって「だれかは　あなたを　みている」という文字が浮かぶ。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>ともしびの庭</h1><span>毒の棟 P-05 · A GARDEN OF LAMPS</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">ともしびの庭</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">灯をひとつ</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-05 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：夜の庭に、電球の花が咲きます。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>月のない夜の庭です。生け垣の向こうに星が見え、遠くの木立のそばには、古い温室の骨組みが黒く立っています。生け垣の前には、鉄の格子でできた古いアーチがあり、その奥は暗く、かすかに灯がひとつ見えます。アーチから手前へ、飛び石の小道がのびています。細い雨が降り続いています。全体が、黒い紙に白いチョークと鉛筆で描き直したような線で描かれています。</p><p>庭のあちこちに、白熱電球の形をした花が、ひとりでに、ばらばらに咲いていきます。触れた所にも咲きます。電球のガラスの中には、目玉がひとつ浮かんでいます。目は、ひとつずつ勝手に動きます。ぴくぴくと落ち着きなく見回す目、きょろきょろする目、ぬるりとゆっくり転がって白目をむく目。向きも、速さも、まばたきも、目ごとにばらばらです。ところが、ときどき、どれか一つが、ふいに画面のこちらへ向き、まぶたを細めてにらみます。庭じゅうの目が、一つ、また一つと遅れてこちらを向いてくることもあります（見ない目もあります）。</p><p>しばらくすると、奥の景色が、虹のような色で、まぶしく照らされます。次の瞬間、地獄の炎が下から燃え上がり、電球の花も、画面じゅうも燃えます。炎は、細かな光の粒が寄り集まった塊でできていて、指のように上へのび、火の粉が舞い上がります。炎のすき間は、血のように暗い赤から黒へ沈んでいます（明るさは数秒かけて変わります）。炎が引くと、花は黒く焦げて崩れ、生け垣と木立は焼けて、雨がやみます。ぼろぼろになったアーチが奥へ下がり、焼けた土から、前よりも気味の悪い電球の花が生えてきます。二度目の花は黄ばんだ緑で、ひびの入ったガラスの中に黄色い目。三度目の花は紫で、ふくれた袋のようなガラスの中に、大きな目がひとつと小さな目がいくつか寄り集まり、白目をむき出しにして、それぞれ勝手な方を見ています。四度目の花は青緑で、虫の脚のような茎に、黒い大きな目がひとつ。くり返すたびに、庭の色は病んでいき、絵はぬるりと波打ちはじめます。</p><p>四度目に燃えたあと、アーチは崩れて消えます。何もない土地には、もう電球の花すら咲きません。触れても咲きません。やがて、上から目玉が降ってきます。くるくる回りながら落ちて、ぼてっとはね、下から順に積もって画面を覆いつくし、みんなでこちらを向きます。画面が暗くなり、「だれかは　あなたを　みている」という文字がゆっくり浮かび、「トップへ」が出ます。はじめから最後まで、およそ3分半かかります。</p><p>はじめのうちは、しばらく誰も触れないでいると、アーチの奥に提灯の灯がともり、飛び石の上を近づいてきます。持っている人の姿は見えません。画面に触れたりマウスを動かしたりしている間、提灯はその場で止まります。灯が増えると、生け垣の前に背の高い細い影が立つこともあります。影に触れると、すっと消えます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　誰かに見られている気がする夜に。</p><p><b>用量</b>　目が合っても、目をそらさなくて大丈夫です。たぶん。</p><p><b>注意</b>　炎の場面は、数秒かけて明るくなります。つらいときは「動きを止める」をどうぞ。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>庭に触れる</b>そこに電球の花が咲く。ガラスの中の目が、咲いたとたんにこちらを見る</li><li><b>「灯をひとつ」</b>ボタンからも、花を咲かせられる</li><li><b>じっと見ている</b>花はひとりでに増えていく。目はひとつずつ勝手な方を見回し、ときどき、ふいにこちらをにらむ</li><li><b>しばらく何もしない</b>はじめのうちは、アーチの奥から提灯が近づいてくる……でも、姿は見えない</li><li><b>最後まで見る</b>庭は光の粒の炎で何度も燃え、花はそのたびに恐ろしく生まれ変わる。そして……</li><li><b>こわくなったら</b>「動きを止める」で、いつでも止められる</li></ul></section>
+
+<div id="lampsEnd" hidden><p id="lampsEndQ" aria-live="polite"></p><a id="lampsTop" href="../index.html">トップへ</a></div>
+
+<script src="../museum-paint.js"></script>
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="lamps"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

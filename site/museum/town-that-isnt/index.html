@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>存在しない街｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="夕暮れの、誰もいない通り。どこまで歩いても、同じ通りが続く。遠くに、いつも同じ距離で誰かが立っている。並んだ人たちは、地面から伸びる無数の手に引きずりこまれ、また現れる。吉岡美術館 毒の棟 P-08。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="存在しない街｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="夕暮れの、誰もいない通り。どこまで歩いても、同じ通りが続く。遠くに、いつも同じ距離で誰かが立っている。並んだ人たちは、地面から伸びる無数の手に引きずりこまれ、また現れる。吉岡美術館 毒の棟 P-08。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="town" data-wing="poison">
+<canvas id="scene" role="img" aria-label="雨上がりの夕暮れの誰もいない通りを、奥へ歩いていく動く絵。両側に、れんがの壁やベランダ、室外機、読めない縦の看板の灯が続き、ぬれた道路に街灯と空が映る。道の果ての小さな人影に触れると、その人影がこちらへ歩いてきて、その後ろの街灯から順に消えていく。黒地に白いチョークで描き直したような絵。ときどき、窓に一瞬だけ顔が出て、看板の文字が読めそうで読めない字に変わり、壁に映る影が遅れて動き、同じ人が何人も同じ距離に立ちます。並んだ人たちの足を、地面から伸びた無数の手がつかみ、もがく全員を地面の中へ引きずりこみ、しばらくすると、また人が現れます。街のどこかに、ときどき「生きる意味」「何者」のような、人生を問う言葉が浮かびます。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>存在しない街</h1><span>毒の棟 P-08 · A TOWN THAT ISN’T</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">存在しない街</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面、地面から伸びる手に人が引きずりこまれる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<p id="twLine" class="tw-say" aria-hidden="true"></p>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">一歩進む</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-08 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：夕暮れの誰もいない通りが、どこまでも続きます。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>雨上がりの夕暮れの、誰もいない通りです。濡れた道路がまっすぐ奥まで続き、窓と空の色を映しています。両側には古い建物が並び、れんがの目地や雨だれのしみ、窓枠と窓台、カーテン、ベランダの手すり、室外機、雨どいが見え、窓にはところどころ明かりがついています。屋上には給水塔。縦長の看板の灯がにじんでいますが、看板の文字は、どれも読めません。空の低い雲はふちだけ夕日に照らされ、通りの果てには、遠い街の影が低く続いています。電柱と電線が奥へ奥へと続き、街灯の下には、しめった空気に光の円すいができています。道路には横断歩道とマンホールがあり、水たまりに雨の輪が広がります。全体が、黒い紙に白いチョークと鉛筆で描き直したような線で描かれ、色はほとんど抜けています。細い雨の筋が、上から下へ静かに降り続いています。</p><p>画面に触れると、一歩ずつ奥へ進みます。けれど、どこまで行っても同じ通りが続き、道の果てに立つ小さな人影との距離は変わりません。歩き続けると、ときどき「さっきも、ここを通りました。」という言葉が出ます。</p><p>道の果ての小さな人影に触れると、人影がこちらへ歩きはじめます。コマ送りのような、ぎこちない足どりで、ときどき止まりながら。人影が近づくにつれて、その後ろの街灯がひとつずつ消え、通りの奥が暗くなっていきます。人影は、なで肩の長いコートを着て、腕はひざの下まで届くほど長く、顔は見えません。街灯の明かりの中で立ち止まると、ゆっくり首をかしげ、長い腕を上げて手を振ります。やがて人影は消え、手前の街灯から順に灯がもどり、道の果てには、また小さな人影が立っています。近づいてくるあいだ、右の壁には人影の影が映りますが、影はいつも少し前の場所にいて、遅れてついてきます。</p><p>この通りには、ほかにもおかしなことが起こります。低い階の窓の明かりがふっと消え、白い顔が一瞬だけこちらをのぞいて、すぐに消えます。縦の看板の「喫茶夕灯」の文字は、ゆっくりにじんで、二つの字の半分ずつをつないだような、読めそうで読めない字に変わり、ときどき「帰れない」「おかえり」のような言葉が浮かんでは崩れます。同じ看板が、道の両側に何度も出てきます。一歩進むと、左の壁に映るあなたの影は、少しのあいだ置いていかれ、遅れて歩いて追いついてきます。立ち止まっていると、影だけが首をかしげ、手を振り、ひとりで先へ歩いていくことがあります。通りの先には、ときどき同じ人が何人も、同じ距離に並んで立ちます。歩いても、その距離は変わらず、やがてみんな同じように首をかしげます。「みんな、さっきから同じ距離です。」という言葉が浮かんで消えると、ぬれた地面のあちこちから、灰色の手が何本も、何十本も伸びてきます。指は長く骨ばっていて、付け根は地面の暗がりに溶けています。手は並んだ人たちの足首とコートのすそをつかみます。人たちはいやがって、逃げようと上半身を前へ倒し、腕をふりまわしますが、足は離されません。そして一人ずつ、ぎくしゃくと、地面の中へ引きずりこまれていきます。最後に、上げた腕だけが残り、それも沈みます。地面には黒いにじみと波紋だけが残り、手も地面に戻っていきます。しばらくすると、通りの先には、また同じ人たちが並んでいます。血や傷は描かれません。手前の水たまりには、上には誰もいないのに、人の姿だけが映ることがあります。また、ときどき、街のどこか（建物の壁や、通りの奥の空）に、「生きる意味」「何者」「空虚」「本当の自分」「誰のために」「選ばなかった人生」のような、人生を問う言葉のかたまりが、まわりに小さな言葉を連れて、静かに浮かんでは消えます。出てくる言葉は、にじみの中から一字ずつ浮かび上がり、ばらばらに溶けて消えます。遠くで、ときどき子どもが笑う声がします（音を鳴らしているとき）。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　帰り道が分からなくなったときに。</p><p><b>用量</b>　歩いた距離は、どこにも記録されません。</p><p><b>注意</b>　道の果ての人影には、こちらからは近づけません。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>画面に触れる／「一歩進む」</b>　一歩、奥へ。……でも、通りはなかなか終わらないよ。</li><li><b>道の果ての小さな人影に触れる</b>　人影が、こちらへ歩いてくるよ。うしろの街灯が、ひとつずつ消えていくよ。</li><li><b>窓と看板をよく見る</b>　窓に、誰かいた？　看板の字、読める？</li><li><b>一歩進んで、止まる</b>　壁の影が、遅れてついてくるよ。止まっていると……。</li><li><b>通りの先に、人が並んだら</b>　言葉が消えたあと、足もとを見ていて。</li><li><b>街をながめる</b>　ときどき、どこかに言葉が浮かぶよ。</li><li><b>たくさん歩く</b>　「さっきも、ここを通りました。」……ほんとうに？</li><li><b>「動きを止める」</b>　いつでも、ぴたっと止まるよ。</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="town"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

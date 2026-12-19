@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>誰もいない駅｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="駅名が「ここ」の、雨の夜のホーム。だれも乗っていない電車が静かに来て扉を開け、乗っても、また「ここ」に着く。発車標の行き先は少しずつ「ゆっくり」「まだ決めなくていい」に変わり、待っている人の前にだけ、灯りをつけた電車が止まって、窓の中のだれかが手をふる。吉岡美術館 毒の棟 P-16。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="誰もいない駅｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="駅名が「ここ」の、雨の夜のホーム。だれも乗っていない電車が静かに来て扉を開け、乗っても、また「ここ」に着く。発車標の行き先は少しずつ「ゆっくり」「まだ決めなくていい」に変わり、待っている人の前にだけ、灯りをつけた電車が止まって、窓の中のだれかが手をふる。吉岡美術館 毒の棟 P-16。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="station-without-passengers" data-wing="poison" data-mood="sad" data-paint="film">
+<canvas id="scene" role="img" aria-label="駅名が「ここ」の、雨の夜のホーム。だれも乗っていない電車が静かに来て扉を開け、乗っても、また「ここ」に着く。発車標の行き先は少しずつ「ゆっくり」「まだ決めなくていい」に変わり、待っている人の前にだけ、灯りをつけた電車が止まって、窓の中のだれかが手をふる。"></canvas>
+<div class="ui st-title"><h1>誰もいない駅</h1><span>毒の棟 P-16 · STATION WITHOUT PASSENGERS</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">誰もいない駅</h2><p>夜の駅で、何度電車に乗っても同じ駅に戻る、くり返しの展示です。少しさみしい場面はありますが、こわい演出や大きな音はありません。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">乗る</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-16 · 架空の景色です。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：駅名が「ここ」の、雨の夜のホーム。だれも乗っていない電車が静かに来て扉を開け、乗っても、また「ここ」に着く。発車標の行き先は少しずつ「ゆっくり」「まだ決めなくていい」に変わり、待っている人の前にだけ、灯りをつけた電車が止まって、窓の中のだれかが手をふる。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>雨の夜の、駅のホームです。駅名標には「ここ」、となりの駅は「きのう」と「あした」。屋根の灯りが濡れた床に映り、ベンチの端では黒い猫が丸くなっています。自動販売機の「あったか〜い」が白く光っています。</p><p>だれも乗っていない電車が、静かに来て扉を開けます。行き先は「あした」「きのう」「どこか」「さっき」「いつか」「ここ」。乗ると、窓の外を町の灯が流れて、電車はまた「ここ」に着きます。乗った回数だけが増えていきます。</p><p>発車標の行き先は、ときどき一行ずつめくれて、「ゆっくり」「あとで決める」「まだ決めなくていい」「朝が来たら」へ変わっていきます。電光掲示板には、ゆっくりと言葉が流れます。雨はときどきやんで、星と月が出ます。</p><p>ベンチに触れると、屋根の灯りがひとつ増えます。ベンチのまわりの忘れ物（傘、片方の手袋、折り鶴、マフラー、小さなくま）に触れると、だれかの小さな思い出が浮かびます。自動販売機に触れると、あたたかい缶がベンチに置かれます。</p><p>しばらく何もしないで待っていると、光の粒がふえて、屋根に小さな灯りを並べた電車が来ます。窓の中のだれかが手をふり、その電車は扉を開けずに、ホームの灯りをひとつ増やして、ゆっくり出ていきます。</p><p>音楽は、遠い雨音と、ゆっくりほどけるピアノの和音です。</p><p>行き先が決まらない夜も、ここで休んでいっていい。ひとりで抱えるのがつらいことがあれば、話を聞いてくれる場所もあります：<a href="../../troubles.html#t-violence">相談先の一覧（このサイトの「困りごとの逆引き」。厚生労働省の「まもろうよ こころ」も載っています）</a></p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　どこかへ行かなきゃ、と焦るときに。</p><p><b>用量</b>　乗るのも、待つのも、何回でも。</p><p><b>注意</b>　行き先は、まだ決めなくていい。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>扉が開いているときに触れる（「乗る」）</b>電車に乗って、また「ここ」に着く</li><li><b>ベンチに触れる</b>屋根の灯りがひとつ増える</li><li><b>忘れ物に触れる</b>だれかの小さな思い出が浮かぶ</li><li><b>自動販売機・駅名標・発車標・猫に触れる</b>それぞれ少し動く</li><li><b>何もしないで待つ</b>灯りをつけた電車が来る</li><li><b>音：なし</b>雨音とピアノが鳴る（最初は鳴らない）</li></ul></section>
+<p id="stnHelp" class="stn-help">ひとりで抱えきれない夜は、話を聞いてくれる場所もあります。<a href="../../troubles.html#t-violence">相談先の一覧（このサイトの「困りごとの逆引き」。厚生労働省の「まもろうよ こころ」も載っています）</a></p>
+
+<script src="../museum-paint.js"></script>
+<script src="exhibit.js"></script>
+<script src="bgm.js" data-preset="station"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

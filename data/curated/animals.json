@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "_note": "「今日の動物たち」の豆知識。毎日の組み立てのとき、日付をもとにこの中から自動で選んで地球儀に表示する。公的機関・公的な博物館や動物園・大学・ユネスコなどの原典で確かめた、やさしい話だけを載せる（ops/CURATION.md「今日の動物たち」）。",
-  "reviewedAt": "2026-11-22",
+  "reviewedAt": "2026-12-07",
   "facts": [
     {
       "id": "animal-jpn-japanese-giant-salamander",
@@ -4456,6 +4456,142 @@
         "url": "https://whc.unesco.org/en/list/1616/"
       },
       "checkedAt": "2026-11-22"
+    },
+    {
+      "id": "animal-jpn-shiretoko-brown-bear",
+      "country": "JPN",
+      "animal": {
+        "ja": "ヒグマ",
+        "en": "Brown bear"
+      },
+      "text": {
+        "ja": "世界自然遺産の知床は、ヒグマがくらす密度が世界でもとても高い場所の一つだと、ユネスコは紹介しています。",
+        "en": "UNESCO notes that Shiretoko has one of the highest recorded densities of brown bears in the world."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Shiretoko",
+        "url": "https://whc.unesco.org/en/list/1193/"
+      },
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "animal-nld-wadden-sea-birds",
+      "country": "NLD",
+      "animal": {
+        "ja": "わたり鳥",
+        "en": "Migratory birds"
+      },
+      "text": {
+        "ja": "ワッデン海には、多いときで610万羽もの鳥が同時にいて、毎年平均1,000万〜1,200万羽が通っていきます。",
+        "en": "Up to 6.1 million birds can be in the Wadden Sea at the same time, and an average of 10 to 12 million pass through each year."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Wadden Sea",
+        "url": "https://whc.unesco.org/en/list/1314/"
+      },
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "animal-swe-laponian-reindeer",
+      "country": "SWE",
+      "animal": {
+        "ja": "トナカイ",
+        "en": "Reindeer"
+      },
+      "text": {
+        "ja": "スウェーデン北部のラポニア地域では、毎年夏、サーミの人びとがトナカイの群れを山のほうへ連れていきます。",
+        "en": "In the Laponian Area of northern Sweden, the Saami lead their reindeer herds towards the mountains every summer."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Laponian Area",
+        "url": "https://whc.unesco.org/en/list/774/"
+      },
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "animal-idn-komodo-dragon",
+      "country": "IDN",
+      "animal": {
+        "ja": "コモドオオトカゲ",
+        "en": "Komodo dragon"
+      },
+      "text": {
+        "ja": "インドネシアのコモド国立公園には、約5,700頭の大きなトカゲ「コモドオオトカゲ」がすみ、コモド島やリンチャ島などに分かれて暮らしています。",
+        "en": "About 5,700 Komodo dragons live in Indonesia’s Komodo National Park, spread across Komodo, Rinca and other islands."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Komodo National Park",
+        "url": "https://whc.unesco.org/en/list/609/"
+      },
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "animal-ind-kaziranga-rhino",
+      "country": "IND",
+      "animal": {
+        "ja": "インドサイ",
+        "en": "Greater one-horned rhinoceros"
+      },
+      "text": {
+        "ja": "インドのカジランガ国立公園には、角が一本のインドサイが世界でいちばん多く暮らしています。",
+        "en": "India’s Kaziranga National Park is home to the world’s largest population of one-horned rhinoceroses."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Kaziranga National Park",
+        "url": "https://whc.unesco.org/en/list/337/"
+      },
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "animal-bgd-sundarbans-tiger",
+      "country": "BGD",
+      "animal": {
+        "ja": "ベンガルトラ",
+        "en": "Bengal tiger"
+      },
+      "text": {
+        "ja": "バングラデシュのシュンドルボンは、川と海が出会うマングローブの森。ベンガルトラや、260種もの鳥が暮らしています。",
+        "en": "The Sundarbans in Bangladesh is a mangrove forest where rivers meet the sea, home to the Bengal tiger and some 260 bird species."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: The Sundarbans",
+        "url": "https://whc.unesco.org/en/list/798/"
+      },
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "animal-npl-sagarmatha-snow-leopard",
+      "country": "NPL",
+      "animal": {
+        "ja": "ユキヒョウ",
+        "en": "Snow leopard"
+      },
+      "text": {
+        "ja": "エベレストのふもと、ネパールのサガルマータ国立公園には、ユキヒョウやレッサーパンダなどの珍しい動物がすんでいます。",
+        "en": "Nepal’s Sagarmatha National Park, at the foot of Everest, is home to rare species such as the snow leopard and the red panda."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Sagarmatha National Park",
+        "url": "https://whc.unesco.org/en/list/120/"
+      },
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "animal-aus-orange-bellied-parrot",
+      "country": "AUS",
+      "animal": {
+        "ja": "アカハラワカバインコ",
+        "en": "Orange-bellied parrot"
+      },
+      "text": {
+        "ja": "オーストラリアのタスマニア原生地域には、アカハラワカバインコや、ここにしかいない肉食の有袋類がすんでいます。",
+        "en": "The Tasmanian Wilderness is home to the orange-bellied parrot and a group of marsupial carnivores found nowhere else."
+      },
+      "source": {
+        "name": "UNESCO World Heritage Centre: Tasmanian Wilderness",
+        "url": "https://whc.unesco.org/en/list/181/"
+      },
+      "checkedAt": "2026-12-17"
     }
   ]
 }

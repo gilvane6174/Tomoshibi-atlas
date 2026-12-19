@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>時間のない森｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="オーロラのような色の光が差しこむ深い森。触れるたびに見たことのない花が咲き、やがて画面は花で埋まる。そのとき右の大木から、本物のような大きな蛇が降りてきて花を食べに来る。吉岡美術館 毒の棟 P-02。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="時間のない森｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="オーロラのような色の光が差しこむ深い森。触れるたびに見たことのない花が咲き、やがて画面は花で埋まる。そのとき右の大木から、本物のような大きな蛇が降りてきて花を食べに来る。吉岡美術館 毒の棟 P-02。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="forest" data-wing="poison">
+<canvas id="scene" role="img" aria-label="霧の奥から、緑・青緑・桃色・紫のオーロラのような光が差す、黒地にチョークで描き直したような森の動く絵。触れた所に、色とりどりの花が次々に咲き、ときどき驚くほど大きな花も咲く。花が画面を埋めると、画面よりも大きな蛇が右の大木を伝って降りてきて、花を食べながら進み、最後にこちらを向いて口を大きく開け、ぬれた肉のひだの奥へ、画面全体をのみこむ。いっとき暗くなったあと、森は最初に戻り、大きな抜け殻が残る。遠くの木々のあいだでは、ときどき小さな黒い蛇の影が落ちる。二度目の森では、奥を人が歩いて去っていく。三度目の森では、長い外套のその人が花をかき分けて走ってきて、口の形だけで「にげて」と伝え、大蛇にのみこまれる。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>時間のない森</h1><span>毒の棟 P-02 · FOREST WITHOUT TIME</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">時間のない森</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人が大きな蛇にのみこまれる場面があります。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">花をひとつ咲かせる</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-02 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。花が咲くあいだは静かで、大蛇が来ると、低い鼓動とうなりが数秒かけて少しずつ強まります。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：森に色とりどりの花が咲き続けて画面を埋め、巨大な蛇が出てきて花を食べ、最後に口を大きく開けて画面ごとのみこみます。くり返すうちに、森の奥に人があらわれます。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>重なり合う木々の奥のすき間から、オーロラのような光の幕が差しこんでいます。光は緑から青緑、桃色、紫へとゆっくり色を変えながら波打ち、足もとには、その色を映した霧が這っています。手前には、湿った落ち葉と苔に覆われた森の床が広がっています。根を垂らしたまま宙に浮いている木があり、ねじれた蔓が垂れ下がっています。闇の奥には、ときどき二つ並んだ小さな光がゆっくり浮かび、また消えます。右からは、苔と蔓をまとった大木の太い枝が一本、画面の中へ張り出しています。この森には時間がありません。光る胞子は、落ちているのか昇っているのか分からないまま漂っています。森は、黒い紙に白いチョークと鉛筆で描き直したような線で描かれていますが、花の色だけは鮮やかに残ります。細い雨の筋が、上から下へ静かに降り続いています。</p><p>花は一秒ほどでふわりと開き、止まらずに咲き続けます。大きさはばらばらで、小さな花のあいだに、ときどき驚くほど大きな花が咲きます。花びらは何枚も重なって渦を巻き、芯の深い色から先の淡い色へ移り、ふちは光に透けています。花の中心には、細いしべと花粉の粒が見えます。赤、朱、黄、桃、紫、青、白と、色はさまざまです。花で画面が埋まっていくほど、まわりの森は黄ばんだ緑と打ち身のような紫に濁っていきます。</p><p>画面が花でいっぱいになると、右の大木の枝の上から、大きな蛇が幹を伝って降りてきて、地面を這いはじめます。体は画面に収まりきらないほど長く、太い胴が画面を横切ります。背には菱形の鱗が重なり、黒っぽい斑の模様が、にじむように続いています。鱗は頭から尾まで途切れずにつながり、体の曲がり目でも継ぎ目は見えません。蛇は体を左右にくねらせ、重さを感じる速さで進み、ときどき止まって、二つに割れた舌を出し入れし、まわりの花をなめとって食べていきます。近くでマウスを動かすと、蛇は頭をもたげてそちらを見つめ、蛇に触れると、触れた所へ鋭く噛みつくように頭を突き出します。</p><p>やがて蛇は画面のまん中で止まり、頭をこちらへ向けて、口をゆっくり大きく開けます。重い眉の鱗の下で、金色の目の細い瞳がこちらをにらみます。目はこちらの動きを追い、頭はゆっくり揺れながら近づきます。口の中は濡れた赤紫の肉の色で、粘膜にはむらがあり、天井には横に走るひだ、奥にはのどへ集まるしわがあって、皮膚の下に暗い血管がにじんでいます。ぬめりの光がすべり、ひだの奥はまっ暗なのどへ続いています。口のまわりの唇の鱗は、内側ほど湿った赤みに沈みます。口の中や大きく近づいたものは、線画ではなく、陰影のある絵のまま見えます。たたまれていた二本の長い牙が起き上がり、透きとおった先から毒のしずくが垂れます。上あごと下あごには、のどの方へ反った細かい歯が並び、歯のあいだに唾液の糸が張り、ときどき切れて、しずくになって落ちていきます。頭は近づきながらどんどん大きくなり、残った花はのどの奥へ吸いこまれ、口は画面全体を覆います。画面はゆっくり暗くなり、しばらくして森は最初に戻ります。あとには、大きな蛇の抜け殻が地面に残り、触れると、抜け殻はひとりでに這って去っていきます。急な点滅や、急に明るくなる場面はありません。</p><p>右の大木は、この大蛇だけの通り道です。枝に触れると、枝が揺れます。遠くの木々のあいだでは、ときどき、小さな黒い蛇の影がぶら下がり、身をよじって落ちていきます。</p><p>森は何度もくり返します。二度目の森では、花が咲きそろう前に、ずっと奥の小道を、ひとりの人が背を向けて歩いて去っていきます。三度目の森では、花が咲き誇ったあと、その人が花をかき分けて、おびえた顔でこちらへ走ってきます。長い外套を着て、襟を立てた人です。森の奥の光を背に受けて、体の多くは影に沈み、縁だけが青緑と桃色に色づきます。見開いた目は充血し、眉は寄って、額にしわが寄り、頬には涙の筋が光ります。そして、声は出さずに、口の形だけで「にげて」と伝えます。その直後、大木のほうから大蛇の頭が降りてきて、口を大きく開け、その人をのみこみます。画面が揺れ、花びらが散り、あとには片方の靴だけが残ります。血の描写はありません。そのあとも、偶数回目の森では人が去っていき、奇数回目の森では人がのみこまれる流れが、くり返されます。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　考えごとが止まらないときに。花が一輪開くまでの、1秒ほどを待ってみてください。</p><p><b>用量</b>　花はきれいですが、増やしすぎると、それ自体が毒になります。</p><p><b>注意</b>　蛇は悪くありません。ただ、おなかがすいていただけです。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>画面に触れる</b>そこに花がふわりと咲く。触れなくても、花は勝手に増えていく。ときどき、とても大きな花も</li><li><b>「花をひとつ咲かせる」</b>ボタンからも、花をひとつ咲かせられる</li><li><b>花で画面をいっぱいにする</b>画面より大きな蛇が右の大木を伝って降りてきて、花を食べながら進む</li><li><b>蛇が止まるのを待つ</b>舌をちらちら。長い舌で、まわりの花をなめとる</li><li><b>蛇の近くでマウスを動かす</b>蛇が頭をもたげて、じっとこちらを見る</li><li><b>蛇に触れる</b>シャッ！と、触れた所へ噛みつきにくる（届きません）</li><li><b>最後まで見とどける</b>蛇がこちらを向いて、口を大きく開ける。牙、細い瞳、糸を引くよだれ、のどの奥……画面ごとのみこまれる</li><li><b>抜け殻に触れる</b>蛇が去ったあとの大きな抜け殻が、ひとりでに這って逃げていく</li><li><b>右の大木の枝に触れる</b>枝が揺れる。この大木は、大蛇だけの通り道</li><li><b>遠くの木々のあいだを見る</b>ときどき、小さな黒い蛇の影がぶら下がって、落ちていく</li><li><b>二度目、三度目の森まで見とどける</b>奥を去っていく人。そして、花をかき分けて走ってくる人……「にげて」</li><li><b>暗がりを見つめる</b>木々の奥に、二つ並んだ小さな光がともって、また消える</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="forest"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

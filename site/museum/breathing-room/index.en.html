@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06121d">
+  <title>A Room to Breathe | Yoshioka Museum | Tomoshibi Atlas</title>
+  <meta name="description" content="An ambient animation of sea, whale, forest and changing skies drawn with particles of light. Yoshioka Museum, Wing of Stillness, S-01.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Room to Breathe | Yoshioka Museum | Tomoshibi Atlas">
+  <meta property="og:description" content="An ambient animation of sea, whale, forest and changing skies drawn with particles of light. Yoshioka Museum, Wing of Stillness, S-01.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="breathing-room.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body class="dark br">
+<canvas id="scene" role="img" aria-label="A moving picture drawn with fine particles of light. A cube of water with a small whale swimming inside, its face showing, becomes a great whale that swims up close, filling the screen as its face, body and tail flukes pass by in turn. Rising from the sea floor, we approach a forest of large trees whose trunks, branches and clumps of leaves can be seen; then a cube holding a forest and a stream floats in a white space, with three overlapping rings of light around it marking breath and heartbeat. Tap to make the whale sing; press and hold to breathe in together. A text version is available from &quot;Read as text&quot;."></canvas>
+
+<div id="fallback" aria-hidden="true"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ocean" x2="1" y2="1"><stop stop-color="#b8f2f5" stop-opacity=".85"/><stop offset="1" stop-color="#3685aa" stop-opacity=".1"/></linearGradient></defs><g fill="url(#ocean)" stroke="#9bdbe8" stroke-opacity=".7" stroke-width=".8"><path d="M90 83 205 37 310 92 198 140Z"/><path d="M90 83 198 140 198 257 90 195Z"/><path d="M198 140 310 92 310 207 198 257Z"/></g><g fill="#c9f7fa" opacity=".8"><path d="M116 163 Q145 138 170 161 L184 151 180 171 168 168 Q139 186 116 163Z"/><path d="M220 174 Q244 157 264 171 L277 164 272 181 262 177 Q241 190 220 174Z"/></g></svg></div>
+<div class="ui title"><h1>A Room to Breathe</h1><span>TOMOSHIBI ATLAS · STILL WATERS</span></div>
+<nav class="ui br-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+
+<button id="wx" class="ui" type="button" aria-label="Choose imaginary weather for the scene" aria-expanded="false" aria-controls="chips">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path d="M7 17h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 17z"/>
+  </svg>
+  <span>Choose scene</span>
+</button>
+<div id="wxLabel" class="ui" aria-live="polite"></div>
+<div id="chips" class="ui" role="group" aria-label="Choose the weather of the scene">
+  <div class="cap">This exhibit does not load weather data. Choose a scene to enjoy</div>
+  <button type="button" data-w="clear">Clear</button>
+  <button type="button" data-w="rain">Rain</button>
+  <button type="button" data-w="heavy">Heavy rain / flooding</button>
+  <button type="button" data-w="storm">Storm / hurricane</button>
+  <button type="button" data-w="snow">Snow</button>
+  <button type="button" data-w="night">Starry night</button>
+  <button type="button" data-w="auto">Back to auto</button>
+</div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="bolt" type="button" aria-pressed="true">Lightning: on</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Image quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<button id="skip" class="ui" type="button">Skip the opening</button>
+<div class="ui demo-note">Yoshioka Museum, Wing of Stillness S-01 · The weather is imaginary. Brightness changes a lot in some scenes; if it feels too bright, press “Pause” at any time. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</div>
+
+<noscript><p class="br-noscript">With JavaScript turned on, this exhibit is shown as a moving picture. Scene: in a dark space, a small whale swims inside a floating cube of water made of particles of light; it becomes a great whale of water that swims close by, showing its face and then its body down to its tail flukes, then swells and bursts into light. Rising from the sea floor toward a forest of large trees, a cube holding a forest and a stream floats in a white space.</p></noscript>
+<section id="text" class="ui" aria-live="polite" aria-atomic="true">
+  <h2>The scene now (text version)</h2>
+  <p id="textBody"></p>
+</section>
+
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul>
+  <li><b>Watch the whale in the first cube</b>: when the small whale turns side-on you can see its rounded snout, glowing eye and the mouth line curving back beneath the eye. Tap the screen and it turns its face toward you and sings.</li>
+  <li><b>Watch the great whale swim by</b>: it swims so close that it overflows the screen, and its face (eye, mouth, throat grooves), then its flippers and flank, and finally its beating tail flukes pass by in turn. On a phone it swims diagonally upward.</li>
+  <li><b>Look at the forest on land</b>: the large trees in front clearly show their trunks forking into branches and their clumps of leaves. Conifers, umbrella-shaped trees, palms and bushes each have their own shape, and the trees fade into the haze farther back.</li>
+  <li><b>Tap or click the screen</b>: the whale turns toward you and sings, and ripples of light spread across the particles of the scene. Ripples also fall on the film of water over the screen.</li>
+  <li><b>Press and hold</b>: breathe in together while you hold. The whale swells a little, and in the white room the forest's trees stretch and blossom. Let go, and everything slowly breathes out and settles.</li>
+  <li><b>Breathe with the three rings of light</b>: around the cube in the white room, three amber rings overlap. Breathe in while they widen over four seconds and out while they narrow over six. With each heartbeat a thin wave of light leaves the rings one after another. While you hold, the rings follow the depth of your breath.</li>
+  <li><b>Move the mouse</b> (computer): the scene shifts slightly, showing its depth.</li>
+  <li><b>Choose scene</b>: pick clear, rain, heavy rain, storm, snow or a starry night. On a starry night the constellations join up; with snow, a story of a white world begins. Snow and the starry night repeat: soon after the sky clears, the snow (or the night) comes back.</li>
+  <li><b>Lightning, speed, viewing mode</b>: in the storm, now and then the whole screen lights up once and a single bolt of lightning falls (no rapid flashing; it is weaker if your device is set to reduce motion). If it feels too bright, set “Lightning” to off. Viewing mode hides the controls so only the scene remains.</li>
+  <li><b>Skip the opening, restart, read as text</b>: skip the sea and whale, watch from the beginning, or read the current scene as text.</li>
+</ul></section>
+
+<script src="breathing-room.js"></script>
+<script src="bgm.js" data-preset="breath"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

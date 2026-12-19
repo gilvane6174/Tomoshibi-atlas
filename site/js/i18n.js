@@ -13,9 +13,16 @@ export function detectLanguage() {
 
 export async function loadLanguage(code) {
   lang = LANGS.includes(code) ? code : 'ja';
-  const res = await fetch(`i18n/${lang}.json`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error('i18n load failed');
-  dict = await res.json();
+  // 時間の上限（20秒）を付ける。通信が止まったままでも、読み込み中の表示のまま終わらないように
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch(`i18n/${lang}.json`, { cache: 'no-cache', signal: ctl.signal });
+    if (!res.ok) throw new Error('i18n load failed');
+    dict = await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
   document.documentElement.lang = lang;
 }
 

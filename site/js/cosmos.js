@@ -624,6 +624,7 @@ export class Cosmos {
     this.resize();
     const onResize = () => {
       this.resize();
+      if (this.active) this.#layout();
       if (this.textShown) this.textRect = this.#textBox();
       if (this.reduce && this.active) this.#draw();
     };
@@ -745,6 +746,7 @@ export class Cosmos {
 
   go() {
     this.#ensure();
+    this.#layout();
     this.planetsAt = planetLongitudes();
     this.active = true;
     this.dir = 1;
@@ -813,6 +815,53 @@ export class Cosmos {
     this.#finish();
   }
 
+  // 天の川銀河と文字の置き場所：上の帯と下の帯のあいだに、銀河をなるべく大きく置き、
+  // そのすぐ下に文字を置いて、まとまりごと上下左右の真ん中にそろえる。画面の大きさ・向きが変わるたびに計り直す
+  #layout() {
+    const w = this.w;
+    const h = this.h;
+    const t = this.ui.text;
+    if (!w || !h || !t) return;
+    const rectOf = (el) => (el && !el.hidden ? el.getBoundingClientRect() : null);
+    const head = rectOf(document.querySelector('.topbar'));
+    let top = (head && head.height ? head.bottom : 56) + 10;
+    const sw = rectOf(document.getElementById('cosmos-sw'));
+    if (sw && sw.height) top = Math.max(top, sw.bottom + 8);
+    let bottom = h - 8;
+    const sb = rectOf(document.querySelector('.statusbar'));
+    if (sb && sb.height && sb.top > h * 0.5) bottom = Math.min(bottom, sb.top - 8);
+    const sp = rectOf(document.getElementById('btn-space'));
+    if (sp && sp.height && sp.top > h * 0.55 && window.matchMedia('(max-width: 860px), (max-width: 960px) and (max-height: 500px)').matches) bottom = Math.min(bottom, sp.top - 6);
+    // 文字のまとまりの高さを、見えないまま計る
+    const wasHidden = t.hidden;
+    const vis = t.style.visibility;
+    if (wasHidden) {
+      t.style.visibility = 'hidden';
+      t.hidden = false;
+    }
+    t.style.justifyContent = 'flex-start';
+    t.style.paddingTop = '0px';
+    t.style.paddingBottom = '0px';
+    const kids = [...t.children].map((e) => e.getBoundingClientRect()).filter((r) => r.height);
+    const textH = kids.length ? Math.max(...kids.map((r) => r.bottom)) - Math.min(...kids.map((r) => r.top)) : 0;
+    if (wasHidden) {
+      t.hidden = true;
+      t.style.visibility = vis;
+    }
+    const avail = Math.max(120, bottom - top);
+    const gap = clamp(avail * 0.035, 10, 28);
+    const HX = 1.0; // 銀河の横の半分（半径に対して。斜めに傾いた最後の姿）
+    const HY = 0.56; // 銀河の縦の半分
+    const mn = Math.min(w, h);
+    let gr = Math.min((w / 2 - 10) / HX, (avail - gap - textH) / (2 * HY), mn * 0.62);
+    gr = Math.max(gr, mn * 0.16);
+    const groupH = 2 * HY * gr + gap + textH;
+    const y0 = top + Math.max(0, (avail - groupH) / 2);
+    this.galR = gr;
+    this.galCy = y0 + HY * gr;
+    t.style.paddingTop = `${Math.round(y0 + 2 * HY * gr + gap)}px`;
+  }
+
   // 文字の位置（星や銀河をその場所では薄くする）
   #textBox() {
     const c = this.canvas.getBoundingClientRect();
@@ -868,6 +917,7 @@ export class Cosmos {
     if (this.textShown) return;
     this.textShown = true;
     this.ui.text.hidden = false;
+    this.#layout();
     requestAnimationFrame(() => {
       this.ui.text.classList.add('on');
       this.textRect = this.#textBox();
@@ -880,6 +930,12 @@ export class Cosmos {
   }
 
   #loop(t) {
+    // 別のタブに切り替えている間は描かない（戻ったときに一気に進まないよう、経過時間の起点も取り直す）
+    if (document.hidden) {
+      this.last = 0;
+      this.raf = requestAnimationFrame((n) => this.#loop(n));
+      return;
+    }
     // 進み方は実際の経過時間で決める（重い端末でコマ数が少なくても、同じ秒数で進む）
     const dt = this.last ? Math.min(0.5, (t - this.last) / 1000) : 0;
     this.last = t;
@@ -1213,6 +1269,7 @@ export class Cosmos {
     // もどるときは、同じ道をさかのぼる（渦がほどけて塊になり、星が散って太陽系が大きくなる）
     const galA = band(p, 1.9, 2.3) * (1 - (this.small ? 0.3 : 0.22) * band(p, 3.3, 4.0));
     const gTop = this.small ? 0.29 : 0.34;
+    const galCy = this.galCy || h * gTop; // 銀河の最後の中心の高さ（#layout で決める）
     if (galA > 0.01) {
       const mn = Math.min(w, h);
       // 渦巻きの大きさ：塊からほどけるときは小さめから、最後の大きさへ
@@ -1220,7 +1277,8 @@ export class Cosmos {
       // スマホの縦向き（幅が狭い）では、最後の大きさを広めにとる（小さく見えすぎないように）
       const gEnd = this.small ? (w < h ? 0.52 : 0.4) : 0.28;
       const gStart = this.small ? 0.62 : 0.5;
-      const gr = mn * (gStart + (gEnd - gStart) * gk);
+      const grEnd = this.galR || mn * gEnd; // 最後の大きさ（#layout で画面に合わせて決める）
+      const gr = mn * gStart + (grEnd - mn * gStart) * gk;
       const tiltY = 1 - 0.58 * band(p, 2.6, 3.6); // 真上から見下ろす形から、斜めに傾いた姿へ
       const base = -0.35;
       const spin = time * 0.03 + p * 0.8; // 遠ざかる間も、回り続ける
@@ -1236,7 +1294,7 @@ export class Cosmos {
       const [spx, spy] = proj(SUN_IN_GALAXY.rad, sunAngNow);
       const k2 = ease(band(p, 2.5, 3.7));
       const gcx = sx - spx + (w / 2 - (sx - spx)) * k2;
-      const gcy = sy - spy + (h * gTop - (sy - spy)) * k2;
+      const gcy = sy - spy + (galCy - (sy - spy)) * k2;
       // 塊の中心は太陽系。塊は、ゆっくり渦を巻く
       const clumpR = mn * 0.16;
       const cRot = time * 0.05 + p * 0.6;
@@ -1334,7 +1392,7 @@ export class Cosmos {
         let x = ((f.x + pan * (0.4 + f.s / 60)) % 1.3) - 0.15;
         x = x * w;
         const y = f.y * h;
-        if (Math.hypot(x - w / 2, y - h * gTop) < Math.min(w, h) * 0.17) continue; // 天の川銀河のまわりはあける
+        if (Math.abs(x - w / 2) < (this.galR || Math.min(w, h) * 0.17) * 1.05 && Math.abs(y - galCy) < (this.galR || Math.min(w, h) * 0.17) * 0.62) continue; // 天の川銀河のまわりはあける
         if (tb && x > tb.x - 30 && x < tb.x + tb.w + 30 && y > tb.y - 24 && y < tb.y + tb.h + 24) continue; // 文字の上には置かない
         const nb = this.noteRect;
         if (nb && y > nb.y - 20 && y < nb.y + nb.h + 20) continue;
@@ -1387,7 +1445,7 @@ export function setupCosmos(globe, t) {
       if (!wb) return;
       clearTimeout(wbTimer);
       // パソコン：地球儀のすぐ上の真ん中に出す（左下の説明の枠と重ならないように）。上に場所がなければ、地球儀の上のほうに重ねる
-      if (window.matchMedia('(min-width: 861px)').matches && globe.cx) {
+      if (window.matchMedia('(min-width: 961px), (min-width: 861px) and (min-height: 501px)').matches && globe.cx) {
         const R = (globe.baseRadius || 200) * (globe.zoom || 1);
         const head = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 60;
         let top = globe.cy - R - 92; // 枠の上下の余白（ぼかしの広がり）の分だけ上へ
@@ -1425,6 +1483,11 @@ export function setupCosmos(globe, t) {
   };
   const cosmos = new Cosmos(globe, canvas, ui);
   btn.addEventListener('click', () => {
+    // 地球から宇宙へ行くときだけ、やさしい注意を出す（戻るときは出さない）
+    if (!cosmos.active && window.TomoshibiDialog) {
+      window.TomoshibiDialog.confirmSpace(() => cosmos.toggle());
+      return;
+    }
     cosmos.toggle();
     if (!cosmos.active) btn.focus({ preventScroll: true });
   });

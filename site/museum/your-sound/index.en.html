@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>The Sound of You | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A rain-streaked window, a room at night, afternoon light.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="The Sound of You | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A rain-streaked window, a room at night, afternoon light.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="your-sound.css">
+</head>
+<body data-work="yoursound" data-wing="quiet">
+<canvas id="scene" role="img" aria-label="A music video that moves with the song. A rainy window at night with the blurred lights of the city; an empty floor cushion in a lamp-lit corner of a room. In golden afternoon light, a soft curled light rests on the cushion and slowly breathes. The room splits into the past and the present; small footprints of light approach in a dream; a medicine shelf and a calendar whose pages turn; the view blurring with tears; drifting specks of light like a night sky; a light that seems to turn and look back at dawn; warmth left in a patch of morning sun. At the end, the chosen companion looks up, tilts its head, narrows its eyes happily, then loosens into golden specks of light, and small glowing pawprints lead toward the morning window. Every scene is painted in fine brushstrokes of light-filled colour. A text version is under “Read as text”."></canvas>
+<div class="ui st-title"><h1>The Sound of You</h1><span>Wing of Stillness S-06 · 君の音</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="lyric" aria-hidden="true"></div>
+<div id="spoken" aria-hidden="true"></div>
+<p id="lineSr" class="sr-only" aria-live="polite" lang="ja"></p>
+<div id="endTitle" hidden><p class="et-t" lang="ja">君の音</p><p class="et-a" lang="ja">吉岡有隆</p></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="restart" type="button">From the start</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+</div>
+<p class="ui st-note">Yoshioka Museum, Wing of Stillness S-06 · An imagined scene. The music has no singing voice; it is instrumental only. Brightness changes slowly. Nothing is recorded.</p>
+
+<section id="start" aria-labelledby="startTitle">
+  <div class="ys-card">
+    <p id="startTitle" class="ys-big" lang="ja">君の音</p>
+    <p class="ys-sub">THE SOUND OF YOU · MUSIC AND FILM · <span id="ysLen">About 7 min</span></p>
+    <p class="ys-lead">A song for someone who is gone.<br>It is all right to cry here. Take your time.</p>
+    <div id="petPick" class="ys-pp" aria-labelledby="petPickH"><p id="petPickH" class="ys-pp-h">Who were they?</p></div>
+    <div class="ys-btns"><button id="playSound" type="button">Watch with sound</button><button id="playSilent" type="button">Watch without sound</button></div>
+    <p class="ys-small">With sound, orchestral music of strings and piano plays, with no singing voice (kept at a gentle volume); the lyrics appear on screen. Please mind your volume.<br>You can stop at any time with “Pause”. The on-screen lyrics are an English translation of the Japanese song.</p>
+    <p class="ys-small"><a href="../../safety.en.html">If things feel hard: places to talk (Tomoshibi Atlas)</a></p>
+  </div>
+</section>
+<div id="endBox" hidden>
+  <button id="again" type="button">Watch again</button>
+  <a href="../index.en.html">← Back to the Yoshioka Museum</a>
+</div>
+
+<noscript><p class="st-noscript">With JavaScript enabled, this exhibit plays a song with moving pictures. The lyrics and a description of the scenes are in the “Read as text” section of this page.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>A song about missing someone who is gone, with a film that follows it. “You” in the song appears as a soft, curled light. Before it starts you can choose who “you” were: a dog, a cat, a rabbit or a hamster, with breed and coat colour (or skip it; nothing is saved). If you choose, at the very end the light becomes that animal: it lifts its head, looks at you, tilts its head and narrows its eyes happily. When the song ends it loosens into golden specks of light, and small glowing pawprints lead away toward the morning window. The whole picture is painted in fine brushstrokes, layered in many light-filled colours (when the scene changes, the next view softly seeps in). The music has no singing voice: the melody of the song is played live by a small orchestra of strings, piano, harp, woodwinds and horn. It begins quietly, rises, settles, and at the end lifts one key higher and opens out. After the song ends, the melody plays once more, softly, like a music box. The “Speed” button plays the film and the music a little faster (×1.25 or ×1.5). The lyrics run as text at the top of the screen.</p>
+  <h3>The scenes</h3>
+  <p>It opens on a window at night in the rain: the city lights blur behind wet glass while drops slowly run down. Coming home, there is an empty floor cushion in a lamp-lit corner, still a little hollow in the middle. In memory, golden afternoon light falls through the window, and on the cushion a curled light breathes slowly.</p>
+  <p>The same window, the same rain, now only cool blue light. The room divides in two: the warm past on one side, the cold present on the other, with a thin seam of light breathing between them. In a dream, small footprints of light come closer one by one and fade.</p>
+  <p>A tidy room at night, a medicine shelf, a calendar whose pages turn slowly every night; then the view blurs as if through tears. Another warmth appears as a small light of a different colour. The spoken part drifts among specks of light like a night sky. Dusk turns to night, then dawn; when the name is called, the curled light brightens as if turning to look back. At the end, morning sun on the empty cushion, and the warmth that is left; from there, pawprints of light lead toward the window.</p>
+  <h3>Lyrics (Japanese original and English translation)</h3>
+  <p class="ys-small">The song is written in Japanese. The English is a translation by the site that stays close to the meaning of each line; it is not sung. On this English page, the on-screen subtitles show the English translation.</p>
+  <div class="ys-lyrics ys-lyrics-tr">
+    <p lang="ja">帰宅して最初に見る場所が<br>まだ古いままだ<br>君に会いたいよ<br>「明日でいい」が<br>一番悔しくて、今は遠い言葉だ<br>心の底から自分を悔やむ</p>
+    <p class="ys-tr" lang="en">The first place I look when I come home<br>is still the way it used to be<br>I want to see you<br>“Tomorrow is fine”<br>is what I regret most, and now those words feel far away<br>From the bottom of my heart, I blame myself</p>
+    <p lang="ja">もっと愛せたら<br>もっとしてあげられる事があったと<br>後悔ばかりなのに<br>君の寝顔は心の底にまだ昔のまま</p>
+    <p class="ys-tr" lang="en">If only I had loved you more<br>there was more I could have done for you<br>I am full of regrets, and yet<br>your sleeping face is still deep in my heart, just as it was</p>
+    <p lang="ja">撫でる手だけが上手くなって<br>助ける手は遅かった<br>同じ窓　同じ雨なのに<br>音の温度だけ違う<br>君の音はもうしない</p>
+    <p class="ys-tr" lang="en">Only my hand got good at stroking you<br>my hand to help you came too late<br>Same window, same rain, and yet<br>only the warmth of the sounds is different<br>I don't hear your sounds anymore</p>
+    <p lang="ja">君がいた時間と<br>今の時間は別世界だ<br>新しい名前を呼ぶたびに<br>喉の奥で古い音と僕の心が苦しくなる<br>君が僕の心の救いだったんだ、本当に</p>
+    <p class="ys-tr" lang="en">The time when you were here<br>and the time now are different worlds<br>Every time I call a new name<br>the old sound in my throat and my heart both ache<br>You were what saved my heart. Truly.</p>
+    <p lang="ja">「次はちゃんとするよ」なんて<br>遅すぎる言葉だな<br>新しい足音が<br>許しみたいで怖い<br>僕は君にまだ会いたい<br>もっと、ずっと<br>側にいて欲しかった<br>君の居場所はまだあるんだ<br>どうか夢にでも出てきて<br>まだ、心からいなくならないで</p>
+    <p class="ys-tr" lang="en">“Next time I'll do it right” —<br>words that come far too late<br>New footsteps<br>feel like forgiveness, and that scares me<br>I still want to see you<br>More, and always<br>I wanted you by my side<br>There is still a place here for you<br>Please, come to me, even in a dream<br>Don't leave my heart yet</p>
+    <p lang="ja">今度は早く気づけるように<br>部屋だけは綺麗にした<br>同じ失敗をしないように<br>薬の場所だけ覚えた<br>「あの時に戻れたら」と<br>毎晩思い出して、日々遠ざかっていく<br>カレンダーを毎晩見て、辛さから遠ざかることが、つらい<br>目の前が涙で見えなくなるんだ</p>
+    <p class="ys-tr" lang="en">So that next time I'll notice sooner<br>at least I tidied the room<br>So that I won't make the same mistake<br>I made sure to remember where the medicine is kept<br>“If only I could go back to then”<br>I think of it every night, and each day it drifts further away<br>Looking at the calendar every night, it hurts that the pain is fading<br>Tears blur everything in front of me</p>
+    <p lang="ja">君にしてやれなかったことを<br>別の体温に押し付ける<br>似ていないところに<br>少し救われてしまった</p>
+    <p class="ys-tr" lang="en">The things I couldn't do for you<br>I press onto another small warmth<br>In the ways it isn't like you<br>I found, despite myself, a little comfort</p>
+    <p class="ys-spk" lang="ja">「健康で長生きして、ずっとそばにいてね」<br>「愛してるよ」<br>「本当に愛しているよ」<br>「君だけが僕の味方だよ」<br>「ありがとう」<br>「……ごめん」<br>「また会いたいよ」<br>「どうか夢にでてきて」<br>「寂しいよ」<br>「つらい、会いたいよ」<br>「……生まれ変わったら、どうか、幸せになってください」<br>「忘れないよ」</p>
+    <p class="ys-tr ys-spk" lang="en">“Stay healthy, live a long life, and stay by my side always.”<br>“I love you.”<br>“I really do love you.”<br>“You're the only one on my side.”<br>“Thank you.”<br>“… I'm sorry.”<br>“I want to see you again.”<br>“Please come to me in a dream.”<br>“I'm lonely.”<br>“It hurts. I want to see you.”<br>“… If you are born again, please, be happy.”<br>“I won't forget you.”</p>
+    <p lang="ja">愛していた<br>だから許されると思ってた<br>撫でた回数だけで<br>救えた気になっていた<br>君の寝顔は心の底にまだ昔のまま、今もずっと</p>
+    <p class="ys-tr" lang="en">I loved you<br>so I thought I would be forgiven<br>Just by how many times I stroked you<br>I felt as if I had saved you<br>your sleeping face is still deep in my heart, just as it was, even now, always</p>
+    <p lang="ja">君のいた世界線から<br>まだ帰れていない<br>君の名前を呼ぶたび<br>胸の奥で君が振り返る<br>君が僕の心の救いだったんだ、本当に</p>
+    <p class="ys-tr" lang="en">From the world where you were<br>I still haven't come back<br>Every time I call your name<br>deep in my chest, you turn around<br>You were what saved my heart. Truly.</p>
+    <p lang="ja">またどうか、会いにきて<br>大好きだよ</p>
+    <p class="ys-tr" lang="en">Please, come and see me again<br>I love you so much</p>
+  </div>
+  <p class="ys-small">The spoken part is shown in a violet tint (in the music, this part has no voice, only piano, rain and a small bell).</p>
+  <p><a href="../../safety.en.html">If things feel hard: places to talk (Tomoshibi Atlas)</a></p>
+</section>
+
+<script src="song-tl.js"></script>
+<script src="pets.js"></script>
+<script src="song-chords.js"></script>
+<script src="song-melody.js"></script>
+<script src="orchestra.js"></script>
+<script src="your-sound.js"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

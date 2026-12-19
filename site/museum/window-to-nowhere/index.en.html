@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>Window to Nowhere | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="Through the window of a dark room: a sunset with two suns, and famous places of the world drifting past. The current time and a “Recording” sign.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="Window to Nowhere | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="Through the window of a dark room: a sunset with two suns, and famous places of the world drifting past. The current time and a “Recording” sign.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="window" data-wing="poison">
+<canvas id="scene" role="img" aria-label="A moving picture: outside the window of a dark room, a sunset with two suns and the silhouettes of famous places of the world. The current time and a “Recording” sign at the top left. Now and then a stranger with wide staring eyes and a bared-teeth grin passes outside in jerky, stop-motion steps, head turned toward you the whole time. It is a different person, with a different job, every time. Touch them and they come right up to the glass and leave an almost unreadable scrawl in the fog. Inside the room, after long pauses, a child with the same face crosses again and again, older each time; once old, only their face comes close out of the dark and opens its mouth, and the screen slowly fills with white breath. Press “Escape” and a hand-drawn old door opens onto a bottomless hole that swallows everything. Drawn as if in white chalk on black. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>Window to Nowhere</h1><span>Wing of Poison P-04 · 世界のどこかの窓辺</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="hud" class="ui"><p id="clock"></p><p id="rec"><span class="rec-dot" aria-hidden="true"></span><span class="rec-en" aria-hidden="true">REC</span> Recording<span class="sr-only"> (part of the work; no camera is used)</span></p></div>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Window to Nowhere</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="escape" hidden role="dialog" aria-modal="true" aria-labelledby="esc-q"><div class="esc-dark"></div><div class="esc-door"><div class="esc-in"><p id="esc-q">Do you really want to escape?</p></div><div class="esc-leaf"><span class="esc-knob"></span></div></div><div class="esc-btns"><button type="button" data-c="no">I can’t escape</button><button type="button" data-c="no">I can’t escape</button><button type="button" data-c="yes">Escape</button></div><div class="esc-fall" aria-hidden="true"></div><a class="esc-top" href="index.en.html">Back to the top</a></div>
+<p class="ui st-hint">Touch the screen and the view moves to a sunset at a famous place in another country.</p>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Another window</button>
+  <button id="escBtn" type="button">Escape</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-04 · An imaginary scene. Brightness changes slowly. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: famous places of the world at sunset drift past the window of a dark room, and now and then a stranger passes, looking in.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>There is one window in a dark room. The walls are papered in an old pattern, stained here and there. Outside the window you can see a sunset sky with two suns, and a glittering sea. The curtains sway slightly, and dust drifts slowly in the light falling from the window onto the floor. Now and then, the faint reflection of someone standing behind you appears in the glass, and fades again. At the top left: the current time and the word “Recording”. This sign is part of the work: no camera is used and nothing is recorded. Everything is drawn as if redone in white chalk and pencil on black paper, with almost all colour gone. Thin streaks of rain keep falling quietly from top to bottom.</p><p>Each time you touch the screen, a famous place somewhere in the world drifts past the window: the Eiffel Tower, Mount Fuji, the Taj Mahal, the pyramids. The names of the places are not shown. But here and there, a stranger passes just outside the window. It is someone different every time: height, build, skin, hair and clothes all vary, and so do their jobs: an office worker, a postal carrier, a nurse, a cook, a builder in a hard hat, a student, a doctor, a courier carrying a box, a farmer in a straw hat, someone back from shopping, a child with a balloon, a jogger, someone with a bouquet, someone with an umbrella, an old person, a police officer. Now and then, something like a French or Japanese doll is among them. Every one of them has huge, unblinking eyes with tiny pupils fixed straight on you, and a grin of bared teeth that stretches almost to the ears. Their bodies walk on past, but their faces stay turned toward you the whole time. Their steps are jerky, like stop-motion, and now and then they stop for far too long and slowly tilt their heads. Sometimes one stops in front of the window and just looks at you for a while.</p><p>And there is someone inside the room, too. At first, a child. With the same huge unblinking eyes and bared-teeth grin as the people outside, staring at you, they cross the room in jerky stop-motion steps, stop in the middle for far too long, and tilt their head. After a long pause (long enough to enjoy the view outside), they pass again, a little older each time: an older child, a grown-up, someone with greying hair, and at last an old person.</p><p>Touch a stranger passing outside and they stop dead, tilt their head, and come right up to the window. Their face grows to fill the glass, and their breath fogs it white. In the fog, words appear little by little, reversed, as if smeared on with a fingertip from the other side: a shaky, broken, overlapping scrawl so messy it can barely be read, and run down in drips. The fog spreads softly as it thins, and soon fades away along with the words. While the words are on the glass, no one crosses the room. “LET ME IN.” “BEHIND YOU.” “STILL AWAKE?” The words are different every time. Sometimes a person who stops at the window writes something even if you do not touch them.</p><p>Once old, the person stops in the middle of the room and slowly comes toward you. As they come closer, the room and the window behind them sink into darkness, and only the face floats in the dark. The face fills the screen and the mouth begins to open. The jaw drops; behind yellowed, broken teeth is a throat with no bottom. The mouth keeps widening until it swallows the screen, and from deep inside, white breath pours out, filling the screen with white over several seconds. On the white, in black letters: “why won’t you look at me”. Then a button appears, “run”. Press it and everything begins again, from the child.</p><p>Press “Escape” and the screen darkens; an old door appears from the depths. It is drawn like the room itself, in white chalk and charcoal lines with cross-hatched shadows, and cold light leaks from its edges. The door judders open inward, with the words “Do you really want to escape?” beyond it. The air around the door turns into sooty streaks that swirl into the doorway. The floor in front of the door is untouched. But once the door has swung open, the floor beyond the doorway has fallen away: there gapes a bottomless hole, where only the edges of the broken floorboards faintly catch the light. Around it the dark blurs and sinks, and grains of cold light circle in spiral arms and are drawn into it together with dust and scraps of paper, while pieces of board snap off the edge and fall. Choose “I can’t escape” and the hole rushes toward you and you fall in. The walls of the shaft stream past, one after another, until nothing can be seen, and “Back to the top” appears. Press it and you return to the start of this window. Choose “Escape” and you also return to the window at the start. The only way out of this exhibit is “← Yoshioka Museum” at the top left.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> On days when going out feels too hard. Take a five-minute journey just by looking out of the window.</p><p><b>Dose:</b> Change the window too many times and you start to see things you did not need to see.</p><p><b>Note:</b> The famous places are real. The window, and the people who pass it, are not.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the screen / “Another window”</b> — The view slides away to a sunset in another country.</li><li><b>Touch a stranger passing outside</b> — Knock, knock. They come right up to the window and leave an almost unreadable scrawl in the fogged glass. A different person, and different words, every time.</li><li><b>Wait a while</b> — Now and then, a child crosses the room, a little older every time. Can you keep from looking away until the very end?</li><li><b>When everything turns white, “run”</b> — It all begins again, from the child.</li><li><b>“Escape”</b> — An old door opens in the depths, and beyond it lies a bottomless hole that swallows everything. Choose “I can’t escape” and… “Back to the top” only takes you back to the start of this window. The only way out is “← Yoshioka Museum”.</li><li><b>“Pause”</b> — Everything stops, any time.</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="window"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

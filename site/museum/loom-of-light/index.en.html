@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>Loom of Light | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="In a workshop at night, a great loom weaves cloth from threads of light, and the cloth is shipped out of the window.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="Loom of Light | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="In a workshop at night, a great loom weaves cloth from threads of light, and the cloth is shipped out of the window.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="loom-of-light" data-wing="poison" data-mood="odd" data-paint="film">
+<canvas id="scene" role="img" aria-label="A workshop at night. A great loom weaves cloth from threads of light, and the cloth rises out through a high window. Seven weavers sit with their backs to us at the foot of the loom, pulling threads of light. The more they are rushed, the fainter they grow; the fourth time, the words “someone help me” float where they were. Then robots come from the side, line up and weave. Bring the people back and rush them again until they vanish, and no one comes anymore: the cloth becomes a holed lump of brown and black."></canvas>
+<div class="ui st-title"><h1>Loom of Light</h1><span>Wing of Poison P-14 · 光を織る部屋</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Loom of Light</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). The weavers gradually fade away, words asking for help appear, and the cloth rots and falls apart. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Faster</button>
+  <button id="human" type="button" hidden>Turn back into people</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-14 · An imaginary scene. Brightness changes slowly; nothing flashes. Press “Sound: off” to play music (no lyrics). Silent at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: A workshop at night. A great loom weaves cloth from threads of light, and the cloth rises out through a high window. Seven weavers sit with their backs to us at the foot of the loom, pulling threads of light. The more they are rushed, the fainter they grow; the fourth time, the words “someone help me” float where they were. Then robots come from the side, line up and weave. Bring the people back and rush them again until they vanish, and no one comes anymore: the cloth becomes a holed lump of brown and black.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>A workshop at night. A great loom weaves cloth out of threads of light. Each pass of the shuttle adds one row, and the cloth grows upward and is “shipped” out through a high window. Beside the window, the number of bolts shipped is shown.</p><p>At the foot of the loom, seven weavers sit with their backs to us. They hold threads of light in both hands, pulling them in turn and working the treadles. Specks of light leave their hands, travel along the threads and are drawn into the cloth.</p><p>Press “Faster” and the loom speeds up and the cloth grows ever more beautiful. But with every press the weavers become fainter and thinner. The fourth time, they are gone, and where they sat, instead of people, the words “someone help me” rise one letter at a time.</p><p>When the words fade, robots walk in from the side, line up in the same places and begin to weave in place of the people. Each has a white shell with a thin line of light down its back, and they all pull at exactly the same speed. The cloth turns cold and even in color. While they weave, “Faster” is replaced by “Turn back into people”. Press it and the robots leave, the weavers return, and the work starts again from the first scene.</p><p>After that, keep pressing “Faster” until the weavers vanish, and neither words nor robots appear anymore. The shuttle drops to the floor, the threads go slack, and the half-woven cloth shrinks into a holed, dirty lump of brown and black. The music keeps playing, but nothing in the exhibit moves anymore. Press “Restart” and everything returns.</p><p>While the weavers are there, if you do nothing for a while, the loom stops. The weavers lower their hands and look up at the last piece, the one that was never shipped.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> When you feel rushed. Stop your hands and look at what you have woven.</p><p><b>Dose:</b> One speed at most.</p><p><b>Note:</b> Behind beautiful cloth there are usually someone’s hands. Even if you are told they can be replaced, each pair is different.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>“Faster”</b>The cloth grows faster and lovelier; the weavers fade (up to four times)</li><li><b>“Turn back into people”</b>When robots have lined up, bring the human weavers back</li><li><b>Touch the cloth</b>The thread changes to the color at that spot</li><li><b>Do nothing for a while</b>The loom stops and the weavers look up at the last piece</li></ul></section>
+
+<script src="../museum-paint.js"></script>
+<script src="exhibit.js"></script>
+<script src="../museum-bgm.js" data-preset="demo"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

@@ -17,7 +17,16 @@
   const KEY = 'look';
   let light = params.get(KEY) === 'light';
   // トップ（地球儀）は暗いまま。説明ページだけを明るくする（body が読み込まれる前に決めるので、トップの印で判断する）
-  const isTop = /(^|\/)(index\.html)?$/.test(location.pathname);
+  // 吉岡美術館の入口（museum/index.html）は説明ページと同じく明るい表示にできる（2026-12-13）
+  const isMuseum = /\/museum\/(index(\.en)?\.html)?$/.test(location.pathname);
+  const isTop = /(^|\/)(index\.html)?$/.test(location.pathname) && !isMuseum;
+  // 「学び直し・仕事の準備」のページは、開いたときはいつも暗い表示（満月と星）から始める（2026-12 運用者の決定）。ボタンで明るい表示にできる
+  if (light && /(^|\/)learning(\.en)?\.html$/.test(location.pathname)) {
+    light = false;
+    const u = new URL(location.href);
+    u.searchParams.delete(KEY);
+    history.replaceState(history.state, '', u.toString());
+  }
   if (light && !isTop) root.classList.add('light');
 
   // サイト内のリンクかどうか（同じサイトの .html か、トップ）
@@ -55,8 +64,9 @@
 
   // 説明ページの上の帯に、切り替えボタンを置く
   function addButton() {
-    if (!isDoc() || document.body.hasAttribute('data-no-theme')) return; // 世界遺産のページは、自然の景色の色で固定（切り替えなし）
-    const top = document.querySelector('.doc-top');
+    const museum = isMuseum && document.body.classList.contains('museum');
+    if ((!isDoc() && !museum) || document.body.hasAttribute('data-no-theme')) return; // 世界遺産のページは、自然の景色の色で固定（切り替えなし）
+    const top = document.querySelector(museum ? '.mu-top' : '.doc-top');
     if (!top || top.querySelector('.theme-btn')) return;
     const en = (root.lang || '').startsWith('en');
     const tools = document.createElement('div');
@@ -101,10 +111,96 @@
       sync();
       new MutationObserver(sync).observe(box, { attributes: true, attributeFilter: ['class'] });
     }
-    const lang = top.querySelector('.lang');
+    const lang = top.querySelector(museum ? '.mu-lang' : '.lang');
     if (lang) tools.append(lang);
     top.append(tools);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton);
   else addButton();
+
+  // 印刷するときは、たたんである説明（ことばの説明・補足など）も開いて紙に載せ、印刷が終わったら元に戻す（2026-12-19）
+  {
+    let opened = [];
+    addEventListener('beforeprint', () => {
+      opened = [...document.querySelectorAll('details:not([open])')];
+      for (const d of opened) d.open = true;
+    });
+    addEventListener('afterprint', () => {
+      for (const d of opened) d.open = false;
+      opened = [];
+    });
+  }
+
+  // ほかのページから「#power」などの節へのリンクで開いたとき、文字や部品の読み込みで縦の長さが変わり、
+  // 着いた場所がずれることがある（スマホで多い）。読み込みが終わったら、その節の見出しへもう一度合わせる。
+  // 読む人が自分で動かしたあとは何もしない（2026-12-19 U-007・U-013）
+  (function keepHash() {
+    // 節の名前は英数字とハイフンだけ（それ以外は何もしない）
+    const id = location.hash.slice(1);
+    if (!/^[A-Za-z][\w-]{0,60}$/.test(id)) return;
+    if (isTop || !id || id === 'return' || id === 'main') return;
+    let moved = false;
+    const mark = () => (moved = true);
+    for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, mark, { passive: true, once: true });
+    const align = () => {
+      if (moved) return;
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: 'start' });
+    };
+    addEventListener('load', () => {
+      align();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(align, 60));
+      setTimeout(align, 400);
+    });
+  })();
+
+  // 「このページの上へ」ボタン（パソコンの幅のときだけ、右下にやわらかく揺れて出る。2026-12 運用者の希望）。
+  // トップ（地球儀）と、全画面の地球儀のページ（world3d）は、ページが縦に流れないので出さない
+  function addToTop() {
+    // 美術館の入口（museum/index.html）は縦に長いので出す
+    if ((isTop && !/\/museum\//.test(location.pathname)) || /(^|\/)world3d(\.en)?\.html$/.test(location.pathname)) return;
+    const en = document.documentElement.lang === 'en';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'to-top';
+    b.hidden = true;
+    b.setAttribute('aria-label', en ? 'Back to the top of this page' : 'このページの上へ戻る');
+    const arrow = document.createElement('span');
+    arrow.className = 'to-top-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↑';
+    const text = document.createElement('span');
+    text.className = 'to-top-text';
+    text.textContent = en ? 'Top' : '上へ';
+    b.append(arrow, text);
+    b.addEventListener('click', () => {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+      // 読み上げ・キーボードで使う人のために、ページの先頭（見出し）へ移る
+      const h1 = document.querySelector('main h1, h1');
+      if (h1) {
+        if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+        h1.focus({ preventScroll: true });
+      }
+    });
+    document.body.append(b);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      b.hidden = window.scrollY < 600;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addToTop);
+  else addToTop();
 })();

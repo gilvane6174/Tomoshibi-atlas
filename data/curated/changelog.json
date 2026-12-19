@@ -529,7 +529,7 @@
       "date": "2026-11-22",
       "by": "operator",
       "summary": {
-        "ja": "サイトをリニューアル（3）福祉・急な病気やけがのページを読みやすくし、ひらがな表示と、端末の文字の大きさの設定に対応。障がい福祉・ひとり親・防犯・情報漏えい・暮らしの困りごと・安全のページを追加・更新。北海道の相談先の件数をほかの都府県とそろえました",
+        "ja": "サイトをリニューアル（3）福祉・急な病気やけがのページを読みやすくし、ひらがな表示と、端末の文字の大きさの設定に対応。障がい福祉・ひとり親・防犯・情報漏えい・暮らしの困りごと・安全のページを追加・更新。都道府県ごとの相談先の件数をそろえました",
         "en": "Renewal (3) Easier-to-read welfare and emergency pages (hiragana view, device text size). New or updated pages on disability, single parents, crime prevention, data leaks and safety"
       },
       "ids": []
@@ -653,6 +653,907 @@
         "research-2026-chrome-155-stable-update",
         "mental-2026-japan-suicide-aug-provisional"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "by": "operator",
+      "summary": {
+        "ja": "自動取得を情報源ごとの間隔（1〜24時間）に変更し、変わっていない情報は受け取らない仕組みに。防災に気象庁の特別警報・津波警報・噴火警報の見出しとGDACSの災害警報を、宇宙へ画面にNOAAの宇宙天気を追加",
+        "en": "Auto-updates now run per source (every 1 to 24 hours) and skip unchanged data. Added JMA emergency, tsunami and volcanic warnings, GDACS alerts, and NOAA space weather in the space view"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-06",
+      "by": "operator",
+      "summary": {
+        "ja": "新しいページ「学び直し・仕事の準備」を追加。スマホの最初の画面に災害のときの入口、長いページに「上へ」ボタンを追加し、はじめのお知らせの色と宇宙へ画面の地球の見え方を直した",
+        "en": "New page on learning and getting ready for work. Added disaster quick links on the phone start screen and a back-to-top button, and refined the welcome colors and the Earth in space"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-07",
+      "by": "operator",
+      "summary": {
+        "ja": "日本の世界遺産27件にユネスコの公式ページへのリンク、全国の主な市の防災・公式サイト、12県の防災のページ、気象庁の警戒レベルつきの警報の案内、学び直しに看護・Webデザイン・介護の資格、防犯に特殊詐欺の最新の状況と情報漏えいの注意点を追加",
+        "en": "Added UNESCO links for Japan World Heritage sites, city disaster and official pages across Japan, a note on JMA level-numbered warnings, more qualifications, and recent fraud and data-leak advice"
+      },
+      "ids": [
+        "crime-2026-jpn-npa-fraud-september",
+        "crime-2026-jpn-caa-data-leak-advice"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "by": "operator",
+      "summary": {
+        "ja": "外のサイトを開く前に、リンク先のアドレスを省略せずに表示してコピーできる確認の窓を追加。宇宙へ行く前のやさしい注意、探したが載せていないページとその理由の表示、急な病気・けがの手当の動画を症状ごとのページへのリンクに",
+        "en": "Added a window showing the full address before opening external sites, a gentle notice before going to space, a list of pages not listed with reasons, and links to specific first-aid videos"
+      },
+      "ids": [
+        "mental-2025-nzl-mha-targets"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "by": "operator",
+      "summary": {
+        "ja": "困りごとの逆引きのページを追加（住まい・仕事・差別・外国籍や外国にルーツのある人の相談先）。学び直しのページに、調理・食品衛生、運転・物流、都道府県が行う資格、外国の人のための日本のくらしと働き方を追加。探したが載せていないものを別のページに分けた",
+        "en": "Added a reverse-lookup page of consultation services, four new groups on the learning page, and a separate page for sites we looked at but did not list"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-08",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "心の健康・研究と対策・災害に、2026年11月の公的機関・国際機関の発表を3件追加（原典を確認して作成）",
+        "en": "Added three November 2026 announcements from public agencies and international bodies (mental health, research, disaster), drafted from the original sources"
+      },
+      "ids": [
+        "mental-2026-who-euro-digital-mental-health-roadmap",
+        "research-2026-who-ntd-global-report-midterm",
+        "disaster-2026-jpn-jma-shizuoka-west-m57"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "by": "operator",
+      "summary": {
+        "ja": "困りごとの逆引きの英語版を追加。東北・関東の9市の生活困窮の相談ページと、福島県の市町村別の窓口一覧を追加。海外などのトップページへのリンク4件を、注意喚起や流行の一覧のページに置き換え",
+        "en": "Added an English version of the reverse-lookup page, consultation pages for nine cities in Tohoku and Kanto, and replaced four top-page links with specific alert or outbreak pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-10",
+      "by": "operator",
+      "summary": {
+        "ja": "地震の分野に、日本の地震（気象庁の情報で最大震度5弱以上）を追加。ハザードマップの案内を国土交通省のポータルサイトにまとめた",
+        "en": "Added Japan's earthquakes (JMA information, maximum intensity 5- or higher) to the earthquake view. Hazard-map links now point to the MLIT portal site"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-10",
+      "by": "operator",
+      "summary": {
+        "ja": "福祉の探し方に、子どもの暮らしや学びにお金の心配があるときの節と、都道府県の窓口の絞り込みを追加。英語版に米国・カナダ・英国・豪州のこころの相談先を追加",
+        "en": "Added a section on children's school and living costs and a prefecture filter to the welfare guide, and helplines for the US, Canada, the UK and Australia to its English version"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-10",
+      "by": "operator",
+      "summary": {
+        "ja": "福祉・急な病気・防犯の3ページに一行の紹介を、個人でできるセキュリティ対策に攻撃の傾向の見方（NICT）を追加。掲載リンクの一部を見直した",
+        "en": "Added one-line introductions to the welfare, sudden illness and crime-prevention pages and a way to see attack trends (NICT) to security basics. Reviewed some links"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-10",
+      "by": "operator",
+      "summary": {
+        "ja": "トップの「ほっとする」に、吉岡美術館（準備中）の入口を追加",
+        "en": "Added an entrance to the Yoshioka Museum (coming soon) under “Take a breather” on the top page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "防犯：警察庁が12月4日に公表した、2026年10月末の特殊詐欺の統計（暫定値）を追加",
+        "en": "Crime prevention: added Japan's fraud statistics to the end of October 2026 (NPA, preliminary)"
+      },
+      "ids": [
+        "crime-2026-jpn-npa-fraud-october"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "急な病気・けが：検索の結果の上に119番の案内と、消防庁の講習のページの読み方の注意を足した。凍傷のリンクはいったん外した。リンクの確認の説明を、AIの照合と運用者の判断という今の運用に合わせた",
+        "en": "Sudden illness page: added a 119 reminder and a reading note, removed the frostbite link for now, and updated how link checks are explained"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "表示：ひらがな表示で語の途中で改行しにくくし、明るい表示での外のリンクの確認の窓を読みやすくした。英語版の時刻を12時間制（AM/PM）にし、防災の英語の名前を気象庁の英語表記に合わせた",
+        "en": "Display: kana text breaks between words, the link window is easier to read in the light theme, English times use AM/PM, and warning names follow JMA's English terms"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "このサイトについて：目指す姿、今日の動物たちと宇宙へへの入口、リンクの確認の手順と利用者にお願いする確認を書き足した",
+        "en": "About: added the aim of the site, links to Today's animals and To space, and how links are checked, including the basic check we ask of users"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "学び直し：とほほのWWW入門・freeCodeCamp・秘書検定・日本語教員試験など11件を追加し、13件のリンクをトップページからその資格・講座の案内のページに直した",
+        "en": "Learning: added 11 sites (such as Tohoho's WWW guide, freeCodeCamp and the secretarial test) and pointed 13 links to the relevant page instead of the home page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "防犯：口座やスマホを渡さないこと・送金バイト・海外でもうかる仕事への注意、鍵の管理など住まいの防犯、海外のなりすまし詐欺の傾向（米国FTC）を追加し、ページの題名を合わせた",
+        "en": "Crime prevention: added warnings on handing over accounts or phones, money transfer jobs and overseas job lures, home security such as key care, and overseas impersonation scams (US FTC)"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "情報漏えい・ひとり親のページの下に、国や公的機関が公開している「事例の紹介」の欄を設けた（毎月1回確認）",
+        "en": "Added a 'case examples' section, from public bodies' published cases, to the data leak and single-parent pages (checked monthly)"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "福祉の相談先：くらし全般（支援情報検索サイト・あなたはひとりじゃない・よりそいホットライン）、仕事（総合労働相談・パワハラ・フリーランス・個人事業・障がいのある人の仕事）、こころ（まもろうよこころ・いのちの電話・こころの耳）の窓口を追加。岡山県の生活の相談先を追加",
+        "en": "Welfare services: added national services for general support, work (labour advice, harassment, freelancers, small businesses, disability) and mental health, and Okayama's hardship support page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "英語版：「急な病気・けが」と「安全に暮らす」の英語のページを追加（翻訳のため言葉の誤りがあり得ること、日本語のページと公式の情報が正しいことを明記）。英語の画面で、情報源の名前を英語で出す土台を作った",
+        "en": "English: added English pages for sudden illness or injury and for staying safe, noting that they are translations, and began showing source names in English"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "operator",
+      "summary": {
+        "ja": "このサイトについて：AIと医療の例に新しい公式の発表を足した。検索用の説明文を短くし、トップで大きな公式リンク集の読み込みを後回しにして表示を軽くした",
+        "en": "About: added newer official examples of AI in health. Shortened search descriptions and load the large link directory after the globe to make the top page lighter"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "学び直し：マナパス（文部科学省）・心理学検定・Python基礎試験・日本大学と大手前大学の通信教育部を追加。急な病気・けがの英語版の2件を確認し、リンクとして表示",
+        "en": "Learning: added Manapass (MEXT), the Psychology Test, the Python Basic Exam and two universities' distance courses. Checked two links on the English emergency page so they are shown"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "灯（ともしび）に4分野を追加：予防と医療の備え・新しい支援の制度・国際デー・啓発の日・助け合い・ボランティア。感染症は「警鐘」へ移動",
+        "en": "Lights: added four themes (Prevention & Preparedness, New support programs, International days, Helping & Volunteering). Outbreaks moved to Warnings"
+      },
+      "ids": [
+        "prevent-2026-who-rsv-multidose",
+        "prevent-2026-who-nopv2-additional",
+        "prevent-2025-jpn-shingles-routine",
+        "programs-2026-jpn-child-custody-law",
+        "programs-2026-jpn-child-support-levy",
+        "observances-2026-uhc-day",
+        "observances-2026-jpn-human-rights-week",
+        "volunteer-2025-ivy-2026",
+        "volunteer-2026-jpn-typhoon25-vc"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "学び直し：有料・一部有料の講座と予備校11件を、料金の注意書きつきの別の欄に追加。確かめられなかった4件を「載せなかったリスト」に記録",
+        "en": "Learning: added 11 paid or partly paid courses and prep schools in a separate section with fee notes. Recorded four unverified sites in the not-listed page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "灯の4分野に7件を追加（HIV予防薬・RSウイルスの定期接種・こども誰でも通園制度・高校の授業料支援・世界エイズデー・障がいのある人の国際デー・JICA海外協力隊）",
+        "en": "Added 7 items to the four new Lights themes (HIV prevention, RSV vaccine, drop-in childcare, high-school fees, World AIDS Day, disability day, JICA volunteers)"
+      },
+      "ids": [
+        "prevent-2025-who-lenacapavir-pq",
+        "prevent-2026-jpn-rsv-maternal-routine",
+        "programs-2026-jpn-daredemo-tsuen",
+        "programs-2026-jpn-high-school-tuition",
+        "observances-2026-world-aids-day",
+        "observances-2026-idpd",
+        "volunteer-2026-jpn-jica-volunteers"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館に展示 No. 01「深呼吸の間」を公開。学び直しに専門学校のさがし方と学費の支援（公的）7件を追加。世界遺産のページの外のリンクの窓を見やすく",
+        "en": "Opened exhibit No. 01, “A Room to Breathe”, in the Yoshioka Museum. Added 7 public links on vocational schools and fees. Clearer link window on the World Heritage page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "レビューを受けて直した：救急の案内を「命に関わるときはすぐ119」から始め、英語の画面の案内を足した。安全に暮らすに災害の備え・無料Wi-Fi・171の案内。予防と国際デーにWHOのニュースの見出しを自動で足す。学び直しの並びを整理。深呼吸の間の鯨と小魚・太陽・スマホの配置",
+        "en": "Fixed after reviews: the emergency page now starts with calling 119; English guidance added. Staying safe gained disaster tips, free Wi-Fi and 171. WHO News headlines feed two themes"
+      },
+      "ids": [
+        "prevent-2025-who-lenacapavir-pq",
+        "volunteer-2026-jpn-jica-volunteers",
+        "prevent-2026-jpn-rsv-maternal-routine",
+        "programs-2026-jpn-daredemo-tsuen",
+        "programs-2026-jpn-child-custody-law",
+        "observances-2026-idpd",
+        "observances-2026-uhc-day",
+        "volunteer-2026-jpn-typhoon25-vc"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館を静寂の棟と毒の棟に分けた（公開中は深呼吸の間。ほかは準備中）。深呼吸の間に星空と雪の物語、嵐の竜巻などを追加。防犯・情報漏えい・障がい福祉・ひとり親・暮らしの相談に英語版。リンク5件を関連ページへ",
+        "en": "The museum now has a Wing of Stillness and a Wing of Poison (A Room to Breathe is open; others are in preparation). Five help pages gained English versions; five links now go to the relevant pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-13",
+      "by": "operator",
+      "summary": {
+        "ja": "灯の4分野に10件を追加。「テーマで読む」に「AIのルールと活用：国・地域ごとの進め方」（EU・日本・米国・英国の公式の取り組み）を追加。発達障がいの説明に、2027年からの国の統計の呼び方（神経発達症）を併記。都道府県の社会福祉協議会など39件のリンクを、トップページから関係するページ（生活福祉資金の案内など）へ変更。吉岡美術館に明るい表示を追加",
+        "en": "Added 10 Light entries and a theme on how the EU, Japan, the US and the UK approach AI; 39 links now go to the relevant pages; the museum gained a light view"
+      },
+      "ids": [
+        "research-2026-eu-ai-act-timeline",
+        "research-2026-jpn-ai-basic-plan",
+        "research-2025-usa-ai-eo-14179",
+        "research-2026-gbr-ai-opportunities-one-year",
+        "prevent-2026-jpn-covid-routine",
+        "prevent-2026-who-measles-vaccine-pq",
+        "prevent-2026-chile-rabies-elimination",
+        "programs-2026-jpn-child-sexual-violence-prevention",
+        "programs-2026-jpn-zairo-pension",
+        "programs-2026-jpn-minimum-wage",
+        "observances-2026-human-rights-day",
+        "observances-2026-ending-violence-against-women",
+        "observances-2026-world-childrens-day",
+        "volunteer-2027-jpn-hatachi-kenketsu"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "by": "operator",
+      "summary": {
+        "ja": "「世界をくらべる」に「働く人の暮らしとAI」を追加。最低賃金・平均の月収・労働時間・社会保障（国際労働機関）と、企業のAIの利用（欧州統計局）などを2つずつ選び、散布図と名前の順の表で見比べられます（順位・並べ替えなし）",
+        "en": "Added \"Work, livelihoods and AI\" to Compare the world: two indicators side by side, such as minimum wages, earnings, hours, social protection (ILO) and enterprise AI use (Eurostat), unranked"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-14",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館の展示を公開（静寂の棟・毒の棟。運営者が作り直した版）。入口の額を「玉手箱」にそろえ、深呼吸の間の背景・星座・音、灯台の重さ、言葉を救う海・窓辺・音の水面を手直し",
+        "en": "The museum's exhibits are open again in both wings. The entrance frames, A Room to Breathe, the lighthouse (now lighter to run), the sea, the window and the surface of sound were refined"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-14",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館の雪の保管部屋・名前のない庭・世界が眠っている間にを作り直し。本や薪を運ぶ部屋、夜の森に光る花の庭、月の前を魔女が横切り朝日がのぼる港町",
+        "en": "Remade three museum rooms: a warm room where you carry books and logs, glowing flowers in a night forest, and a harbour town with a witch crossing the moon and a dazzling sunrise"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-15",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の誰も知らない星座・時間のない森を作り直し、呼吸する絵画を「闇の深呼吸の間」に改名して、4-7-8の呼吸の案内と新しい場面を入れた",
+        "en": "Remade two museum rooms in the Wing of Poison, and renamed “A Breathing Painting” to “The Dark Room to Breathe”, now with a 4-7-8 breathing guide and new scenes"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-15",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の君の音に「君」を選ぶ仕組みと色鉛筆の絵柄を入れ、踊るおじさんの展示を「からっぽ」に改名して場面を足し、あかるいみらい・柔らかな檻の操作をほかの展示とそろえて演出と歌詞を足した",
+        "en": "Museum update: choose who “you” were in The Sound of You; “Hollow” renamed with new scenes; Bright Tomorrow and Soft Cage now share the common controls, with new imagery and lyrics"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-15",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "英単語をゆっくり眺めて学ぶ「ことばの深呼吸（英単語）」を追加し、学び直しと障がいのページに学ぶことの困りごと（学習障がいなど）の節を足した。学び直しの一部のリンクを目的のページへ置き換え、トップページへのリンクに印を付け、鹿児島県の＃7119の補足と地震の説明を新しくした",
+        "en": "Added “Breathing Words”, a calm English vocabulary page, and sections on learning difficulties; some links now go to specific pages and home-page links are marked"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-15",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の毒の棟に、P-12〜P-23の12の展示の試作を置いた（四季の箱庭・言葉の標本室・眠らない図書館など）。内容と見た目はこれから一つずつ仕上げる",
+        "en": "Added prototypes of twelve exhibits (P-12 to P-23) to the Wing of Poison in the Yoshioka Museum; each will be refined one at a time"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-15",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "困りごとの逆引きに生活保護のよくある疑問・保証人・副業・依存・契約の取り消し・逃げたいときの相談先を足し、福祉のページに暮らしを支える6つの支えと全国の窓口を追加。インフルエンザの最新の発生状況を掲載し、日本版DBSの記述を更新",
+        "en": "Expanded Where to get help (public assistance, guarantors, side jobs, addiction, contracts, escaping violence), added six kinds of support and more welfare links, a flu update and a DBS update"
+      },
+      "ids": [
+        "prevent-2026-jpn-influenza-week49",
+        "programs-2026-jpn-child-sexual-violence-prevention",
+        "research-2026-japan-disaster-agency-launch"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "学び直し・仕事の準備に、用語カードのページ「情報・セキュリティのことば」（IT用語約1,050語）と「心理学のことば」（心理学用語720語）を追加。ことばの深呼吸（英単語）の明るい表示で、背景の鼓動の輪を見やすくし、文字の上に背景が重ならないようにした",
+        "en": "Added two term-card pages to Learning and work: Words of IT & Security (about 1,050 terms) and Words of Psychology (720 terms). Made the heartbeat rings easier to see in Breathing Words' light mode"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-16",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "困りごとの逆引きに、男性も使える相談先（東京都が12月16日に開いた男性のための性被害相談ホットライン、大阪府の男性の性被害相談）を追加。障がいのページに、内閣府の手話の施策と学習動画のページを追加",
+        "en": "Added consultation services for men to Where to get help (including Tokyo's new sexual violence hotline for men) and a Cabinet Office sign language page to Disability services"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "情報・セキュリティのことばと心理学のことばを、英単語のページと同じく用語の下に説明が自動で出る形にした。心理学のことばの背景を、目が疲れにくい呼吸の輪と波紋に変え、注意書きを×で閉じられるようにした。暗い表示で選択肢の文字が見えにくいのを直した。トップの一覧で分野を切り替えると一覧の先頭に戻るようにした",
+        "en": "IT and psychology term pages now show each explanation under the term automatically. Gentler rings and a closable note on the psychology page, readable dark menus, globe list returns to top"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館を第13版にした（雪の保管部屋の描き直しなど）。展示から外部のサイトへの直接のリンクをやめ、このサイトの「困りごとの逆引き」の相談先へ案内する形にした",
+        "en": "Updated the Yoshioka Museum to its 13th edition. Exhibits now point to this site's Where to get help page instead of linking to outside sites"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "トップの最初のお知らせ・外のサイトを開く前の確認・宇宙へ行く前の注意の窓に「ひらがなで よむ」ボタンを付けた。文が長くなっても窓が画面に収まり、窓の中だけがスクロールするようにした",
+        "en": "Added a Read in hiragana button to the welcome message, the external link check and the space notice. Long text now scrolls inside the window, which stays within the screen"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "新しいページ「電気もネットもない日の知識（オフライン・サバイバル）」を追加した（日英・ひらがな表示・印刷できる要点カードつき）。安全に暮らす・このサイトについてから開ける",
+        "en": "Added a new page, Knowledge for a day without power or internet (offline survival), in Japanese and English with hiragana and a printable key-points card"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館「踊り続ける空っぽのおじさん」が端末によって真っ暗になる問題を直し、「柔らかな檻」の文字を読みやすくした。国際人間連帯デーとChromeの更新を載せた",
+        "en": "Fixed a blank screen in a museum exhibit on some devices, made Soft Cage easier to read, and added Human Solidarity Day and a Chrome update"
+      },
+      "ids": [
+        "observances-2026-human-solidarity-day",
+        "research-2026-chrome-159-december-update"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "新しいページ「文明リスタート・ノート（もしもの思考実験）」を追加した（電気の基本、物理からパソコンまで、逃げるための護身、野外の知恵、学べる発信者の公式ページ。日英・ひらがな表示）。オフライン・サバイバルのひらがなで「地元」の読みを直した",
+        "en": "Added a new page, Restart Notebook (a thought experiment): electricity, physics to computers, getting away from danger and outdoor know-how. Fixed a hiragana reading on the offline survival page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "美術館の展示の注意書きを見直し、入口に重くなる場合の案内を足した。安全に暮らすの並びを直した。オフライン・サバイバルにキノコ・山の遭難・冬の雪と停電、文明リスタート・ノートにパソコンのほこりの手入れと武道の教室の探し方を加え、明るい表示を見やすくした",
+        "en": "Reviewed museum cautions and noted some exhibits may be heavy. Added mushroom cautions, getting lost in the mountains and winter snow and power cuts, plus PC dust care and finding martial arts classes"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "文明リスタート・ノートの動画の紹介に、狩りや採集の適法性はサイトで確かめていないことを書いた。オフライン・サバイバルの方角の例を札幌・東京にした",
+        "en": "The Restart Notebook now says this site has not checked whether hunting and foraging in a listed video follow the law. Compass examples on the offline survival page now use Sapporo and Tokyo"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "新しいページを6つ追加：目的から探す、人生の再建ノート、知らないと受けられない支援、ともしび道具箱（計算・世界の時刻・紙カード）、食の安全（日常編）、こころの応急手当",
+        "en": "Added six pages: Start by purpose, Life Restart Notes, Support you may not know about, Tomoshibi Toolkit (calculators, world clock, paper cards), Food safety at home, and Emotional first aid"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "オフライン・サバイバルに、SOSの合図とモールス信号の学ぶ入口、毒きのこの写真資料、2026年の有毒植物の速報値を追加。避難所のトイレのガイドラインを令和6年12月改定版にした。文明リスタート・ノートにPCの組み立ての写真解説を追加",
+        "en": "Offline survival: SOS signal and Morse intro, a poisonous-mushroom photo guide, 2026 preliminary plant-poisoning figures, new toilet guideline. Restart Notebook: PC build photo guide"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "灯の分野（予防と医療の備え・新しい支援の制度・国際デー・助け合い）に、過去に公表・制定されたものも含めて9件を追加（公表日・制定日を表示）",
+        "en": "Added 9 items to the light layers (prevention, new programs, international days, helping), including some published or designated in past years, with their dates"
+      },
+      "ids": [
+        "observances-2020-epidemic-preparedness-day",
+        "observances-2000-migrants-day",
+        "observances-2018-braille-day",
+        "observances-2007-autism-day",
+        "volunteer-2026-world-blood-donor-day",
+        "volunteer-2009-jpn-disaster-volunteer-prep",
+        "programs-2025-jpn-postbirth-leave-benefit",
+        "programs-2026-jpn-high-cost-medical-annual-cap",
+        "prevent-2026-jpn-poison-plants-2025"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "新しいページを8つ追加：災害と多様な人々、情報の真偽を見分ける、人を操る仕組みを知る、社会との距離を取りながら生きる、支える人を支える、大切なものを失ったあと、人類の知識保管庫、文明の裏側。最初のお知らせに「目的から探す」を追加",
+        "en": "Added eight pages: preparedness for everyone, checking information, manipulation, own pace, caregivers, after loss, knowledge archive, behind civilization. Welcome notice links Start by purpose"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "新しいページを9つ追加：もしも世界が止まったら、地球46億年の記録、人はなぜ間違えるのか、AIと人間の暮らし、加害と被害の連鎖を考える、世界の見えない格差、人権の歴史、人類が残した課題、世界の普通の暮らし",
+        "en": "Added nine pages: if the world stopped, Earth history, why we err, humans and AI, cycles of harm, invisible inequalities, human rights history, unfinished problems, everyday life worldwide"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "文明リスタート・ノートの冒頭から、映画のような空想の世界にふれた文を外した",
+        "en": "Removed the opening reference to a film-like fictional world from the Restart Notebook"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "研究と対策にWHOのナミビアのトラコーマ制圧の認定、防災に警戒レベルの数字がつく新しい防災気象情報を追加。今日の動物たちに5種を追加",
+        "en": "Added WHO’s validation of trachoma elimination in Namibia, Japan’s new numbered weather warnings, and five animals to Today’s animals"
+      },
+      "ids": [
+        "research-2026-nam-trachoma-elimination",
+        "disaster-2026-jpn-new-warning-levels"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "最初のお知らせと外のリンクの確認の窓で、狭い画面で本文をスクロールしたときに「×」が文字に重なって見える表示を直した",
+        "en": "Fixed the close (×) button overlapping scrolled text in the welcome and external-link dialogs on narrow screens"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "防犯に国家サイバー統括室とIPAの年末年始のセキュリティ対策を追加。育児の給付・高額療養費・ナミビアのトラコーマ・新しい防災気象情報の説明を、条件や公式の英語表記に合わせて直した。自閉症啓発デーと災害ボランティアの準備の説明も見直した",
+        "en": "Added year-end security guidance from Japan’s NCO and IPA; clarified conditions and official English names in four existing items"
+      },
+      "ids": [
+        "crime-2026-jpn-year-end-security",
+        "programs-2025-jpn-postbirth-leave-benefit",
+        "programs-2026-jpn-high-cost-medical-annual-cap",
+        "research-2026-nam-trachoma-elimination",
+        "disaster-2026-jpn-new-warning-levels",
+        "observances-2007-autism-day",
+        "volunteer-2009-jpn-disaster-volunteer-prep"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "急な病気・けがのページで電話のボタンを最初に出し、NET119とJAPANローミングの案内を追加。印刷すると白紙になる表示、読み込みが終わらないときの案内、ひらがなの日付の読み方を直した",
+        "en": "Emergency page: call buttons first, NET119 and JAPAN Roaming notes. Fixed blank printouts, a stuck-loading message and kana date readings"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-17",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館「柔らかな檻」：縦書きの題と作者名を、歌詞と同じくぼやけない層に描くようにし、縦長の画面では左上の展示名と重ならない位置に下げた",
+        "en": "Museum “Soft Cage”: the vertical title and author name are now drawn sharp like the lyrics, and sit lower on tall screens to avoid overlap"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "相談先リンク集の市区町村の窓口を全都道府県で増やした。すべて自治体の公式ページで内容を確かめた",
+        "en": "Added municipal help-desk links for every prefecture in the directory, each checked on the municipality’s official page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "外のリンクを押したとき、ほかの仕組みより先に確認の窓が出るようにした",
+        "en": "External links now show the confirmation window before any other handler can open the link"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "中身の薄かった18ページに、場面・よくある誤解・問いかけなどの節を書き足し、英語版にも同じ内容を加えた。年号と記念日は外務省・法務省・内閣府の公式ページで確かめ、備えの節に消防庁の出典を付けた",
+        "en": "Added sections such as scenes, common myths and reader questions to 18 thin pages, in Japanese and English. Dates were checked on official government pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "持ち歩きカードの118と＃8000の説明を分かりやすくし、新しい防災気象情報に「急に危険が高まるとレベル3を経ずにレベル4が出ることもある」を足した",
+        "en": "Clarified 118 and #8000 on the carry card, and noted that a Level 4 landslide warning can come without Level 3 when danger rises fast"
+      },
+      "ids": [
+        "research-2026-jma-new-disaster-weather-info"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "印刷を直した。カードだけ印刷が白紙になる不具合を直し、カードを2列で1枚に収めた。見出しだけがページの最後に残らないようにした",
+        "en": "Fixed printing: card-only printing no longer comes out blank and fits two cards per row on one sheet, and headings no longer sit alone at the bottom of a page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "現在地：海の上など近くに国がないときは前の国の詳細を閉じ、古い位置を使い回さないようにした。表示が目安であることも書き添えた",
+        "en": "My location: at sea or far from land, the previous country panel now closes and old positions are not reused. Messages now say the result is approximate"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ひらがな表示でも119の電話ボタンが最初の画面に入るようにした。育児の給付の説明をページ間・日英でそろえ、英語の説明文を短くした",
+        "en": "The 119 call button now fits on the first screen in hiragana view too. Childcare benefit wording now matches across pages and languages, and English page descriptions are shorter"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "困りごとの逆引きに、生活保護のよくある疑問（車・貯金・借金・働くこと・年金・同居・子どもの進学・奨学金）と、住所を知られないための「DV等支援措置」を追加した",
+        "en": "Added common questions about public assistance (cars, savings, debts, work, pensions, living with others, children’s study, scholarships) and the DV address-protection measure to Help by situation"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "知らないと受けられない支援に、障がい年金・家での介護や看護・高校の授業料支援・ひきこもりの相談・相続放棄・埋葬料・遺体の引き取り・住所の閲覧制限を追加した",
+        "en": "Added disability pension, home care and nursing, high school tuition support, hikikomori help, renouncing inheritance, funeral grants and more to Support you must apply for"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ともしび道具箱に、窓口で相談するときのメモ（印刷できる）を追加。困ったときのページの上の案内を「暮らし」「安全」に分けて全ページ分そろえた",
+        "en": "Added printable notes for visiting a support office to the Toolkit, and grouped the help-page links at the top into Daily life and Safety"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "こころの応急手当・福祉の相談先・急な病気・防犯・オフライン・学び直しなどに、相談先や公式の案内を追加し、言い回しを分かりやすく直した",
+        "en": "Added services and official guides to mental first aid, welfare contacts, emergencies, crime prevention, offline survival and learning, and made wording plainer"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "お知らせの窓に「English／日本語」のボタンを付け、横向きの画面では窓を横に広げた",
+        "en": "Added an English/Japanese button to the site's pop-up windows and made them wider on landscape screens"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の「君の音」「あかるいみらいの脱皮」「柔らかな檻」に歌詞の英訳を付け、英語のページを用意した。柔らかな檻の歌詞のまわりにやわらかなぼかしを付けた",
+        "en": "Added English translations of the lyrics of three music works in the Yoshioka Museum and English pages for two of them; softened the edges around the Soft Cage lyrics"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ことばの深呼吸と学び直しのことばに、番号を選んで進む・分野ごとに続きから見る・背景の動きを止めるボタンを付け、鼓動の輪を単語のまんなかに合わせた",
+        "en": "Word pages: jump to a number, continue where you were in each level or field, and stop the background motion; the pulse now centres on the word"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "英語の「急な病気・けが」のページに都道府県別の救急相談（＃7119・＃8000）の表を付け、相談先リンク集に全体の見直しの日と各リンクの確認日の違いを書いた",
+        "en": "Added the table of emergency advice lines by prefecture (#7119, #8000) to the English emergency page, and explained the difference between the review date of the link list and each link's checked date"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "福祉・住まい・支援制度のページ（25ページと都道府県別のページ）に、制度や窓口のことばの短い説明を付けた（使うことを恥ずかしく思わなくてよいことも添えた）",
+        "en": "Added short, plain explanations of welfare, housing and support terms to 25 pages and the prefecture pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "地震の分野で、米国地質調査所（USGS）から最新を直接読み込むかどうかを、画面下のボタンで切り替えられるようにした（保存しない。?usgs=0 で最初からオフ）",
+        "en": "Earthquakes section: a button to turn direct loading from USGS on or off (not saved; ?usgs=0 starts with it off)"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "災害のときにスマートフォンで素早く読める「防災・携帯版」のページを日英で追加した",
+        "en": "Added a short disaster pocket guide page in Japanese and English for reading quickly on a phone"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "急な病気・けがのページで確認待ちだった公式リンク4件（救急車の使い方・NET119・多言語の取り組み・非常時のローミング）を確かめて表示するようにし、相談先リンク集の全体の見直し日を新しくした",
+        "en": "Checked and now show four official links on the emergency page (ambulance guide, NET119, multilingual support, emergency roaming), and updated the review date of the link list"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-18",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "急な病気・けがのページの「119番の多言語対応は720本部のうち673本部」の出典に、数字の載っている消防庁の資料（令和7年2月）を加えた",
+        "en": "Added the FDMA document (February 2025) that gives the figure of 673 of 720 fire departments with multilingual 119 support as the source on the emergency pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "スマホで、どのページでも右上のメニューから案内を開けるようにし、上の帯を透けない色にした。学習ページの操作の並びと、全ページ案内の余白を整えた",
+        "en": "On phones, every page now has a menu at the top right and an opaque top bar. Tidied the controls on the word-learning pages and the margins of the all-pages guide"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ポップアップの×の位置、ことばの説明の開くボタン、印刷のはみ出し、節へのリンクで開いたときの位置を直した。美術館の入口と急な病気・けがのページの補足をタップで開く形にした",
+        "en": "Fixed the close button in pop-ups, the glossary toggle, printing off the page, and the position when opening a section link. Extra notes on the museum entrance and emergency page now open on tap"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「柔らかな檻」の英語のページで歌詞・題・名前を英語で出し、歌詞のまわりのぼかしを控えめにした。リンクの掲載方針の説明を今の運用に合わせて書き直した",
+        "en": "Soft Cage now shows the lyrics, title and name in English on the English page, with a lighter blur. Rewrote the link policy to match how the site is run now"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ともしび道具箱のページで、画面の上の部分が切れて見えなかったのを直した。印刷では、紙の端に文字がかからないよう全ページで余白を取り、◇の一覧などの左右の余白の偏りを直した",
+        "en": "Fixed the top of the Toolkit page being cut off. When printing, every page now keeps a margin so text does not touch the paper edge. Fixed uneven left and right spacing in lists such as the ◇ lists"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "福祉・住まい・支援制度のことばの説明35語を、はじめての人にも分かるよう、短い文とやさしい言葉で書き直した",
+        "en": "Rewrote the 35 glossary entries on welfare, housing and support in short sentences and plain words, so they are easier for anyone to understand"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "都道府県別の福祉・暮らしの相談先と災害情報に、市町村の公式ページを171件足し、どの都道府県も18件以上にした（1件ずつ公式ページを開いて確認）",
+        "en": "Added 171 official city and town pages to the prefecture list of welfare help and disaster information, so every prefecture now has at least 18 links (each page was opened and checked)"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "障がい福祉サービスの報酬改定（2027年度）の方向性の議論を追加した。気象庁の防災気象情報の項目に12月の調査結果を足し、IPAの年末年始の窓口の英語に「窓口ごとに日付が違う」旨を足した",
+        "en": "Added the discussion of the FY2027 disability service fee revision. Added December survey findings to the JMA warnings item and noted in English that IPA desk closure dates vary by service"
+      },
+      "ids": [
+        "programs-2026-jpn-disability-fee-revision-direction",
+        "research-2026-jma-new-disaster-weather-info",
+        "crime-2026-jpn-year-end-security"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "文明リスタート・ノートの「思考実験」という言い方を、分かりやすい言葉に直した。説明の文の年金の名前を「障がい年金」の書き方にそろえ、英語ページの長すぎる説明文を短くした",
+        "en": "Replaced the term “thought experiment” on the Restart Notebook with plainer words, used the site’s spelling for disability pension in body text, and shortened overly long English page descriptions"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "インフルエンザの第50週（全国22.41人）、北海道・三陸沖後発地震注意情報（12月19日0時15分発表）、気象庁の新しい防災気象情報のアンケート結果を、公式の発表で確かめて追加した",
+        "en": "Added influenza week 50 (22.41 per site), the Hokkaido/Sanriku subsequent-earthquake advisory (19 Dec, 00:15) and the JMA survey on new warnings, checked against official releases"
+      },
+      "ids": [
+        "prevent-2026-jpn-influenza-week50",
+        "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-advisory-1219",
+        "research-2026-jma-new-disaster-weather-info-survey"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "英単語・心理学・情報の学習データの一部の意味を直し、古い差別的な訳語を言いかえた。学習データの参考資料（CEFR-J・EJDict・心理学検定・IPA など）をページと出典の記録に書いた",
+        "en": "Corrected some meanings in the English, psychology and IT word data, reworded outdated offensive glosses, and listed the references for the learning data on the pages and in the source notes"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "＃7119 は多くの都道府県で使える（使えない地域もある）と書き方をそろえた。熱中症で自分で飲めない人は無理に飲ませず119番、の一文を足した。「今週のともしび」とRSSの「〜によれば」の重なりを直した",
+        "en": "Aligned the #7119 wording (most prefectures, not all), added that people with heatstroke who cannot drink should get 119, and removed the doubled attribution in the weekly digest and RSS"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-19",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ひらがな表示の読みまちがい（多様な・貧困・欠かせない・手入れ）と日にちの読み（みっか など）、抜けていた番号（188・＃9110・＃8778）を直した。美術館の音の切りかえで曲の位置が戻る不具合と、横向きのスマホで入口の確認が切れる点を直した",
+        "en": "Fixed hiragana misreadings, day-count readings and missing numbers (188, #9110, #8778); fixed a museum song jumping back when sound is turned on, and entry dialogs cut off on landscape phones"
+      },
+      "ids": []
     }
   ]
 }

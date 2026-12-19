@@ -1,0 +1,20 @@
+/* 誰も知らない星座：絵は 2D の canvas。はじめの一行と、暗闇で選ぶ文字のボタン */
+body[data-work="const2"] { background: #000; }
+body[data-work="const2"] #scene { touch-action: manipulation; cursor: crosshair; }
+#trap { position: fixed; inset: 0; z-index: 12; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 30px; pointer-events: none; }
+#trap.on { display: flex; }
+#trap p { margin: 0; padding: 0 24px; text-align: center; color: #ece6f4; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; letter-spacing: .22em; line-height: 1.9; }
+#trap.intro p { font-size: clamp(16px, 2.4vw, 24px); animation: trapIntro 5.8s ease both; }
+#trap .trap-say { font-size: clamp(18px, 2.6vw, 27px); animation: trapFade 2.6s ease both; }
+#trap .trap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(26px, 9vw, 130px); pointer-events: auto; }
+#trap button { padding: 12px 12px; border: 0; border-radius: 6px; background: none; color: rgba(236, 228, 246, .36); font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: clamp(17px, 2.2vw, 23px); letter-spacing: .3em; cursor: pointer; animation: trapFade 3s ease both; }
+#trap button:hover, #trap button:focus-visible { color: rgba(255, 248, 255, .9); outline: 1px solid rgba(255, 255, 255, .28); outline-offset: 4px; }
+#trap .trap-c2 { animation-delay: .9s; }
+#trap .trap-c3 { animation-delay: 1.8s; }
+#trap.after button { animation-delay: 1.6s; }
+@keyframes trapIntro { 0% { opacity: 0; } 22% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes trapFade { from { opacity: 0; } to { opacity: 1; } }
+/* 罠の中では「最初から」を出さない（抜け出す道は、左上の「吉岡美術館」だけ） */
+body.trapped #restart { display: none; }
+@media (prefers-reduced-motion: reduce) { #trap p, #trap button { animation: none; } }
+@media (max-width: 640px) { body[data-work="const2"] .st-nav { top: 104px; } }

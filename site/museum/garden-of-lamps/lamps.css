@@ -1,0 +1,11 @@
+/* ともしびの庭：最後の「だれかは　あなたを　みている」と「トップへ」。
+ 文字とボタンの明るさは scene.js が時間にあわせて少しずつ上げる（動きを止めると、そこで止まる）。 */
+#lampsEnd { position: fixed; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(26px, 6vh, 56px); padding: 24px; text-align: center; pointer-events: none; }
+#lampsEnd[hidden] { display: none; }
+#lampsEndQ { margin: 0; color: #efe6ea; font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif; font-size: clamp(19px, 4.2vw, 40px); font-weight: 400; letter-spacing: 0.26em; line-height: 1.7; text-shadow: 0 0 18px rgba(150, 30, 70, 0.75), 0 0 3px #000; opacity: 0; }
+html[lang="en"] #lampsEndQ { letter-spacing: 0.12em; }
+/* 「トップへ」：ほかの展示の「トップへ」と同じ見た目 */
+#lampsTop { pointer-events: auto; padding: 12px 18px; border: 1px solid rgba(240, 232, 220, 0.35); border-radius: 8px; background: rgba(20, 14, 12, 0.6); color: #f0e8dc; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: clamp(16px, 2vw, 20px); letter-spacing: 0.2em; text-decoration: none; cursor: pointer; opacity: 0; visibility: hidden; }
+#lampsTop:hover, #lampsTop:focus-visible { border-color: rgba(255, 248, 236, 0.85); }
+#lampsTop:focus-visible { outline: 2px solid var(--lime, #c4f08a); outline-offset: 3px; }
+@media (max-width: 720px) { #lampsEnd { padding-bottom: 120px; } }

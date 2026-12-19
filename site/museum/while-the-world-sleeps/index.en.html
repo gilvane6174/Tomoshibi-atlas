@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>While the World Sleeps | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A harbour town asleep, seen from a hill: lit windows, a large moon and its path on the sea, rising lanterns, a tiny witch trailing stardust across the moon…">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="While the World Sleeps | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A harbour town asleep, seen from a hill: lit windows, a large moon and its path on the sea, rising lanterns, a tiny witch trailing stardust across the moon…">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="sleep-city.css">
+</head>
+<body data-work="sleepcity2" data-wing="quiet" data-paint="harbor">
+<canvas id="scene" role="img" aria-label="A moving picture of a harbour town asleep, seen from a hill. Plaster and brick houses layer their tiled roofs; windows light up and go dark slowly. A clock tower and a dome, a tram crossing a stone bridge over the bay, and the path of a large moon on the sea. On the nearest roof, three cats sit snuggled together watching the town: a black cat in a red scarf, a silver cat and a ginger tabby. Paper lanterns rise now and then, and a tiny witch, with a pointed hat whose tip curls back and hair and cape streaming behind her, crosses the moon with a small lantern on the tip of her broom and a trail of golden stardust. After a while, rays of light fan out from behind the hills, the ridge is rimmed with gold, and the sun rises. By day, the ginger cat walks slowly away along the roof, stretches a little way off, then comes back and the three snuggle up again. The sun crosses the sky and sets behind the hills again in the evening glow."></canvas>
+<div class="ui st-title"><h1>While the World Sleeps</h1><span>Wing of Stillness S-05 · 世界が眠っている間に</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="lines" aria-hidden="true"></div><p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Look into a window</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Stillness S-05 · An imaginary scene. Brightness changes slowly; nothing flashes. Press “Sound: off” to play music (no lyrics). Silent at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: a harbour town asleep under the moon, its windows lit, until the sun rises from behind the hills in fanning rays of light.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>From a hill, you look down on a harbour town that has gone to sleep. The Milky Way and a large moon fill a violet night sky with soft clouds. Beyond the bay, hills fade into the mist; the moon lays a glittering path on the sea, and a lit tram crosses the stone bridge in silence.</p><p>Towards you, houses of plaster, ochre, blue-grey and brick layer their tiled roofs: a clock tower and a dome, small attic windows, thin smoke from the chimneys, street lamps along the lanes. The windows have frames and curtains; their lights come on one by one, and go out again. On the nearest roof, three cats sit snuggled together looking at the town and the sky: a black cat in a red scarf in the middle, with a silver cat and a ginger tabby on either side.</p><p>Touch the town and you glimpse one line of an imaginary person’s night behind some window; that window’s light slowly goes out, as if saying good night. When many windows have gone to sleep, the lights of the whole town fall quiet, and one window that is still awake remains. Touch the cats at night and all three curl up together and fall asleep.</p><p>Touch the sky for a slow shooting star. After three shooting stars, paper lanterns rise from the houses; during the night they also rise on their own now and then. Now and then, a tiny witch on a broom crosses in front of the moon: a pointed hat whose tip curls back, hair and cape streaming in the wind, a broom of fine bristles. A small lantern glows at the tip of the broom, and she leaves a trail of gold and violet stardust before vanishing into specks of light. Stay a while, and the ridge of the hills across the bay is rimmed with gold; rays of light fan out from behind the hills and the sun peeks out. The air turns softly hazy, specks of light drift, and the town turns gold. By day, the ginger cat strolls slowly away along the roof, stops a little way off and stretches, front paws reaching out. Then it ambles back and the three snuggle up again. The sun crosses the sky and, in the glow of evening, sinks behind the hills again, while the cats sit side by side and watch. Then, slowly, night returns.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> On a night you cannot sleep. Gaze at one window, absently.</p><p><b>Dose:</b> Even on nights when you cannot sleep, someone somewhere in the world is awake too.</p><p><b>Note:</b> Everyone who appears here is imaginary.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the town</b>You glimpse one line of someone’s night behind a window, and that window’s light slowly goes out. “Look into a window” does the same.</li><li><b>Put many windows to sleep</b>The lights of the whole town fall quiet, and one window that is still awake remains.</li><li><b>Touch the cats on the roof</b>All three curl up together and fall fast asleep.</li><li><b>Touch the sky</b>A slow shooting star falls.</li><li><b>Make three stars fall</b>Paper lanterns rise from the houses into the starry sky. They also rise on their own now and then.</li><li><b>Watch the moon</b>Now and then, a tiny witch on a broom crosses in front of the moon, trailing stardust, and vanishes.</li><li><b>Watch for a while</b>Rays of light fan out from behind the hills, the sun peeks out and turns the town gold. It crosses the sky and sets behind the hills in the evening glow. Then, slowly, night returns.</li><li><b>Watch the cats by day</b>The ginger cat strolls slowly off, stretches a little way along the roof, then comes back and the three snuggle up again.</li></ul></section>
+
+<script src="paint.js"></script>
+<script src="sleep-city.js"></script>
+<script src="../museum-bgm.js" data-preset="sleepcity"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

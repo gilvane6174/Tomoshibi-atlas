@@ -15,6 +15,16 @@
 - [都道府県別の福祉の相談先と災害情報](welfare-pref.html)
 - [急な病気・けがのとき](emergency-care.html): 救急相談（＃7119・＃8000）と応急手当の公式情報
 - [安全・防犯・災害の案内](safety.html)
+- [目的から探す](start.html): 地球儀を使わずに、目的からすべてのページへ進む軽い入口
+- [人生の再建ノート](life-restart.html) と [知らないと受けられない支援](hidden-support.html): 失業・病気・死別・離婚・お金・住まいの困りごとの手順と、申請して受ける制度
+- [こころの応急手当](kokoro-care.html): 不安な夜に開くページ（医療の判断はせず、公的な相談先へ案内）
+- [ともしび道具箱](toolkit.html): 備蓄・停電の電源・ひと月の支出・学習計画の計算、世界の時刻、セキュリティの自己点検、紙カード（入力は保存も送信もしない）
+- [食の安全（日常編）](food-safety.html): 食中毒の防ぎ方、消費期限と賞味期限、加熱の目安
+- [災害と多様な人々](disaster-diversity.html)・[情報の真偽を見分ける](info-check.html)・[人を操る仕組みを知る](manipulation.html): 防災・情報リテラシー・被害予防
+- [社会との距離を取りながら生きる](own-pace.html)・[支える人を支える](caregivers.html)・[大切なものを失ったあと](after-loss.html): 暮らしとこころ
+- [文明の裏側](behind-civilization.html)・[人類の知識保管庫](knowledge-archive.html): 社会の仕組みと、無料で使える知識の入口
+- [もしも世界が止まったら](if-world-stopped.html)・[地球46億年の記録](earth-history.html)・[人はなぜ間違えるのか](why-mistakes.html)・[AIと人間の暮らし](ai-and-life.html)・[加害と被害の連鎖を考える](cycles-of-harm.html)
+- [世界の見えない格差](invisible-inequalities.html)・[人権の歴史](human-rights-history.html)・[人類が残した課題](unfinished-problems.html)・[世界の普通の暮らし](everyday-life-world.html)
 - [今週のともしび（新着まとめ）](weekly.html) と [過去の記録](archive.html)
 - [世界をくらべる](compare.html) と [テーマで読む](connections.html)
 - [世界遺産を旅する](world-heritage.html): 日本の世界遺産27件（文化庁の一覧による）と、世界遺産条約の196の締約国それぞれのユネスコ公式ページへの案内（[English](world-heritage.en.html)）

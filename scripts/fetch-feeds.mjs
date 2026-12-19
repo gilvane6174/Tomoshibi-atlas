@@ -48,7 +48,53 @@ export const FEEDS = [
   // 「事前準備のお願い」（修正版の公開の予告）は、対策の公表前の情報になるため取り込まない（ops/CURATION.md「対策の公表を待つ」）
   { key: 'ipaAlert', layer: 'security', country: 'JPN', lang: 'ja', host: 'www.ipa.go.jp', source: 'IPA（情報処理推進機構）重要なセキュリティ情報', maxShown: 10, path: /^\/security\/security-alert\/\d{4}\/[a-z0-9_-]+\.html$/i, exclude: /事前準備|事前の準備|予告/ },
   { key: 'cdcMmwr', layer: 'research', country: 'USA', lang: 'en', host: 'www.cdc.gov', source: 'US CDC Morbidity and Mortality Weekly Report (MMWR)', maxShown: 8 },
+  // WHO のニュース（2026-12-12 E回で追加。灯の「予防と医療の備え」「国際デー・啓発の日」）。
+  // 1つの取得先（WHO のニュースの一覧。JSON）から、見出しの語で2つの分野に分ける。見出し・公表日・原典リンクだけ（本文は取得しない）。
+  // 国際機関の発表なので、場所は「世界全体」（countries は空）。リンク先は www.who.int/news/item/ 以下だけ
+  {
+    key: 'whoNewsPrevent',
+    layer: 'prevent',
+    format: 'whoNewsJson',
+    global: true,
+    lang: 'en',
+    host: 'www.who.int',
+    source: 'WHO（世界保健機関）ニュース / World Health Organization News',
+    maxShown: 8,
+    path: /^\/news\/item\/\d{2}-\d{2}-\d{4}-[a-z0-9-]{3,200}$/,
+    filter: /vaccin|immuni[sz]|prequalif|\bPrEP\b|prevent|screening|antimicrobial resistance|malaria|polio|measles|hepatitis|tuberculosis|tobacco/i,
+    exclude: /outbreak|\bDay\b|\bWeek\b/i,
+  },
+  {
+    key: 'whoNewsDays',
+    layer: 'observances',
+    format: 'whoNewsJson',
+    global: true,
+    lang: 'en',
+    host: 'www.who.int',
+    source: 'WHO（世界保健機関）ニュース / World Health Organization News',
+    maxShown: 6,
+    path: /^\/news\/item\/\d{2}-\d{2}-\d{4}-[a-z0-9-]{3,200}$/,
+    filter: /\b(?:World|International|Universal Health Coverage)\b[^.:]{0,80}\b(?:Day|Week|Month)\b/i,
+  },
 ];
+
+// WHO のニュースの一覧（JSON。value の中に Title・ItemDefaultUrl・PublicationDateAndTime）を、見出しの共通の形にする。
+// 形が違えば例外（取得失敗として扱う）。1件ずつの異常は、その件だけ normalizeFeedItem で除く
+const WHO_ITEM = /^\/\d{2}-\d{2}-\d{4}-[a-z0-9-]{3,200}$/;
+export function parseWhoNews(text) {
+  let doc;
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    throw new Error('who news: not JSON');
+  }
+  if (!doc || !Array.isArray(doc.value)) throw new Error('who news: no value list');
+  return doc.value.slice(0, 200).map((v) => ({
+    title: typeof v?.Title === 'string' ? v.Title : '',
+    link: typeof v?.ItemDefaultUrl === 'string' && WHO_ITEM.test(v.ItemDefaultUrl) ? `https://www.who.int/news/item${v.ItemDefaultUrl}` : '',
+    date: Date.parse(v?.PublicationDateAndTime || ''),
+  }));
+}
 
 export const FEED_KEEP_DAYS = 180; // これより古い見出しは取り込まない
 export const FEED_MAJOR_DAYS = 7; // 公表から7日以内は大きく表示（新しさだけで決める）
@@ -110,8 +156,8 @@ export function normalizeFeedItem(feed, raw, now = Date.now(), base = undefined)
     title: feed.lang === 'ja' ? { ja: title } : { en: title, original: title },
     // AI（人工知能）に関する語を含む見出しには、AI 関連の印を付ける（一覧で「AI関連だけ表示」で絞り込めるように。内容の評価ではない）
     tags: isAiHeadline(title) ? ['ai'] : [],
-    countries: [feed.country],
-    placeBasis: 'publisher_country',
+    countries: feed.global ? [] : [feed.country],
+    placeBasis: feed.global ? 'global' : 'publisher_country',
     importance: withinDays(publishedAt, FEED_MAJOR_DAYS, now) ? 'major' : 'minor',
     publishedAt,
     source: { name: feed.source, url: link },
@@ -119,7 +165,7 @@ export function normalizeFeedItem(feed, raw, now = Date.now(), base = undefined)
 }
 
 export function inspectFeed(feed, xml, now = Date.now(), base = fetchEndpoints[feed.key]) {
-  const list = parseFeed(xml); // 応答全体の形が異常なら例外（取得失敗として扱う）
+  const list = feed.format === 'whoNewsJson' ? parseWhoNews(xml) : parseFeed(xml); // 応答全体の形が異常なら例外（取得失敗として扱う）
   const items = [];
   const seen = new Set();
   let errors = 0;
@@ -148,15 +194,19 @@ export function decodeFeed(bytes) {
   return new TextDecoder(enc, { fatal: true }).decode(bytes);
 }
 
-// 有効な情報源だけを、1回ずつ取得する（予備の取得先は無い）。結果は情報源ごと
-export async function fetchFeeds() {
+// 有効な情報源だけを、1回ずつ取得する（予備の取得先は無い）。結果は情報源ごと。
+// shouldFetch：取りに行く情報源だけ true を返す（取りに行く間隔の決まり。scripts/lib/fetch-plan.mjs）
+export async function fetchFeeds(shouldFetch = () => true) {
   const results = {};
+  const once = new Map(); // 同じ取得先（WHO のニュースなど）は、1回の組み立てで1回だけ取りに行く
   for (const feed of FEEDS) {
-    if (!enabledFetchers[feed.key]) continue;
+    if (!enabledFetchers[feed.key] || !shouldFetch(feed.key)) continue;
     try {
-      results[feed.key] = { feed, ...inspectFeed(feed, decodeFeed(await fetchBytes(fetchEndpoints[feed.key]))) };
+      const url = fetchEndpoints[feed.key];
+      if (!once.has(url)) once.set(url, fetchBytes(url).then(decodeFeed));
+      results[feed.key] = { feed, ...inspectFeed(feed, await once.get(url)) };
     } catch (e) {
-      results[feed.key] = { feed, error: e.message };
+      results[feed.key] = e?.notModified ? { feed, notModified: true } : { feed, error: e.message };
     }
   }
   return results;

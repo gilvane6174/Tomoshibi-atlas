@@ -1,0 +1,6 @@
+/* 光を織る部屋：絵は 2D の canvas */
+body[data-work="loom-of-light"] { background: #0c0910; }
+body[data-work="loom-of-light"] #scene { touch-action: manipulation; cursor: pointer; }
+@media (max-width: 640px) { body[data-work="loom-of-light"] .st-nav { top: 104px; } }
+/* 崩れたあとは、展示の仕掛けのボタンが何も動かない（見た目も少し沈める） */
+body[data-work="loom-of-light"] #ctrl button[aria-disabled="true"] { opacity: 0.5; cursor: default; }

@@ -1,0 +1,4 @@
+/* 時間のない森：絵は 2D の canvas */
+body[data-work="forest2"] { background: #02040c; }
+body[data-work="forest2"] #scene { touch-action: manipulation; cursor: pointer; }
+@media (max-width: 640px) { body[data-work="forest2"] .st-nav { top: 104px; } }

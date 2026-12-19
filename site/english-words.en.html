@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06121c">
+  <title>Breathing Words (English vocabulary): words and meanings that slowly drift in | Tomoshibi Atlas — Yutaka Yoshioka</title>
+  <meta name="description" content="A quiet vocabulary page: English words and their Japanese meanings slowly appear and fade on a calm, breathing screen. About 12,000 words.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:title" content="Breathing Words (English vocabulary): words and meanings that slowly drift in | Tomoshibi Atlas — Yutaka Yoshioka">
+  <meta property="og:description" content="A quiet vocabulary page: English words and their Japanese meanings slowly appear and fade on a calm, breathing screen. About 12,000 words.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="english-words.html">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/english-words.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site-dialog.js" defer></script>
+  </head>
+<body class="doc ew">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="ewSky" class="ew-sky" aria-hidden="true"></canvas>
+  <div class="doc-top">
+    <a class="brand" href="./?lang=en#return"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="brand-name">Tomoshibi Atlas</span><span class="brand-sub">Back to the globe</span></a>
+    <a class="icon-btn lang" href="english-words.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+
+  <main id="main" class="ew-main">
+    <header class="ew-head">
+      <p class="ew-eyebrow" lang="en">Breathing Words</p>
+      <h1>Breathing Words<span class="ew-h1sub">English vocabulary</span></h1>
+      <p class="ew-lead">Slowly, like a deep breath. English words and their Japanese meanings drift in and quietly fade away. You do not have to try hard to memorize them; just watching is fine.</p>
+    </header>
+
+    <section class="ew-stage" aria-label="Word">
+      <div id="ewCard" class="ew-card" aria-live="off">
+        <p id="ewWord" class="ew-word" lang="en"></p>
+        <p id="ewMean" class="ew-mean" lang="ja"></p>
+      </div>
+      <p id="ewCount" class="ew-count"></p>
+    </section>
+
+    <div class="ew-ctrl" role="group" aria-label="Controls">
+      <button id="ewPrev" type="button">← Back</button>
+      <button id="ewPause" type="button" aria-pressed="false">Pause</button>
+      <button id="ewNext" type="button">Next →</button>
+      <label>Level <select id="ewLevel"><option value="all">All</option><option value="01" selected>Junior high 1</option><option value="02">Junior high 2</option><option value="03">Junior high 3</option><option value="04">High school 1</option><option value="05">High school 2</option><option value="06">High school 3</option><option value="07">University 1</option><option value="08">University 2</option><option value="09">University 3</option><option value="10">University 4 / abroad</option><option value="11">Business and work</option></select></label>
+      <label>Order <select id="ewOrder"><option value="shuffle">Shuffled</option><option value="seq">Book order</option></select></label>
+      <label>Speed <select id="ewSpeed"><option value="11">Very slow</option><option value="8" selected>Slow</option><option value="5.5">Normal</option></select></label>
+      <label>Show <select id="ewDir"><option value="en">English → meaning</option><option value="ja">Meaning → English</option></select></label>
+      <span class="ew-jump"><label>No. <input id="ewNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="ewGo" type="button">Go to this number</button></span>
+      <button id="ewBeat" type="button" aria-pressed="true">Heartbeat: on</button>
+      <button id="ewMotion" type="button" aria-pressed="false">Background motion: on</button>
+    </div>
+
+    <section class="ew-about">
+      <h2>About this page</h2>
+      <ul>
+        <li>The words come from vocabulary books made by the site operator (11 books from junior-high level to university / study abroad and business, about 12,000 words). Only the English word and its core Japanese meaning are shown (a few words that need special care in use are left out here). Levels are the operator’s own guide, not official school or exam levels.</li>
+        <li>References: the CEFR-J Wordlist Version 1.6 (Tono Laboratory, Tokyo University of Foreign Studies, www.cefr-j.org) for difficulty, and the EJDict English–Japanese dictionary data (CC0, public domain) for meanings. The operator chose the words and edited the meanings.</li>
+        <li>Only the most common core meaning is shown; it can differ in context. For important uses, please check a dictionary as well.</li>
+        <li>To start from a particular word, type its number in “No.” and press “Go to this number”. If you switch level or order and come back, you continue where you were in that level (only while the page is open).</li>
+        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). There is no sound.</li>
+        <li>“Background motion: off” turns the drifting specks and rings into a still picture.</li>
+        <li>Keyboard: Space to pause, ← and → for back and next.</li>
+        <li>If you find a misspelling or a wrong meaning, please let us know through the <a href="about.en.html#feedback">feedback form (About this site)</a>.</li>
+      </ul>
+      <p class="ew-back"><a href="learning.en.html#lang">← Back to Learning & Work (languages)</a></p>
+    </section>
+  </main>
+  <script src="js/ew-01.js" defer></script>
+  <script src="js/ew-02.js" defer></script>
+  <script src="js/ew-03.js" defer></script>
+  <script src="js/ew-04.js" defer></script>
+  <script src="js/ew-05.js" defer></script>
+  <script src="js/ew-06.js" defer></script>
+  <script src="js/ew-07.js" defer></script>
+  <script src="js/ew-08.js" defer></script>
+  <script src="js/ew-09.js" defer></script>
+  <script src="js/ew-10.js" defer></script>
+  <script src="js/ew-11.js" defer></script>
+  <script src="js/english-words.js" type="module"></script>
+</body>
+</html>

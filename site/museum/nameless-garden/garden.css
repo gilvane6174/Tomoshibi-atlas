@@ -1,0 +1,3 @@
+/* 名前のない庭：絵は 2D の canvas */
+body[data-work="garden2"] { background: #03060f; }
+body[data-work="garden2"] #scene { touch-action: manipulation; cursor: pointer; }

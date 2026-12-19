@@ -26,8 +26,8 @@ const KNOWN_ACTION_PINS = new Set([
   'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', // v7.1.0
   'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9', // v5.0.0
   'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346', // v5.0.1
-  'github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066', // v4.39.3（2026-11-24 公式のリリースで確認）
-  'github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066', // v4.39.3（2026-11-24 公式のリリースで確認）
+  'github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934', // v4.39.5（2026-11-24 公開。2026-12-11 公式のタグで確認。12-09 の v4.39.6 は公開から7日たっていないので見送り）
+  'github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934', // v4.39.5（2026-11-24 公開。2026-12-11 公式のタグで確認。12-09 の v4.39.6 は公開から7日たっていないので見送り）
 ]);
 const WF = '.github/workflows';
 for (const name of readdirSync(resolve(ROOT, WF))) {
@@ -223,6 +223,45 @@ for (const name of readdirSync(resolve(ROOT, 'site')).filter((n) => n.endsWith('
   if (/(?:src|href)="http:/i.test(html)) errors.push(`${rel}: http:// のリンク・読み込みは使わない`);
 }
 
+// 5.1 吉岡美術館（site/museum/ の下の展示。2026-12-12 追加）：トップの階層と同じ安全の決まりを、下の階層のページとスクリプトにも当てる。
+//     外部への通信・外部の読み込み・外部リンクは無し（SVG の名前空間の宣言だけは除く）
+{
+  const MUSEUM = 'site/museum';
+  const files = [];
+  const walkMu = (dir) => {
+    for (const name of readdirSync(resolve(ROOT, dir))) {
+      const rel = `${dir}/${name}`;
+      if (lstatSync(resolve(ROOT, rel)).isDirectory()) walkMu(rel);
+      else files.push(rel);
+    }
+  };
+  if (existsSync(resolve(ROOT, MUSEUM))) walkMu(MUSEUM);
+  const noNs = (t) => t.replace(/xmlns(?::\w+)?="http:\/\/www\.w3\.org\/[^"]*"/g, '').replace(/'http:\/\/www\.w3\.org\/2000\/svg'/g, '');
+  for (const rel of files) {
+    if (!/\.(html|js|css)$/.test(rel)) { errors.push(`${rel}: 美術館に置けるのは html・js・css だけ`); continue; }
+    const text = read(rel);
+    if (/https?:\/\//i.test(noNs(text).replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/, ''))) errors.push(`${rel}: 美術館のファイルに外部の URL を書かない`);
+    if (/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|innerHTML|outerHTML|insertAdjacentHTML|eval)\b/.test(rel.endsWith('.js') ? text.replace(/\/\/.*$/gm, '') : '')) errors.push(`${rel}: 美術館のスクリプトでは、通信・保存・HTML の文字列の挿入・eval を使わない`);
+    if (!rel.endsWith('.html')) continue;
+    const csp = text.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+    if (!csp) errors.push(`${rel}: CSP の meta が無い`);
+    else {
+      for (const d of REQUIRED_CSP) if (!csp[1].includes(d)) errors.push(`${rel}: CSP に ${d} が無い`);
+      if (/unsafe-inline|unsafe-eval|unsafe-hashes|\bhttps?:|\*/.test(csp[1])) errors.push(`${rel}: CSP に外部読み込み・インライン実行の許可を入れない`);
+      if (!/connect-src 'self';/.test(csp[1])) errors.push(`${rel}: CSP の connect-src は 'self' だけにする`);
+    }
+    const scripts = [...text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)];
+    if (scripts.length !== (text.match(/<script\b/gi) || []).length) errors.push(`${rel}: script タグの開始と終了が対応していない`);
+    for (const m of scripts) {
+      if (!/\bsrc="(?:\.\.\/)*(?:js\/)?[\w.-]+\.js"/.test(m[1])) errors.push(`${rel}: 自サイトの .js 以外のスクリプトは読み込まない`);
+      if (m[2].trim()) errors.push(`${rel}: インラインのスクリプトは書かない`);
+    }
+    if (/\son[a-z]+\s*=/i.test(stripScripts(text))) errors.push(`${rel}: onclick= などのイベント属性は使わない`);
+    if (/<(?:iframe|embed|object|form)\b/i.test(text)) errors.push(`${rel}: iframe / embed / object / form は使わない`);
+    if (/\b(?:href|src|action|formaction|poster|srcset)\s*=\s*["']?\s*(?:\/\/|javascript:|vbscript:|data:)/i.test(text)) errors.push(`${rel}: スキームを省いたリンクや javascript:・data: のリンクは使わない`);
+  }
+}
+
 // script の中身を取り除いた HTML（イベント属性の検査用。表示や書き出しには使わない）。取り除いた結果に新しく script が現れても残らないよう、変わらなくなるまで繰り返す
 function stripScripts(html) {
   let prev, t = html;
@@ -283,6 +322,119 @@ for (const [rel, hash] of Object.entries(VENDOR)) {
 }
 for (const name of readdirSync(resolve(ROOT, 'site/vendor')))
   if (name.endsWith('.js') && !VENDOR[`site/vendor/${name}`]) errors.push(`site/vendor/${name}: 未確認のライブラリ`);
+
+// 7. AI の名前・署名を残さない（コメント・文書・ページ。2026-12-15 運用者の決定）
+//    ツールの設定ファイル名の一覧（上の TOOL_FILES など）は対象外。この検査自体に名前が残らないよう、語を分けて書く
+const AI_TRACE = new RegExp('(Chat' + 'GPT|G' + 'PT|Cl' + 'aude|Gr' + 'ok|Gem' + 'ini|Co' + 'pilot|Perp' + 'lexity)\\s*(\u658e|dots|\u7d2c|\u7384|の(指摘|提案|レビュー|確認|案|助言|意見|作業))|' + '\u658e（|' + 'ミ' + 'ューズ|Co-' + 'Authored-By|Gener' + 'ated with (Cl' + 'aude|Chat' + 'GPT)', 'i');
+const TEXT_EXT = /\.(mjs|js|json|html|css|md|txt|yml|yaml|svg)$/;
+function walkText(dir) {
+  for (const name of readdirSync(resolve(ROOT, dir))) {
+    if (['node_modules', '_site', '.git'].includes(name)) continue;
+    const rel = dir === '.' ? name : `${dir}/${name}`;
+    const st = lstatSync(resolve(ROOT, rel));
+    if (st.isDirectory()) { walkText(rel); continue; }
+    if (!TEXT_EXT.test(name) || /song-audio-\d+\.js$/.test(name)) continue;
+    const m = readFileSync(resolve(ROOT, rel), 'utf8').match(AI_TRACE);
+    if (m) errors.push(`${rel}: AI の名前・署名を書かない（「${m[0]}」）。「レビューでの指摘」などに言い換える`);
+  }
+}
+walkText('.');
+
+// 8. 英単語のページのデータ（site/js/ew-NN.js）は [番号, 英単語, 日本語の意味] だけ（2026-12-15。レビューでの指摘を受けて強めた）
+//    ・ファイルは ew-01〜ew-11 がそろい、どれも「説明の1行コメント＋決まった2行＋配列」の形だけ（ほかの文やコードを入れない）
+//    ・意味には日本語の文字がある（略語などで英語と同じ表記のときは可）。【】の注記や「侮蔑」の注記がある語は出さない
+//    ・english-words.html／.en.html が11ファイルを全部読み込んでいる
+{
+  const names = readdirSync(resolve(ROOT, 'site/js')).filter((n) => /^ew-\d\d\.js$/.test(n)).sort();
+  const want = Array.from({ length: 11 }, (_, i) => `ew-${String(i + 1).padStart(2, '0')}.js`);
+  // 英単語のページがまだ無い段階（ページを足す前の変更だけを当てたとき）は、データのファイルも無くてよい
+  const ewPage = existsSync(resolve(ROOT, 'site/english-words.html')) || existsSync(resolve(ROOT, 'site/english-words.en.html'));
+  if ((ewPage || names.length) && JSON.stringify(names) !== JSON.stringify(want)) errors.push(`site/js: 英単語のデータは ew-01〜ew-11 の11ファイル（いま：${names.join(', ') || 'なし'}）`);
+  for (const page of ['site/english-words.html', 'site/english-words.en.html']) {
+    if (!existsSync(resolve(ROOT, page))) continue;
+    const html = readFileSync(resolve(ROOT, page), 'utf8');
+    for (const n of want) if (!html.includes(`<script src="js/${n}" defer></script>`)) errors.push(`${page}: js/${n} を読み込んでいない`);
+  }
+  for (const name of names) {
+    const rel = `site/js/${name}`, lv = name.slice(3, 5);
+    const text = readFileSync(resolve(ROOT, rel), 'utf8');
+    const m = text.match(new RegExp(`^// [^\\n]*\\nself\\.EW_LV = self\\.EW_LV \\|\\| \\{\\};\\nself\\.EW_LV\\["${lv}"\\] = (\\[[\\s\\S]*\\]);\\n$`));
+    if (!m) { errors.push(`${rel}: 決まった形（説明の1行・2行の宣言・配列）以外の内容がある`); continue; }
+    let rows = null;
+    try { rows = JSON.parse(m[1]); } catch { errors.push(`${rel}: データを読み取れない`); continue; }
+    if (!rows.length) errors.push(`${rel}: 単語が1つもない`);
+    rows.forEach((r, i) => {
+      const ok = Array.isArray(r) && r.length === 3 && r[0] === i + 1 && typeof r[1] === 'string' && typeof r[2] === 'string'
+        && /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’\- .,/()~]*$/.test(r[1]) && r[1].length <= 40 && r[2].length >= 1 && r[2].length <= 60
+        && (/[぀-ヿ一-鿿]/.test(r[2]) || r[2] === r[1])
+        && !/https?:|www\.|@|<|>|【|侮蔑/.test(r[1] + r[2]);
+      if (!ok) errors.push(`${rel}: ${i + 1}件目が [番号, 英単語, 日本語の意味] の形になっていない、または出さない注記がある（${JSON.stringify(r).slice(0, 60)}）`);
+    });
+  }
+}
+
+// 9. 学び直しのことば（情報・セキュリティ／心理学）のデータ（site/js/sw-it-NN.js・sw-ps-NN.js）は [番号, 用語, 説明] だけ（2026-12-16）
+//    ・決まったファイルがそろい、どれも「説明の1行コメント＋決まった2行＋配列」の形だけ
+//    ・用語と説明には日本語の文字があり、URL・メールアドレス・【】の注記を入れない。画面には textContent で入れる
+//    ・it-words／psychology-words のページ（日本語・英語）が、それぞれのファイルを全部読み込んでいる
+{
+  const SETS = { it: { v: 'SW_IT', keys: ['01', '02', '03', '04', '05', '07', '08', '09', '10'], page: 'it-words' }, ps: { v: 'SW_PS', keys: ['01', '02', '03', '04', '05', '06'], page: 'psychology-words' } };
+  const have = readdirSync(resolve(ROOT, 'site/js')).filter((n) => /^sw-(it|ps)-\d\d\.js$/.test(n)).sort();
+  for (const [k, s] of Object.entries(SETS)) {
+    const want = s.keys.map((n) => `sw-${k}-${n}.js`);
+    const got = have.filter((n) => n.startsWith(`sw-${k}-`));
+    const pages = [`site/${s.page}.html`, `site/${s.page}.en.html`].filter((p) => existsSync(resolve(ROOT, p)));
+    if ((pages.length || got.length) && JSON.stringify(got) !== JSON.stringify(want)) errors.push(`site/js: ${s.page} のデータは ${want.join(', ')}（いま：${got.join(', ') || 'なし'}）`);
+    for (const page of pages) {
+      const html = readFileSync(resolve(ROOT, page), 'utf8');
+      for (const n of want) if (!html.includes(`<script src="js/${n}" defer></script>`)) errors.push(`${page}: js/${n} を読み込んでいない`);
+    }
+    for (const name of got) {
+      const rel = `site/js/${name}`, key = name.slice(6, 8);
+      const text = readFileSync(resolve(ROOT, rel), 'utf8');
+      const m = text.match(new RegExp(`^// [^\\n]*\\nself\\.${s.v} = self\\.${s.v} \\|\\| \\{\\};\\nself\\.${s.v}\\["${key}"\\] = (\\[[\\s\\S]*\\]);\\n$`));
+      if (!m) { errors.push(`${rel}: 決まった形（説明の1行・2行の宣言・配列）以外の内容がある`); continue; }
+      let rows = null;
+      try { rows = JSON.parse(m[1]); } catch { errors.push(`${rel}: データを読み取れない`); continue; }
+      if (!rows.length) errors.push(`${rel}: 用語が1つもない`);
+      rows.forEach((r, i) => {
+        const ok = Array.isArray(r) && r.length === 3 && r[0] === i + 1 && typeof r[1] === 'string' && typeof r[2] === 'string'
+          && r[1].length >= 1 && r[1].length <= 60 && r[2].length >= 4 && r[2].length <= 200
+          && /[぀-ヿ一-鿿]/.test(r[2]) && !/https?:|www\.|@|【/.test(r[1] + r[2]);
+        if (!ok) errors.push(`${rel}: ${i + 1}件目が [番号, 用語, 説明] の形になっていない、または入れない文字がある（${JSON.stringify(r).slice(0, 60)}）`);
+      });
+    }
+  }
+}
+
+// 10. サイトのスクリプト（site/js。用語・単語のデータファイルは除く）に、HTML の文字列の挿入・文字列からのコード実行・保存の仕組みを入れない（2026-12-17）
+//     CSP（trusted-types 'none'）でも止まるが、ここで先に見つけて、うっかり入れたまま公開しないようにする
+{
+  const DANGER = /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|localStorage|sessionStorage|indexedDB|document\.cookie)\b|\bnew Function\b|\bset(?:Timeout|Interval)\(\s*['"`]/;
+  for (const name of readdirSync(resolve(ROOT, 'site/js'))) {
+    if (!name.endsWith('.js') || /^(?:sw-(?:it|ps)|ew)-\d\d\.js$/.test(name)) continue;
+    const code = readFileSync(resolve(ROOT, 'site/js', name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    const m = code.match(DANGER);
+    if (m) errors.push(`site/js/${name}: 「${m[0]}」を使わない（HTML の文字列の挿入・文字列からのコード実行・ブラウザへの保存）`);
+  }
+}
+
+// 11. 公開するページ・画面のプログラム・見た目（site/ の下）に、制作の作業の回や版の名前（「G回」「第4版」など）を残さない（2026-12-17）
+//     作業の進め方が公開物から読み取れないようにする。用語・単語のデータと、君の音の音声データは対象外
+{
+  const ROUND = /(?<![A-Za-z0-9])[A-Q][0-9]?回|第[0-9]+版/;
+  const walkSite = (dir) => {
+    for (const name of readdirSync(resolve(ROOT, dir))) {
+      const rel = `${dir}/${name}`;
+      const st = lstatSync(resolve(ROOT, rel));
+      if (st.isDirectory()) { walkSite(rel); continue; }
+      if (!/\.(?:html|js|css)$/.test(name) || /^(?:sw-(?:it|ps)|ew)-\d\d\.js$/.test(name) || /song-audio-\d+\.js$/.test(name)) continue;
+      const m = readFileSync(resolve(ROOT, rel), 'utf8').match(ROUND);
+      if (m) errors.push(`${rel}: 制作の作業の回・版の名前（「${m[0]}」）を公開物に残さない。コメントなら消す`);
+    }
+  };
+  walkSite('site');
+}
 
 if (errors.length) {
   console.error(`repo check 失敗: ${errors.length}件`);

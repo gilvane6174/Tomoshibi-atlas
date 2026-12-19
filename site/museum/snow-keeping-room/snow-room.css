@@ -1,0 +1,10 @@
+/* 雪の保管部屋：絵は 2D の canvas。本や薪を指で運ぶので、触ってもページが動かないようにする */
+body[data-work="snowroom2"] #scene { touch-action: none; cursor: default; }
+body.sr-grab #scene { cursor: grabbing !important; }
+body[data-work="snowroom2"] { background: #1a120c; }
+body[data-work="snowroom2"] .st-title h1, body[data-work="snowroom2"] .st-title span { text-shadow: 0 1px 10px rgba(0, 0, 0, .85), 0 0 2px rgba(0, 0, 0, .9); }
+body[data-work="snowroom2"] .st-title h1 { color: #fff7ea; }
+body[data-work="snowroom2"] .st-nav a { color: #fff1dc; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
+body[data-work="snowroom2"] .st-hint { color: #fff1dc; text-shadow: 0 1px 8px rgba(0, 0, 0, .95); }
+body[data-work="snowroom2"] #lightBtn[aria-pressed="true"] { border-color: #f2d79a; }
+@media (max-width: 640px) { body[data-work="snowroom2"] .st-nav { top: 104px; } }

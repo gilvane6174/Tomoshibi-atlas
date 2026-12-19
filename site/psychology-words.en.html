@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#120c22">
+  <title>Words of Psychology: flash cards for psychology terms | Tomoshibi Atlas — Yutaka Yoshioka</title>
+  <meta name="description" content="720 psychology terms (clinical, social, developmental, research methods, crime, health and welfare) as flash cards and a searchable list, in Japanese.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:title" content="Words of Psychology: flash cards for psychology terms | Tomoshibi Atlas — Yutaka Yoshioka">
+  <meta property="og:description" content="720 psychology terms (clinical, social, developmental, research methods, crime, health and welfare) as flash cards and a searchable list, in Japanese.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" hreflang="ja" href="psychology-words.html">
+  <link rel="stylesheet" href="css/study-words.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site-dialog.js" defer></script>
+</head>
+<body class="doc sw sw-ps" data-set="ps">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="swSky" class="sw-sky" aria-hidden="true"></canvas>
+  <div class="doc-top">
+    <a class="brand" href="./?lang=en#return"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="brand-name">Tomoshibi Atlas</span><span class="brand-sub">Back to the globe</span></a>
+    <a class="icon-btn lang" href="psychology-words.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+
+  <main id="main" class="sw-main">
+    <header class="sw-head">
+      <p class="sw-eyebrow" lang="ja">心理学のことば</p>
+      <h1>Words of Psychology<span class="sw-h1sub">Psychology terms (in Japanese)</span></h1>
+      <p class="sw-lead">Clinical, social, developmental, research methods, crime, and health and welfare. Each term appears, its explanation follows underneath, and the cards move on by themselves. You can also search the full list.</p>
+      <div id="swNote" class="sw-note" role="note"><p>The terms and explanations are in Japanese. Some terms touch on painful topics such as illness, crime and abuse; feel free to close the page at any time. If you are struggling now, our pages <a href="life-support.en.html">Everyday life support</a> and <a href="troubles.en.html">Where to get help, by situation</a> list official places to talk to.</p><button id="swNoteX" class="sw-note-x" type="button" aria-label="Close this note">×</button></div>
+    </header>
+
+    <div class="sw-modes" role="group" aria-label="View">
+      <button id="swModeCard" type="button" aria-pressed="true">Cards</button>
+      <button id="swModeList" type="button" aria-pressed="false">Search the list</button>
+    </div>
+
+    <section id="swStage" class="sw-stage" aria-label="Term">
+      <div class="sw-card" aria-live="polite">
+        <p id="swTag" class="sw-tag"></p>
+        <p id="swTerm" class="sw-term" lang="ja"></p>
+        <p id="swDesc" class="sw-desc" lang="ja"></p>
+        <p id="swCount" class="sw-count"></p>
+      </div>
+    </section>
+
+    <div class="sw-ctrl" role="group" aria-label="Controls">
+      <label>Field <select id="swField"><option value="all">All</option><option value="01">Clinical psychology and disorders</option><option value="02">Social, emotion and personality</option><option value="03">Development and education</option><option value="04">Principles, research methods and history</option><option value="05">Crime and delinquency</option><option value="06">Health and welfare</option></select></label>
+      <label>Order <select id="swOrder"><option value="shuffle">Shuffled</option><option value="seq">Book order</option></select></label>
+      <span id="swCardCtrl" class="sw-cardctrl">
+        <button id="swPrev" type="button">← Back</button>
+        <button id="swPause" type="button" aria-pressed="false">Pause</button>
+        <button id="swNext" type="button">Next →</button>
+        <label>Speed <select id="swSpeed"><option value="20">Very slow</option><option value="14" selected>Slow</option><option value="10">Normal</option></select></label>
+        <span class="sw-jump"><label>No. <input id="swNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="swGo" type="button">Go to this number</button></span>
+      </span>
+      <button id="swMotion" type="button" aria-pressed="false">Background motion: on</button>
+    </div>
+
+    <section id="swList" class="sw-list" aria-label="List of terms" hidden>
+      <label for="swQ">Search (term or explanation)</label>
+      <input id="swQ" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. 愛着">
+      <p id="swHits" class="sw-hits" aria-live="polite"></p>
+      <ul id="swItems" class="sw-items" lang="ja"></ul>
+      <button id="swMore" type="button" hidden>Show more</button>
+    </section>
+
+    <section class="sw-about">
+      <h2>About this page</h2>
+      <ul>
+        <li>The terms come from study notes the operator made while studying for a Japanese psychology certificate. Only each term and a short explanation are shown. The grouping follows the operator's reading of the certificate's areas; this is not an official question set or glossary.</li>
+        <li>References: the official keyword lists and glossary of the Japanese “Psychology Test” (Japanese Union of Psychological Associations) and public materials from academic societies and public bodies. The operator wrote short study summaries; they are not for diagnosis or treatment.</li>
+        <li>The explanations are short summaries for learning. The names of conditions are not for diagnosing yourself or others. If something worries you, please talk to a medical professional or an official support service.</li>
+        <li>Diagnostic names mainly follow the Japanese terms used for the DSM-5-TR. Explanations of Japanese laws and systems are as of December 2026 and may change.</li>
+        <li>To start from a particular term, type its number in “No.” and press “Go to this number”. If you switch field or order and come back, you continue where you were in that field (only while the page is open).</li>
+        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). “Background motion: off” turns the background into a still picture. There is no sound. Keyboard: Space pauses and resumes; ← and → go back and forward.</li>
+        <li>If you find a mistake, please tell us with the <a href="about.en.html#feedback">feedback form (About this site)</a>.</li>
+      </ul>
+      <p class="sw-back"><a href="learning.en.html#mind">← Back to Learning and work (Mind, welfare and health)</a></p>
+    </section>
+  </main>
+  <script src="js/sw-ps-01.js" defer></script>
+  <script src="js/sw-ps-02.js" defer></script>
+  <script src="js/sw-ps-03.js" defer></script>
+  <script src="js/sw-ps-04.js" defer></script>
+  <script src="js/sw-ps-05.js" defer></script>
+  <script src="js/sw-ps-06.js" defer></script>
+  <script src="js/study-words.js" type="module"></script>
+</body>
+</html>

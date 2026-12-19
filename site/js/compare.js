@@ -26,10 +26,11 @@ function safeUrl(url) {
   }
 }
 const fmt = (v, ind) => {
-  const s = new Intl.NumberFormat(isEn ? 'en-GB' : 'ja-JP', { maximumFractionDigits: ind.decimals, minimumFractionDigits: ind.decimals }).format(v);
+  const s = new Intl.NumberFormat(isEn ? 'en-US' : 'ja-JP', { maximumFractionDigits: ind.decimals, minimumFractionDigits: ind.decimals }).format(v);
   return ind.unit === '%' ? `${s}%` : ind.unit === 'intl$' ? (isEn ? `$${s}` : `${s}国際ドル`) : s;
 };
-const fmtDate = (iso) => new Intl.DateTimeFormat(isEn ? 'en-GB' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+// 取得日時は日本時間で表示し、JST／日本時間を必ず付ける（英語版で閲覧者の国の時刻と誤解されないように）
+const fmtDate = (iso) => new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)) + (isEn ? ' JST' : '（日本時間）');
 
 const state = { i: 0, sort: 'desc', filter: '' }; // sort: desc（値の大きい順）／asc（値の小さい順）／name（名前の順）
 
@@ -146,7 +147,8 @@ function render(data, countries) {
     ]);
     if (!Array.isArray(data?.indicators) || !data.indicators.length || !Array.isArray(countries)) throw new Error('shape');
     // 取得を止めている指標（利用条件の確認待ちなど。status: disabled）は表示しない
-    data.indicators = data.indicators.filter((x) => x.status !== 'disabled');
+    // 「働く人の暮らしとAI」の指標（group: 'work'）は、値の順に並べる表には出さない（その画面の名前の順の表と散布図だけ。N-026）
+    data.indicators = data.indicators.filter((x) => x.status !== 'disabled' && x.group !== 'work');
     const input = document.getElementById('cmp-filter');
     input.addEventListener('input', () => {
       state.filter = input.value;
@@ -158,34 +160,37 @@ function render(data, countries) {
   }
 })();
 
-// 「表で見る」「3Dで見る」の切り替え（同じ統計データ。URL の #3d で3Dを開く）
+// 「表で見る」「3Dで見る」「働く人の暮らしとAI」の切り替え（URL の #3d・#work で開く）
 function setupViewTabs() {
-  const tabs = [document.getElementById('tab-table'), document.getElementById('tab-3d')];
-  if (tabs.some((b) => !b)) return;
-  const show = (is3d) => {
-    tabs[0].setAttribute('aria-selected', String(!is3d));
-    tabs[1].setAttribute('aria-selected', String(is3d));
-    document.getElementById('view-table').hidden = is3d;
-    document.getElementById('view-3d').hidden = !is3d;
-    // 3D の描画の大きさを、見えるようになってから計り直す
-    if (is3d) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  const views = [
+    ['tab-table', 'view-table', ''],
+    ['tab-3d', 'view-3d', '#3d'],
+    ['tab-work', 'view-work', '#work'],
+  ].filter(([t, v]) => document.getElementById(t) && document.getElementById(v));
+  if (views.length < 2) return;
+  const tabs = views.map(([t]) => document.getElementById(t));
+  const show = (n) => {
+    views.forEach(([t, v], i) => {
+      document.getElementById(t).setAttribute('aria-selected', String(i === n));
+      document.getElementById(v).hidden = i !== n;
+    });
+    // 3D・散布図の描画の大きさを、見えるようになってから計り直す
+    if (views[n][2]) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   };
-  tabs[0].addEventListener('click', () => {
-    show(false);
-    history.replaceState(null, '', location.pathname + location.search);
-  });
-  tabs[1].addEventListener('click', () => {
-    show(true);
-    history.replaceState(null, '', location.pathname + location.search + '#3d');
-  });
-  for (const [i, b] of tabs.entries())
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      show(i);
+      history.replaceState(null, '', location.pathname + location.search + views[i][2]);
+    });
     b.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        const o = tabs[1 - i];
+        const o = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
         o.click();
         o.focus();
       }
     });
-  if (location.hash === '#3d') show(true);
+  });
+  const at = views.findIndex(([, , h]) => h && h === location.hash);
+  if (at > 0) show(at);
 }
 if (typeof document !== 'undefined') setupViewTabs();

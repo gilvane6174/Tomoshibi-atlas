@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>Four Impossible Seasons | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A small garden in a glass box where the four seasons turn.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="Four Impossible Seasons | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A small garden in a glass box where the four seasons turn.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body data-work="four-seasons-diorama" data-wing="poison" data-mood="heal" data-paint="off">
+<canvas id="scene" role="img" aria-label="A small garden in a glass box where the four seasons turn. At the end of a season a gray building is lowered in and crushes a tree; summers turn red and the box shrinks. After three years, hands reach out of the dark and roll dice that decide whether a new box is made."></canvas>
+<div class="ui st-title"><h1>Four Impossible Seasons</h1><span>Wing of Poison P-12 · 四季の箱庭</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Four Impossible Seasons</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Buildings crush trees, the scenery turns red with heat, hands reach out of the dark, and things rot and spread across the screen. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+<div id="dicePick" hidden role="group" aria-label="The next box"><button id="pickBuild" type="button">Build a new box</button><button id="pickNo" type="button">Don’t build</button></div>
+<div id="endMsg" hidden aria-live="polite"><p class="end-word">Take care of nature</p><a class="end-top" href="../index.en.html">Back to the Yoshioka Museum</a></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Next season</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-12 · An imaginary scene. Brightness changes slowly; nothing flashes. Press “Sound: off” to play music (no lyrics). Silent at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: A small garden in a glass box where the four seasons turn. At the end of a season a gray building is lowered in and crushes a tree; summers turn red and the box shrinks. After three years, hands reach out of the dark and roll dice that decide whether a new box is made.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>Inside a glass box there is a small garden. Spring with drifting cherry petals, deep green summer, orange autumn, white winter. Each season lasts about eight seconds; four make a year.</p>
+  <p>At the end of every summer and every winter, a gray building is lowered from the sky on a wire, crushes one tree, and stands in its place. Year by year the summer sky grows redder, the winter snow thinner, and the glass box itself a little smaller. The plaque on the stand shows how many degrees above normal it is. Once you have touched the garden, a whole year in which you do nothing brings no building; a small sprout comes up instead.</p>
+  <p>After three years the box sinks into darkness. Pale hands reach in from the upper right and roll dice, large and small. If the total is even, you may choose to build a new box or not. Build it, and a new box grows out of the center in a soft glow, and the first spring begins again. Do not, and the dice rot and burst, the rot spreads over the screen, and the words “Take care of nature” remain. If the total is odd, there is no choice: the hands carry the dice away and a new box is made anyway.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> When your hands will not stop fidgeting with worries. Try doing nothing for one year.</p><p><b>Dose:</b> Trees are planted one at a time. So are buildings. The dice never fall the same way twice.</p><p><b>Note:</b> The garden is not the only thing that rests while no one is watching.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch inside the box</b>A tree sprouts there and slowly grows</li><li><b>“Next season”</b>Fast-forward one season. After three years (twelve seasons) the box is exchanged</li><li><b>Do nothing for a year</b>After you have touched it once, no building comes down; a sprout comes up</li><li><b>The box exchange</b>If the dice total is even, choose “Build a new box” or “Don’t build”</li></ul></section>
+
+<script src="exhibit.js"></script>
+<script src="bgm.js" data-preset="diorama"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

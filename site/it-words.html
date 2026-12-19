@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja" class="care-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#060b18">
+  <title>情報・セキュリティのことば：ITとセキュリティの用語カード｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="コンピュータ・ネットワーク・セキュリティ・クラウド・AIなどのIT用語約1,050語を、カードでめくって覚えたり一覧で探したりできる学習ページです。情報処理の資格の勉強の補助にも。運営：Yutaka Yoshioka（吉岡有隆）。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:title" content="情報・セキュリティのことば：ITとセキュリティの用語カード｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="コンピュータ・ネットワーク・セキュリティ・クラウド・AIなどのIT用語約1,050語を、カードでめくって覚えたり一覧で探したりできる学習ページです。情報処理の資格の勉強の補助にも。運営：Yutaka Yoshioka（吉岡有隆）。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" hreflang="en" href="it-words.en.html">
+  <link rel="stylesheet" href="css/study-words.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site-dialog.js" defer></script>
+</head>
+<body class="doc sw sw-it" data-set="it">
+  <a class="skip" href="#main">本文へ移動</a>
+  <canvas id="swSky" class="sw-sky" aria-hidden="true"></canvas>
+  <div class="doc-top">
+    <a class="brand" href="./#return"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="brand-name">Tomoshibi Atlas</span><span class="brand-sub">地球儀へ戻る</span></a>
+    <a class="icon-btn lang" href="it-words.en.html" hreflang="en" lang="en">English</a>
+  </div>
+
+  <main id="main" class="sw-main">
+    <header class="sw-head">
+      <p class="sw-eyebrow" lang="en">Words of IT &amp; Security</p>
+      <h1>情報・セキュリティのことば<span class="sw-h1sub">IT・セキュリティ用語</span></h1>
+      <p class="sw-lead">コンピュータの基礎からネットワーク、暗号、クラウド、AIまで。用語が出て、少しあとにその下へ説明が出て、自動で次の語へ進みます。一覧で探すこともできます。</p>
+    </header>
+
+    <div class="sw-modes" role="group" aria-label="表示">
+      <button id="swModeCard" type="button" aria-pressed="true">カードで見る</button>
+      <button id="swModeList" type="button" aria-pressed="false">一覧で探す</button>
+    </div>
+
+    <section id="swStage" class="sw-stage" aria-label="用語">
+      <div class="sw-card" aria-live="polite">
+        <p id="swTag" class="sw-tag"></p>
+        <p id="swTerm" class="sw-term" lang="ja"></p>
+        <p id="swDesc" class="sw-desc" lang="ja"></p>
+        <p id="swCount" class="sw-count"></p>
+      </div>
+    </section>
+
+    <div class="sw-ctrl" role="group" aria-label="操作">
+      <label>分野 <select id="swField"><option value="all">すべて</option><option value="01">コンピュータの基礎</option><option value="02">ネットワーク</option><option value="03">Linux・サーバー</option><option value="04">セキュリティ・暗号・認証</option><option value="05">Web・アプリの安全</option><option value="07">ログ・インシデント対応</option><option value="08">クラウド・コンテナ</option><option value="09">AI・機械学習</option><option value="10">組織・法令・管理</option></select></label>
+      <label>順番 <select id="swOrder"><option value="shuffle">ばらばら</option><option value="seq">資料の順</option></select></label>
+      <span id="swCardCtrl" class="sw-cardctrl">
+        <button id="swPrev" type="button">← 前へ</button>
+        <button id="swPause" type="button" aria-pressed="false">一時停止</button>
+        <button id="swNext" type="button">次へ →</button>
+        <label>速さ <select id="swSpeed"><option value="20">とてもゆっくり</option><option value="14" selected>ゆっくり</option><option value="10">ふつう</option></select></label>
+        <span class="sw-jump"><label>番号 <input id="swNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="swGo" type="button">この番号へ</button></span>
+      </span>
+      <button id="swMotion" type="button" aria-pressed="false">背景の動き：あり</button>
+    </div>
+
+    <section id="swList" class="sw-list" aria-label="用語の一覧" hidden>
+      <label for="swQ">ことばで探す（用語・説明のどちらからでも）</label>
+      <input id="swQ" type="search" autocomplete="off" spellcheck="false" placeholder="例：暗号">
+      <p id="swHits" class="sw-hits" aria-live="polite"></p>
+      <ul id="swItems" class="sw-items" lang="ja"></ul>
+      <button id="swMore" type="button" hidden>もっと見る</button>
+    </section>
+
+    <section class="sw-about">
+      <h2>このページについて</h2>
+      <ul>
+        <li>用語は、運営者が情報処理安全確保支援士などの勉強のために作った学習ノートから、用語と短い説明だけを載せています。試験の公式の問題・用語集ではなく、試験の範囲すべてを含むものでもありません。</li>
+        <li>参考資料：IPA（情報処理推進機構）の情報処理安全確保支援士試験シラバス、NIST・IETF（RFC）・OWASP などの公開資料、各社の公式ドキュメント。説明は運営者が学習用に短くまとめたものです。</li>
+        <li>説明は、短くまとめた中心の意味です。規格や製品の仕様は改訂されることがあります。大事な場面では、IPA・NIST・各社の公式の資料でも確かめてください（このページは2026年12月時点の内容です）。</li>
+        <li>攻撃の手順や道具の使い方は載せていません。他人のシステムを許可なく調べることは、法律で禁じられています。</li>
+        <li>何番目から見るかは「番号」に入れて「この番号へ」。分野や順番を切り替えて戻ると、その分野で見ていたところから続きます（ページを開いているあいだだけ）。</li>
+        <li>選んだ分野や進み具合は、ブラウザに保存しません。「資料の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。「背景の動き：なし」で、背景を止めた一枚の絵にできます。音は出ません。キーボード：スペースで一時停止・再開、← → で前へ・次へ。</li>
+        <li>用語や説明がまちがっていたら、<a href="about.html#feedback">ご意見・修正依頼フォーム（このサイトについて）</a>から気軽にお知らせください。</li>
+      </ul>
+      <p class="sw-back"><a href="learning.html#it">← 学び直し・仕事の準備のページ（IT）へ</a></p>
+    </section>
+  </main>
+  <script src="js/sw-it-01.js" defer></script>
+  <script src="js/sw-it-02.js" defer></script>
+  <script src="js/sw-it-03.js" defer></script>
+  <script src="js/sw-it-04.js" defer></script>
+  <script src="js/sw-it-05.js" defer></script>
+  <script src="js/sw-it-07.js" defer></script>
+  <script src="js/sw-it-08.js" defer></script>
+  <script src="js/sw-it-09.js" defer></script>
+  <script src="js/sw-it-10.js" defer></script>
+  <script src="js/study-words.js" type="module"></script>
+</body>
+</html>

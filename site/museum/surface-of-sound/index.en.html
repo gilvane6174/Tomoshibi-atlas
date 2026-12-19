@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>A Surface of Sound | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <meta name="description" content="A dark surface of water with no sound. Touch it and ripples shaped like sound spread out, then come back the other way.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="A Surface of Sound | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:description" content="A dark surface of water with no sound. Touch it and ripples shaped like sound spread out, then come back the other way.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="sound" data-wing="poison">
+<canvas id="scene" role="img" aria-label="A moving picture of a dark lake at night, seen from just above the water. The sky is empty, yet the moon and stars are reflected on the surface. Iridescent ripples spread from where you touch, and after a while they return inward from the outside. A large dark shape swims under the water and slowly follows your finger or mouse. Just under the surface, black fish slowly multiply, and sometimes the whole school turns to face you at once and only their eyes glow. Two eyes may look up from beneath the spot you touched. A shadow bigger than the lake sometimes passes slowly underneath. Far away, a person is reflected in the water though no one stands there. Reeds frame the left and right. Music (no lyrics) can be played with the “Sound: off” button; it is off at first. Drawn as if in white chalk on black. A text version is under “Read as text”."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>A Surface of Sound</h1><span>Wing of Poison P-07 · 音の水面</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">A Surface of Sound</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening, creatures under dark water, eyes looking at you from inside the water). Take care if deep water or the sea frightens you. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Drop a sound</button>
+    <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Restart</button>
+  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Poison P-07 · An imaginary scene. Brightness changes slowly. Press “Sound: off” to play music (no lyrics). It is off at first. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">With JavaScript on, this exhibit is a moving picture: ripples shaped like sound spread across dark water.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>You are looking at a dark lake with no sound from just above the water. Low hills lie black along the far shore, reflected in the water. Reeds grow at the left and right in front, swaying slowly. The sky is empty, yet the moon and stars are reflected on the surface, the moonlight broken into small ripples. Near the horizon, a single person is reflected upside down in the water, but no one stands on the shore above. Touch the water and ripples spread from that spot: finer waves higher up, slower waves lower down. The ripples shimmer like a rainbow. Everything is drawn as if redone in white chalk and pencil on black paper, with almost all colour gone. Thin streaks of rain keep falling quietly from top to bottom.</p><p>After a while, the waves that should have spread out come back the other way, from the outside, gathering where you touched. Sometimes ripples appear even when no one has touched the water.</p><p>Before long, a long shadow bigger than a rowing boat appears under the water. It has something like fins and a thin tail, and only its edges glow faintly pale where moonlight reaches through the water. The surface above it bulges very slightly, and the moon’s reflection is swallowed there. The shadow slowly follows wherever your finger or mouse has moved. Left alone, it circles around the moon’s path of light. Touch the water right above it and it dives deep out of sight, and waves gather towards that spot. After a while, it appears again somewhere else.</p><p>Just under the surface there are black fish. At first there are none, but as time passes, and each time you touch the water, there are a few more. They show long black backs, swim slowly, and gather where you touched. Sometimes the whole school stops swimming and, almost all at once, turns to face you. While they do, the reeds stop swaying and the dripping stops, and on the black water only the fish’s eyes glow dimly, two by two. After a while they turn away again and swim off.</p><p>If you touch the water several times, two eyes may slowly open under the spot you touched. They have no whites: dull yellow-green eyes with long sideways pupils, like a goat’s or an octopus’s, looking up at you. No face can be seen; only the water around the eyes sinks into darkness. After a while the eyes close and sink deep down.</p><p>Sometimes a shadow bigger than the whole lake passes slowly beneath the water. The moon’s path and the reflected stars are swallowed black above it. Its outline is traced pale by moonlight through the water, and a faint gleam runs down the middle of its back, so the roundness of its long body and the way it faces, head to tail, can be made out. A row of pale dots along its flank glows and fades slowly. As its head passes the middle, a single large eye opens. Meanwhile the fish scatter and dive deep, and the usual shadow sinks out of sight too.</p><p>And sometimes a line of bubbles comes from far across the water, straight towards you. The bubbles stop right at your feet, and for a while nothing happens. Then one large bubble slowly swells and bursts. In the water in front of you, white specks sink slowly into the depths. All brightness changes slowly, and nothing flashes.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> This exhibit makes no sound.</p><p><b>Dose:</b> Listen with your eyes to the sound you cannot hear.</p><p><b>Note:</b> Please do not worry about the ripples that appear when no one has touched the water.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the water</b>Ripples shaped like sound spread out: finer higher up, slower lower down</li><li><b>“Drop a sound”</b>The button drops one too</li><li><b>Wait a little</b>The waves that spread out come back inward from the outside</li><li><b>Move the mouse over the water (or trace with a finger)</b>The big shadow under the water lumbers after it</li><li><b>Touch right above the shadow</b>It dives with a gulp, and the waves are sucked towards the spot</li><li><b>Look near the horizon</b>A person is reflected in the water. But no one is on the shore</li><li><b>Leave it alone</b>Ripples appear even though no one touched the water</li><li><b>Keep watching</b>The fish under the water slowly multiply. Every touch adds more</li><li><b>Once there are many fish</b>At some point the whole school turns to face you at once</li><li><b>Touch several times</b>Something may look up from beneath the spot you touched</li><li><b>Wait longer</b>A shadow bigger than the lake passes beneath. A line of bubbles may come towards you from far away</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="sound"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

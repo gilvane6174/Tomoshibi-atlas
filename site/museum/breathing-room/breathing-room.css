@@ -1,0 +1,122 @@
+/* 吉岡美術館 No. 01「深呼吸の間」の見た目 */
+:root{--ink:#e6eef1;--dim:#b6c9d2;--line:rgba(220,238,245,.22);--glass:rgba(13,31,43,.78);--side:clamp(16px,4vw,56px)}
+body:not(.dark){--ink:#233b48;--dim:#415b69;--line:rgba(42,69,83,.19);--glass:rgba(249,252,251,.88)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#06121d;overflow:hidden;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.ui{position:fixed;z-index:3}
+
+/* 題と戻り道 */
+.title{top:max(24px,env(safe-area-inset-top));left:var(--side);font-size:10px;letter-spacing:.23em;color:var(--dim);text-shadow:0 1px 12px #7895a355}
+.title h1{display:block;margin:0 0 7px;font-family:serif;font-size:clamp(19px,3vw,29px);font-weight:400;letter-spacing:.16em;color:var(--ink)}
+.title span{display:block}
+body.dark .title{color:#8fa5b8}
+body.dark .title h1{color:#dbe7f0}
+.br-nav{top:calc(max(24px,env(safe-area-inset-top)) + 64px);left:var(--side);display:flex;gap:14px;font-size:12px;letter-spacing:.06em}
+.br-nav a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);padding:2px 0}
+.br-nav a:hover,.br-nav a:focus-visible{color:var(--ink);border-bottom-color:currentColor}
+.br-nav a:focus-visible{outline:2px solid #58a8c6;outline-offset:3px}
+
+/* ボタン */
+button,select{font:inherit;font-size:12px;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s,opacity .9s,transform .9s,border-color .3s}
+button:hover{background:var(--glass);border-color:currentColor}
+button:focus-visible,select:focus-visible{outline:2px solid #58a8c6;outline-offset:3px}
+
+/* 景色（天気）を選ぶ */
+#wx{top:26px;right:var(--side);display:flex;align-items:center;gap:7px;opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden}
+#wx.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+#wx svg{width:15px;height:15px;flex:none}
+#wxLabel{top:75px;right:var(--side);font-size:11px;color:var(--dim);text-align:right;opacity:0;transition:opacity 1.2s}
+#wxLabel.show{opacity:1}
+#chips{top:99px;right:var(--side);display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:min(90vw,380px);padding:12px;border:1px solid var(--line);
+  background:var(--glass);border-radius:12px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s}
+#chips.show{opacity:1;pointer-events:auto;visibility:visible}
+#chips .cap{width:100%;text-align:right;font-size:11px;color:var(--dim);line-height:1.6}
+#chips button{font-size:12px;padding:6px 11px}
+#chips button[aria-pressed="true"]{background:#326477;color:#fff;border-color:rgba(60,120,170,.45)}
+
+/* お知らせ・操作・文字の版 */
+#notice{top:115px;left:50%;transform:translate(-50%,-6px);max-width:min(88vw,620px);font-size:12px;line-height:1.7;background:var(--glass);border:1px solid var(--line);
+  border-radius:12px;padding:8px 14px;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .7s,transform .7s;text-align:center;z-index:8;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#notice.show{opacity:1;transform:translate(-50%,0)}
+#ctrl{left:50%;transform:translateX(-50%);bottom:max(22px,env(safe-area-inset-bottom));width:max-content;max-width:94vw;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;z-index:5}
+#skip{bottom:88px;right:var(--side)}
+#skip.hide{opacity:0;pointer-events:none;visibility:hidden}
+.demo-note{bottom:78px;left:var(--side);max-width:min(560px,60vw);font-size:10px;line-height:1.6;color:var(--dim);opacity:.85}
+body.dark .demo-note{color:#8fa5b8}
+#text{bottom:138px;left:var(--side);max-width:min(86vw,380px);max-height:40vh;overflow:auto;font-size:13px;line-height:1.85;background:var(--glass);color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:none}
+#text.show{display:block}
+#text h2{font-size:13px;margin:0 0 4px;font-weight:600}
+#text p{margin:0}
+
+/* 鑑賞モード：操作をすべて隠す */
+#restore{display:none;position:fixed;right:16px;bottom:max(20px,env(safe-area-inset-bottom));z-index:10}
+body.immersive .ui,body.immersive #wx.show,body.immersive #chips.show,body.immersive #wxLabel.show{visibility:hidden!important;pointer-events:none!important}
+body.immersive #restore{display:block}
+
+/* 映像が出せないとき */
+#fallback{position:fixed;inset:0;display:none;place-items:center;background:radial-gradient(ellipse at 45% 25%,#276278,#071c2e 55%,#02080f);color:#d9edf0}
+#fallback svg{width:min(76vw,520px);height:auto}
+body.fallback #fallback{display:grid}
+body.fallback canvas,body.fallback #ctrl,body.fallback #wx,body.fallback #skip{display:none}
+body.fallback #text{display:block;bottom:25px}
+.br-noscript{position:fixed;inset:auto 16px 24px 16px;max-width:560px;margin:auto;padding:14px 18px;border-radius:12px;background:var(--glass);color:var(--ink);font-size:13px;line-height:1.8}
+
+/* スマホ：上は「題・戻り道」と「景色を選ぶ」を左右に、下は操作を2段の格子にまとめ、そのすぐ上に「とばす」 */
+@media (max-width:600px){
+  :root{--side:14px}
+  .title{top:max(16px,env(safe-area-inset-top));font-size:9px;letter-spacing:.18em}
+  .title h1{font-size:19px;margin-bottom:4px}
+  .br-nav{top:calc(max(16px,env(safe-area-inset-top)) + 50px);gap:12px;font-size:11.5px}
+  #wx{top:max(16px,env(safe-area-inset-top));padding:8px 11px;font-size:11.5px}
+  #wxLabel{display:none}
+  #chips{top:calc(max(16px,env(safe-area-inset-top)) + 46px);left:var(--side);right:var(--side);max-width:none;justify-content:flex-start}
+  #chips .cap{text-align:left}
+  #notice{top:calc(max(16px,env(safe-area-inset-top)) + 84px);max-width:calc(100vw - 28px);font-size:11.5px}
+  #ctrl{left:var(--side);right:var(--side);transform:none;width:auto;max-width:none;bottom:max(12px,env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #ctrl button,#ctrl select{width:100%;min-height:40px;font-size:11px;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #skip{left:50%;right:auto;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 98px);font-size:11.5px;padding:9px 16px;white-space:nowrap}
+  #skip.hide{transform:translateX(-50%)}
+  .demo-note{display:none}
+  #text{left:var(--side);right:var(--side);max-width:none;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 100px);max-height:34vh;font-size:12.5px}
+  #restore{right:14px}
+}
+/* 横向きのスマホ（高さが低い）：操作を1段に */
+@media (max-height:500px) and (orientation:landscape){
+  .title{top:12px}.title h1{font-size:17px;margin-bottom:2px}.title span{display:none}
+  .br-nav{top:44px}
+  #wx{top:12px}#wxLabel{display:none}#chips{top:56px}
+  #notice{top:12px}
+  #ctrl{bottom:10px;display:flex;grid-template-columns:none;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw}
+  #ctrl button,#ctrl select{width:auto;min-height:34px;padding:6px 10px;font-size:11px}
+  #skip{bottom:56px;left:auto;right:14px;transform:none}
+  #skip.hide{transform:none}
+  #text{bottom:56px;max-height:52vh}
+  .demo-note{display:none}
+}
+/* 共通の操作（museum-ui）と合わせる：左下の小さな説明文は12秒ほどで薄く消す（PCではマウスを乗せると読める）。
+ スマホ・タブレットでは右下のメニューボタンと重ならないよう出さない。「景色を選ぶ」は右上なのでメニューボタンとは重ならない */
+body.mui .demo-note{transition:opacity 1.2s}
+body.mui.hint-done .demo-note{opacity:0}
+body.mui.hint-done:not(.ui-idle):not(.compact) .demo-note:hover{opacity:.85}
+body.mui.compact .demo-note{display:none}
+body.mui.ui-idle #chips.show{opacity:0;pointer-events:none}
+body.mui.compact #text{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px);right:76px}
+@media (max-width:600px){body.mui.compact #text{right:var(--side);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px)}}
+@media (prefers-reduced-motion: reduce){button{transition:none}}
+/* 下の操作ボタンの文字が、場面の明るさで見えなくならないように。
+ 明るい場面（白い部屋・昼）は白いすりガラスに濃い文字、暗い場面（水の中・夜）は暗いすりガラスに明るい文字 */
+body.mui:not(.compact) #ctrl button, body.mui:not(.compact) #ctrl select, body.mui #skip, body.mui #restore, body.mui #wx, body.mui #menuBtn { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body.mui:not(.dark):not(.compact) #ctrl { background: rgba(255, 255, 255, 0.42); }
+body.mui:not(.dark):not(.compact) #ctrl button, body.mui:not(.dark):not(.compact) #ctrl select, body.mui:not(.dark) #skip, body.mui:not(.dark) #restore, body.mui:not(.dark) #wx { background: rgba(250, 252, 252, 0.88); color: #1e3442; border-color: rgba(30, 52, 66, 0.28); }
+body.mui.dark:not(.compact) #ctrl { background: rgba(4, 8, 14, 0.42); }
+body.mui.dark:not(.compact) #ctrl button, body.mui.dark:not(.compact) #ctrl select, body.mui.dark #skip, body.mui.dark #restore, body.mui.dark #wx { background: rgba(8, 14, 22, 0.66); color: #e7eff5; border-color: rgba(220, 235, 245, 0.28); }
+body.mui:not(.dark) #menuBtn span { background: #1e3442; }
+body.mui.compact:not(.dark) #menuBtn { background: rgba(250, 252, 252, 0.88); border-color: rgba(30, 52, 66, 0.28); }
+body.mui.compact.menu-open:not(.dark) #ctrl { background: rgba(250, 252, 252, 0.94); }
+body.mui.compact.menu-open:not(.dark) #ctrl button, body.mui.compact.menu-open:not(.dark) #ctrl select { background: rgba(255, 255, 255, 0.9); color: #1e3442; }

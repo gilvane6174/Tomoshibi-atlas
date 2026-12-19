@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06121d">
+  <title>深呼吸の間｜吉岡美術館｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="光の粒で描く海、鯨、森と移ろう空の環境映像。吉岡美術館 静寂の棟 S-01。通信を使わず、何も記録しません。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="深呼吸の間｜吉岡美術館｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="光の粒で描く海、鯨、森と移ろう空の環境映像。吉岡美術館 静寂の棟 S-01。通信を使わず、何も記録しません。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="breathing-room.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body class="dark br">
+<canvas id="scene" role="img" aria-label="細かな光の粒で描いた動く絵。顔のある小さな鯨が泳ぐ水の立方体が大きな鯨になり、画面いっぱいに近づいて、顔から胴、尾びれまでが順に通りすぎます。海の底から上がると、幹と枝と葉の房が見える大きな木々の森へ近づき、白い空間に森と小川の立方体が浮かび、まわりに三つの光の輪が重なって呼吸と鼓動を刻みます。タップすると鯨が歌い、長押しすると一緒に息を吸います。文字の版は「文字で見る」から読めます。"></canvas>
+
+<div id="fallback" aria-hidden="true"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ocean" x2="1" y2="1"><stop stop-color="#b8f2f5" stop-opacity=".85"/><stop offset="1" stop-color="#3685aa" stop-opacity=".1"/></linearGradient></defs><g fill="url(#ocean)" stroke="#9bdbe8" stroke-opacity=".7" stroke-width=".8"><path d="M90 83 205 37 310 92 198 140Z"/><path d="M90 83 198 140 198 257 90 195Z"/><path d="M198 140 310 92 310 207 198 257Z"/></g><g fill="#c9f7fa" opacity=".8"><path d="M116 163 Q145 138 170 161 L184 151 180 171 168 168 Q139 186 116 163Z"/><path d="M220 174 Q244 157 264 171 L277 164 272 181 262 177 Q241 190 220 174Z"/></g></svg></div>
+<div class="ui title"><h1>深呼吸の間</h1><span>TOMOSHIBI ATLAS · STILL WATERS</span></div>
+<nav class="ui br-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+
+<button id="wx" class="ui" type="button" aria-label="架空の景色の天気を選ぶ" aria-expanded="false" aria-controls="chips">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path d="M7 17h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 17z"/>
+  </svg>
+  <span>景色を選ぶ</span>
+</button>
+<div id="wxLabel" class="ui" aria-live="polite"></div>
+<div id="chips" class="ui" role="group" aria-label="景色の天気を選ぶ">
+  <div class="cap">この展示は天気のデータを読み込みません。景色を選んで楽しめます</div>
+  <button type="button" data-w="clear">晴れ</button>
+  <button type="button" data-w="rain">雨</button>
+  <button type="button" data-w="heavy">大雨・洪水</button>
+  <button type="button" data-w="storm">嵐・ハリケーン</button>
+  <button type="button" data-w="snow">雪</button>
+  <button type="button" data-w="night">星空</button>
+  <button type="button" data-w="auto">自動に戻す</button>
+</div>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="bolt" type="button" aria-pressed="true">雷の光：あり</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<button id="skip" class="ui" type="button">はじめの映像をとばす</button>
+<div class="ui demo-note">吉岡美術館 静寂の棟 S-01 · 天気は架空の演出です。明るさが大きく変わる場面があります。まぶしく感じたら「動きを止める」でいつでも止められます。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</div>
+
+<noscript><p class="br-noscript">この展示は、JavaScript を有効にすると動く絵として表示されます。景色：暗い空間に浮かぶ光の粒の水の立方体の中で小さな鯨が泳ぎ、やがて大きな水の鯨になって、顔から尾びれまでを見せながら間近を泳ぎ、膨らんで光にはじけます。海の底から上がって大きな木々の森へ近づき、白い空間に森と小川の立方体が浮かびます。</p></noscript>
+<section id="text" class="ui" aria-live="polite" aria-atomic="true">
+  <h2>いまの景色（文字の版）</h2>
+  <p id="textBody"></p>
+</section>
+
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul>
+  <li><b>はじめの立方体の鯨を見る</b>：小さな鯨が横を向くと、丸い鼻先と光る目、目の下へ弧を描く口の線が見えます。画面をタップすると、こちらへ顔を向けて歌います。</li>
+  <li><b>大きな鯨が泳ぐところを見る</b>：鯨が画面からはみ出すほど近くを泳ぎ、顔（目・口・のどの畝）から、胸びれと胴、上下に打つ尾びれまでが順に通りすぎます。スマホでは斜め上へ泳いでいきます。</li>
+  <li><b>地上の森を見る</b>：手前の大きな木の、幹の枝分かれと葉の房がよく見えます。針葉樹・傘のような木・ヤシ・茂みと、木ごとに形が違い、奥ほどかすんでいきます。</li>
+  <li><b>画面をタップ／クリック</b>：鯨がそちらへふり向いて歌い、光の波紋が景色の粒をなでるように広がります。画面の水の膜にも波紋が落ちます。</li>
+  <li><b>長押し</b>：押しているあいだ、いっしょに息を吸います。鯨は少しふくらみ、白い部屋では森の木々が伸びて花が咲きます。指をはなすと、ゆっくり吐いて元に戻ります。</li>
+  <li><b>三つの光の輪に合わせて呼吸</b>：白い部屋の立方体のまわりに、琥珀色の輪が三つ重なっています。輪が4秒かけて広がるあいだに吸い、6秒かけて縮むあいだに吐きます。鼓動のたびに、細い光の波が輪から順にこぼれます。長押し中は、輪が息の深さを映します。</li>
+  <li><b>マウスを動かす</b>（パソコン）：景色が少しだけ奥行きをもって動きます。</li>
+  <li><b>景色を選ぶ</b>：晴れ・雨・大雨・嵐・雪・星空を選べます。星空では星座がつながり、雪では白い世界の物語が始まります。雪と星空は、晴れるとすぐにまた雪（星空）に戻って、くり返します。</li>
+  <li><b>雷の光・速さ・鑑賞モード</b>：嵐のときは、ときどき画面全体が一度光り、稲妻が一本落ちます（強い点滅はしません。端末で「動きを減らす」を選んでいると弱くなります）。まぶしいときは「雷の光」で「なし」にできます。鑑賞モードでは操作を隠して景色だけになります。</li>
+  <li><b>はじめの映像をとばす・最初から・文字で見る</b>：海と鯨の場面をとばしたり、最初から見たり、いまの景色を文字で読んだりできます。</li>
+</ul></section>
+
+<script src="breathing-room.js"></script>
+<script src="bgm.js" data-preset="breath"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

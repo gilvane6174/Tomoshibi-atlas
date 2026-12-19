@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>誰も知らない星座｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="最初だけ、真っ暗な画面に一行。そのあと 色とりどりの星雲の宇宙で、架空の星座がゆっくり生まれ、消え、さまよう。長く待つと、星座はうごめく赤黒い輪になり、白塗りの道化たちが並んで、ぼやけた黒い穴へゆっくり吸いこまれていく。穴は口を開けて飲みこみ、中で血走った目がぎょろりとこちらを見る。穴は少しずつ増えていき……。吉岡美術館 毒の棟 P-01。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="誰も知らない星座｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="最初だけ、真っ暗な画面に一行。そのあと 色とりどりの星雲の宇宙で、架空の星座がゆっくり生まれ、消え、さまよう。長く待つと、星座はうごめく赤黒い輪になり、白塗りの道化たちが並んで、ぼやけた黒い穴へゆっくり吸いこまれていく。穴は口を開けて飲みこみ、中で血走った目がぎょろりとこちらを見る。穴は少しずつ増えていき……。吉岡美術館 毒の棟 P-01。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="constellations" data-wing="poison">
+<canvas id="scene" role="img" aria-label="色とりどりの煙のような星雲が流れる暗い宇宙で、色とりどりの架空の星座が、ひとりでに結ばれたり、消えたり、ゆっくりさまよったりする動く絵。長い時間がたつと、星座はつながって、脈打つ赤黒い輪になり、輪には白塗りの道化たちが手をつないで並ぶ。黒い目の穴の奥に小さな赤い点、頬まで裂けた歯の見える赤い口の、ありえない姿の道化たち。輪はゆっくり回りながら、まわりのぼやけた黒い穴へ渦を巻いて吸いこまれる。黒い穴は口を開けて飲みこみ、その中で目が開き、横目のあと、血走った目をかっと見開いてこちらを見つめ、閉じる。穴は少しずつ増え、最後には画面を埋めつくして真っ暗になる。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>誰も知らない星座</h1><span>毒の棟 P-01 · UNCATALOGUED CONSTELLATIONS</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">誰も知らない星座</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">星をひとつ置く</button>
+    <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-01 · 架空の景色です。明るさはゆっくり変わり、点滅はしません。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：色とりどりの煙のような星雲の宇宙で、星座が生まれては消え、やがて輪になった道化たちが黒い穴へ吸いこまれ、穴は少しずつ増えていきます。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>最初の一度だけ、真っ暗な画面に、一行の文字がぼんやり浮かびます。「これは、待てない人間へのアンチテーゼです。」文字が消えると、暗い宇宙があらわれます。</p><p>暗い宇宙に、緑、桃色、青緑、橙、黄、紫の煙のような星雲が、インクがにじむように流れています。星雲のどこかに、星がひとつもない黒い穴があります。穴のまわりはぼやけて暗く濁り、星の光はねじれて、渦を巻きながら穴の中へ流れこんでいきます。その宇宙で、どの星図にも載っていない星座が、ひとりでにゆっくり結ばれていきます。星座は一つずつ、赤、黄、緑、青、紫と、ちがう色に光ります。結ばれた星座は、しばらくすると星から一つずつ消えていったり、形を保ったまま、ゆっくり別の場所へさまよったりします。画面に触れると、そこに星を置けます。少しの間に続けて置いた星は、一つの星座として線で結ばれます。全体が、黒い紙に白いチョークで描き直したような線で描かれています。黒い穴に触れると、まわりの星が渦を巻いて吸いこまれ、やがて道化の顔の形をした星座が吐き出されます。</p><p>長いあいだ、星座が生まれたり、消えたり、動いたりするだけの時間が続きます。けれどある時、すべての星座の端どうしがくっつき、一つの輪になります。輪の線は、ふくれてゆがみ、ゆっくり脈打つ、赤黒い肉のような色をしています。輪のまわりには、いつのまにか道化たちが並び、暗く赤い湿った紐で手から手へつながれています。道化はとんがり帽子に大きなひだ襟、くすんだだぶだぶの服、白い手袋、長い靴。灰色がかった白塗りの顔は縦に長くこけていて、黒くくぼんだ目の穴の奥で、小さな赤い点がこちらを見ています。ときどき、首がかくんと傾きます。目の化粧は黒く垂れ、赤い口は頬まで裂けて、ふぞろいの黄ばんだ歯が見えます。どれもありえない姿です。首をかしげすぎた道化、頭が大きすぎる道化、首がのびた道化、頭が逆さまの道化、口が裂けすぎた道化。輪は、ゆっくり回りながら、道化たちごと、細く引きのばされて黒い穴へ吸いこまれていきます。</p><p>そのとき、黒い穴が口を開け、道化たちを飲みこみ、また小さくなります。すると、黒い穴の中で、細い目が開きます。目はしばらく横を見ていて、小さく震えたあと、いきなりかっと見開かれ、こちらを見つめます。白目は黄ばんで血走り、黒目は濁った琥珀色で、瞳は針の先のように小さく縮んでいます。しばらく見つめたあと、目はゆっくり閉じて、また黒い穴に戻ります。</p><p>輪が五回くり返されると、黒い穴が一つ増えます。そのあとは、輪のたびに一つずつ増えていき、目も同じ数だけ開きます。最後には黒い穴が画面を埋めつくし、あちこちで目が開いて、目だらけになり、真っ暗になります。</p><p>真っ暗な中に、「楽しい」「楽しい」「楽しくない」の三つの文字が、ぼんやり浮かびます。どれを選んでも、画面からはみ出すほど大きな、不気味な道化が大口をあけて高笑いし、こちらを飲みこみます。「楽しい」を選ぶと、そのあと「また会おうね」の文字と「帰る」が浮かびます。「楽しくない」を選ぶと、「僕は楽しかったよ」の文字と「また会う」「もう会わない」が浮かびます。どれを押しても、また最初の宇宙に戻りますが、そこはもう黒い穴の目だらけで、すぐにまた巨大な道化があらわれ、「また会おうね」と「帰る」が浮かびます。それがくり返されます。抜け出すには、左上の「吉岡美術館」から、ふつうに画面を変えるしかありません。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　待ってください。最初の輪までに一分ほど、最後まで見るには、十二分ほどかかります。</p><p><b>用量</b>　穴が一つ増えるまで、星座が五回、輪になります。そのあとは、輪のたびに。</p><p><b>注意</b>　一度入ると、帰り道は左上にしかありません。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>待つ</b>最初は真っ暗。一行の文字が消えるまで、待ってね</li><li><b>画面に触れる</b>そこに星がひとつ。続けて置くと、線でつながって星座になるよ</li><li><b>黒い穴に触れる</b>まわりの星を、ごくり。しばらく待つと、何かを吐き出すよ</li><li><b>じっと眺める</b>星座が生まれて、消えて、さまようよ。急がないでね</li><li><b>もっと待つ</b>いつか星座が輪になって、道化たちが黒い穴へ。穴が口を開けたら、中をよく見てね</li><li><b>まだ待つ</b>五回目から、穴がひとつずつ増えるよ。増えきると……</li><li><b>「動きを止める」</b>いつでも、ぴたっと止まるよ</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="constellations"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

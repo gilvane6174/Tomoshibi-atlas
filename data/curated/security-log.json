@@ -6,7 +6,10 @@
       "date": "2026-10-25",
       "kind": "audit",
       "status": "done",
-      "title": { "ja": "安全設計の見直しと、2025〜2026年の攻撃事例の確認", "en": "Review of the safety design against 2025–2026 attack cases" },
+      "title": {
+        "ja": "安全設計の見直しと、2025〜2026年の攻撃事例の確認",
+        "en": "Review of the safety design against 2025–2026 attack cases"
+      },
       "summary": {
         "ja": "GitHub Actions のタグ書き換え、npm のワーム、AI のコーディングツールへのプロンプトインジェクションなどの事例を確認し、外部パッケージを使わない・秘密情報を持たない・検査に失敗したら公開しない、などの多層の対策を整えた。",
         "en": "Reviewed cases such as GitHub Action tag rewrites, npm worms and prompt injection against AI coding tools, and set up layered defences: no external packages, no secrets, and no publishing when checks fail."
@@ -16,8 +19,11 @@
     {
       "date": "2026-11-02",
       "kind": "policy",
-      "status": "operator-check",
-      "title": { "ja": "GitHub：公開リポジトリの pull_request_target を12月2日から既定で停止", "en": "GitHub: pull_request_target blocked by default in public repositories from 2 December" },
+      "status": "done",
+      "title": {
+        "ja": "GitHub：公開リポジトリの pull_request_target を12月2日から既定で停止",
+        "en": "GitHub: pull_request_target blocked by default in public repositories from 2 December"
+      },
       "summary": {
         "ja": "GitHub は、公開リポジトリで pull_request_target で動くワークフローを2026年12月2日から既定で止めると発表した。このサイトの変更範囲の検査（scope-guard）はこの仕組みで動くため、運用者が GitHub の設定でこの検査だけを許可する必要がある。",
         "en": "GitHub announced that workflows triggered by pull_request_target in public repositories will be blocked by default from 2 December 2026. This site's scope check (scope-guard) uses it, so the operator must allow only that workflow in the GitHub settings."
@@ -26,13 +32,21 @@
         "ja": "設定の済み・未済は、運用者が GitHub の画面で確かめる（このサイトのリポジトリの docs/GITHUB-SETTINGS.md 8章）。",
         "en": "The operator checks in the GitHub settings whether this has been done (docs/GITHUB-SETTINGS.md, section 8, in this site's repository)."
       },
-      "sources": [{ "name": "GitHub Changelog（2026-11-02）", "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/" }]
+      "sources": [
+        {
+          "name": "GitHub Changelog（2026-11-02）",
+          "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
+        }
+      ]
     },
     {
       "date": "2026-11-11",
       "kind": "incident",
       "status": "done",
-      "title": { "ja": "Node.js のセキュリティ更新（22・24・26系）", "en": "Node.js security releases (22.x, 24.x and 26.x)" },
+      "title": {
+        "ja": "Node.js のセキュリティ更新（22・24・26系）",
+        "en": "Node.js security releases (22.x, 24.x and 26.x)"
+      },
       "summary": {
         "ja": "Node.js プロジェクトが、HTTP/2 や TLS に関する脆弱性を直したセキュリティ更新を公開した。",
         "en": "The Node.js project published security releases fixing vulnerabilities including ones in HTTP/2 and TLS."
@@ -41,13 +55,21 @@
         "ja": "このサイトはサーバーを持たず、Node.js は公開前の組み立てと検査にだけ使う。組み立てでは毎回24系の最新版を使い、手元で古い版を使ったときに止める表（scripts/lib/node-guard.mjs）を、修正済みの版に更新した。",
         "en": "This site has no server; Node.js is used only to build and check the site before publishing. The build always uses the latest 24.x, and the table that stops older local versions (scripts/lib/node-guard.mjs) was updated to the fixed versions."
       },
-      "sources": [{ "name": "Node.js（2026-11-11 Security Releases）", "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases" }]
+      "sources": [
+        {
+          "name": "Node.js（2026-11-11 Security Releases）",
+          "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases"
+        }
+      ]
     },
     {
       "date": "2026-11-12",
       "kind": "incident",
       "status": "operator-check",
-      "title": { "ja": "乗っ取られた GitHub アカウントによる、秘密情報を盗むワークフローの仕込み（wfx-loot）", "en": "Hijacked GitHub accounts used to plant secret-stealing workflows (wfx-loot)" },
+      "title": {
+        "ja": "乗っ取られた GitHub アカウントによる、秘密情報を盗むワークフローの仕込み（wfx-loot）",
+        "en": "Hijacked GitHub accounts used to plant secret-stealing workflows (wfx-loot)"
+      },
       "summary": {
         "ja": "セキュリティ企業の調査によると、2026年11月10日から、盗まれた認証情報で乗っ取られた多数の GitHub アカウントから、多数のリポジトリへ「依存関係の点検」を装った PR が作られ、秘密情報を盗む処理が仕込まれた。GitHub の公式の発表は、確認した時点では見当たらなかった。",
         "en": "According to security firms, from 10 November 2026 many GitHub accounts hijacked with stolen credentials opened pull requests posing as dependency audits in many repositories, planting code that steals secrets. No official GitHub statement was found at the time of checking."
@@ -56,13 +78,20 @@
         "ja": "このサイトは秘密情報を使わず、ワークフローの権限も読み取りだけにしている。AI や外部からの PR は main 側の検査（scope-guard）で2ファイル以外の変更を止める。見覚えのない PR・ブランチ・コミットが無いかは、運用者が GitHub の画面で確かめる。",
         "en": "This site uses no secrets and its workflows have read-only access. Pull requests from AI or outside accounts are limited by the main-branch scope check. The operator checks the GitHub screens for unfamiliar pull requests, branches or commits."
       },
-      "sources": [{ "name": "Aikido Security ほか、セキュリティ企業の調査（2026年11月。リンクは載せていません）" }]
+      "sources": [
+        {
+          "name": "Aikido Security ほか、セキュリティ企業の調査（2026年11月。リンクは載せていません）"
+        }
+      ]
     },
     {
       "date": "2026-11-19",
       "kind": "fix",
-      "status": "proposed",
-      "title": { "ja": "外部の処理（GitHub Action）の固定SHAを、確かめた一覧と照合する検査を追加", "en": "Added a check that pinned GitHub Action SHAs match a verified list" },
+      "status": "done",
+      "title": {
+        "ja": "外部の処理（GitHub Action）の固定SHAを、確かめた一覧と照合する検査を追加",
+        "en": "Added a check that pinned GitHub Action SHAs match a verified list"
+      },
       "summary": {
         "ja": "外部の処理をコミットSHAで固定していても、フォークにしかないコミット（なりすましのコミット）を指定されると見抜けないという指摘が広がっている。固定するSHAを、運用者が公式のリリースで確かめた一覧（scripts/check-repo.mjs）と照合し、一覧に無いものは検査で止めるようにした。",
         "en": "It has been widely pointed out that pinning an Action to a commit SHA does not catch an imposter commit that exists only in a fork. Pinned SHAs are now compared with a list the operator verified against official releases (scripts/check-repo.mjs), and others are rejected."
@@ -72,8 +101,11 @@
     {
       "date": "2026-11-19",
       "kind": "fix",
-      "status": "proposed",
-      "title": { "ja": "週1回のリンク確認を、4週で一巡する分担に変更し、危険なリンクの知らせを埋もれにくくした", "en": "Weekly link check now covers one of four groups each week, so warnings about dangerous links are not buried" },
+      "status": "done",
+      "title": {
+        "ja": "週1回のリンク確認を、4週で一巡する分担に変更し、危険なリンクの知らせを埋もれにくくした",
+        "en": "Weekly link check now covers one of four groups each week, so warnings about dangerous links are not buried"
+      },
       "summary": {
         "ja": "掲載リンクが800件を超え、1回の確認が時間の上限に収まらないおそれがあった（2026年10〜11月は毎回失敗）。4つのまとまりを1週に1つずつ調べるようにし、危険なリンクがあるとき・最後の更新から45日を過ぎたとき（60日で自動更新が止まるため）に知らせる。",
         "en": "With more than 800 links, a single check could exceed its time limit (it failed every week in October–November 2026). Four groups are now checked one per week, and the operator is notified when a dangerous link is found or 45 days pass without an update (automatic updates stop after 60 days)."
@@ -83,13 +115,100 @@
     {
       "date": "2026-11-19",
       "kind": "audit",
-      "status": "proposed",
-      "title": { "ja": "サイト全体の点検（v1.7 の改修にあわせて）", "en": "Site-wide review (with the v1.7 update)" },
+      "status": "done",
+      "title": {
+        "ja": "サイト全体の点検（v1.7 の改修にあわせて）",
+        "en": "Site-wide review (with the v1.7 update)"
+      },
       "summary": {
         "ja": "画面の安全の仕組み（外部への通信の禁止・スクリプトの直接実行の禁止・文字だけで表示）、ワークフローの権限、新しく作るページの安全の仕組みを点検した。点検はAIが行い、運用者と別のAIが確認する（自分の点検を独立した監査とは呼ばない）。",
         "en": "Reviewed the page protections (no outside connections, no inline scripts, text-only rendering), workflow permissions and the protections of the new pages. The review was done by an AI and is checked by the operator and another AI (it is not called an independent audit)."
       },
       "sources": []
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "audit",
+      "status": "done",
+      "title": {
+        "ja": "リニューアル前の点検と、検査の部品（CodeQL）の更新",
+        "en": "Pre-renewal review and an update of the code-scanning action (CodeQL)"
+      },
+      "summary": {
+        "ja": "検査の部品 CodeQL を v4.39.5 に更新した（番号は公式のタグで照合し、確認済みの一覧に追加してから切り替える）。2026年11月までに報告された GitHub での攻撃（乗っ取られたアカウントからの偽の PR、外部のスクリプトを読み込むページへの仕込みなど）と照らし、外部のスクリプトを読み込まない・秘密情報を持たない・知らない人の PR では権限のある処理を動かさない、という対策が保たれていることを確かめた。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "Updated CodeQL to v4.39.5 (matched to the official tag and added to the verified list first). Checked against GitHub attacks reported up to Nov 2026 (fake PRs from hijacked accounts, scripts slipped into web pages) that the protections hold: no outside scripts, no secrets, no privileged jobs on outside PRs. An AI review, not an independent audit."
+      },
+      "sources": []
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "audit",
+      "status": "done",
+      "title": {
+        "ja": "Node.js の12月9日のセキュリティ更新への対応と、12月の CI 侵害の事例の照合",
+        "en": "Responding to the Node.js security releases of 9 December and checking the December CI breach case"
+      },
+      "summary": {
+        "ja": "Node.js の2026年12月9日のセキュリティ更新（22.24.0・24.24.0・26.15.0）より古い版では、取得・検査・組み立てをしない設定に変えた。また、12月5日に公表された、ある企業の CI 用のボットのアカウントが悪用され、秘密情報を盗む処理が仕込まれた事例と照らし、このサイトは秘密情報を持たず、外部の処理を確かめた版に固定し、知らない人の変更では権限のある処理を動かさない作りのままであることを確かめた。",
+        "en": "Raised the minimum Node.js versions to the security releases of 9 December 2026 (22.24.0, 24.24.0, 26.15.0). Also compared this site with a case reported on 5 December in which a company's CI bot accounts were misused to add secret-stealing jobs: this site holds no secrets, pins outside actions to verified versions and runs no privileged jobs on outside changes."
+      },
+      "sources": []
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "audit",
+      "status": "done",
+      "title": {
+        "ja": "GitHub の5月の侵害の最終報告（12月10日）と、12月の更新の点検の照合",
+        "en": "Checking GitHub's final report on its May breach (10 December) against this site"
+      },
+      "summary": {
+        "ja": "報道によると、GitHub は12月10日、5月に社員のパソコンの開発用の拡張機能が改ざんされ、認証の情報が盗まれた侵害について、写し取られた内部のリポジトリが約4,300件だったとの最終報告を出した（公式の更新ページのURLは、確認した時点では特定できなかった）。このサイトは秘密情報を持たず、外部の処理を確かめた版に固定しているため、利用者への影響は確認されていない。開発用の拡張機能の自動更新は、運用者の手元でも慎重に扱う。あわせて、12月9日の Microsoft の月例の更新（悪用が確認された脆弱性を含む）を、運用者の端末で適用するよう IPA が呼びかけていることを確かめた。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "News reports say GitHub published a final report on 10 December: its May breach, caused by a tampered developer extension that stole a token, copied about 4,300 internal repositories. This site holds no secrets and pins outside actions; no impact on visitors was found. Microsoft's December updates should also be applied. Reviewed by an AI; not an independent audit."
+      },
+      "sources": [
+        {
+          "name": "GitHub Blog",
+          "url": "https://github.blog/security/investigating-unauthorized-access-to-githubs-internal-repositories"
+        },
+        {
+          "name": "IPA（情報処理推進機構）",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/1209-ms.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "fix",
+      "status": "done",
+      "title": {
+        "ja": "公開物の検査を強め、確認の窓をより安全にした",
+        "en": "Stronger checks on published files and safer confirmation windows"
+      },
+      "summary": {
+        "ja": "画面のプログラムに、HTMLの文字列の挿入・文字列からのコード実行・ブラウザへの保存が入ったら、公開前の検査で止めるようにした。公開するページやプログラムに、制作の作業の記録が残らないかも検査に加えた。外のサイトを開く前の確認の窓では、最初に「やめる」ボタンを選んだ状態にして、続けてキーを押しても確かめないまま開かないようにした。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "Pre-publication checks now stop scripts that insert HTML strings, run code from strings or store data in the browser, and flag leftover production notes. The external-link window now starts with Cancel selected. Reviewed by an AI; not an independent audit."
+      },
+      "sources": []
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "fix",
+      "status": "done",
+      "title": {
+        "ja": "Node.js 26系の重大な脆弱性に合わせて、使ってよい版を上げた",
+        "en": "Raised the minimum Node.js 26 version after a critical vulnerability"
+      },
+      "summary": {
+        "ja": "Node.js 26系の JSON.parse に重大な脆弱性があると12月17日に告知された（26.15.1で修正済み。22系・24系は対象外）。このサイトの組み立てと検査は、26系なら26.15.1以上でないと動かないようにした。公開しているページは静的なファイルで、サーバーでNode.jsを動かしていないため、閲覧する人への影響はない。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "A critical JSON.parse flaw in Node.js 26 was announced on 17 December (fixed in 26.15.1; 22.x and 24.x unaffected). Builds and checks now require 26.15.1 or later on the 26 line. The site is static, so visitors are not affected. Reviewed by an AI; not an independent audit."
+      },
+      "sources": [
+        {
+          "name": "Node.js",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        }
+      ]
     }
   ]
 }

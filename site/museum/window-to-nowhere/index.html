@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>世界のどこかの窓辺｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="暗い部屋の窓の向こうに、太陽が二つある夕暮れと、世界の名所が流れていく。いまの時刻と「録画中」の文字。ときどき、知らない誰かが窓の外からこちらを見ている。吉岡美術館 毒の棟 P-04。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="世界のどこかの窓辺｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="暗い部屋の窓の向こうに、太陽が二つある夕暮れと、世界の名所が流れていく。いまの時刻と「録画中」の文字。ときどき、知らない誰かが窓の外からこちらを見ている。吉岡美術館 毒の棟 P-04。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+</head>
+<body data-work="window" data-wing="poison">
+<canvas id="scene" role="img" aria-label="暗い部屋の窓の外に、太陽が二つある夕暮れと世界の名所のシルエットが見える動く絵。左上にいまの時刻と「録画中」の表示。ときどき、見開いた目で歯をむいて笑う知らない人が、首だけこちらに向けたまま、コマ送りのようなぎこちない足どりで窓の外を通り過ぎる。通る人は毎回ちがう姿と職業。その人に触れると、窓のすぐ前まで近づいてきて、曇ったガラスに読めないほど汚い字で殴り書きをする。部屋の中では、同じ顔をした子どもが、長い間をおいて、来るたびに年をとりながら横切り、老人になると闇の中から顔だけで近づいてきて口を開け、画面が白い息で埋まっていく。「逃げる」と、手描きの古い扉が開き、その向こうに何もかも吸いこむ底の見えない穴。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<div class="ui st-title"><h1>世界のどこかの窓辺</h1><span>毒の棟 P-04 · WINDOW TO NOWHERE</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="hud" class="ui"><p id="clock"></p><p id="rec"><span class="rec-dot" aria-hidden="true"></span><span class="rec-en" aria-hidden="true">REC</span> 録画中<span class="sr-only">（演出です。カメラは使っていません）</span></p></div>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">世界のどこかの窓辺</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="escape" hidden role="dialog" aria-modal="true" aria-labelledby="esc-q"><div class="esc-dark"></div><div class="esc-door"><div class="esc-in"><p id="esc-q">ほんとうに逃げるの？</p></div><div class="esc-leaf"><span class="esc-knob"></span></div></div><div class="esc-btns"><button type="button" data-c="no">逃げられない</button><button type="button" data-c="no">逃げられない</button><button type="button" data-c="yes">逃げる</button></div><div class="esc-fall" aria-hidden="true"></div><a class="esc-top" href="index.html">トップに戻る</a></div>
+<p class="ui st-hint">画面に触れると、窓の外が別の国の名所の夕暮れに移ります。</p>
+<p id="lineSr" class="sr-only" aria-live="polite"></p>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">別の窓辺へ</button>
+  <button id="escBtn" type="button">逃げる</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 毒の棟 P-04 · 架空の景色です。明るさはゆっくり変わります。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：暗い部屋の窓の外を、夕暮れの世界の名所が流れ、ときどき知らない人がこちらを見て通ります。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>暗い部屋に、窓が一つあります。壁には古い模様の壁紙が貼られ、ところどころしみが浮いています。窓の外には、太陽が二つある夕暮れの空と、光のきらめく海が見えます。カーテンがかすかに揺れ、窓から床に落ちた光の中で、ほこりがゆっくり舞っています。ときどき、窓の硝子に、あなたの後ろに立つ誰かの姿がうっすら映り、また消えます。左上には、いまの時刻と「録画中」の文字。この「録画中」は演出で、カメラは使っていませんし、何も記録していません。全体が、黒い紙に白いチョークと鉛筆で描き直したような線で描かれ、色はほとんど抜けています。細い雨の筋が、上から下へ静かに降り続いています。</p><p>画面に触れるたびに、窓の外を、世界のどこかの名所が流れていきます。エッフェル塔、富士山、タージ・マハル、ピラミッド。場所の名前は出ません。けれど、ところどころで、知らない誰かが窓のすぐ外を通ります。通る人は、毎回ちがいます。背の高さも、体つきも、肌の色も、髪型も、服もばらばらで、会社員、郵便屋さん、看護師、料理人、ヘルメットをかぶった工事の人、学生、医者、段ボール箱をかかえた配達の人、麦わら帽子の農家の人、買い物帰りの人、風船を持った子ども、ジョギングの人、花束を持った人、こうもり傘の人、お年寄り、警察官。ときには、フランス人形や日本人形のような者も混じります。どの人も、まばたきしない大きな目を見開き、小さな黒目をまっすぐこちらに向け、口の端が耳に届きそうなほど歯をむいて笑っています。体は歩いて通り過ぎていくのに、顔だけはずっとこちらを向いたまま。足どりはコマ送りのようにぎこちなく、ときどき長すぎるほど立ち止まって、ゆっくり首をかしげます。窓の前で立ち止まり、しばらくこちらを見ていることもあります。</p><p>そして、部屋の中にも誰かがいます。はじめは子ども。窓の外の人たちと同じ、まばたきしない見開いた目と、歯をむいた笑い顔で、こちらを見つめたまま、コマ送りの足どりで部屋を横切り、真ん中で長すぎるほど立ち止まって、首をかしげます。そのあと、長い間をおいて（窓の外の景色をゆっくり眺められるくらい）、また通ります。来るたびに、少しずつ年をとって。大きな子どもになり、大人になり、髪が白くなりかけ、やがて老人になります。</p><p>窓の外を通る人に触れると、その人はぴたりと止まり、首をかしげて、窓のすぐ前まで近づいてきます。顔がガラスいっぱいに大きくなり、息でガラスが白く曇ります。その曇りに、向こう側から指でなすりつけたような、ふるえて崩れ、線が重なりあった、ほとんど読めないほど汚い殴り書きの言葉が、少しずつ裏返しに浮かび、しずくになって垂れていきます。曇りはふわっと広がりながら薄くなり、字と一緒に、すぐに消えていきます。字がガラスに残っているあいだ、部屋の中を誰かが横切ることはありません。「なかにいれて」「うしろにいる」「まだおきてる？」。書かれる言葉は、そのたびにちがいます。窓の前で立ち止まった人が、触れなくても何か書いていくこともあります。</p><p>老人になったその人は、部屋の真ん中で立ち止まると、ゆっくりこちらへ近づいてきます。近づくにつれて、うしろの部屋と窓は闇に沈み、暗がりに顔だけが浮かびます。顔が画面いっぱいになり、口が開いていきます。あごが落ち、黄ばんで欠けた歯の奥に、底の見えないのどが見えます。口はさらに広がって画面をのみこみ、その奥から白い息が大量にあふれ出して、何秒もかけて、画面が白く埋まっていきます。真っ白な中に、黒い文字で「どうしてみてくれないの」。そのあとに「にげる」というボタンが現れ、押すと、子どもの頃から、もう一度はじまります。</p><p>「逃げる」を押すと、画面が暗くなり、奥から古い扉が現れます。扉は部屋の絵と同じ、白いチョークと木炭で描いたような線と斜線の陰影で描かれ、すきまから冷たい光がもれています。扉は引っかかりながら、ぎこちなく内側へ開き、奥に「ほんとうに逃げるの？」という言葉。扉のまわりの空気は、すすけた筋になって、渦を巻きながら戸口の中へ吸いこまれていきます。扉の手前の床は、何ごともないままです。けれど扉が開ききると、戸口の向こうの床が抜け落ちていて、割れた床板のふちだけがかすかに光る、底の見えない穴が口を開けています。穴のまわりはにじんだ闇に沈み、冷たい光の粒が渦の腕になって回りながら、塵や紙きれと一緒に穴へ吸いこまれ、ふちの板が折れて落ちていきます。「逃げられない」を選ぶと、穴がこちらへ迫り、その中へ落ちていきます。縦穴の壁が次々に後ろへ流れ去り、やがて何も見えなくなり、「トップに戻る」が現れます。押すと、この窓辺の最初に戻ります。「逃げる」を選んでも、最初の窓辺に戻ります。この展示から出る道は、左上の「← 吉岡美術館」だけです。</p>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　外に出るのがしんどい日に。窓の外を眺めるだけの旅として、5分ほどどうぞ。</p><p><b>用量</b>　何度も窓を変えていると、見なくていいものまで見えてきます。</p><p><b>注意</b>　名所は実在しますが、窓辺と、そこを通る人たちは実在しません。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>画面に触れる／「別の窓辺へ」</b>　窓の外が、別の国の夕暮れにすべっていくよ。</li><li><b>窓の外を通る人に触れる</b>　トン、トン。その人が窓のすぐ前まで来て、曇ったガラスに、読めないくらいの殴り書きをしていくよ。通る人も、書くことも、毎回ちがう。</li><li><b>しばらく待つ</b>　ときどき、部屋の中を、子どもが通るよ。来るたびに、少しずつ年をとっていく。最後まで、目をそらさずにいられるかな。</li><li><b>真っ白になったら「にげる」</b>　子どもの頃から、もう一度はじまるよ。</li><li><b>「逃げる」</b>　奥から古い扉が開くよ。開いた扉の向こうには、なにもかも吸いこむ、底の見えない穴。「逃げられない」を選ぶと……。「トップに戻る」は、この窓辺の最初に戻るだけ。外へ出られるのは「← 吉岡美術館」だけだよ。</li><li><b>「動きを止める」</b>　いつでも、ぴたっと止まるよ。</li></ul></section>
+
+<script src="scene.js"></script>
+<script src="bgm.js" data-preset="window"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

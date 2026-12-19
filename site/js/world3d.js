@@ -16,7 +16,7 @@ const L = isEn
   : { x: '左右の軸', y: '上下の軸', z: '奥行きの軸', rotate: '回転を止める', rotateOn: '回転する', reset: '最初の向きに戻す', zoomIn: '近づける', zoomOut: '遠ざける', none: '点を選ぶと、その国の値を表示します。', count: (n) => `3つの値がそろっている国・地域：${n}`, notFetched: 'この確認版では値を取得していません（公開時に取得します）。', sample: '見本の値で動きを確かめる', sampleNote: '動きを確かめるための見本の値です。実際の統計ではありません。', loadFail: 'データを読み込めませんでした。時間をおいて、もう一度お試しください。', tooFew: '今は3つ以上の指標がそろっていません。', log: '（対数目盛り）', country: '国・地域', year: '年' };
 
 const fmtNum = (v, ind) => {
-  const s = new Intl.NumberFormat(isEn ? 'en-GB' : 'ja-JP', { maximumFractionDigits: ind.decimals, minimumFractionDigits: ind.decimals }).format(v);
+  const s = new Intl.NumberFormat(isEn ? 'en-US' : 'ja-JP', { maximumFractionDigits: ind.decimals, minimumFractionDigits: ind.decimals }).format(v);
   return ind.unit === '%' ? `${s}%` : ind.unit === 'intl$' ? (isEn ? `$${s}` : `${s}国際ドル`) : s;
 };
 
@@ -309,6 +309,8 @@ async function main() {
       fetch('data/geo/country-index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('load')))),
     ]);
     if (!Array.isArray(data?.indicators) || !Array.isArray(countries)) throw new Error('shape');
+    // 「働く人の暮らしとAI」の指標（group: 'work'）は3Dには出さない（その画面の散布図と表だけ。N-026）
+    data.indicators = data.indicators.filter((x) => x.group !== 'work');
     start(data, countries);
   } catch {
     note.textContent = L.loadFail;

@@ -4,10 +4,10 @@ import { setupKanaSwitch } from './kana-switch.js';
 
 const isEn = document.documentElement.lang === 'en';
 const NAMES = isEn
-  ? { outbreak: 'Infectious diseases', research: 'Research & Response', care: 'Mental health & Welfare', security: 'IT security', crime: 'Crime prevention', disaster: 'Disasters', quake: 'Earthquakes', animals: "Today's animals" }
-  : { outbreak: '感染症', research: '研究と対策', care: 'こころと福祉', security: 'ITセキュリティ', crime: '防犯', disaster: '防災', quake: '地震', animals: '今日の動物たち' };
+  ? { outbreak: 'Infectious diseases', research: 'Research & Response', care: 'Mental health & Welfare', security: 'IT security', crime: 'Crime prevention', disaster: 'Disasters', quake: 'Earthquakes', prevent: 'Prevention & Preparedness', programs: 'New support programs', observances: 'International days', volunteer: 'Helping & Volunteering', animals: "Today's animals" }
+  : { outbreak: '感染症', research: '研究と対策', care: 'こころと福祉', security: 'ITセキュリティ', crime: '防犯', disaster: '防災', quake: '地震', prevent: '予防と医療の備え', programs: '新しい支援の制度', observances: '国際デー・啓発の日', volunteer: '助け合い・ボランティア', animals: '今日の動物たち' };
 const BY = isEn ? { operator: 'Operator', ai: 'AI assistant (reviewed by the operator)', bot: 'Bot (reviewed by the operator)' } : { operator: '運用者', ai: 'AIによる作業（運用者が確認）', bot: 'ボットによる作業（運用者が確認）' };
-const locale = isEn ? 'en-GB' : 'ja-JP';
+const locale = isEn ? 'en-US' : 'ja-JP';
 const fmt = (iso, time) =>
   iso
     ? new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', ...(time ? { hour: '2-digit', minute: '2-digit' } : {}) }).format(new Date(iso)) +

@@ -2,6 +2,8 @@
 
 import { t, pick, pickText, setRich, lang } from './i18n.js';
 import { groupIcon } from './icons.js';
+import { sourceName } from './source-name.js';
+import { notListedLines } from './not-listed.js';
 import { natureBadge } from './nature.js';
 import { LAYERS, layerById, DIR_LAYERS, SAFETY_LAYERS, safeHttpsUrl, formatDate, countryName, ageDays, ageLabel } from './data.js';
 
@@ -75,7 +77,7 @@ export function entry(item, { countryMap, asButton = false, onClick, detail = fa
     meta.append(el('span', null, t('meta.today', { date: formatDate(item.publishedAt) })));
     if (places.length) meta.append(el('span', null, places.join(lang === 'en' ? ', ' : '・')));
     box.append(meta);
-    const src = link(item.source.url, `${t('link.source')}: ${item.source.name}`);
+    const src = link(item.source.url, `${t('link.source')}: ${sourceName(item.source.name, lang)}`);
     if (src) box.append(el('p', 'entry-links').appendChild(src).parentNode);
     return box;
   }
@@ -90,7 +92,7 @@ export function entry(item, { countryMap, asButton = false, onClick, detail = fa
   box.append(meta);
 
   const links = el('p', 'entry-links');
-  const main = link(item.source.url, `${t('link.source')}: ${item.source.name}`);
+  const main = link(item.source.url, `${t('link.source')}: ${sourceName(item.source.name, lang)}`);
   if (main) links.append(main);
   for (const l of item.links || []) {
     const a = link(l.url, l.label);
@@ -107,7 +109,7 @@ export function entry(item, { countryMap, asButton = false, onClick, detail = fa
 }
 
 // 「知った後にできること」：分野ごとの一般的な行動（文だけ。公的な窓口へのリンクは、下のリンク集・案内にまとめる）
-const NEXT_STEPS = { outbreak: 4, research: 4, care: 3, security: 3, crime: 3, disaster: 3, quake: 3 };
+const NEXT_STEPS = { outbreak: 4, research: 4, care: 3, security: 3, crime: 3, disaster: 3, quake: 3, prevent: 3, programs: 3, observances: 3, volunteer: 3 };
 function nextList(layerId) {
   const ul = el('ul', 'next-list');
   for (let i = 1; i <= NEXT_STEPS[layerId]; i++) ul.append(el('li', null, t(`next.${layerId}.${i}`)));
@@ -134,7 +136,8 @@ const note = (kind) => el('p', 'note' + (kind === 'daily' ? ' calm-note' : ''), 
 // （リンク先は運用者・AIが公式であることを確認したもの。site/about.html にも同じリンクを載せ、毎週のリンク確認の対象にしている）
 const SAFETY_LINKS = [
   ['https://www.jma.go.jp/bosai/', 'support.safety.jma'],
-  ['https://www.gsi.go.jp/bousaichiri/bousaichiri61053.html', 'support.safety.hazard'],
+  ['https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/index.html', 'support.safety.levels'],
+  ['https://disaportal.gsi.go.jp/', 'support.safety.hazard'],
   ['https://www.gov-online.go.jp/kurashinosodan/list/ct_bouhan.html', 'support.safety.police'],
   ['https://www.gov-online.go.jp/kurashinosodan/list/fu_caa.html', 'support.safety.consumer'],
 ];
@@ -153,6 +156,7 @@ function safetySupport(countryId = null, dir = null) {
   };
   if (countryId === 'JPN') {
     wrap.append(el('p', null, t('note.safety')));
+    wrap.append(el('p', null, t('note.safety.levels')));
     addJapan();
     wrap.append(ul);
     // 日本の防災の公式リンク（リンク集の safety。確認の記録があるものだけが data/directory.json に入る。2026-11 追加）
@@ -166,6 +170,7 @@ function safetySupport(countryId = null, dir = null) {
   } else {
     wrap.append(el('p', null, t('note.safety.general')));
     wrap.append(el('p', 'safety-japan-head', t('note.safety.japanHead')));
+    wrap.append(el('p', null, t('note.safety.levels')));
     addJapan();
     wrap.append(ul);
   }
@@ -214,6 +219,12 @@ function pageLangNote(l, kana) {
   return t('dir.pageLang' + sfx, { langs: names.join(lang === 'en' ? ', ' : '・') });
 }
 
+// サイトのトップページ（ホスト名だけで、パスが空か / のもの）へのリンクか。目的に合う個別のページが見つからず入口を載せているものに「トップページ」の印を付ける
+// （2026-12-15 運用者の決定。判定は scripts/lib/top-links.mjs と同じ）
+const TOP_PATHS = new Set(['', '/', '/index.html', '/index.htm', '/index.php', '/en', '/en/', '/en/index.html', '/ja', '/ja/', '/jp', '/jp/', '/home', '/home/']);
+function isTopPage(href) {
+  try { const u = new URL(href); return !u.search && TOP_PATHS.has(u.pathname.toLowerCase()); } catch { return false; }
+}
 function dirLink(l, kana) {
   const href = safeHttpsUrl(l.url);
   if (!href) return null;
@@ -225,6 +236,7 @@ function dirLink(l, kana) {
   li.append(a, el('p', 'dir-desc', dirDesc(l, kana)));
   const note = pageLangNote(l, kana);
   if (note) li.append(el('span', 'dir-lang', note));
+  if (isTopPage(href)) li.append(el('span', 'dir-top', t(kana && lang === 'ja' ? 'dir.top.kana' : 'dir.top')));
   li.append(host);
   if (l.checkedAt) li.append(el('span', 'dir-checked', t(kana && lang === 'ja' ? 'dir.checked.kana' : 'dir.checked', { date: kana && lang === 'ja' ? kanaDate(l.checkedAt) : formatDate(l.checkedAt) })));
   // 確認から半年（183日）以上たったリンクは、そのことを示す（リンク先の内容が変わっている可能性がある）
@@ -288,6 +300,8 @@ export function directorySection(country, layerId, dir, { kana = false, onToggle
   if (intl.length) {
     wrap.append(el('h4', 'dir-intl', tk('dir.international')), dirList(intl, k));
   }
+  // 全体の見直しの日と、各リンクの確認日を分けて書く（2026-12-18。どちらの日付か分かるように）
+  if (dir.reviewedAt) wrap.append(el('p', 'note dir-dates', tk('dir.dates', { date: k ? kanaDate(dir.reviewedAt) : formatDate(dir.reviewedAt) })));
   wrap.append(el('p', 'note', tk('dir.note')));
   if (k) wrap.append(el('p', 'note', t('dir.kanaNote')));
   return wrap;
@@ -373,6 +387,18 @@ export function renderCountry(body, { country, layerId, data, onSwitchLayer, kan
   // 「ひらがなで よむ」の切り替えボタンは、最初のリンク集にだけ出す（切り替えは両方に効く）
   for (const s of dirs) body.append(s);
   if (sns) body.append(sns);
+  // 探したが、いまは載せていないこの国のページ（リンク集のある分野だけ。理由は決まった文だけ。2026-12 追加）
+  if (dirs.length) {
+    const nl = notListedLines((data.directory?.notListed || []).filter((x) => x.scope === 'country' && x.target === country.id), lang === 'en' ? 'en' : kana ? 'kana' : 'ja');
+    if (nl.length) {
+      const sec = el('section', 'directory not-listed');
+      sec.append(el('h3', null, t('panel.notListed')));
+      const ul = el('ul');
+      for (const x of nl) ul.append(el('li', null, `${x.name} — ${x.reason}`));
+      sec.append(ul);
+      body.append(sec);
+    }
+  }
   // いちばん下：この国の基本情報（首都・言語・通貨・政体・議会）と、政府観光局・世界遺産・福祉の公式の案内
   if (profile) body.append(profileSection(country, profile, { layerId, hasWelfare: !!data.directory?.countries?.[country.id]?.welfare?.length, onSwitchLayer }));
 }
@@ -526,7 +552,7 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
 
   body.append(el('h3', null, t('guide.howto')));
   const how = el('ul', 'guide-list plain');
-  for (const k of ['guide.howto.1', 'guide.howto.2', 'guide.howto.3', 'guide.howto.4']) how.append(el('li', null, t(k)));
+  for (const k of ['guide.howto.1', 'guide.howto.2', 'guide.howto.3', 'guide.howto.4', 'guide.howto.5']) how.append(el('li', null, t(k)));
   body.append(how);
 
   body.append(el('h3', null, t('guide.legend')));
@@ -584,6 +610,15 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
     a.href = lang === 'en' ? 'world-heritage.en.html' : 'world-heritage.html';
     wh.append(el('p', null).appendChild(a).parentNode);
     body.append(wh);
+  }
+  // 吉岡美術館：静寂の棟と毒の棟があること、毒の棟は入る前に確認があることを短く添える
+  {
+    const mu = el('section', 'addendum');
+    mu.append(el('h3', null, t('guide.museum')), el('p', null, t('guide.museumBody')));
+    const a = el('a', 'text-link', t('guide.museumBtn'));
+    a.href = lang === 'en' ? 'museum/index.en.html' : 'museum/index.html';
+    mu.append(el('p', null).appendChild(a).parentNode);
+    body.append(mu);
   }
 
   body.append(el('p', 'note', t('locate.privacy')));

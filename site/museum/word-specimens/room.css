@@ -1,0 +1,4 @@
+/* 言葉の標本室：絵は 2D の canvas */
+body[data-work="word-specimens"] { background: #1b120c; }
+body[data-work="word-specimens"] #scene { touch-action: manipulation; cursor: pointer; }
+@media (max-width: 640px) { body[data-work="word-specimens"] .st-nav { top: 104px; } }

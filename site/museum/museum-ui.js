@@ -1,0 +1,244 @@
+// 吉岡美術館の展示に共通の操作まわり。
+// ・スマホ・タブレット（幅 1024px 以下、または指で触る端末）では、下の操作ボタンを「メニュー」（三本線のボタン）にしまう。
+// ・パソコンでは、しばらくマウスを動かさないと、操作ボタンと説明の文字が薄く消えて、景色を隠さない。動かすと戻る。
+// ・各ページの「やってみてね」ボタンで、その展示の仕掛けの説明（#how）を開く。説明のどこに触れても、外側に触れても閉じる。右上の×でも閉じる。
+// ・毒の棟の入口の注意（#gate）は、どこに触れても入れる（リンクとボタンはそのまま）。「音ありで入る」「音なしで入る」を選べる。
+//   独自の音の選び方を持つMV（#goSnd / #playSound があるページ）では、触れると「音なし」で入る。
+// ・注意のない展示では、入ったときに「音を出して見ますか？」と小さくたずねる（外側に触れる・Esc は「音なし」）。
+// ・仕掛けごとの説明の吹き出し（#notice）は画面に出さない（読み上げ用には残す。見た目は museum-ui.css）。
+// 音は、見る人がボタンを押したときだけ鳴る。何も送らず、何も保存しない。外部の読み込みはない。innerHTML は使わない。
+(function () {
+  'use strict';
+  const D = document, B = D.body;
+  if (!B) return;
+  const EN = (D.documentElement.lang || '').toLowerCase().startsWith('en');
+  const $ = (id) => D.getElementById(id);
+  const ctrl = $('ctrl');
+  // 音のボタン（#bgmBtn）は、音楽の部品があとから作ることもあるので、押すときに毎回探す
+  const bgmBtn = () => $('bgmBtn');
+  const bgmIsOn = (b) => !!b && b.getAttribute('aria-pressed') === 'true';
+  const soundOn = () => { const b = bgmBtn(); if (b && !b.disabled && !bgmIsOn(b)) b.click(); };
+  const hasOwnSoundGate = !!($('goSnd') || $('playSound'));
+
+  // ---- 注意ゲート（毒の棟） ----
+  const gate = $('gate');
+  const gateEnter = $('gateEnter');
+  const gateVisible = () => !!gate && !gate.hidden && (B.classList.contains('gated') || getComputedStyle(gate).display !== 'none');
+  let gateUsed = gateVisible();
+  let gateSnd = null;
+  if (gate) {
+    const enterLabel = gateEnter ? gateEnter.textContent : '';
+    if (!hasOwnSoundGate) {
+      gate.classList.add('mu-gate'); // 背景を少し薄く（museum-ui.css）
+      if (gateEnter) {
+        gateSnd = D.createElement('button');
+        gateSnd.type = 'button'; gateSnd.id = 'gateSound'; gateSnd.className = 'gate-snd';
+        gateSnd.textContent = EN ? 'Enter with sound' : '音ありで入る';
+        gateEnter.textContent = EN ? 'Enter without sound' : '音なしで入る';
+        gateEnter.parentNode.insertBefore(gateSnd, gateEnter);
+        gateSnd.addEventListener('click', (e) => {
+          e.stopPropagation();
+          gateUsed = true;
+          soundOn(); // 見る人が押した、この一回の操作の中でだけ音を始める
+          gateEnter.click();
+        });
+        // この展示に音楽の部品がないときは、選ぶボタンを出さない
+        const check = () => { if (!bgmBtn() && gateSnd && gateSnd.parentNode) { gateSnd.remove(); gateSnd = null; gateEnter.textContent = enterLabel; } };
+        if (D.readyState === 'complete') setTimeout(check, 0); else window.addEventListener('load', check);
+      }
+    }
+    // ゲートのどこに触れても入れる（音なしで）。中のリンク・ボタンはそのまま動く
+    const quietEnter = () => gateEnter || $('goMute') || $('playSilent');
+    gate.addEventListener('click', (e) => {
+      if (gate.hidden) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('a, button, input, select, textarea, label, summary')) return;
+      const q = quietEnter();
+      if (!q) return;
+      e.preventDefault(); e.stopPropagation(); // 入った瞬間に、同じ一回の操作で後ろの絵が反応しないように
+      gateUsed = true;
+      q.click();
+    });
+    if (gateEnter) gateEnter.addEventListener('click', () => { gateUsed = true; });
+  }
+
+  // ---- 注意のない展示：入ったときに、音を出すかを小さくたずねる ----
+  let askOpen = false;
+  function askSound() {
+    if (hasOwnSoundGate || askOpen || $('soundAsk')) return;
+    if (gateUsed || gateVisible() || B.classList.contains('gated')) return;
+    const b = bgmBtn();
+    if (!b || b.disabled || bgmIsOn(b)) return;
+    askOpen = true;
+    const prev = D.activeElement;
+    const wrap = D.createElement('div');
+    wrap.id = 'soundAsk'; wrap.className = 'mu-ask';
+    const card = D.createElement('div');
+    card.className = 'mu-ask-card';
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'soundAskH');
+    const h = D.createElement('p');
+    h.id = 'soundAskH'; h.className = 'mu-ask-q';
+    h.textContent = EN ? 'Watch with sound?' : '音を出して見ますか？';
+    const row = D.createElement('div');
+    row.className = 'mu-ask-btns';
+    const yes = D.createElement('button');
+    yes.type = 'button'; yes.className = 'mu-ask-yes'; yes.textContent = EN ? 'With sound' : '音ありで見る';
+    const no = D.createElement('button');
+    no.type = 'button'; no.className = 'mu-ask-no'; no.textContent = EN ? 'Without sound' : '音なしで見る';
+    row.appendChild(yes); row.appendChild(no);
+    card.appendChild(h); card.appendChild(row); wrap.appendChild(card);
+    B.appendChild(wrap);
+    B.classList.add('ask-open');
+    const done = (withSound) => {
+      if (!askOpen) return;
+      askOpen = false;
+      D.removeEventListener('keydown', onKey, true);
+      wrap.remove();
+      B.classList.remove('ask-open');
+      if (withSound) soundOn();
+      if (prev && prev !== B && prev.focus && D.contains(prev)) { try { prev.focus(); } catch (e) { } }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); return; }
+      if (e.key === 'Tab') { // 二つのボタンの中だけを行き来する
+        e.preventDefault();
+        (D.activeElement === yes ? no : yes).focus();
+      }
+    };
+    yes.addEventListener('click', (e) => { e.stopPropagation(); done(true); });
+    no.addEventListener('click', (e) => { e.stopPropagation(); done(false); });
+    // 外側に触れたら「音なし」。その一回の操作は後ろの絵に渡さない
+    wrap.addEventListener('pointerdown', (e) => e.stopPropagation());
+    wrap.addEventListener('click', (e) => { if (!card.contains(e.target)) { e.stopPropagation(); done(false); } });
+    D.addEventListener('keydown', onKey, true);
+    yes.focus();
+  }
+  if (!hasOwnSoundGate) {
+    const later = () => setTimeout(askSound, 120);
+    if (D.readyState === 'complete') later(); else window.addEventListener('load', later);
+  }
+
+  if (!ctrl) return;
+  B.classList.add('mui');
+
+  // ---- 「やってみてね」 ----
+  const how = $('how');
+  if (how) {
+    how.hidden = true;
+    const hb = D.createElement('button');
+    hb.type = 'button'; hb.id = 'howBtn';
+    hb.textContent = EN ? 'Try this' : 'やってみてね';
+    hb.setAttribute('aria-expanded', 'false'); hb.setAttribute('aria-controls', 'how');
+    ctrl.insertBefore(hb, ctrl.firstChild);
+    const close = D.createElement('button');
+    close.type = 'button'; close.className = 'how-close';
+    close.setAttribute('aria-label', EN ? 'Close' : '閉じる');
+    const x = D.createElement('span'); x.setAttribute('aria-hidden', 'true'); x.textContent = '×';
+    close.appendChild(x);
+    how.insertBefore(close, how.firstChild);
+    how.classList.add('how-tap');
+    const setHow = (on) => { how.hidden = !on; hb.setAttribute('aria-expanded', on ? 'true' : 'false'); B.classList.toggle('how-open', on); if (on) { setMenu(false, true); close.focus(); } };
+    hb.addEventListener('click', () => setHow(how.hidden));
+    close.addEventListener('click', (e) => { e.stopPropagation(); setHow(false); hb.focus(); });
+    // 説明のどこに触れても閉じる（中のリンクはそのまま開く）
+    how.addEventListener('click', (e) => {
+      if (how.hidden) return;
+      const t = e.target;
+      setHow(false);
+      if (!(t && t.closest && t.closest('a'))) { try { hb.focus({ preventScroll: true }); } catch (er) { } }
+    });
+    // 外側に触れても閉じる
+    D.addEventListener('pointerdown', (e) => {
+      if (how.hidden) return;
+      if (how.contains(e.target) || hb.contains(e.target)) return;
+      setHow(false);
+    }, true);
+    D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !how.hidden) { setHow(false); hb.focus(); } });
+    // 文字で見るを開いたら、仕掛けの説明は閉じる（重ならないように）
+    const tb = $('textBtn'); if (tb) tb.addEventListener('click', () => setHow(false));
+  }
+
+  // ---- メニュー（スマホ・タブレット） ----
+  const mb = D.createElement('button');
+  mb.type = 'button'; mb.id = 'menuBtn'; mb.className = 'ui';
+  mb.setAttribute('aria-controls', 'ctrl'); mb.setAttribute('aria-expanded', 'false');
+  mb.setAttribute('aria-label', EN ? 'Menu' : 'メニュー');
+  for (let i = 0; i < 3; i++) { const s = D.createElement('span'); s.setAttribute('aria-hidden', 'true'); mb.appendChild(s); }
+  ctrl.parentNode.insertBefore(mb, ctrl);
+  const mq = window.matchMedia('(max-width: 1024px), (pointer: coarse)');
+  function setMenu(on, keepFocus) {
+    B.classList.toggle('menu-open', !!on);
+    mb.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on && !keepFocus) { const f = ctrl.querySelector('button, select'); if (f) f.focus(); }
+  }
+  function applyMode() { B.classList.toggle('compact', mq.matches); if (!mq.matches) setMenu(false, true); }
+  applyMode();
+  if (mq.addEventListener) mq.addEventListener('change', applyMode); else if (mq.addListener) mq.addListener(applyMode);
+  mb.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!B.classList.contains('menu-open')); });
+  // メニューの中のボタンを押したら閉じる（品質の選択と、開け閉めするボタンは開いたまま）
+  ctrl.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!B.classList.contains('compact') || !t || t.tagName !== 'BUTTON') return;
+    if (t.id === 'speed' || t.id === 'bolt') return;
+    setTimeout(() => setMenu(false, true), 120);
+  });
+  D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && B.classList.contains('menu-open')) { setMenu(false, true); mb.focus(); } });
+  D.addEventListener('pointerdown', (e) => {
+    if (!B.classList.contains('menu-open')) return;
+    if (ctrl.contains(e.target) || mb.contains(e.target)) return;
+    setMenu(false, true);
+  }, true);
+
+  // ---- パソコン：しばらく動かないと操作を薄く消す ----
+  let idleT = 0;
+  const wake = () => {
+    B.classList.remove('ui-idle');
+    clearTimeout(idleT);
+    idleT = setTimeout(() => {
+      if (B.classList.contains('compact')) return;
+      const a = D.activeElement;
+      if (a && a !== B && ctrl.contains(a)) return; // キーボードで操作中は消さない
+      if (how && !how.hidden) return;
+      const tx = $('text'); if (tx && (tx.classList.contains('on') || tx.classList.contains('show'))) return;
+      B.classList.add('ui-idle');
+    }, 9000);
+  };
+  ['pointermove', 'pointerdown', 'keydown', 'focusin', 'wheel'].forEach((t) => D.addEventListener(t, wake, { passive: true }));
+  wake();
+  // はじめの説明（右上・左下の小さな文字）は、ゆっくり読んでから薄くする
+  setTimeout(() => B.classList.add('hint-done'), 24000);
+  // 題名をなるべく1行に収め、下の「← 吉岡美術館」などのリンクと重ならないようにする（2026-12-17 運用者の依頼）
+  // 題名の右にある画面の部品（音や天気のボタンなど）にかからない幅に、文字の大きさだけを小さくして合わせる。
+  // 小さくしすぎると読めないので 13px より小さくはしない（そのときは折り返し、下のリンクを題名の下へずらす）
+  const title = D.querySelector('.st-title'), th = title && title.querySelector('h1'), nav = D.querySelector('.st-nav');
+  function fitTitle() {
+    if (!th) return;
+    th.style.fontSize = ''; th.style.whiteSpace = 'nowrap'; title.style.maxWidth = 'none';
+    const tr = title.getBoundingClientRect();
+    let right = window.innerWidth - 14;
+    for (const el of B.children) {
+      if (el === title || el === nav || el.contains(title) || el.tagName === 'CANVAS' || el.tagName === 'SCRIPT') continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || !/fixed|absolute/.test(cs.position)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height && r.top < tr.bottom + 8 && r.bottom > tr.top && r.left > tr.left + 40 && r.width < window.innerWidth * 0.8) right = Math.min(right, r.left - 12);
+    }
+    const avail = right - tr.left;
+    const w = th.scrollWidth, fs = parseFloat(getComputedStyle(th).fontSize) || 19;
+    if (w > avail && avail > 0) {
+      const nf = Math.max(13, Math.floor(fs * avail / w * 10) / 10);
+      th.style.fontSize = nf + 'px';
+      if (th.scrollWidth > avail) th.style.whiteSpace = 'normal';
+    }
+    title.style.maxWidth = Math.max(120, avail) + 'px';
+    if (nav) {
+      nav.style.top = '';
+      const tb = title.getBoundingClientRect().bottom, nt = nav.getBoundingClientRect().top;
+      if (nt < tb + 6) nav.style.top = Math.ceil(tb + 8) + 'px';
+    }
+  }
+  fitTitle();
+  window.addEventListener('resize', fitTitle);
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitTitle);
+  setTimeout(fitTitle, 400);
+})();

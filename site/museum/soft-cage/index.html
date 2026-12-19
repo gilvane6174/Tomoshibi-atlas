@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a120d">
+<title>柔らかな檻（MV）｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+<meta name="description" content="生成りの紙、朱の日輪、黒髪の女性。赤い糸がゆっくり張り、縫われ、繭になり、蛾がほどけていく。歌声はなく、歌詞を文字で読む、不気味なミュージックビデオ。">
+<meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tomoshibi Atlas">
+<meta property="og:title" content="柔らかな檻（MV）｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+<meta property="og:description" content="生成りの紙、朱の日輪、黒髪の女性。赤い糸がゆっくり張り、縫われ、繭になり、蛾がほどけていく。歌声はなく、歌詞を文字で読む、不気味なミュージックビデオ。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+<link rel="stylesheet" href="../stillness.css">
+<link rel="stylesheet" href="../museum-ui.css">
+<link rel="stylesheet" href="soft-cage.css">
+</head>
+<body data-wing="poison" class="gated" data-paint="ink">
+<canvas id="scene" role="img" aria-label="生成りの紙に刷ったような、約3分10秒のミュージックビデオ。歌声はなく、歌詞が縦書きの文字で一行ずつ現れては消えます。赤い糸が一本ずつ画面を横切り、朱い日輪がのぼる。黒髪の女性が、片目だけでこちらを見ている。糸が彼女の口を縫い、柔らかな檻と白い繭が体を包み、日輪は大きな目に変わる。繭が裂けて蛾が渦を巻き、一匹が彼女の目にとまる。最後は何もない紙に赤い糸が一本と、目の形のしみが残り、一度だけまばたく。"></canvas>
+<div class="ui st-title"><h1>柔らかな檻</h1><span>毒の棟 MV · SOFT CAGE</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+<div id="ctrl" class="ui">
+  <button id="bPlay" type="button">一時停止</button>
+  <button id="bSnd" type="button" aria-pressed="true">音：あり</button>
+  <button id="bLyr" type="button" aria-pressed="true">歌詞：あり</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="bRe" type="button">最初から</button>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>「柔らかな檻」のキービジュアル（紙、朱の日輪、黒髪の女性、赤い糸）をもとに、MVとして作り直しました。歌声はなく、歌詞は画面の右に縦書きの文字で、一行ずつ現れ、読み終わるころに消えます（一行につき一文字0.15秒、短い行でも2.5秒は残ります）。歌詞の後ろの紙は少しぼけて明るくなり、文字が読みやすくなっています（「歌詞：あり／なし」で消せます）。音も映像も、このページの中のプログラムで作っていて、外から何も読み込みません。何も記録しません。</p>
+  <p>糸が張りはじめるころから、生成りの紙そのものに、切り込みのような目がひとつずつ開き、こちらを見ます（画面に触ると、どの目も触ったところを見ます）。赤い糸で縫われた唇が、紙の下から浮かんではのぼっていきます。繭のころには、紙のふちから、関節の多すぎる長い腕が何本も伸びてきて、彼女の手前で、細長い指をゆっくり握ったり開いたりします。彼女の姿は、拍の頭ごとに横へずれて、二重・三重にかさなります。</p>
+  <h3>歌詞</h3>
+  <div class="sc-lyrics">
+  <p>君が笑うたび　誰かが得をする<br>その仕組みだけが　どうしても許せない<br>優しい言葉で　世界は君を盗む<br>だから柔らかな檻を　俺が先に作る</p>
+  <p>朝の癖も　唇を噛む癖も<br>知らない誰かに見つけられる前に<br>全部ぜんぶ　俺の記憶で<br>汚してしまえば　安全だと思った</p>
+  <p>好きというより　管理に近い<br>望みというより　監視に近い<br>でも君はたぶん　そういう歪みを<br>名前もつけずに　愛と呼ぶんだろう<br>君も壊れている</p>
+  <p>愛しているから　壊したい<br>他の誰にも　触れられないように<br>綺麗なままで　歩かれると<br>世界が君を　欲しがるから</p>
+  <p>愛しているから　閉じ込めたい<br>息ができる程度の　暗い部屋に<br>嫌われたって　消えるよりましだ<br>そんな理屈で　今日も君を想う</p>
+  <p>「信じてるよ」って　便利な嘘だね<br>本当はずっと　疑っていてほしい<br>君のスマホ越し　知らない景色まで<br>嫉妬できるほど　俺は暇じゃないふり</p>
+  <p>髪を切った理由<br>服の趣味が変わった理由<br>小さな変化を　愛で拾いながら<br>犯人探しみたいに　心を読む</p>
+  <p>好きというより　所有に近い<br>キスというより　押印に近い<br>それでも君が　寂しい夜だけ<br>俺を選ぶなら　全部正しく見える</p>
+  <p>愛しているから　壊したい<br>君の未来に　俺だけが残るように<br>やさしくなんて　できなくていい<br>忘れられるほうが　よほど怖い</p>
+  <p>愛しているから　傷つけたい<br>治る程度では　足りないくらいに<br>きっと痛みは　記憶に勝つから<br>間違ってるほど　深く結べる</p>
+  <p>君の幸せを　願うふりして<br>本音は少しも　祝福できない<br>自由でいてねと　口では言うけど<br>羽根を折る夢で　よく眠っている</p>
+  <p>もしも別れが　正しいとして<br>正しさなんかに　何の価値がある<br>君が泣いても　俺が泣いても<br>終わらない形が　恋だと思った</p>
+  <p>愛しているから　壊したい<br>壊れた君なら　離れない気がした<br>でも本当はただ　壊れていたのは<br>君じゃなくて　俺のほうだ<br>ずっと気付いていた</p>
+  <p>愛しているから　閉じ込めたい<br>その願いだけは　本物だった<br>美しいものを　守りたいんじゃない<br>失う前に　支配したいだけ</p>
+  <p>「好きだよ」なんて　綺麗すぎるから<br>もっと正確に　言い直しておく<br>君の人生に　消えない傷として<br>残りたいだけだよ<br>「愛している」から</p>
+  <p>だから、俺のそばから　離れて<br>「愛している」</p>
+  </div>
+  <p>この作品は、束縛や支配を「愛」と呼んでしまう心を描いた作り話です。現実で、持ち物や連絡を細かく見張られる、人付き合いを制限される、怖くて言い返せない、ということが続いているなら、それは暴力（DV）かもしれません。性別を問わず、内閣府のDV相談ナビ（#8008）で近くの相談窓口につながります。ほかの相談先は、このサイトの<a href="../../troubles.html#t-violence">困りごとの逆引き「暴力・つらい気持ち」</a>にまとめています。</p>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2>
+  <ul>
+    <li><b>画面をトンと触る</b>　近くの赤い糸がふるえて鳴るよ。少しあとで、彼女の目が触ったところを見る。</li>
+    <li><b>終わりまで見る</b>　何もない紙に、何かがひとつ残るよ。</li>
+    <li><b>速さ</b>　「速さ」ボタンで、ふつう → ×1.25 → ×1.5。音も映像もいっしょに速くなるよ。</li>
+    <li><b>歌詞</b>　「歌詞：あり／なし」で、右に一行ずつ出る縦書きの歌詞を、消したり出したりできるよ。</li>
+    <li><b>キーボード</b>　スペースで止める、Mで音、Lで歌詞。</li>
+  </ul>
+</section>
+<aside id="help" hidden aria-labelledby="help-h">
+  <h2 id="help-h">ひとりで抱えないでください</h2>
+  <p>暴力を受けている人にも、暴力をやめたいと思っている人にも、話を聞いてくれる場所があります。</p>
+  <h3>暴力を受けている人へ</h3>
+  <p>「DV相談ナビ」の <b>#8008</b> に電話すると、お近くの配偶者暴力相談支援センターにつながります（受付の時間は窓口ごとに違い、通話料がかかります）。24時間、電話やチャットで相談できる「DV相談＋（プラス）」もあります。</p>
+  <ul>
+    <li><a href="../../troubles.html#t-violence">DV相談ナビ #8008・DV相談＋・全国の相談支援センター（このサイトの「困りごとの逆引き」）</a></li>
+  </ul>
+  <h3>暴力をやめたいと思っている人へ</h3>
+  <p>都道府県や市区町村によっては、暴力をやめるための取り組み（加害者プログラム）を行っています。お住まいの都道府県・市区町村や、上の相談窓口に問い合わせてみてください。</p>
+  <ul>
+    <li><a href="../../troubles.html#t-violence">暴力をやめたい人の相談先（このサイトの「困りごとの逆引き」）</a></li>
+  </ul>
+  <p class="help-note">リンクは、このサイトの「困りごとの逆引き」（暴力・つらい気持ち）を開きます。そこから内閣府などの公式のページへ進めます。</p>
+  <button id="helpClose" type="button">閉じる</button>
+</aside>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="gate-box">
+    <p class="gate-wing">毒の棟 · MV</p>
+    <h2 id="gate-h">柔らかな檻</h2>
+    <p class="gate-en">SOFT CAGE</p>
+    <p class="w">約3分10秒で、終わると最初に戻ってくり返します。口を糸で縫われる、大きな目、紙に開く目、長すぎる腕、蛾の群れなど、気味の悪い表現があります。歌詞には、束縛や支配を「愛」と呼ぶ、重い言葉があります。強い点滅はありません。人によっては気分が悪くなる可能性があります。</p>
+    <p class="w">歌声のない、不気味な音楽です。歌詞は文字で出ます。音ありがおすすめです（音もこのページの中で作っています）。</p>
+    <div class="gate-btns"><button id="goSnd" class="main" type="button">音ありで再生</button><button id="goMute" type="button">音なしで再生</button><a href="../index.html">吉岡美術館へ戻る</a></div>
+  </div>
+</div>
+<noscript><p>このMVはJavaScriptで動きます。</p></noscript>
+<script src="../museum-paint.js"></script>
+<script src="soft-cage-lyrics.js"></script>
+<script src="soft-cage.js"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>
