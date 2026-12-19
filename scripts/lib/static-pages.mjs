@@ -392,7 +392,9 @@ export function verifyGenerated(html, template, isOkUrl) {
 // 福祉・住まい・支援制度のことばの説明（2026-12-18）。ページの本文に出てくることばだけを選んで、たたんだ一覧にする（scripts/lib/terms.mjs）
 import { TERMS } from './terms.mjs';
 export function pageTextForTerms(html, lang) {
-  let s = html.replace(/<!-- gen:terms -->[\s\S]*?<!-- \/gen:terms -->/g, '').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '').replace(/<head>[\s\S]*?<\/head>/i, '');
+  let s = html.replace(/<!-- gen:terms -->[\s\S]*?<!-- \/gen:terms -->/g, '').replace(/<head>[\s\S]*?<\/head>/i, '');
+  // script・style・noscript の中身を、取り残しがなくなるまでくり返し外す
+  for (let prev = ''; prev !== s;) { prev = s; s = s.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1\s*>/gi, ''); }
   if (lang === 'ja') s = s.replace(/<span class="kana-alt">[\s\S]*?<\/span>/g, '');
   // タグを外したあと、残った < と > も消す（ことばの照合にだけ使う文字列で、HTML としては出さない）
   s = s.replace(/<[^>]*>/g, ' ').replace(/[<>]/g, ' ');
