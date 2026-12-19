@@ -65,6 +65,15 @@
       "label": "国際労働機関（ILO）"
     },
     {
+      "host": "ilostat.ilo.org",
+      "label": "国際労働機関（ILO）の統計データベース ILOSTAT（「世界をくらべる」の働く人の暮らしとAIの出典。2026-12-13 運営者が追加を承認）"
+    },
+    {
+      "host": "ec.europa.eu",
+      "path": "^/eurostat/cache/metadata/",
+      "label": "欧州統計局（Eurostat）の統計の説明（メタデータ）のページだけ（「世界をくらべる」の企業のAI利用の出典。2026-12-13 運営者が追加を承認）"
+    },
+    {
       "host": "www.un.org",
       "label": "国際連合"
     },
@@ -204,6 +213,16 @@
       "label": "気象庁"
     },
     {
+      "host": "www.gdacs.org",
+      "path": "^/report\\.aspx$",
+      "label": "GDACS（国連・欧州委員会の世界災害警報・調整システム）の災害報告ページ（自動取得のリンク先）"
+    },
+    {
+      "host": "www.spaceweather.gov",
+      "path": "^/noaa-scales-explanation$",
+      "label": "米国 NOAA 宇宙天気予報センター（SWPC）の宇宙天気の尺度の説明ページ（宇宙へ画面の宇宙天気のリンク先）"
+    },
+    {
       "host": "www.ftc.gov",
       "label": "米国連邦取引委員会（FTC）"
     },
@@ -225,7 +244,7 @@
     },
     {
       "host": "www.bousai.go.jp",
-      "label": "内閣府（防災担当）"
+      "label": "防災庁（2026年11月2日まで：内閣府（防災担当））"
     },
     {
       "host": "www.fsa.go.jp",
@@ -330,82 +349,122 @@
     {
       "host": "www.visittheusa.com",
       "path": "^/$",
-      "label": "ブランドUSA（米国の観光推進の公式機関）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "ブランドUSA（米国の観光推進の公式機関）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.visitbritain.com",
       "path": "^/$",
-      "label": "英国政府観光庁（VisitBritain）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "英国政府観光庁（VisitBritain）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.france.fr",
       "path": "^/$",
-      "label": "フランス観光開発機構（Atout France）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "フランス観光開発機構（Atout France）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.germany.travel",
       "path": "^/$",
-      "label": "ドイツ観光局（GNTB）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "ドイツ観光局（GNTB）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.italia.it",
       "path": "^/$",
-      "label": "イタリア観光公式サイト（観光省・ENIT）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "イタリア観光公式サイト（観光省・ENIT）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "travel.destinationcanada.com",
       "path": "^/$",
-      "label": "カナダ観光局（Destination Canada）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "カナダ観光局（Destination Canada）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "english.visitkorea.or.kr",
       "path": "^/$",
-      "label": "韓国観光公社（VISITKOREA）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "韓国観光公社（VISITKOREA）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.australia.com",
       "path": "^/$",
-      "label": "オーストラリア政府観光局（Tourism Australia）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "オーストラリア政府観光局（Tourism Australia）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.incredibleindia.gov.in",
       "path": "^/$",
-      "label": "インド政府観光局（Incredible India）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "インド政府観光局（Incredible India）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "vietnam.travel",
       "path": "^/$",
-      "label": "ベトナム観光総局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "ベトナム観光総局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.indonesia.travel",
       "path": "^/$",
-      "label": "インドネシア観光省。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "インドネシア観光省。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.visitsingapore.com",
       "path": "^/$",
-      "label": "シンガポール政府観光局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "シンガポール政府観光局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.spain.info",
       "path": "^/$",
-      "label": "スペイン政府観光局（Turespaña）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "スペイン政府観光局（Turespaña）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "visitsweden.com",
       "path": "^/$",
-      "label": "スウェーデン観光局（Visit Sweden）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "スウェーデン観光局（Visit Sweden）。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.myswitzerland.com",
       "path": "^/$",
-      "label": "スイス政府観光局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "スイス政府観光局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.newzealand.com",
       "path": "^/$",
-      "label": "ニュージーランド政府観光局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。運用者の承認待ち）"
+      "label": "ニュージーランド政府観光局。国の基本情報の欄のトップページのリンクだけ（2026-11-24 追加。2026-12-17 運用者が承認）"
+    },
+    {
+      "host": "www.nicter.jp",
+      "path": "^/$",
+      "label": "NICTERWEB（情報通信研究機構のダークネット観測の公開ページ）。トップページだけ（2026-12-10 追加。N-055。2026-12-17 運用者が承認）"
+    },
+    {
+      "host": "www.nhs.uk",
+      "path": "^/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/$",
+      "label": "英国 国民保健サービス（NHS）。こころの急ぎの相談先のページだけ（2026-12-10 追加。N-038。2026-12-17 運用者が承認）"
+    },
+    {
+      "host": "www.healthdirect.gov.au",
+      "path": "^/mental-health-crisis-support$",
+      "label": "オーストラリア healthdirect（政府が資金を出す健康情報サービス）。こころの危機のときの相談先のページだけ（2026-12-10 追加。N-038。2026-12-17 運用者が承認）"
+    },
+    {
+      "host": "www.moj.go.jp",
+      "label": "法務省"
+    },
+    {
+      "host": "www.cfa.go.jp",
+      "label": "こども家庭庁"
+    },
+    {
+      "host": "www.saigaivc.com",
+      "path": "^/\\d{10}/$",
+      "label": "全国社会福祉協議会 被災地支援・災害ボランティア情報（2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "host": "www.jica.go.jp",
+      "label": "国際協力機構（JICA）"
+    },
+    {
+      "host": "social.desa.un.org",
+      "label": "国連経済社会局（UN DESA）"
+    },
+    {
+      "host": "digital-strategy.ec.europa.eu",
+      "label": "欧州委員会 デジタル戦略（EUのAI規則の公式説明）（2026-12-13 運営者が追加を承認）"
     }
   ],
   "_directoryNote": "国・分野別の相談先リンク集（data/directory/links.json）に載せてよいURLの許可リスト。追加・削除は運用者の個別承認が必要。",
@@ -550,10 +609,6 @@
     },
     {
       "host": "ncsc.gov.ie",
-      "label": "各国の公的機関（2026-10-25 確認）"
-    },
-    {
-      "host": "nih.gov.so",
       "label": "各国の公的機関（2026-10-25 確認）"
     },
     {
@@ -829,10 +884,6 @@
       "label": "各国の公的機関（2026-10-25 確認）"
     },
     {
-      "host": "mowcsc.gov.np",
-      "label": "各国の公的機関（2026-10-25 確認）"
-    },
-    {
       "host": "mpps.gob.ve",
       "label": "各国の公的機関（2026-10-25 確認）"
     },
@@ -954,10 +1005,6 @@
     },
     {
       "host": "www.insa.gov.et",
-      "label": "各国の公的機関（2026-10-25 確認）"
-    },
-    {
-      "host": "www.ispch.cl",
       "label": "各国の公的機関（2026-10-25 確認）"
     },
     {
@@ -1827,6 +1874,1279 @@
     {
       "host": "ganjoho.jp",
       "label": "国立がん研究センター「がん情報サービス」（国立研究開発法人。2026-11-19 追加。サブドメインは含めない）"
+    },
+    {
+      "host": "www.bousai.pref.fukui.lg.jp",
+      "label": "都道府県の公式サイト（防災）"
+    },
+    {
+      "host": "www.city.hakodate.hokkaido.jp",
+      "label": "市区町村の公式サイト（函館市）"
+    },
+    {
+      "host": "www.city.asahikawa.hokkaido.jp",
+      "label": "市区町村の公式サイト（旭川市）"
+    },
+    {
+      "host": "www.city.kushiro.lg.jp",
+      "label": "市区町村の公式サイト（釧路市）"
+    },
+    {
+      "host": "www.town.shari.hokkaido.jp",
+      "label": "市区町村の公式サイト（斜里町（知床））"
+    },
+    {
+      "host": "www.city.obihiro.hokkaido.jp",
+      "label": "市区町村の公式サイト（帯広市）"
+    },
+    {
+      "host": "www.city.otaru.lg.jp",
+      "label": "市区町村の公式サイト（小樽市）"
+    },
+    {
+      "host": "www.city.kitami.lg.jp",
+      "label": "市区町村の公式サイト（北見市）"
+    },
+    {
+      "host": "www.city.tomakomai.hokkaido.jp",
+      "label": "市区町村の公式サイト（苫小牧市）"
+    },
+    {
+      "host": "www.city.muroran.lg.jp",
+      "label": "市区町村の公式サイト（室蘭市）"
+    },
+    {
+      "host": "www.city.wakkanai.hokkaido.jp",
+      "label": "市区町村の公式サイト（稚内市）"
+    },
+    {
+      "host": "www.city.abashiri.hokkaido.jp",
+      "label": "市区町村の公式サイト（網走市）"
+    },
+    {
+      "host": "www.city.nemuro.hokkaido.jp",
+      "label": "市区町村の公式サイト（根室市）"
+    },
+    {
+      "host": "www.city.hachinohe.aomori.jp",
+      "label": "市区町村の公式サイト（八戸市）"
+    },
+    {
+      "host": "www.city.ishinomaki.lg.jp",
+      "label": "市区町村の公式サイト（石巻市）"
+    },
+    {
+      "host": "www.city.koriyama.lg.jp",
+      "label": "市区町村の公式サイト（郡山市）"
+    },
+    {
+      "host": "www.city.iwaki.lg.jp",
+      "label": "市区町村の公式サイト（いわき市）"
+    },
+    {
+      "host": "www.city.tsukuba.lg.jp",
+      "label": "市区町村の公式サイト（つくば市）"
+    },
+    {
+      "host": "www.city.takasaki.gunma.jp",
+      "label": "市区町村の公式サイト（高崎市）"
+    },
+    {
+      "host": "www.city.kawaguchi.lg.jp",
+      "label": "市区町村の公式サイト（川口市）"
+    },
+    {
+      "host": "www.city.funabashi.lg.jp",
+      "label": "市区町村の公式サイト（船橋市）"
+    },
+    {
+      "host": "www.city.hachioji.tokyo.jp",
+      "label": "市区町村の公式サイト（八王子市）"
+    },
+    {
+      "host": "www.city.nagaoka.niigata.jp",
+      "label": "市区町村の公式サイト（長岡市）"
+    },
+    {
+      "host": "www.city.takaoka.toyama.jp",
+      "label": "市区町村の公式サイト（高岡市）"
+    },
+    {
+      "host": "www.city.matsumoto.nagano.jp",
+      "label": "市区町村の公式サイト（松本市）"
+    },
+    {
+      "host": "www.city.toyota.aichi.jp",
+      "label": "市区町村の公式サイト（豊田市）"
+    },
+    {
+      "host": "www.city.yokkaichi.lg.jp",
+      "label": "市区町村の公式サイト（四日市市）"
+    },
+    {
+      "host": "bousai2.city.yokkaichi.mie.jp",
+      "label": "市区町村の公式サイト（四日市市）"
+    },
+    {
+      "host": "www.bousai.city.kyoto.lg.jp",
+      "label": "市区町村の公式サイト（京都市）"
+    },
+    {
+      "host": "www.city.himeji.lg.jp",
+      "label": "市区町村の公式サイト（姫路市）"
+    },
+    {
+      "host": "www.city.yonago.lg.jp",
+      "label": "市区町村の公式サイト（米子市）"
+    },
+    {
+      "host": "www.city.kurashiki.okayama.jp",
+      "label": "市区町村の公式サイト（倉敷市）"
+    },
+    {
+      "host": "www.city.fukuyama.hiroshima.jp",
+      "label": "市区町村の公式サイト（福山市）"
+    },
+    {
+      "host": "www.city.shimonoseki.lg.jp",
+      "label": "市区町村の公式サイト（下関市）"
+    },
+    {
+      "host": "www.city.sasebo.lg.jp",
+      "label": "市区町村の公式サイト（佐世保市）"
+    },
+    {
+      "host": "www.city.beppu.oita.jp",
+      "label": "市区町村の公式サイト（別府市）"
+    },
+    {
+      "host": "www.city.okinawa.okinawa.jp",
+      "label": "市区町村の公式サイト（沖縄市）"
+    },
+    {
+      "host": "www.city.hirosaki.aomori.jp",
+      "label": "市区町村の公式サイト（弘前市）"
+    },
+    {
+      "host": "www.city.osaki.miyagi.jp",
+      "label": "市区町村の公式サイト（大崎市）"
+    },
+    {
+      "host": "www.city.ichinoseki.iwate.jp",
+      "label": "市区町村の公式サイト（一関市）"
+    },
+    {
+      "host": "www.city.tsuruoka.lg.jp",
+      "label": "市区町村の公式サイト（鶴岡市）"
+    },
+    {
+      "host": "www.city.miyakonojo.miyazaki.jp",
+      "label": "市区町村の公式サイト（都城市）"
+    },
+    {
+      "host": "www.city.oyama.tochigi.jp",
+      "label": "市区町村の公式サイト（小山市）"
+    },
+    {
+      "host": "www.city.ota.gunma.jp",
+      "label": "市区町村の公式サイト（太田市）"
+    },
+    {
+      "host": "cert.cyber.gouv.fr",
+      "label": "各国の公的機関（2026-12-08 確認。注意喚起の一覧のページ）"
+    },
+    {
+      "host": "www.ncsc.gov.ie",
+      "label": "各国の公的機関（2026-12-08 確認。注意喚起の一覧のページ）"
+    },
+    {
+      "host": "www.city.hakusan.lg.jp",
+      "label": "市区町村の公式サイト（白山市）"
+    },
+    {
+      "host": "www.city.fukui-sakai.lg.jp",
+      "label": "市区町村の公式サイト（坂井市）"
+    },
+    {
+      "host": "www.city.ogaki.lg.jp",
+      "label": "市区町村の公式サイト（大垣市）"
+    },
+    {
+      "host": "www.city.kusatsu.shiga.jp",
+      "label": "市区町村の公式サイト（草津市）"
+    },
+    {
+      "host": "www.city.uji.kyoto.jp",
+      "label": "市区町村の公式サイト（宇治市）"
+    },
+    {
+      "host": "www.city.kashihara.nara.jp",
+      "label": "市区町村の公式サイト（橿原市）"
+    },
+    {
+      "host": "www.city.tanabe.lg.jp",
+      "label": "市区町村の公式サイト（田辺市）"
+    },
+    {
+      "host": "www.city.izumo.shimane.jp",
+      "label": "市区町村の公式サイト（出雲市）"
+    },
+    {
+      "host": "www.city.marugame.lg.jp",
+      "label": "市区町村の公式サイト（丸亀市）"
+    },
+    {
+      "host": "www.city.imabari.ehime.jp",
+      "label": "市区町村の公式サイト（今治市）"
+    },
+    {
+      "host": "www.city.karatsu.lg.jp",
+      "label": "市区町村の公式サイト（唐津市）"
+    },
+    {
+      "host": "www.pref.okayama.lg.jp",
+      "label": "都道府県の公式サイト（防災。2026-12-09 確認）"
+    },
+    {
+      "host": "www.since2011.net",
+      "path": "^/yorisoi/$",
+      "label": "よりそいホットライン（一般社団法人 社会的包摂サポートセンター。厚生労働省の補助事業。2026-12-11 確認）"
+    },
+    {
+      "host": "www.inochinodenwa.org",
+      "label": "いのちの電話（一般社団法人 日本いのちの電話連盟。2026-12-11 確認）"
+    },
+    {
+      "host": "nwsnet.or.jp",
+      "label": "全国女性シェルターネット（民間）。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "host": "www.jfd.or.jp",
+      "label": "全日本ろうあ連盟。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "host": "www.npomoyai.or.jp",
+      "label": "自立生活サポートセンター・もやい（民間）。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "host": "www.city.towada.lg.jp",
+      "label": "十和田市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.misawa.lg.jp",
+      "label": "三沢市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.mutsu.lg.jp",
+      "label": "むつ市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hanamaki.iwate.jp",
+      "label": "花巻市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kitakami.iwate.jp",
+      "label": "北上市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.oshu.iwate.jp",
+      "label": "奥州市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.miyako.iwate.jp",
+      "label": "宮古市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.natori.miyagi.jp",
+      "label": "名取市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tome.miyagi.jp",
+      "label": "登米市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.aizuwakamatsu.fukushima.jp",
+      "label": "会津若松市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sukagawa.fukushima.jp",
+      "label": "須賀川市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yokote.lg.jp",
+      "label": "横手市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.daisen.lg.jp",
+      "label": "大仙市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yurihonjo.lg.jp",
+      "label": "由利本荘市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.noshiro.lg.jp",
+      "label": "能代市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.odate.lg.jp",
+      "label": "大館市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sakata.lg.jp",
+      "label": "酒田市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yonezawa.yamagata.jp",
+      "label": "米沢市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.higashine.yamagata.jp",
+      "label": "東根市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sagae.yamagata.jp",
+      "label": "寒河江市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shinjo.yamagata.jp",
+      "label": "新庄市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hitachi.lg.jp",
+      "label": "日立市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hitachinaka.lg.jp",
+      "label": "ひたちなか市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tsuchiura.lg.jp",
+      "label": "土浦市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ibaraki-koga.lg.jp",
+      "label": "古河市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tochigi.lg.jp",
+      "label": "栃木市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ashikaga.tochigi.jp",
+      "label": "足利市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nasushiobara.tochigi.jp",
+      "label": "那須塩原市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sano.lg.jp",
+      "label": "佐野市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.isesaki.lg.jp",
+      "label": "伊勢崎市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kiryu.lg.jp",
+      "label": "桐生市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tatebayashi.gunma.jp",
+      "label": "館林市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kawagoe.saitama.jp",
+      "label": "川越市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tokorozawa.saitama.jp",
+      "label": "所沢市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.koshigaya.saitama.jp",
+      "label": "越谷市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.soka.saitama.jp",
+      "label": "草加市（公式。2026-12-17 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tagajo.miyagi.jp",
+      "label": "多賀城市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.minamisoma.lg.jp",
+      "label": "南相馬市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kanuma.tochigi.jp",
+      "label": "鹿沼市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.matsudo.chiba.jp",
+      "label": "松戸市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ichikawa.lg.jp",
+      "label": "市川市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kashiwa.lg.jp",
+      "label": "柏市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yachiyo.lg.jp",
+      "label": "八千代市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.setagaya.lg.jp",
+      "label": "世田谷区（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nerima.tokyo.jp",
+      "label": "練馬区（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ota.tokyo.jp",
+      "label": "大田区（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.adachi.tokyo.jp",
+      "label": "足立区（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.fujisawa.kanagawa.jp",
+      "label": "藤沢市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yokosuka.kanagawa.jp",
+      "label": "横須賀市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hiratsuka.kanagawa.jp",
+      "label": "平塚市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.joetsu.niigata.jp",
+      "label": "上越市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shibata.lg.jp",
+      "label": "新発田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sanjo.niigata.jp",
+      "label": "三条市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kashiwazaki.lg.jp",
+      "label": "柏崎市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.imizu.toyama.jp",
+      "label": "射水市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tonami.lg.jp",
+      "label": "砺波市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.oyabe.toyama.jp",
+      "label": "小矢部市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.namerikawa.toyama.jp",
+      "label": "滑川市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nanto.toyama.jp",
+      "label": "南砺市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.komatsu.lg.jp",
+      "label": "小松市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kaga.ishikawa.jp",
+      "label": "加賀市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nonoichi.lg.jp",
+      "label": "野々市市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nomi.ishikawa.jp",
+      "label": "能美市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tsuruga.lg.jp",
+      "label": "敦賀市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.echizen.lg.jp",
+      "label": "越前市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sabae.fukui.jp",
+      "label": "鯖江市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www1.city.obama.fukui.jp",
+      "label": "小浜市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.minami-alps.yamanashi.jp",
+      "label": "南アルプス市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hokuto.yamanashi.jp",
+      "label": "北杜市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nirasaki.lg.jp",
+      "label": "韮崎市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.koshu.yamanashi.jp",
+      "label": "甲州市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tsuru.yamanashi.jp",
+      "label": "都留市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ueda.nagano.jp",
+      "label": "上田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.iida.lg.jp",
+      "label": "飯田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.saku.nagano.jp",
+      "label": "佐久市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.azumino.nagano.jp",
+      "label": "安曇野市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kakamigahara.lg.jp",
+      "label": "各務原市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tajimi.lg.jp",
+      "label": "多治見市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kani.lg.jp",
+      "label": "可児市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.takayama.lg.jp",
+      "label": "高山市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.numazu.shizuoka.jp",
+      "label": "沼津市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.fuji.shizuoka.jp",
+      "label": "富士市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.iwata.shizuoka.jp",
+      "label": "磐田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.fujinomiya.lg.jp",
+      "label": "富士宮市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.okazaki.lg.jp",
+      "label": "岡崎市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ichinomiya.aichi.jp",
+      "label": "一宮市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.toyohashi.lg.jp",
+      "label": "豊橋市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kasugai.lg.jp",
+      "label": "春日井市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.suzuka.lg.jp",
+      "label": "鈴鹿市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.matsusaka.mie.jp",
+      "label": "松阪市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kuwana.lg.jp",
+      "label": "桑名市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ise.mie.jp",
+      "label": "伊勢市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nagahama.lg.jp",
+      "label": "長浜市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.higashiomi.shiga.jp",
+      "label": "東近江市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hikone.lg.jp",
+      "label": "彦根市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.moriyama.lg.jp",
+      "label": "守山市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kameoka.kyoto.jp",
+      "label": "亀岡市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.maizuru.kyoto.jp",
+      "label": "舞鶴市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.fukuchiyama.lg.jp",
+      "label": "福知山市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nagaokakyo.lg.jp",
+      "label": "長岡京市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.higashiosaka.lg.jp",
+      "label": "東大阪市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.toyonaka.osaka.jp",
+      "label": "豊中市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hirakata.osaka.jp",
+      "label": "枚方市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.suita.osaka.jp",
+      "label": "吹田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.takatsuki.osaka.jp",
+      "label": "高槻市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.amagasaki.hyogo.jp",
+      "label": "尼崎市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.akashi.lg.jp",
+      "label": "明石市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kakogawa.lg.jp",
+      "label": "加古川市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ikoma.lg.jp",
+      "label": "生駒市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yamatokoriyama.lg.jp",
+      "label": "大和郡山市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tenri.nara.jp",
+      "label": "天理市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kashiba.lg.jp",
+      "label": "香芝市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kainan.lg.jp",
+      "label": "海南市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hashimoto.lg.jp",
+      "label": "橋本市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kinokawa.lg.jp",
+      "label": "紀の川市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.iwade.lg.jp",
+      "label": "岩出市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shingu.lg.jp",
+      "label": "新宮市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kurayoshi.lg.jp",
+      "label": "倉吉市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hamada.shimane.jp",
+      "label": "浜田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.masuda.lg.jp",
+      "label": "益田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yasugi.shimane.jp",
+      "label": "安来市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.unnan.shimane.jp",
+      "label": "雲南市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.soja.okayama.jp",
+      "label": "総社市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tamano.lg.jp",
+      "label": "玉野市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kasaoka.okayama.jp",
+      "label": "笠岡市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.akaiwa.lg.jp",
+      "label": "赤磐市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kure.lg.jp",
+      "label": "呉市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.higashihiroshima.lg.jp",
+      "label": "東広島市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hatsukaichi.hiroshima.jp",
+      "label": "廿日市市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.mihara.hiroshima.jp",
+      "label": "三原市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ube.yamaguchi.jp",
+      "label": "宇部市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shunan.lg.jp",
+      "label": "周南市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.iwakuni.lg.jp",
+      "label": "岩国市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hofu.yamaguchi.jp",
+      "label": "防府市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.anan.tokushima.jp",
+      "label": "阿南市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.naruto.tokushima.jp",
+      "label": "鳴門市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yoshinogawa.lg.jp",
+      "label": "吉野川市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.mima.lg.jp",
+      "label": "美馬市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sakaide.lg.jp",
+      "label": "坂出市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kanonji.kagawa.jp",
+      "label": "観音寺市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.mitoyo.lg.jp",
+      "label": "三豊市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.niihama.lg.jp",
+      "label": "新居浜市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.saijo.ehime.jp",
+      "label": "西条市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.uwajima.ehime.jp",
+      "label": "宇和島市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shikokuchuo.ehime.jp",
+      "label": "四国中央市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kochi-konan.lg.jp",
+      "label": "香南市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kami.lg.jp",
+      "label": "香美市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shimanto.lg.jp",
+      "label": "四万十市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.sukumo.kochi.jp",
+      "label": "宿毛市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kurume.fukuoka.jp",
+      "label": "久留米市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.iizuka.lg.jp",
+      "label": "飯塚市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.omuta.lg.jp",
+      "label": "大牟田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kasuga.fukuoka.jp",
+      "label": "春日市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.chikushino.fukuoka.jp",
+      "label": "筑紫野市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.itoshima.lg.jp",
+      "label": "糸島市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tosu.lg.jp",
+      "label": "鳥栖市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.imari.lg.jp",
+      "label": "伊万里市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.takeo.lg.jp",
+      "label": "武雄市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.saga-kashima.lg.jp",
+      "label": "鹿島市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ogi.lg.jp",
+      "label": "小城市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.isahaya.nagasaki.jp",
+      "label": "諫早市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.omura.nagasaki.jp",
+      "label": "大村市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.shimabara.lg.jp",
+      "label": "島原市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.goto.nagasaki.jp",
+      "label": "五島市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hirado.nagasaki.jp",
+      "label": "平戸市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.koshi.lg.jp",
+      "label": "合志市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.arao.lg.jp",
+      "label": "荒尾市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.uki.kumamoto.jp",
+      "label": "宇城市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kikuchi.lg.jp",
+      "label": "菊池市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.yamaga.kumamoto.jp",
+      "label": "山鹿市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.saiki.oita.jp",
+      "label": "佐伯市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.hita.oita.jp",
+      "label": "日田市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.usa.oita.jp",
+      "label": "宇佐市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.usuki.oita.jp",
+      "label": "臼杵市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nobeoka.miyazaki.jp",
+      "label": "延岡市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.nichinan.lg.jp",
+      "label": "日南市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kobayashi.lg.jp",
+      "label": "小林市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.saito.lg.jp",
+      "label": "西都市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.kanoya.lg.jp",
+      "label": "鹿屋市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.satsumasendai.lg.jp",
+      "label": "薩摩川内市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.aira.lg.jp",
+      "label": "姶良市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.amami.lg.jp",
+      "label": "奄美市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "city.uruma.lg.jp",
+      "label": "うるま市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.uruma.lg.jp",
+      "label": "うるま市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.urasoe.lg.jp",
+      "label": "浦添市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.ginowan.lg.jp",
+      "label": "宜野湾市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.tomigusuku.lg.jp",
+      "label": "豊見城市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.miyakojima.lg.jp",
+      "label": "宮古島市（公式。2026-12-18 都道府県の相談先をそろえる運用者の決定で追加）"
+    },
+    {
+      "host": "www.city.goshogawara.lg.jp",
+      "label": "市区町村の公式サイト（五所川原市）"
+    },
+    {
+      "host": "www.city.kamaishi.iwate.jp",
+      "label": "市区町村の公式サイト（釜石市）"
+    },
+    {
+      "host": "www.city.ofunato.iwate.jp",
+      "label": "市区町村の公式サイト（大船渡市）"
+    },
+    {
+      "host": "www.city.shiogama.miyagi.jp",
+      "label": "市区町村の公式サイト（塩竈市）"
+    },
+    {
+      "host": "www.city.iwanuma.miyagi.jp",
+      "label": "市区町村の公式サイト（岩沼市）"
+    },
+    {
+      "host": "www.city.kitaakita.akita.jp",
+      "label": "市区町村の公式サイト（北秋田市）"
+    },
+    {
+      "host": "www.city.kazuno.lg.jp",
+      "label": "市区町村の公式サイト（鹿角市）"
+    },
+    {
+      "host": "www.city.tendo.yamagata.jp",
+      "label": "市区町村の公式サイト（天童市）"
+    },
+    {
+      "host": "www.city.shirakawa.fukushima.jp",
+      "label": "市区町村の公式サイト（白河市）"
+    },
+    {
+      "host": "www.city.nihonmatsu.lg.jp",
+      "label": "市区町村の公式サイト（二本松市）"
+    },
+    {
+      "host": "www.city.toride.ibaraki.jp",
+      "label": "市区町村の公式サイト（取手市）"
+    },
+    {
+      "host": "www.city.kasama.lg.jp",
+      "label": "市区町村の公式サイト（笠間市）"
+    },
+    {
+      "host": "www.city.shibukawa.lg.jp",
+      "label": "市区町村の公式サイト（渋川市）"
+    },
+    {
+      "host": "www.city.fujioka.gunma.jp",
+      "label": "市区町村の公式サイト（藤岡市）"
+    },
+    {
+      "host": "www.city.kasukabe.lg.jp",
+      "label": "市区町村の公式サイト（春日部市）"
+    },
+    {
+      "host": "www.city.narashino.lg.jp",
+      "label": "市区町村の公式サイト（習志野市）"
+    },
+    {
+      "host": "www.city.urayasu.lg.jp",
+      "label": "市区町村の公式サイト（浦安市）"
+    },
+    {
+      "host": "www.city.machida.tokyo.jp",
+      "label": "市区町村の公式サイト（町田市）"
+    },
+    {
+      "host": "www.city.chigasaki.kanagawa.jp",
+      "label": "市区町村の公式サイト（茅ヶ崎市）"
+    },
+    {
+      "host": "www.city.tsubame.niigata.jp",
+      "label": "市区町村の公式サイト（燕市）"
+    },
+    {
+      "host": "www.city.himi.toyama.jp",
+      "label": "市区町村の公式サイト（氷見市）"
+    },
+    {
+      "host": "www.city.uozu.toyama.jp",
+      "label": "市区町村の公式サイト（魚津市）"
+    },
+    {
+      "host": "www.city.nanao.lg.jp",
+      "label": "市区町村の公式サイト（七尾市）"
+    },
+    {
+      "host": "www.city.kahoku.lg.jp",
+      "label": "市区町村の公式サイト（かほく市）"
+    },
+    {
+      "host": "www.city.hakui.lg.jp",
+      "label": "市区町村の公式サイト（羽咋市）"
+    },
+    {
+      "host": "www.city.katsuyama.fukui.jp",
+      "label": "市区町村の公式サイト（勝山市）"
+    },
+    {
+      "host": "www.city.awara.lg.jp",
+      "label": "市区町村の公式サイト（あわら市）"
+    },
+    {
+      "host": "www.city.yamanashi.yamanashi.jp",
+      "label": "市区町村の公式サイト（山梨市）"
+    },
+    {
+      "host": "www.city.kai.yamanashi.jp",
+      "label": "市区町村の公式サイト（甲斐市）"
+    },
+    {
+      "host": "www.city.fuefuki.yamanashi.jp",
+      "label": "市区町村の公式サイト（笛吹市）"
+    },
+    {
+      "host": "www.city.chino.lg.jp",
+      "label": "市区町村の公式サイト（茅野市）"
+    },
+    {
+      "host": "www.city.suwa.lg.jp",
+      "label": "市区町村の公式サイト（諏訪市）"
+    },
+    {
+      "host": "www.city.seki.lg.jp",
+      "label": "市区町村の公式サイト（関市）"
+    },
+    {
+      "host": "www.city.nakatsugawa.lg.jp",
+      "label": "市区町村の公式サイト（中津川市）"
+    },
+    {
+      "host": "www.city.yaizu.lg.jp",
+      "label": "市区町村の公式サイト（焼津市）"
+    },
+    {
+      "host": "www.city.anjo.aichi.jp",
+      "label": "市区町村の公式サイト（安城市）"
+    },
+    {
+      "host": "www.city.nabari.lg.jp",
+      "label": "市区町村の公式サイト（名張市）"
+    },
+    {
+      "host": "www.city.joyo.kyoto.jp",
+      "label": "市区町村の公式サイト（城陽市）"
+    },
+    {
+      "host": "www.city.ibaraki.osaka.jp",
+      "label": "市区町村の公式サイト（茨木市）"
+    },
+    {
+      "host": "www.city.takarazuka.hyogo.jp",
+      "label": "市区町村の公式サイト（宝塚市）"
+    },
+    {
+      "host": "www.city.itami.lg.jp",
+      "label": "市区町村の公式サイト（伊丹市）"
+    },
+    {
+      "host": "www.city.gojo.lg.jp",
+      "label": "市区町村の公式サイト（五條市）"
+    },
+    {
+      "host": "www.city.sakurai.lg.jp",
+      "label": "市区町村の公式サイト（桜井市）"
+    },
+    {
+      "host": "www.city.gose.nara.jp",
+      "label": "市区町村の公式サイト（御所市）"
+    },
+    {
+      "host": "www.city.gobo.lg.jp",
+      "label": "市区町村の公式サイト（御坊市）"
+    },
+    {
+      "host": "www.city.arida.lg.jp",
+      "label": "市区町村の公式サイト（有田市）"
+    },
+    {
+      "host": "www.town.yazu.tottori.jp",
+      "label": "市区町村の公式サイト（八頭町）"
+    },
+    {
+      "host": "www1.town.chizu.tottori.jp",
+      "label": "市区町村の公式サイト（智頭町）"
+    },
+    {
+      "host": "www.city.gotsu.lg.jp",
+      "label": "市区町村の公式サイト（江津市）"
+    },
+    {
+      "host": "www.city.ibara.okayama.jp",
+      "label": "市区町村の公式サイト（井原市）"
+    },
+    {
+      "host": "www.city.niimi.okayama.jp",
+      "label": "市区町村の公式サイト（新見市）"
+    },
+    {
+      "host": "www.city.miyoshi.hiroshima.jp",
+      "label": "市区町村の公式サイト（三次市）"
+    },
+    {
+      "host": "www.city.hagi.lg.jp",
+      "label": "市区町村の公式サイト（萩市）"
+    },
+    {
+      "host": "www.city.kudamatsu.lg.jp",
+      "label": "市区町村の公式サイト（下松市）"
+    },
+    {
+      "host": "www.city.komatsushima.lg.jp",
+      "label": "市区町村の公式サイト（小松島市）"
+    },
+    {
+      "host": "www.town.aizumi.lg.jp",
+      "label": "市区町村の公式サイト（藍住町）"
+    },
+    {
+      "host": "www.city.zentsuji.kagawa.jp",
+      "label": "市区町村の公式サイト（善通寺市）"
+    },
+    {
+      "host": "www.city.yawatahama.ehime.jp",
+      "label": "市区町村の公式サイト（八幡浜市）"
+    },
+    {
+      "host": "www.city.nankoku.lg.jp",
+      "label": "市区町村の公式サイト（南国市）"
+    },
+    {
+      "host": "www.city.susaki.lg.jp",
+      "label": "市区町村の公式サイト（須崎市）"
+    },
+    {
+      "host": "www.city.unzen.nagasaki.jp",
+      "label": "市区町村の公式サイト（雲仙市）"
+    },
+    {
+      "host": "www.city.minamata.lg.jp",
+      "label": "市区町村の公式サイト（水俣市）"
+    },
+    {
+      "host": "www.city.yatsushiro.lg.jp",
+      "label": "市区町村の公式サイト（八代市）"
+    },
+    {
+      "host": "www.city.uto.lg.jp",
+      "label": "市区町村の公式サイト（宇土市）"
+    },
+    {
+      "host": "www.city.yufu.oita.jp",
+      "label": "市区町村の公式サイト（由布市）"
+    },
+    {
+      "host": "www.city.kitsuki.lg.jp",
+      "label": "市区町村の公式サイト（杵築市）"
+    },
+    {
+      "host": "www.city.bungotakada.oita.jp",
+      "label": "市区町村の公式サイト（豊後高田市）"
     }
   ],
   "fetchEndpoints": {
@@ -1843,6 +3163,9 @@
     "nasaNews": "https://www.nasa.gov/news-release/feed/",
     "nihNews": "https://www.nih.gov/news-releases/feed.xml",
     "ipaAlert": "https://www.ipa.go.jp/security/alert-rss.rdf",
+    "gdacsAlerts": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP",
+    "jmaExtra": "https://www.data.jma.go.jp/developer/xml/feed/extra_l.xml",
+    "jmaEqvol": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
     "wbPoverty": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.DDAY?format=json&mrnev=1&per_page=400",
     "wbGini": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?format=json&mrnev=1&per_page=400",
     "wbGdpPpp": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1&per_page=400",
@@ -1855,7 +3178,20 @@
     "wbTertiary": "https://api.worldbank.org/v2/country/all/indicator/SE.TER.ENRR?format=json&mrnev=1&per_page=400",
     "wbInternet": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&mrnev=1&per_page=400",
     "wbGdpGrowth": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&mrnev=1&per_page=400",
-    "wbCentralDebt": "https://api.worldbank.org/v2/country/all/indicator/GC.DOD.TOTL.GD.ZS?format=json&mrnev=1&per_page=400"
+    "wbCentralDebt": "https://api.worldbank.org/v2/country/all/indicator/GC.DOD.TOTL.GD.ZS?format=json&mrnev=1&per_page=400",
+    "iloEarnings": "https://sdmx.ilo.org/rest/data/ILO,DF_EAR_EMTA_SEX_CUR_NB/.A.EAR_EMTA_NB.SEX_T.CUR_TYPE_PPP?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
+    "iloMinWage": "https://sdmx.ilo.org/rest/data/ILO,DF_EAR_INEE_CUR_NB/.A.EAR_INEE_NB.CUR_TYPE_PPP?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
+    "iloHours": "https://sdmx.ilo.org/rest/data/ILO,DF_HOW_TEMP_SEX_NB/.A.HOW_TEMP_NB.SEX_T?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
+    "iloSocProt": "https://sdmx.ilo.org/rest/data/ILO,DF_SDG_0131_SEX_SOC_RT/.A.SDG_0131_RT.SEX_T.SOC_CONTIG_TOTAL?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
+    "euAiUse": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=EN&indic_is=E_AI_TANY&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K&sinceTimePeriod=2021",
+    "swpcScales": "https://services.swpc.noaa.gov/products/noaa-scales.json",
+    "reliefwebDisasters": "https://api.reliefweb.int/v2/disasters",
+    "whoNewsPrevent": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60",
+    "whoNewsDays": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60"
+  },
+  "_fetchPatternsNote": "fetchEndpoints の決まった URL のほかに、形を決めて取りに行ってよい URL（正規表現。https・? や # なし）。jmaQuakeDetail：気象庁の防災情報XMLの個別の電文のうち「震源・震度に関する情報」（VXSE53）だけ。長期フィード eqvol_l.xml の項目のリンクから取る（scripts/fetch-jma-quake.mjs。2026-12-10 運用者の決定 N-027）",
+  "fetchPatterns": {
+    "jmaQuakeDetail": "^https://www\\.data\\.jma\\.go\\.jp/developer/xml/data/[0-9]{14}_[0-9]+_VXSE53_[0-9]{6}\\.xml$"
   },
   "enabledFetchers": {
     "whoDon": true,
@@ -1870,6 +3206,9 @@
     "nasaNews": true,
     "nihNews": true,
     "ipaAlert": true,
+    "gdacsAlerts": true,
+    "jmaWarnings": true,
+    "jmaQuakes": true,
     "wbPoverty": true,
     "wbGini": true,
     "wbGdpPpp": true,
@@ -1882,7 +3221,16 @@
     "wbTertiary": true,
     "wbInternet": false,
     "wbGdpGrowth": true,
-    "wbCentralDebt": true
+    "wbCentralDebt": true,
+    "iloEarnings": true,
+    "iloMinWage": true,
+    "iloHours": true,
+    "iloSocProt": true,
+    "euAiUse": true,
+    "swpcScales": true,
+    "reliefwebDisasters": false,
+    "whoNewsPrevent": true,
+    "whoNewsDays": true
   },
   "_forbiddenNote": "断定・誇大・優劣表現の仕掛け線。日本語は全角半角・見えない文字・空白を除いた形で部分一致、英語は単語境界つきの正規表現。最終確認は運用者のレビュー。",
   "forbiddenPhrases": [
@@ -2171,14 +3519,16 @@
     {
       "url": "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=53",
       "pages": [
-        "emergency-care.html"
+        "emergency-care.html",
+        "emergency-care.en.html"
       ],
       "label": "国立精神・神経医療研究センター病院のコラム第24回「発作時の対応について」（急な病気・けがのページの、てんかん発作の出典。病院サイトのリニューアルで、? の付いた URL になった）"
     },
     {
       "url": "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=52",
       "pages": [
-        "emergency-care.html"
+        "emergency-care.html",
+        "emergency-care.en.html"
       ],
       "label": "国立精神・神経医療研究センター病院のコラム第23回「てんかん重積」とは？（同じく、救急車を呼ぶ目安の出典）"
     },
@@ -2274,6 +3624,1333 @@
         "about.en.html"
       ],
       "label": "開発応援チップ（Buy Me a Coffee・英語）"
+    },
+    {
+      "url": "https://aws.amazon.com/jp/certification/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：AWS認定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://bousaisi.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html",
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：防災士（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）（2026-12-17：電気もネットもない日の知識のページにも置く。運用者の承認）"
+    },
+    {
+      "url": "https://cc.musabi.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：武蔵野美術大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://ch.u-tokyo.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：UTokyo Channel（東京大学）（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://corres.tokyomirai.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：東京未来大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://cpa-learning.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：FINACラーニング（旧CPAラーニング）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://dl.musashino-u.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：武蔵野大学 通信教育部（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://dotinstall.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ドットインストール（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://gacco.org/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：gacco（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://gyosei-shiken.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：行政書士試験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://kentei.tokyo-cci.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：東京商工会議所の検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://learn.microsoft.com/ja-jp/training/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Microsoft Learn（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://minato-jf.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：JF日本語eラーニング みなと（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://progate.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Progate（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://psych.or.jp/public/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：日本心理学会（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
+    },
+    {
+      "url": "https://seisa.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：星槎大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://skillbuilder.aws/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：AWS Skill Builder（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://tsushin.bukkyo-u.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：佛教大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://tsushin.do-johodai.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：北海道情報大学 通信教育部（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.aft.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：色彩検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.ap-siken.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：応用情報技術者試験ドットコム（個人運営。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.aromakankyo.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：アロマテラピー検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.career-shiken.org/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：キャリアコンサルタント試験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.chuken.gr.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：中国語検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.chuo-u.ac.jp/academics/faculties/correspondence/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：中央大学 法学部通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.cyber-u.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：サイバー大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.ets.org/toefl.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：TOEFL（ETS・英語）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.exam.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：衛生管理者試験など（安全衛生技術試験協会）（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.fe-siken.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：基本情報技術者試験ドットコム（個人運営。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.hangul.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ハングル能力検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.human.ac.jp/correspondence/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：人間総合科学大学（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
+    },
+    {
+      "url": "https://www.iibc-global.org/toeic.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：TOEIC Program（IIBC）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.internet.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：東京通信大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.itpassportsiken.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ITパスポート試験ドットコム（個人運営。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.jccpp.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：公認心理師試験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.jdla.org/certificate/general/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：G検定（ジェネラリスト検定）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.jlpt.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：日本語能力試験（JLPT）（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.jmooc.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：JMOOC（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.jwu.ac.jp/ccde/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：日本女子大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.kentei-info-ip-edu.org/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：知的財産管理技能検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.kentei.ne.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：日商簿記・日商PC・販売士（商工会議所の検定）（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.kenteishiken.gr.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：銀行業務検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://products.kinzai.or.jp/exam-fp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：FP技能検定（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
+    },
+    {
+      "url": "https://www.kyoto-art.ac.jp/t/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：京都芸術大学 通信教育部（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.meisei-u.ac.jp/dce/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：明星大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.mental-health.ne.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：メンタルヘルス・マネジメント検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.nail-kentei.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ネイリスト技能検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.nfu.ne.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：日本福祉大学 通信教育部（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.cord.osaka-geidai.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：大阪芸術大学（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
+    },
+    {
+      "url": "https://www.ouj.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：放送大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.sanno.ac.jp/tukyo/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：産業能率大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.sc-siken.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：情報処理安全確保支援士ドットコム（個人運営。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.sg-siken.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：情報セキュリティマネジメント試験ドットコム（個人運営。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.sharosi-siken.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：社会保険労務士試験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.shiken.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：電気工事士・電験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.shoubo-shiken.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：危険物取扱者・消防設備士（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.soka.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：創価大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.sssc.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：社会福祉士・介護福祉士・精神保健福祉士（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.tfu.ac.jp/tushin/index.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：東北福祉大学 通信教育部（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.toukei-kentei.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：統計検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.toyo.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：東洋大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.tsushin.keio.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：慶應義塾大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.uce.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：私立大学通信教育協会（一覧の入口）（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.w3.org/WAI/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：W3C WAI（Webアクセシビリティ）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://zen.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ZEN大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.webdesign.gr.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：ウェブデザイン技能検定（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.cgarts.or.jp/kentei/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：CG-ARTS検定（Webデザイナー検定など）（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.sikaku.gr.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：サーティファイの認定試験（Webクリエイター・Excel表計算など）（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/kouseiroudoushou/shikaku_shiken/kangoshi/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：看護師国家試験（厚生労働省）（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.nurse.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：日本看護協会（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.nurse-center.net/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：eナースセンター（ナースセンター）（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.fukushi-work.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：福祉のお仕事（中央福祉人材センター）（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.ntt-east.co.jp/saigai/voice171/",
+      "pages": [
+        "bousai-pocket.html",
+        "offline-survival.en.html",
+        "offline-survival.html",
+        "safety.html"
+      ],
+      "label": "安全に暮らすページの「民間の公式の情報（参考）」：災害用伝言ダイヤル（171）の使い方（NTT東日本）（2026-12-07 AIが公式ページを開いて確認。運用者が決めた民間の4種類の範囲）（2026-12-17：電気もネットもない日の知識のページにも置く。運用者の承認）"
+    },
+    {
+      "url": "https://www.jrc.or.jp/",
+      "pages": [
+        "safety.html"
+      ],
+      "label": "安全に暮らすページの「民間の公式の情報（参考）」：日本赤十字社（2026-12-07 AIが公式ページを開いて確認。運用者が決めた民間の4種類の範囲）"
+    },
+    {
+      "url": "https://www.inochinodenwa.org/",
+      "pages": [
+        "kokoro-care.en.html",
+        "kokoro-care.html",
+        "safety.html"
+      ],
+      "label": "安全に暮らすページの「民間の公式の情報（参考）」：日本いのちの電話連盟（2026-12-07 AIが公式ページを開いて確認。運用者が決めた民間の4種類の範囲。こころの応急手当（日英）への掲載は 2026-12-18 運用者が承認）"
+    },
+    {
+      "url": "https://www.dpri.kyoto-u.ac.jp/",
+      "pages": [
+        "safety.html"
+      ],
+      "label": "安全に暮らすページの「民間の公式の情報（参考）」：京都大学防災研究所（2026-12-07 AIが公式ページを開いて確認。運用者が決めた民間の4種類の範囲）"
+    },
+    {
+      "url": "https://transparencyreport.google.com/safe-browsing/search",
+      "pages": [
+        "js/site-dialog.js"
+      ],
+      "label": "外のリンクを開く前の確認の窓：自分で調べたい人向けの「セーフ ブラウジング（サイトのステータス）」のページ（2026-12 運用者の決定。調べたいアドレスはこのサイトから送らず、利用者が自分で貼り付ける）"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/index.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：厚生労働省「栄養・食育対策」（調理師関係）（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000065164.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：厚生労働省「製菓衛生師」（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/newpage_11114.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：厚生労働省「技能講習補助教材」（フォークリフトなど、多言語）（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_tk4_000105.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：国土交通省「トラック運送業における人材確保のためのパンフレット・好事例集」（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/bunya/koyou/kaigo_roudou/looking_job3.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：厚生労働省「離職中で、生活費を確保しつつスキルアップしたい」（介護の職業訓練）（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：厚生労働省「登録販売者試験問題の作成に関する手引き」（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/support/portal/guidebook_all.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：出入国在留管理庁「生活・就労ガイドブック」（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/support/portal/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：出入国在留管理庁「外国人生活支援ポータルサイト」（公的。2026-12-08 に原典を開いて確認）"
+    },
+    {
+      "url": "https://developer.mozilla.org/ja/docs/Learn_web_development",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：MDN Web Docs「ウェブ開発の学習」（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://web.dev/learn",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：web.dev「Learn」（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.tohoho-web.com/www.htm",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：とほほのWWW入門（個人運営。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.freecodecamp.org/japanese/learn/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：freeCodeCamp（日本語。民間の非営利団体。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://typescriptbook.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：サバイバルTypeScript（個人運営・有志。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://doc.rust-jp.rs/book-ja/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：The Rust Programming Language 日本語版（個人運営・有志の翻訳。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://sqlbolt.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：SQLBolt（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://atcoder.jp/home",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：AtCoder（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://ocw.mit.edu/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：MIT OpenCourseWare（大学・学会。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://mos.odyssey-com.co.jp/about/index.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：MOS「MOSとは」（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.zenkei.or.jp/exam/bookkeeping",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：全経簿記能力検定（公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.jafp.or.jp/exam/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：FP技能検定（日本FP協会。公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.retio.or.jp/exam/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：宅地建物取引士試験（公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.jsda.or.jp/gaimuin/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：証券外務員（日本証券業協会。公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://jitsumu-ginou-kentei.jp/HS/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：秘書検定（実務技能検定協会。民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://jitsumu-ginou-kentei.jp/BB/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ビジネス文書検定（実務技能検定協会。民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://jitsumu-ginou-kentei.jp/SV/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：サービス接遇検定（実務技能検定協会。民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.eiken.or.jp/eiken/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：英検（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.hoyokyo.or.jp/exam/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：保育士試験（公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.rbc.or.jp/exam/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：理容師・美容師国家試験（公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.javada.or.jp/jigyou/gino/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：技能検定（中央職業能力開発協会。公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.kanken.or.jp/kanken/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：漢字検定（公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.kindai.ac.jp/tsushin/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：近畿大学 通信教育部（大学・学会。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://jupaken.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：心理学検定（日本心理学諸学会連合。大学・学会。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://pythonic-exam.com/exam/basic",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Python基礎試験（Pythonエンジニア育成推進協会。民間。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.dld.nihon-u.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：日本大学 通信教育部（大学・学会。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://dec.otemae.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：大手前大学 通信教育部（大学・学会。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.udemy.com/ja/courses/free/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Udemy（無料の講座の一覧）（民間・一部有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.coursera.org/about",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Coursera（英語）（民間・一部有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://ja.duolingo.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Duolingo（デュオリンゴ）（民間・一部有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://schoo.jp/about",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：Schoo（スクー）（民間・一部有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://learning.linkedin.com/ja-jp/office",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：LinkedInラーニング（Officeの講座）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://studying.jp/lineup.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：スタディング（講座の一覧）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.u-can.co.jp/course/kouza/shikaku.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ユーキャン（資格の講座の一覧）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.tac-school.co.jp/media/media_tusin.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：資格の学校TAC（通信講座）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.lec-jp.com/group/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：LEC東京リーガルマインド（全講座の一覧）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.o-hara.jp/gakushustyle_detail_02",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：資格の大原（通信講座）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://haec.athuman.com/shop/pages/allcourse.aspx",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ヒューマンアカデミー通信講座（講座の一覧）（民間・有料。2026-12-12 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.ntt-east.co.jp/en/saigai/voice171/",
+      "pages": [
+        "bousai-pocket.en.html",
+        "safety.en.html"
+      ],
+      "label": "安全に暮らす（英語）の「When a disaster happens in Japan」：災害用伝言ダイヤル（171）の英語の案内（NTT東日本）（2026-12-12 AIが公式ページを開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.jrc.or.jp/study/",
+      "pages": [
+        "safety.html",
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "安全に暮らすの「関連する団体」：日本赤十字社「講習について」（救急法などの講習の案内）。トップページへのリンクから置き換え（2026-12-12 AIが公式ページを開いて確認。置き換えは運営者が依頼）（2026-12-17：電気もネットもない日の知識のページにも置く。運用者の承認）"
+    },
+    {
+      "url": "https://accessreading.org/",
+      "pages": [
+        "learning.html",
+        "learning.en.html",
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：AccessReading（東京大学先端科学技術研究センター。読むことに困難のある児童生徒への音声教材）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.doit-japan.org/",
+      "pages": [
+        "learning.html",
+        "learning.en.html",
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：DO-IT Japan（東京大学先端科学技術研究センター。障害のある学生の進学・就職の支援）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.npo-edge.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html",
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：NPO法人エッジ（ディスレクシアの理解と支援の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.kanjipedia.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：漢字ペディア（日本漢字能力検定協会の無料の辞典。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.jald.or.jp/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：日本LD学会（学会）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.jpald.net/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：全国LD親の会（保護者の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.e-club.jp/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：NPO法人えじそんくらぶ（ADHDの理解と支援の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.autism.or.jp/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：日本自閉症協会（民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.sapie.or.jp/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：サピエ（視覚障害者等情報総合ネットワーク）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.npomoyai.or.jp/help",
+      "pages": [
+        "troubles.html",
+        "troubles.en.html"
+      ],
+      "label": "困りごとの逆引き・住まい：自立生活サポートセンター・もやい（民間）の相談ページ。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.ncasa-japan.jp/you-do/treatment/treatment-map/",
+      "pages": [
+        "troubles.html",
+        "troubles.en.html"
+      ],
+      "label": "困りごとの逆引き・生活費：依存症対策全国センター（久里浜医療センター運営）の相談窓口・医療機関マップ。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.zenginkyo.or.jp/hanzai/7323/",
+      "pages": [
+        "troubles.html",
+        "troubles.en.html"
+      ],
+      "label": "困りごとの逆引き・生活費：全国銀行協会「口座の売買」注意喚起。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.nichibenren.or.jp/legal_advice.html",
+      "pages": [
+        "troubles.html",
+        "troubles.en.html"
+      ],
+      "label": "困りごとの逆引き・差別いじめ：日本弁護士連合会 法律相談のご案内。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://nwsnet.or.jp/",
+      "pages": [
+        "troubles.html",
+        "troubles.en.html"
+      ],
+      "label": "困りごとの逆引き・暴力：全国女性シェルターネット（民間）。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C3CFB5E52FCBCCA4C8C6EE.html",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "国立天文台 暦Wiki「北と南」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.j-poison-ic.jp/",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "日本中毒情報センター（公益財団法人）（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.jrc.or.jp/about/publication/news/20230705_034149.html",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "日本赤十字社「こころのケア活動」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.jrc.or.jp/chapter/nagasaki/study/seminar/",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "日本赤十字社 長崎県支部「防災セミナー」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.police.pref.chiba.jp/seisoka/safe-life_protect-lady.html",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "千葉県警察「女性の安全対策」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.police.pref.hyogo.lg.jp/seikatu/gosin/data/manual.pdf",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html",
+        "restart-notes.html",
+        "restart-notes.en.html"
+      ],
+      "label": "兵庫県警察「女性のための護身術 ～間合い・離脱技～」（PDF）（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/test/hatsudenki_press.html",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "東京都「発電機の商品テスト」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.tfd.metro.tokyo.lg.jp/lfe/kasai/kasetto.html",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "東京消防庁「カセットこんろの安全な使い方」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.waterworks.metro.tokyo.lg.jp/kurashi/shinsai/sonae/kumioki",
+      "pages": [
+        "offline-survival.html",
+        "offline-survival.en.html"
+      ],
+      "label": "東京都水道局「汲み置き」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
+    },
+    {
+      "url": "https://www.city.ota.tokyo.jp/seikatsu/gomi/keikaku_jisseki/mochisariboushi.html",
+      "pages": [
+        "restart-notes.html",
+        "restart-notes.en.html"
+      ],
+      "label": "大田区「ごみ・資源の持ち去り防止対策」（文明リスタート・ノートの、集積所からの持ち去りが条例違反になる例の出典）"
+    },
+    {
+      "url": "https://ubuntu.com/download/desktop",
+      "pages": [
+        "restart-notes.html",
+        "restart-notes.en.html"
+      ],
+      "label": "Ubuntu 公式サイトのデスクトップ版ダウンロードページ（文明リスタート・ノートの、OSの入れ方と最低の目安の出典。配布元の公式ページ）"
+    },
+    {
+      "url": "https://kiwix.org/en/",
+      "pages": [
+        "knowledge-archive.en.html",
+        "knowledge-archive.html",
+        "restart-notes.en.html",
+        "restart-notes.html"
+      ],
+      "label": "Kiwix 公式サイト（スイスの非営利団体。文明リスタート・ノートの、オフラインで百科事典を読む方法の出典と紹介）"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/joho/sns/t_list.html",
+      "pages": [
+        "restart-notes.html",
+        "restart-notes.en.html"
+      ],
+      "label": "警視庁「公式X（旧Twitter）アカウント一覧」（文明リスタート・ノートの「学べる発信者・公式ページ」。警備部災害対策課のアカウントを一覧ページ経由で案内）"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCVdtxUEtbHXXDIDUi1JxWeA",
+      "pages": [
+        "restart-notes.html",
+        "restart-notes.en.html"
+      ],
+      "label": "キジーkidzy【沖縄ターザン】のYouTube公式チャンネル（文明リスタート・ノートの「学べる発信者・公式ページ」。2026-12-17 運用者の決定で、個人の発信者の公式ページも載せる）"
+    },
+    {
+      "url": "https://www.nipponbudokan.or.jp/budo/disciplines/",
+      "pages": [
+        "restart-notes.html",
+        "restart-notes.en.html"
+      ],
+      "label": "公益財団法人日本武道館「現代武道9種目紹介」（文明リスタート・ノートの「身を守る」。武道の各全国団体への入口。2026-12-17 追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/",
+      "pages": [
+        "hidden-support.en.html",
+        "hidden-support.html",
+        "life-restart.en.html",
+        "life-restart.html"
+      ],
+      "label": "全国健康保険協会（協会けんぽ）「傷病手当金」（人生の再建ノート・知らないと受けられない支援。公的な医療保険の保険者。2026-12-17 108回で追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://www.jarl.org/Japanese/6_Hajimeyo/JARL_AMAdonnamono.pdf",
+      "pages": [
+        "offline-survival.en.html",
+        "offline-survival.html"
+      ],
+      "label": "一般社団法人日本アマチュア無線連盟（JARL）「アマチュア無線ってどんなもの？」（オフライン・サバイバルのSOS・モールス信号の学ぶ入口。民間の団体と明記。2026-12-17 運用者の決定「民間も注意書きつきで載せる」に基づき108回で追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+      "pages": [
+        "restart-notes.en.html",
+        "restart-notes.html"
+      ],
+      "label": "Intel「How to Build a Gaming PC」（文明リスタート・ノート第5章、PCの組み立ての流れ。メーカーの解説で自社製品の紹介を含むと明記。2026-12-17 運用者の決定「民間も注意書きつきで載せる」に基づき108回で追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://cir.nii.ac.jp/",
+      "pages": [
+        "knowledge-archive.en.html",
+        "knowledge-archive.html"
+      ],
+      "label": "国立情報学研究所「CiNii Research」（人類の知識保管庫。論文・本・研究データの検索。大学共同利用機関。2026-12-17 109回で追加。利用規程を確認し、運用者が承認）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/",
+      "pages": [
+        "knowledge-archive.en.html",
+        "knowledge-archive.html"
+      ],
+      "label": "青空文庫（人類の知識保管庫。著作権の切れた作品などをボランティアが入力・公開する民間の電子図書館と明記。LINK-SAFETY.md 7番の例外(4)の考え方で、2026-12-17 109回で追加。青空文庫の案内で、URLつきの紹介に報告・許諾は不要と確認し、運用者が承認）"
+    },
+    {
+      "url": "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-facts-and-figures.aspx",
+      "pages": [
+        "invisible-inequalities.en.html",
+        "invisible-inequalities.html"
+      ],
+      "label": "国際電気通信連合（ITU）「Facts and Figures 2025」の報道発表（世界の見えない格差。国連の専門機関。2026-12-17 110回で追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://www.police.pref.hyogo.lg.jp/seikatu/saitai/add/image/bisai/bisai_06.pdf",
+      "pages": [
+        "why-mistakes.en.html",
+        "why-mistakes.html"
+      ],
+      "label": "兵庫県警察「避難スイッチ」の資料（人はなぜ間違えるのか。正常性バイアス・同調・オオカミ少年効果。2026-12-17 110回で追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/faq/benefit/index.html",
+      "pages": [
+        "hidden-support.en.html",
+        "hidden-support.html"
+      ],
+      "label": "全国健康保険協会（協会けんぽ）「よくあるご質問（給付）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 117回で追加。2026-12-18 運用者が承認）"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/security/personal_info.html",
+      "pages": [
+        "crime-prevention.en.html",
+        "crime-prevention.html"
+      ],
+      "label": "警視庁「ホームページやSNS等に載せる個人情報に注意」（防犯の住まいの防犯。公的機関。2026-12-18 117回で運用者の依頼により追加。2026-12-18 運用者が承認）"
+    },
+    {
+      "url": "https://portraits.niad.ac.jp/",
+      "pages": [
+        "learning.en.html",
+        "learning.html"
+      ],
+      "label": "大学ポートレート（独立行政法人 大学改革支援・学位授与機構。学び直しの大学をさがす。トップページだが検索の入口として注意書きつきで掲載。2026-12-18 117回で運用者の依頼により追加。2026-12-18 運用者が承認）"
     }
   ],
   "_securityLogNote": "このサイトの安全対策の記録（data/curated/security-log.json）の出典に限って使ってよいホスト（完全一致・サブドメインを含めない）。製品の開発元の公式の発表だけ。民間のセキュリティ企業・報道は名前だけを書き、リンクしない。手動掲載（entries.json）やリンク集には使えない。",

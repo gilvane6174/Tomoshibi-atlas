@@ -9,8 +9,9 @@ import { scanText } from './check-privacy.mjs';
 import { emergencyUrls } from './lib/health-checks.mjs';
 import { DATA_ROOT, readCode, readData, isAllowedUrl, isDirectoryUrl, isAnimalUrl, looksLikeHtml, isValidDate, findForbidden, findAttackDetail, hasInvisible, hasMixedScript, notFutureJst, siWithoutExplanation, mentionsSuperIntelligence } from './lib/safety.mjs';
 
-export const LAYERS = ['outbreak', 'research', 'mental', 'welfare', 'security', 'crime', 'disaster', 'quake'];
-export const CURATED_LAYERS = ['research', 'mental', 'welfare', 'crime', 'disaster'];
+// 2026-12-12：灯（ともしび）に4分野を追加（予防と医療の備え・新しい支援の制度・国際デーと啓発・助け合いとボランティア。手動掲載だけ）
+export const LAYERS = ['outbreak', 'research', 'mental', 'welfare', 'security', 'crime', 'disaster', 'quake', 'prevent', 'programs', 'observances', 'volunteer'];
+export const CURATED_LAYERS = ['research', 'mental', 'welfare', 'crime', 'disaster', 'prevent', 'programs', 'observances', 'volunteer'];
 // 相談先リンク集・公式Xアカウントで使える分野（防犯・防災はリンク集を表示しないため含めない。site/js/data.js の DIR_LAYERS と合わせる）
 const DIR_LAYER_IDS = ['outbreak', 'research', 'mental', 'welfare', 'security', 'safety']; // safety：防災・防犯の、その国の公的機関の案内（2026-10-28 追加）
 export const TAGS = ['ransomware', 'ai', 'statistics', 'support', 'policy', 'early-stage', 'approved', 'security', 'disaster', 'crime'];
@@ -264,7 +265,9 @@ export function validateDirectoryDoc(doc, rel = 'directory') {
         errors.push(`${path}.${layer}: 配列が必要`);
         continue;
       }
-      if (links.length > 30) errors.push(`${path}.${layer}: 30件以内`);
+      // 2026-12-15 N回：日本の福祉の分野は困りごと分類が多いため60件まで（ほかの分野は30件まで）
+      const cap = layer === 'welfare' ? 60 : 30;
+      if (links.length > cap) errors.push(`${path}.${layer}: ${cap}件以内`);
       links.forEach((l, i) => {
         const p = `${path}.${layer}[${i}]`;
         if (!isObj(l)) return errors.push(`${p}: オブジェクトが必要`);
@@ -312,7 +315,10 @@ export function validatePrefectures(rel = 'data/directory/prefectures.json') {
         p.local.forEach((l, j) => {
           const lp = `${at}.local[${j}]`;
           if (!isObj(l)) return errors.push(`${lp}: オブジェクトが必要`);
-          for (const k of Object.keys(l)) if (!['id', 'kind', 'name', 'nameKana', 'title', 'url'].includes(k)) errors.push(`${lp}.${k}: 使えないキー`);
+          for (const k of Object.keys(l)) if (!['id', 'kind', 'topic', 'name', 'nameKana', 'title', 'url'].includes(k)) errors.push(`${lp}.${k}: 使えないキー`);
+          // topic：そのページの分野（welfare＝暮らし・福祉の相談（省略時）、bousai＝防災・災害の情報、top＝市区町村の公式サイトのトップ）。2026-12 追加
+          if (l.topic !== undefined && !['welfare', 'bousai', 'top'].includes(l.topic)) errors.push(`${lp}.topic は welfare / bousai / top`);
+          if (l.topic !== undefined && l.kind !== 'city') errors.push(`${lp}.topic は市区町村（city）だけ`);
           if (typeof l.id !== 'string' || !new RegExp(`^jp-local-${p.code}-[a-z0-9][a-z0-9-]{1,60}$`).test(l.id)) errors.push(`${lp}.id は jp-local-${p.code}-<英小文字>`);
           if (ids.has(l.id)) errors.push(`${lp}: id が重複`);
           ids.add(l.id);
@@ -322,8 +328,8 @@ export function validatePrefectures(rel = 'data/directory/prefectures.json') {
           checkText(l.title, `${lp}.title`, errors, { need: ['ja', 'en'], max: 90 });
           if (l.kind === 'shakyo' && typeof l.name?.ja === 'string' && !l.name.ja.endsWith('社会福祉協議会')) errors.push(`${lp}.name.ja: 社会福祉協議会の名前で終わること`);
           if (!isDirectoryUrl(l.url) || /\.pdf$/i.test(l.url)) errors.push(`${lp}.url: 許可リスト外・https でない・?や#・PDF`);
-          // 市区町村は、市区町村の公式ドメイン（city.〜.jp・〜.lg.jp）であること
-          else if (l.kind === 'city' && !/(^|\.)city\.[a-z0-9.-]+\.jp$|\.lg\.jp$/.test(new URL(l.url).hostname)) errors.push(`${lp}.url: 市区町村の公式ドメイン（city.〜.jp・〜.lg.jp）ではない`);
+          // 市区町村は、市区町村の公式ドメイン（city.〜.jp・town.〜.jp・vill.〜.jp・〜.lg.jp）であること（町村は 2026-12 追加）
+          else if (l.kind === 'city' && !/(^|\.)(city|town|vill)\.[a-z0-9.-]+\.jp$|\.lg\.jp$/.test(new URL(l.url).hostname)) errors.push(`${lp}.url: 市区町村の公式ドメイン（city.〜.jp・town.〜.jp・vill.〜.jp・〜.lg.jp）ではない`);
         });
     }
     if (typeof p.ja !== 'string' || !/^[\p{Script=Han}\p{Script=Hiragana}]{2,5}$/u.test(p.ja)) errors.push(`${at}.ja: 都道府県名が不正`);
@@ -357,6 +363,9 @@ export function validatePrefectures(rel = 'data/directory/prefectures.json') {
 // 国の基本情報（首都・言語・通貨・政体・議会）と政府観光局（2026-11-24 追加）：事実だけ。評価や印象の言葉は入れない
 const PROFILE_FIELDS = ['language', 'government', 'legislature']; // 首都は、都市国家など外務省の記載が無い国では省く
 const PROFILE_OPINION = /(独裁的|民主的でない|危険な国|治安が悪い|すばらしい|美しい国|おすすめ|人気|有名な|親日|反日|friendly|dangerous|beautiful|recommended|popular|famous|corrupt|authoritarian regime)/i;
+// 戦争が続いている国には「この国の基本情報」を出さない（運用者の決定。国を足すかは運用者が決める）
+const NO_PROFILE_IDS = new Set(['RUS', 'UKR']);
+
 export function validateCountryProfiles(rel = 'data/curated/country-profiles.json') {
   const errors = [];
   if (!existsSync(resolve(DATA_ROOT, rel))) return errors;
@@ -377,6 +386,7 @@ export function validateCountryProfiles(rel = 'data/curated/country-profiles.jso
   };
   for (const [id, c] of Object.entries(doc.countries)) {
     if (!COUNTRY_IDS.has(id)) errors.push(`${rel}: 地図に無い国（${id}）`);
+    if (NO_PROFILE_IDS.has(id)) errors.push(`${rel}: ${id} には国の基本情報を載せない（戦争が続いている国。運用者の決定）`);
     if (!isObj(c)) {
       errors.push(`${rel}: ${id} の形が違う`);
       continue;
@@ -492,6 +502,11 @@ export function validateEvidence(linksRel = 'data/directory/links.json', evRel =
           if (e.url !== l.url) errors.push(`${evRel}: ${l.id} のURLがリンク集と一致しない`);
           if (!METHODS.has(e.method)) errors.push(`${evRel}: ${l.id} の method が不正`);
           if ((e.method === 'fetched' || e.method === 'operator') && !(isValidDate(e.checkedAt) && notFutureJst(e.checkedAt))) errors.push(`${evRel}: ${l.id} の checkedAt が不正`);
+          // 「既知」（自動アクセスだけ拒否）の記録（2026-12：AIの照合でも付けられるようにし、期限の日付と確認した人を残す）
+          if (e.autoCheck !== undefined && e.autoCheck !== 'blocked-ok') errors.push(`${evRel}: ${l.id} の autoCheck は blocked-ok だけ`);
+          if (e.autoCheckAt !== undefined && !(isValidDate(e.autoCheckAt) && notFutureJst(e.autoCheckAt))) errors.push(`${evRel}: ${l.id} の autoCheckAt が不正`);
+          if (e.autoCheckBy !== undefined && !['operator', 'ai', 'ai2'].includes(e.autoCheckBy)) errors.push(`${evRel}: ${l.id} の autoCheckBy は operator・ai・ai2 のどれか`);
+          if (e.autoCheck === 'blocked-ok' && e.autoCheckBy !== undefined && e.autoCheckBy !== 'operator' && e.autoCheckAt === undefined) errors.push(`${evRel}: ${l.id} はAIの照合の記録なので autoCheckAt（期限の起点）が必要`);
         }
       }
   for (const id of Object.keys(ev)) if (!ids.has(id)) errors.push(`${evRel}: ${id} はリンク集に無い（記録を消す）`);
@@ -597,7 +612,16 @@ export function validateHealthGuideDoc(doc, rel = 'health-guide') {
 export function validateHealthChecksDoc(doc, known, rel = 'health-checks') {
   const errors = [];
   if (!isObj(doc) || doc.schemaVersion !== 1 || !isObj(doc.checks)) return [`${rel}: schemaVersion 1 と checks のオブジェクトが必要`];
-  for (const k of Object.keys(doc)) if (!['schemaVersion', '_note', 'checks'].includes(k)) errors.push(`${rel}.${k}: 定義されていない項目名`);
+  for (const k of Object.keys(doc)) if (!['schemaVersion', '_note', 'checks', 'by'].includes(k)) errors.push(`${rel}.${k}: 定義されていない項目名`);
+  // 誰が確かめたか（2026-12 追加。任意）：operator・ai・ai2 のどれか。checks に記録のあるURLだけ
+  if (doc.by !== undefined) {
+    if (!isObj(doc.by)) errors.push(`${rel}.by: オブジェクトが必要`);
+    else
+      for (const [url, who] of Object.entries(doc.by)) {
+        if (!(url in doc.checks)) errors.push(`${rel}.by: ${url} は checks に記録が無い`);
+        if (!['operator', 'ai', 'ai2'].includes(who)) errors.push(`${rel}.by: ${url} は operator・ai・ai2 のどれか`);
+      }
+  }
   for (const [url, d] of Object.entries(doc.checks)) {
     if (!known.has(url)) errors.push(`${rel}: ${url} は急な病気・けがのページのリンクではない（記録を消す）`);
     if (!(isValidDate(d) && notFutureJst(d))) errors.push(`${rel}: ${url} の日付は YYYY-MM-DD の過去の日付が必要`);
@@ -631,6 +655,36 @@ export function validateHealthGuide(rel = 'data/curated/health-guide.json') {
   return errors;
 }
 
+// 探したが、いまは載せていないもの（data/directory/not-listed.json）。2026-12 追加。
+// 公開の画面には理由の種類に応じた決まった文だけを出すので、ここでは形と言葉の長さ・見えない文字を調べる
+export const NOT_LISTED_REASONS = ['safety', 'unverified', 'policy', 'notfound'];
+export function validateNotListed(rel = 'data/directory/not-listed.json') {
+  const errors = [];
+  const doc = readData(rel);
+  if (!isObj(doc) || doc.schemaVersion !== 1 || !Array.isArray(doc.items)) return [`${rel}: 形式が不正`];
+  const raw = readFileSync(resolve(DATA_ROOT, rel), 'utf8');
+  if (raw !== JSON.stringify(doc, null, 2) + '\n') errors.push(`${rel} 決まった書式（インデント2・\\uエスケープなし・末尾改行）で保存されていない`);
+  const ids = new Set();
+  doc.items.forEach((it, i) => {
+    const at = `${rel} items[${i}]`;
+    if (!isObj(it)) return errors.push(`${at}: 形式が不正`);
+    for (const k of Object.keys(it)) if (!['id', 'scope', 'target', 'name', 'reason', 'decidedAt'].includes(k)) errors.push(`${at}.${k}: 使えないキー`);
+    if (typeof it.id !== 'string' || !/^nl-[a-z0-9-]{2,60}$/.test(it.id) || ids.has(it.id)) errors.push(`${at}.id: nl- で始まる重複しない英小文字・数字・ハイフン`);
+    ids.add(it.id);
+    if (!['site', 'country', 'prefecture'].includes(it.scope)) errors.push(`${at}.scope は site / country / prefecture`);
+    if (it.scope === 'site' && it.target !== null) errors.push(`${at}.target：site のときは null`);
+    if (it.scope === 'country' && !(typeof it.target === 'string' && /^[A-Z]{3}$/.test(it.target))) errors.push(`${at}.target：国は3文字の国コード`);
+    if (it.scope === 'prefecture' && !(typeof it.target === 'string' && /^(0[1-9]|[1-3][0-9]|4[0-7])$/.test(it.target))) errors.push(`${at}.target：都道府県は01〜47`);
+    for (const l of ['ja', 'en']) {
+      const v = it.name?.[l];
+      if (typeof v !== 'string' || !v.trim() || v.length > 80 || /[<>]|https?:/i.test(v) || hasInvisible(v)) errors.push(`${at}.name.${l}: 80文字以内の文（HTML・URL・見えない文字なし）`);
+    }
+    if (!NOT_LISTED_REASONS.includes(it.reason)) errors.push(`${at}.reason は ${NOT_LISTED_REASONS.join(' / ')}`);
+    if (typeof it.decidedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(it.decidedAt)) errors.push(`${at}.decidedAt: YYYY-MM-DD`);
+  });
+  return errors;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const errors = [
     ...validateAnimals(),
@@ -642,6 +696,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ...validateDirectory('data/directory/links.json'),
     ...validateSecurityLog(),
     ...validateHealthGuide(),
+    ...validateNotListed(),
   ];
   if (errors.length) {
     console.error(`検査失敗: ${errors.length}件`);

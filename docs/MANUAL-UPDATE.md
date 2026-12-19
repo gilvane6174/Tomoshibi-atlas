@@ -5,7 +5,7 @@
 
 | やりたいこと | 触るファイル | 誰が変えられるか | 注意 |
 |---|---|---|---|
-| 研究と対策・こころと福祉・防犯・防災に、情報を1件足す／直す／外す | `data/curated/entries.json` と `data/curated/changelog.json`（**2つ一組**） | 運用者・AI（AI は `curated/` ブランチの PR だけ） | 書き方は `ops/CURATION.md`。同じ原典の URL は2件載せられない。外すときも更新履歴に id を書く |
+| 研究と対策・こころと福祉・防犯・防災・予防と医療の備え・新しい支援の制度・国際デー・啓発の日・助け合い・ボランティアに、情報を1件足す／直す／外す | `data/curated/entries.json` と `data/curated/changelog.json`（**2つ一組**） | 運用者・AI（AI は `curated/` ブランチの PR だけ） | 書き方は `ops/CURATION.md`。同じ原典の URL は2件載せられない。外すときも更新履歴に id を書く |
 | 週ごとの候補をまとめて足す | 候補のファイル → `node scripts/add-candidates.mjs 候補.json --write --by ai-curator` | 運用者・AI | 2つのファイルを一組で検査してから書き込む（失敗したら元に戻る） |
 | 「情報のつながりを見る」のテーマ | `data/curated/connections.json` | 運用者だけ | 掲載中の項目の id だけ。因果関係を書かない |
 | 今日の動物たちの豆知識 | `data/curated/animals.json` | 運用者だけ | 悲しい・怖い話につながる言葉は検査で止まる |

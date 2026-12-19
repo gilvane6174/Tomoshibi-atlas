@@ -1,7 +1,7 @@
 // 検索エンジン向けの付帯ファイル（robots.txt / sitemap.xml）と、脆弱性の連絡先（security.txt）を作る。
 // 公開URLは GitHub のリポジトリ変数 SITE_URL（例: https://<ユーザー名>.github.io/Tomoshibi-atlas/）から読む。
 // 未設定・不正な値のときは、絶対URLが必要なもの（canonical・sitemap）を作らない（推測でURLを書かない）。
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export function parseSiteUrl(raw) {
@@ -20,7 +20,8 @@ export function parseSiteUrl(raw) {
 const VERIFY = /^[A-Za-z0-9_-]{10,100}$/;
 const PAIR_EXTRA = {};
 // 日本語だけのページ（日本の制度・窓口の案内）。canonical と og:url を自分自身に付ける
-const JA_ONLY = new Set(['life-support.html', 'safety.html', 'welfare-pref.html', 'crime-prevention.html', 'data-leak.html', 'disability-services.html', 'family-support.html', 'emergency-care.html']);
+// 2026-12-17：英語版ができたページを外し、日本語だけのページ（都道府県別）だけにした（日英の組があるページは組の扱いが先に効く）
+const JA_ONLY = new Set(['welfare-pref.html']);
 const PAGES = [
   ['index.html', '', 'ja'],
   ['index.html', '?lang=en', 'en'],
@@ -42,39 +43,150 @@ const PAGES = [
   ['site-security.en.html', 'site-security.en.html', 'en'],
   ['welfare-pref.html', 'welfare-pref.html', 'ja'],
   ['crime-prevention.html', 'crime-prevention.html', 'ja'],
+  ['crime-prevention.en.html', 'crime-prevention.en.html', 'en'],
   ['data-leak.html', 'data-leak.html', 'ja'],
+  ['data-leak.en.html', 'data-leak.en.html', 'en'],
   ['disability-services.html', 'disability-services.html', 'ja'],
+  ['disability-services.en.html', 'disability-services.en.html', 'en'],
   ['family-support.html', 'family-support.html', 'ja'],
+  ['family-support.en.html', 'family-support.en.html', 'en'],
   ['emergency-care.html', 'emergency-care.html', 'ja'],
+  ['emergency-care.en.html', 'emergency-care.en.html', 'en'],
   ['life-support.html', 'life-support.html', 'ja'],
+  ['life-support.en.html', 'life-support.en.html', 'en'],
+  ['troubles.html', 'troubles.html', 'ja'],
+  ['troubles.en.html', 'troubles.en.html', 'en'],
   ['safety.html', 'safety.html', 'ja'],
+  ['safety.en.html', 'safety.en.html', 'en'],
   ['world-heritage.html', 'world-heritage.html', 'ja'],
   ['world-heritage.en.html', 'world-heritage.en.html', 'en'],
+  ['learning.html', 'learning.html', 'ja'],
+  ['learning.en.html', 'learning.en.html', 'en'],
+  ['english-words.html', 'english-words.html', 'ja'],
+  ['english-words.en.html', 'english-words.en.html', 'en'],
+  ['it-words.html', 'it-words.html', 'ja'],
+  ['it-words.en.html', 'it-words.en.html', 'en'],
+  ['psychology-words.html', 'psychology-words.html', 'ja'],
+  ['psychology-words.en.html', 'psychology-words.en.html', 'en'],
+  ['not-listed.html', 'not-listed.html', 'ja'],
+  ['not-listed.en.html', 'not-listed.en.html', 'en'],
+  ['connections.html', 'connections.html', 'ja'],
+  ['connections.en.html', 'connections.en.html', 'en'],
+  // 2026-12-17：電気もネットもない日の知識（オフライン・サバイバル）
+  ['offline-survival.html', 'offline-survival.html', 'ja'],
+  ['offline-survival.en.html', 'offline-survival.en.html', 'en'],
+  // 2026-12-17：文明リスタート・ノート（もしも文明が止まったら）
+  ['restart-notes.html', 'restart-notes.html', 'ja'],
+  ['restart-notes.en.html', 'restart-notes.en.html', 'en'],
+  // 2026-12-17（108回）：目的から探す・人生の再建ノート・知らないと受けられない支援・ともしび道具箱・食の安全・こころの応急手当
+  ['start.html', 'start.html', 'ja'],
+  ['start.en.html', 'start.en.html', 'en'],
+  ['life-restart.html', 'life-restart.html', 'ja'],
+  ['life-restart.en.html', 'life-restart.en.html', 'en'],
+  ['hidden-support.html', 'hidden-support.html', 'ja'],
+  ['hidden-support.en.html', 'hidden-support.en.html', 'en'],
+  ['toolkit.html', 'toolkit.html', 'ja'],
+  ['toolkit.en.html', 'toolkit.en.html', 'en'],
+  ['food-safety.html', 'food-safety.html', 'ja'],
+  ['food-safety.en.html', 'food-safety.en.html', 'en'],
+  ['kokoro-care.html', 'kokoro-care.html', 'ja'],
+  ['kokoro-care.en.html', 'kokoro-care.en.html', 'en'],
+  // 2026-12-17（109回）：災害と多様な人々・情報の真偽・人を操る仕組み・社会との距離・支える人を支える・大切なものを失ったあと・人類の知識保管庫・文明の裏側
+  ['disaster-diversity.html', 'disaster-diversity.html', 'ja'],
+  ['disaster-diversity.en.html', 'disaster-diversity.en.html', 'en'],
+  ['info-check.html', 'info-check.html', 'ja'],
+  ['info-check.en.html', 'info-check.en.html', 'en'],
+  ['manipulation.html', 'manipulation.html', 'ja'],
+  ['manipulation.en.html', 'manipulation.en.html', 'en'],
+  ['own-pace.html', 'own-pace.html', 'ja'],
+  ['own-pace.en.html', 'own-pace.en.html', 'en'],
+  ['caregivers.html', 'caregivers.html', 'ja'],
+  ['caregivers.en.html', 'caregivers.en.html', 'en'],
+  ['after-loss.html', 'after-loss.html', 'ja'],
+  ['after-loss.en.html', 'after-loss.en.html', 'en'],
+  ['knowledge-archive.html', 'knowledge-archive.html', 'ja'],
+  ['knowledge-archive.en.html', 'knowledge-archive.en.html', 'en'],
+  ['behind-civilization.html', 'behind-civilization.html', 'ja'],
+  ['behind-civilization.en.html', 'behind-civilization.en.html', 'en'],
+  // 2026-12-17（110回）：新ページ9つ
+  ['if-world-stopped.html', 'if-world-stopped.html', 'ja'],
+  ['if-world-stopped.en.html', 'if-world-stopped.en.html', 'en'],
+  ['earth-history.html', 'earth-history.html', 'ja'],
+  ['earth-history.en.html', 'earth-history.en.html', 'en'],
+  ['why-mistakes.html', 'why-mistakes.html', 'ja'],
+  ['why-mistakes.en.html', 'why-mistakes.en.html', 'en'],
+  ['ai-and-life.html', 'ai-and-life.html', 'ja'],
+  ['ai-and-life.en.html', 'ai-and-life.en.html', 'en'],
+  ['cycles-of-harm.html', 'cycles-of-harm.html', 'ja'],
+  ['cycles-of-harm.en.html', 'cycles-of-harm.en.html', 'en'],
+  ['invisible-inequalities.html', 'invisible-inequalities.html', 'ja'],
+  ['invisible-inequalities.en.html', 'invisible-inequalities.en.html', 'en'],
+  ['human-rights-history.html', 'human-rights-history.html', 'ja'],
+  ['human-rights-history.en.html', 'human-rights-history.en.html', 'en'],
+  ['unfinished-problems.html', 'unfinished-problems.html', 'ja'],
+  ['unfinished-problems.en.html', 'unfinished-problems.en.html', 'en'],
+  ['everyday-life-world.html', 'everyday-life-world.html', 'ja'],
+  ['everyday-life-world.en.html', 'everyday-life-world.en.html', 'en'],
 ];
 // 英語版と日本語版の組（canonical・hreflang 用）。2026-11 に追加したページも同じ形
-for (const n of ['weekly', 'updates', 'site-security', 'world3d', 'world-heritage']) {
+// world3d は検索に出さない（noindex）ので、サイトマップ（PAGES）には入れず、組だけ作る
+// 2026-12-11：急な病気・けが（emergency-care）と安全に暮らす（safety）に英語版を追加
+// 2026-12-16：情報・セキュリティのことば（it-words）と心理学のことば（psychology-words）を追加
+// 2026-12-12：防犯・情報漏えい・障がい福祉・ひとり親・暮らしの相談の5ページに英語版を追加
+for (const n of ['weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world']) {
   PAIR_EXTRA[`${n}.html`] = [`${n}.html`, `${n}.en.html`];
   PAIR_EXTRA[`${n}.en.html`] = [`${n}.html`, `${n}.en.html`];
 }
 const PAIRS_BASE = { 'index.html': ['', '?lang=en'], 'about.html': ['about.html', 'about.en.html'], 'about.en.html': ['about.html', 'about.en.html'], 'security-basics.html': ['security-basics.html', 'security-basics.en.html'], 'security-basics.en.html': ['security-basics.html', 'security-basics.en.html'], 'welfare-guide.html': ['welfare-guide.html', 'welfare-guide.en.html'], 'welfare-guide.en.html': ['welfare-guide.html', 'welfare-guide.en.html'], 'compare.html': ['compare.html', 'compare.en.html'], 'compare.en.html': ['compare.html', 'compare.en.html'], 'archive.html': ['archive.html', 'archive.en.html'], 'archive.en.html': ['archive.html', 'archive.en.html'] };
 const PAIRS = { ...PAIRS_BASE, ...PAIR_EXTRA };
+// 入れ子のフォルダにあるページ（吉岡美術館。2026-12-12 運用者の決定で検索に出す）。日英の組で、サイトマップにも入れる
+const NESTED = [
+  ['museum/index.html', 'museum/index.en.html'],
+  ['museum/breathing-room/index.html', 'museum/breathing-room/index.en.html'],
+  // 2026-12-14 K1：展示を戻した（運用者の第6版）。英語版の無い展示（柔らかな檻・あかるいみらい）は、英語版ができてから足す
+  ['museum/snow-keeping-room/index.html', 'museum/snow-keeping-room/index.en.html'],
+  ['museum/unseen-lighthouse/index.html', 'museum/unseen-lighthouse/index.en.html'],
+  ['museum/nameless-garden/index.html', 'museum/nameless-garden/index.en.html'],
+  ['museum/while-the-world-sleeps/index.html', 'museum/while-the-world-sleeps/index.en.html'],
+  ['museum/your-sound/index.html', 'museum/your-sound/index.en.html'],
+  ['museum/uncatalogued-constellations/index.html', 'museum/uncatalogued-constellations/index.en.html'],
+  ['museum/forest-without-time/index.html', 'museum/forest-without-time/index.en.html'],
+  ['museum/sea-of-rescued-words/index.html', 'museum/sea-of-rescued-words/index.en.html'],
+  ['museum/window-to-nowhere/index.html', 'museum/window-to-nowhere/index.en.html'],
+  ['museum/garden-of-lamps/index.html', 'museum/garden-of-lamps/index.en.html'],
+  ['museum/breathing-painting/index.html', 'museum/breathing-painting/index.en.html'],
+  ['museum/surface-of-sound/index.html', 'museum/surface-of-sound/index.en.html'],
+  ['museum/town-that-isnt/index.html', 'museum/town-that-isnt/index.en.html'],
+  ['museum/hollow-dancer/index.html', 'museum/hollow-dancer/index.en.html'],
+  ['museum/four-seasons-diorama/index.html', 'museum/four-seasons-diorama/index.en.html'],
+  ['museum/word-specimens/index.html', 'museum/word-specimens/index.en.html'],
+  ['museum/loom-of-light/index.html', 'museum/loom-of-light/index.en.html'],
+  ['museum/little-planet/index.html', 'museum/little-planet/index.en.html'],
+  ['museum/station-without-passengers/index.html', 'museum/station-without-passengers/index.en.html'],
+];
+// 英語版の無い美術館の展示（柔らかな檻・あかるいみらい）。ページの中身は変えずに、サイトマップにだけ載せる（2026-12-17）
+const NESTED_JA_ONLY = ['museum/soft-cage/index.html', 'museum/bright-future/index.html'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // extraPaths：組み立て時に作ったページ（都道府県別のページなど。日本語だけ）を sitemap に足す
 export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), extraPaths = [] }) {
   const base = parseSiteUrl(siteUrl);
+  // 組み立て結果に実際にあるページだけで組を作る（英語版がまだ無い段階でも、無いページへのリンクを書かない）
+  const files = new Set(readdirSync(out));
+  const have = (p) => p === '' || p.startsWith('?') || files.has(p);
+  const pairOf = (name) => (PAIRS[name] && PAIRS[name].every(have) ? PAIRS[name] : null);
   for (const name of readdirSync(out).filter((n) => n.endsWith('.html'))) {
     const file = resolve(out, name);
     let html = readFileSync(file, 'utf8');
     const tags = [];
     // 日本語だけのページ（都道府県別など）は、自分自身への canonical と og:url だけを付ける
-    if (base && !PAIRS[name] && (JA_ONLY.has(name) || extraPaths.includes(name))) {
+    if (base && !pairOf(name) && (JA_ONLY.has(name) || extraPaths.includes(name))) {
       tags.push(`<link rel="canonical" href="${esc(base + name)}">`, `<meta property="og:url" content="${esc(base + name)}">`);
     }
-    if (base && PAIRS[name]) {
+    if (base && pairOf(name)) {
       // 相対パスの hreflang は、絶対URL版に置き換える（重複させない）
       html = html.replace(/[ \t]*<link rel="alternate" hreflang="(?:ja|en)" href="(?!https:)[^"]*">\n/g, '');
-      const [ja, en] = PAIRS[name];
+      const [ja, en] = pairOf(name);
       const self = name.endsWith('.en.html') ? en : ja;
       // 地球儀のページは ?lang=en で英語版になるため、canonical は付けない（英語版が重複扱いで除外されるのを防ぐ）
       if (name !== 'index.html') tags.push(`<link rel="canonical" href="${esc(base + self)}">`);
@@ -90,11 +202,31 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
     html = html.replace(/<!-- seo:abs[^>]*-->/, tags.join('\n  '));
     writeFileSync(file, html);
   }
+  // 入れ子のページ（相対の hreflang を絶対URLに置き換え、canonical などを付ける）
+  const nestedHave = [];
+  for (const [ja, en] of NESTED) {
+    if (!existsSync(resolve(out, ja)) || !existsSync(resolve(out, en))) continue;
+    nestedHave.push(ja, en);
+    for (const self of [ja, en]) {
+      const file = resolve(out, self);
+      let html = readFileSync(file, 'utf8');
+      const tags = [];
+      if (base) {
+        html = html.replace(/[ \t]*<link rel="alternate" hreflang="(?:ja|en)" href="(?!https:)[^"]*">\n/g, '');
+        tags.push(`<link rel="canonical" href="${esc(base + self)}">`, `<meta property="og:url" content="${esc(base + self)}">`);
+        tags.push(`<meta property="og:image" content="${esc(base)}og-image.png">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Tomoshibi Atlas — a dark globe with small lights">', `<meta name="twitter:image" content="${esc(base)}og-image.png">`);
+        tags.push(`<link rel="alternate" hreflang="ja" href="${esc(base + ja)}">`, `<link rel="alternate" hreflang="en" href="${esc(base + en)}">`, `<link rel="alternate" hreflang="x-default" href="${esc(base + ja)}">`);
+      }
+      html = html.replace(/<!-- seo:abs[^>]*-->/, tags.join('\n  '));
+      writeFileSync(file, html);
+    }
+  }
+  for (const p of NESTED_JA_ONLY) if (existsSync(resolve(out, p))) nestedHave.push(p);
   const robots = ['User-agent: *', 'Allow: /'];
   if (base) {
     robots.push(`Sitemap: ${base}sitemap.xml`);
     // lastmod は書かない（組み立てのたびに全ページの日付が変わり、本当の更新日と合わなくなるため。検索エンジンの案内に沿う）
-    const urls = [...PAGES.map(([, path]) => path), ...extraPaths].map((path) => `  <url><loc>${esc(base + path)}</loc></url>`);
+    const urls = [...PAGES.map(([, path]) => path).filter(have), ...extraPaths, ...nestedHave].map((path) => `  <url><loc>${esc(base + path)}</loc></url>`);
     writeFileSync(resolve(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   }
   writeFileSync(resolve(out, 'robots.txt'), robots.join('\n') + '\n');

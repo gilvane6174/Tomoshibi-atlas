@@ -5,6 +5,7 @@
 // 生成AIはこの処理に関与しない。
 import { fetchJson } from './lib/http.mjs';
 import { readJson } from './lib/safety.mjs';
+import { WORK_INDICATORS, parseIloSdmx, parseEurostat } from './fetch-labour-ai.mjs';
 
 const { fetchEndpoints, enabledFetchers } = readJson('scripts/allowed-sources.json');
 
@@ -235,9 +236,16 @@ export function parseWorldBank(doc, ind, countryIds, now = Date.now()) {
 }
 
 // 1つの指標を取得する。失敗しても例外を投げず、状態を返す（ほかの指標・ほかの分野の公開を止めない）
+// provider：wb（世界銀行。既定）／ilo（ILOSTAT の SDMX）／eurostat（Eurostat の JSON-stat）
+const PARSERS = { wb: parseWorldBank, ilo: parseIloSdmx, eurostat: parseEurostat };
+// 「世界をくらべる」の全指標（世界銀行のあとに、働く人の暮らしとAI の指標）
+export const ALL_INDICATORS = [...WB_INDICATORS, ...WORK_INDICATORS];
+
 async function fetchOne(ind, countryIds) {
   try {
-    const got = parseWorldBank(await fetchJson(fetchEndpoints[ind.key]), ind, countryIds);
+    const parse = PARSERS[ind.provider || 'wb'];
+    if (!parse) throw new Error('unknown provider');
+    const got = parse(await fetchJson(fetchEndpoints[ind.key]), ind, countryIds);
     // 値が1件も無い、または異常が多すぎる（半分以上）ときは、壊れた応答の疑いとして使わない
     if (!got.count || got.errors > got.raw / 2) return { status: 'invalid', values: {}, count: 0 };
     return { status: 'ok', ...got };
@@ -247,11 +255,12 @@ async function fetchOne(ind, countryIds) {
   }
 }
 
-// 「世界をくらべる」用のデータ一式。offline（ネットなしの確認版）は取得しない
+// 「世界をくらべる」用のデータ一式（世界銀行と、ILO・Eurostat の指標）。offline（ネットなしの確認版）は取得しない
 export async function buildCompare({ countryIds, offline, now }) {
   const indicators = [];
-  for (const ind of WB_INDICATORS) {
+  for (const ind of ALL_INDICATORS) {
     const base = { key: ind.key, code: ind.code, nature: ind.nature, unit: ind.unit, decimals: ind.decimals, name: ind.name, note: ind.note, source: ind.source };
+    if (ind.group) base.group = ind.group;
     if (!enabledFetchers[ind.key] || !fetchEndpoints[ind.key]) indicators.push({ ...base, status: 'disabled', values: {}, count: 0 });
     else if (offline) indicators.push({ ...base, status: 'notFetched', values: {}, count: 0 });
     else {

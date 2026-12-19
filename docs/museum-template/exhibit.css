@@ -1,0 +1,5 @@
+/* この展示だけの見た目。共通の見た目は ../museum.css */
+.ex-stage { position: relative; width: min(560px, 100%); aspect-ratio: 1; margin: 32px auto; border-radius: 4px; background: linear-gradient(160deg, #161c27, #0b0f15); }
+.ex-pause { font: inherit; color: var(--mu-text); background: transparent; border: 1px solid var(--mu-line); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+body.ex-paused .ex-stage * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .ex-stage * { animation: none !important; } }

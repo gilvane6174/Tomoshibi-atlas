@@ -45,7 +45,8 @@ async function fetchKev() {
   let data;
   try {
     data = await fetchJson(fetchEndpoints.cisaKev);
-  } catch {
+  } catch (e) {
+    if (e?.notModified) throw e; // 前回から変わっていない（失敗ではない）。予備の取得先へは行かない
     data = await fetchJson(fetchEndpoints.cisaKevMirror);
   }
   const list = data?.vulnerabilities;

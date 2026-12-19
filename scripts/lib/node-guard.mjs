@@ -1,8 +1,10 @@
 // 脆弱性が修正済みの Node.js でだけ動かす（古い Node.js で取得・検査・組み立てをしない）。
-// 根拠：Node.js の 2026年10月21日のセキュリティリリース（zlib/Brotli・DNS・TLS など10件）。
-//   https://nodejs.org/en/blog/vulnerability/october-2026-security-releases
+// 根拠：Node.js の 2026年12月9日のセキュリティリリース（HTTP/2・TLS・crypto など17件）。
+//   https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
+// 26系はさらに、JSON.parse の重大な脆弱性を直した 26.15.1 以上（2026年12月17日の告知）。
+//   https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability
 // 新しいセキュリティリリースが出たら、この表の最低バージョンを上げる（運用者が更新）。
-const MIN_PATCHED = { 22: [22, 23, 5], 24: [24, 22, 3], 26: [26, 13, 1] }; // 2026-11-11 の Node.js セキュリティ更新（HTTP/2・TLS など）の修正版
+const MIN_PATCHED = { 22: [22, 24, 0], 24: [24, 24, 0], 26: [26, 15, 1] }; // 22・24系は 2026-12-09 の修正版。26系は JSON.parse の重大な脆弱性（2026-12-17 告知）を直した 26.15.1
 
 export function checkNode(version = process.versions.node) {
   const v = version.split('.').map((p) => (/^\d+$/.test(p) ? Number(p) : NaN));
