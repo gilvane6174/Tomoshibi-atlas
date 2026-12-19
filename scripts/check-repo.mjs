@@ -23,13 +23,10 @@ if (read('.github/CODEOWNERS').includes('OWNER_GITHUB_USERNAME') && process.env.
 // 運用者が公式のリリースで確かめた、外部の処理（action）と固定のSHAの組（版はコメントの値。更新は1つずつ確かめてから）
 const KNOWN_ACTION_PINS = new Set([
   'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', // v7.0.1
-  'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', // v7.1.0
-  'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce', // v7.2.0（2026-12-02 公開。2026-12-19 公式のタグで確認。切り替えたら上の v7.1.0 を外す）
+  'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce', // v7.2.0（2026-12-02 公開。2026-12-19 公式のタグで確認）
   'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9', // v5.0.0
   'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346', // v5.0.1
-  'github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934', // v4.39.5（2026-11-24 公開。2026-12-11 公式のタグで確認。12-09 の v4.39.6 は公開から7日たっていないので見送り）
-  'github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934', // v4.39.5（2026-11-24 公開。2026-12-11 公式のタグで確認。12-09 の v4.39.6 は公開から7日たっていないので見送り）
-  'github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3', // v4.39.6（2026-12-09 公開。2026-12-19 公式のタグで確認。切り替えたら上の v4.39.5 を外す）
+  'github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3', // v4.39.6（2026-12-09 公開。2026-12-19 公式のタグで確認）
   'github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3', // v4.39.6（同上）
 ]);
 const WF = '.github/workflows';
