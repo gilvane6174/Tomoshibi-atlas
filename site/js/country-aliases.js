@@ -47,6 +47,8 @@ export function makeCountryMatcher(index) {
     return byName.get(key) || byName.get('the ' + key) || null;
   };
   return (text) => {
+    const whole = one(String(text)); // 「Bosnia and Herzegovina」のように、名前そのものに and が入る国を先に見る
+    if (whole) return [whole];
     const ids = String(text).split(/,\s*|\s+and\s+|\s*;\s*/).map((s) => s.trim()).filter(Boolean).map(one);
     return ids.length && ids.every(Boolean) ? [...new Set(ids)] : null;
   };

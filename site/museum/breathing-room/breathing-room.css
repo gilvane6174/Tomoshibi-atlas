@@ -94,7 +94,7 @@ body.fallback #text{display:block;bottom:25px}
   #notice{top:12px}
   #ctrl{bottom:10px;display:flex;grid-template-columns:none;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw}
   #ctrl button,#ctrl select{width:auto;min-height:34px;padding:6px 10px;font-size:11px}
-  #skip{bottom:56px;left:auto;right:14px;transform:none}
+  #skip{bottom:74px;left:auto;right:14px;transform:none}
   #skip.hide{transform:none}
   #text{bottom:56px;max-height:52vh}
   .demo-note{display:none}

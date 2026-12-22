@@ -29,8 +29,8 @@
         "en": "GitHub announced that workflows triggered by pull_request_target in public repositories will be blocked by default from 2 December 2026. This site's scope check (scope-guard) uses it, so the operator must allow only that workflow in the GitHub settings."
       },
       "impact": {
-        "ja": "設定の済み・未済は、運用者が GitHub の画面で確かめる（このサイトのリポジトリの docs/GITHUB-SETTINGS.md 8章）。",
-        "en": "The operator checks in the GitHub settings whether this has been done (docs/GITHUB-SETTINGS.md, section 8, in this site's repository)."
+        "ja": "この検査だけを動かせるように、運用者が GitHub の設定を済ませた。",
+        "en": "The operator has set GitHub to allow only this check."
       },
       "sources": [
         {
@@ -107,8 +107,8 @@
         "en": "Weekly link check now covers one of four groups each week, so warnings about dangerous links are not buried"
       },
       "summary": {
-        "ja": "掲載リンクが800件を超え、1回の確認が時間の上限に収まらないおそれがあった（2026年10〜11月は毎回失敗）。4つのまとまりを1週に1つずつ調べるようにし、危険なリンクがあるとき・最後の更新から45日を過ぎたとき（60日で自動更新が止まるため）に知らせる。",
-        "en": "With more than 800 links, a single check could exceed its time limit (it failed every week in October–November 2026). Four groups are now checked one per week, and the operator is notified when a dangerous link is found or 45 days pass without an update (automatic updates stop after 60 days)."
+        "ja": "掲載リンクが800件を超え、1回の確認が時間の上限に収まらないおそれがあった。4つのまとまりを1週に1つずつ調べるようにし、危険なリンクがあるとき・最後の更新から45日を過ぎたとき（60日で自動更新が止まるため）に知らせる。",
+        "en": "With more than 800 links, a single check could exceed its time limit. Four groups are now checked one per week, and the operator is notified when a dangerous link is found or 45 days pass without an update (automatic updates stop after 60 days)."
       },
       "sources": []
     },
@@ -207,6 +207,64 @@
         {
           "name": "Node.js",
           "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "incident",
+      "status": "done",
+      "title": {
+        "ja": "12月18日〜20日の、偽の変更の提案（PR）を使った攻撃の事例の照合",
+        "en": "Checking the fake pull request attacks of 18–20 December"
+      },
+      "summary": {
+        "ja": "セキュリティ企業の調査によると、12月18日〜19日に、1つのGitHubアカウントが11の公開リポジトリへ20件の変更の提案（PR）を送り、取り込まれる前の自動の処理の中で秘密情報を取り出そうとした。GitHubは20日にこのアカウントを削除したと伝えられている。12月15日には、別の公開リポジトリで、公開の処理の記録から秘密情報が漏れた事例も報告された。",
+        "en": "Security firms report that on 18–19 December one GitHub account sent 20 pull requests to 11 public repositories, trying to extract secrets from automated jobs before any merge. GitHub reportedly removed the account on 20 December. A separate case on 15 December leaked secrets through public build logs."
+      },
+      "impact": {
+        "ja": "このサイトの検査は読み取りだけの権限で動き、秘密情報も、外部の試し公開のサービスも使っていない。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "Checks on this site run with read-only access and use no secrets and no outside preview service. Reviewed by an AI; not an independent audit."
+      },
+      "sources": [
+        {
+          "name": "OX Security、StepSecurity、Socket の調査（2026年12月。リンクは載せていません）"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "fix",
+      "status": "done",
+      "title": {
+        "ja": "更新と安全対策の記録が減らないようにする検査を追加",
+        "en": "Added a check so that update and security records are never lost"
+      },
+      "summary": {
+        "ja": "「このサイトの更新」と、この安全対策の記録から、以前の記録が消える変更を、公開前の検査で止めるようにした。吉岡美術館の入口の外へのリンクは、決めたアドレスだけを許し、ほかの展示のページでは引き続き使えないようにしている。",
+        "en": "Pre-publication checks now stop any change that would remove past update or security records. Outside links in the museum are limited to listed addresses at its entrance and remain blocked in the exhibits."
+      },
+      "sources": []
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "incident",
+      "status": "done",
+      "title": {
+        "ja": "AIに追加する機能（スキル）の偽物が、公開の一覧の上位に並んだ事例の照合",
+        "en": "Checking the case of fake AI skills filling a public directory"
+      },
+      "summary": {
+        "ja": "セキュリティ企業 JFrog が12月21日、AIのエージェント向けの追加機能（スキル）を集めた一覧サイトの上位に、偽のスキルが約9,100件並んでいたと公表した。入れると、Windowsの端末から保存したパスワードなどを盗むものだった。",
+        "en": "On 21 December the security firm JFrog reported about 9,100 fake skills for AI agents crowding the top of a public directory. Once installed, they steal saved passwords and other data from Windows computers."
+      },
+      "impact": {
+        "ja": "このサイトは外部のスキルを使っておらず、見る人への影響はない。スキルのファイルがリポジトリに混ざったら検査で止めるようにし、作業の決まりにも書いた。",
+        "en": "This site uses no outside skills, so visitors are not affected. Checks now reject skill files in the repository, and the working rules say not to install them."
+      },
+      "sources": [
+        {
+          "name": "JFrog Security Research の調査（2026年12月21日。リンクは載せていません）"
         }
       ]
     }

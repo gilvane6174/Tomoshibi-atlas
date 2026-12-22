@@ -3369,11 +3369,11 @@
       "evidence": "生活困窮者自立支援事業について｜高松市"
     },
     "jp-local-37-kagawa-prefectural-shakyo": {
-      "url": "https://www.kagawakenshakyo.or.jp/consultation/kashitsuke2.html",
-      "checkedAt": "2026-12-13",
+      "url": "https://kagawakenshakyo.or.jp/consultation/kashitsuke2.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
-      "evidence": ""
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "香川県社会福祉協議会「生活福祉資金の貸付」"
     },
     "jp-local-38-matsuyama": {
       "url": "https://www.city.matsuyama.ehime.jp/kurashi/fukushi/shakai/ziritsushien/seikonn14.html",
@@ -3531,9 +3531,9 @@
     },
     "jp-pref-05-bousai": {
       "url": "https://www.pref.akita.lg.jp/pages/genre/11642",
-      "checkedAt": "2026-11-03",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AI（調査担当）が公式ページを開いて題名を確認。都道府県の公式サイトのページ（https://www.pref.akita.lg.jp/pages/genre/64816）",
+      "how": "公式ページを開いて確認（2026-12-22）",
       "evidence": "防災・災害・危機管理情報 | 美の国あきたネット"
     },
     "jp-pref-07-bousai": {
@@ -4636,11 +4636,11 @@
       "evidence": "生活相談|和歌山県 田辺市ホームページ"
     },
     "jp-local-31-yonago": {
-      "url": "https://www.city.yonago.lg.jp/41766.htm",
-      "checkedAt": "2026-12-08",
+      "url": "https://www.city.yonago.lg.jp/1158.htm",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが検索の取得結果で公式ページの本文と所管を確認（2026-12-08）",
-      "evidence": "生活困窮者自立支援/米子市ホームページ"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "米子市「福祉課」"
     },
     "jp-local-32-izumo": {
       "url": "https://www.city.izumo.shimane.jp/www/contents/1538119374553/index.html",
@@ -5567,11 +5567,11 @@
       "evidence": "生活困窮相談｜横須賀市"
     },
     "jp-local-14-yokosuka-bousai": {
-      "url": "https://www.city.yokosuka.kanagawa.jp/0525/hinanjyo.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.yokosuka.kanagawa.jp/0525/bousainavi/sonae/hinan/hinanbasyo.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "避難所の開設情報｜横須賀市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "横須賀市「避難場所」"
     },
     "jp-local-14-hiratsuka": {
       "url": "https://www.city.hiratsuka.kanagawa.jp/fukushi/page-c_00318.html",
@@ -5735,18 +5735,18 @@
       "evidence": "災害時避難場所 - 野々市市ホームページ"
     },
     "jp-local-17-nomi": {
-      "url": "https://www.city.nomi.ishikawa.jp/www/contents/1001000000213/index.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.nomi.ishikawa.jp/docs/282.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "福祉と生活の相談窓口｜能美市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "能美市「福祉と生活の総合相談窓口」"
     },
     "jp-local-17-nomi-bousai": {
-      "url": "https://www.city.nomi.ishikawa.jp/www/contents/1001000000512/index.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.nomi.ishikawa.jp/docs/508.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "能美市の避難所一覧 - 能美市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "能美市「避難所一覧」"
     },
     "jp-local-18-sakai-bousai": {
       "url": "https://www.city.fukui-sakai.lg.jp/anzen/bosai-bohan/bosai/yobo/taisaku.html",
@@ -5875,11 +5875,11 @@
       "evidence": "上田市の避難場所 - 上田市ホームページ（危機管理防災課）"
     },
     "jp-local-20-iida": {
-      "url": "https://www.city.iida.lg.jp/soshiki/15/kokoronokennkouwosasaeruiidasisoudannmadoguti.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.iida.lg.jp/soshiki/5-2.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "こころの健康を支える飯田市の相談窓口 - 飯田市ホームページ"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "飯田市「福祉課」"
     },
     "jp-local-20-iida-bousai": {
       "url": "https://www.city.iida.lg.jp/life/2/9/",
@@ -5959,11 +5959,11 @@
       "evidence": "指定緊急避難場所・指定避難所等の一覧/可児市"
     },
     "jp-local-21-takayama": {
-      "url": "https://www.city.takayama.lg.jp/kurashi/1000026/1005439.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.takayama.lg.jp/soshiki/1001841/1001842.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "福祉サービス総合相談支援センター｜高山市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "高山市「福祉課」"
     },
     "jp-local-22-shizuoka-bousai": {
       "url": "https://www.city.shizuoka.lg.jp/s4268/s000061.html",
@@ -6400,11 +6400,11 @@
       "evidence": "生活困窮者自立支援制度について - 香芝市公式ホームページ"
     },
     "jp-local-30-kainan-bousai": {
-      "url": "https://www.city.kainan.lg.jp/kakubusho/soumubu/kikikanrika/hinannitsuite/1498806296528.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.kainan.lg.jp/kinkyubosai/index.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "災害時の避難場所・避難所について|海南市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "海南市「緊急・防災」"
     },
     "jp-local-30-hashimoto": {
       "url": "https://www.city.hashimoto.lg.jp/guide/kenko_fukushibu/fukushi/jyusoutekisien/17895.html",
@@ -6498,11 +6498,11 @@
       "evidence": "相談/米子市ホームページ"
     },
     "jp-local-31-tottori-soudan": {
-      "url": "https://www.city.tottori.lg.jp/www/contents/1190249441831/index.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.tottori.lg.jp/page/3288.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "市民相談（市の業務に関する問い合わせ等）｜鳥取市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "鳥取市「くらしの相談窓口」"
     },
     "jp-local-32-hamada": {
       "url": "https://www.city.hamada.shimane.jp/www/contents/1671334003759/index.html",
@@ -6568,11 +6568,11 @@
       "evidence": "生活困窮支援センター - 総社市ホームページ（福祉課）"
     },
     "jp-local-33-soja-bousai": {
-      "url": "https://www.city.soja.okayama.jp/kikikanri/kurashi/bousai/hinan.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.soja.okayama.jp/soshiki/7/1801.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "避難所・避難場所（総社市）"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "総社市「総社市防災ポータル」"
     },
     "jp-local-33-tamano": {
       "url": "https://www.city.tamano.lg.jp/site/coronavirus/1523.html",
@@ -6743,18 +6743,18 @@
       "evidence": "福祉避難所について（阿南市）"
     },
     "jp-local-36-naruto": {
-      "url": "https://www.city.naruto.tokushima.jp/kurashi/shakaifukushi/seikatsu/seiho/index.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.naruto.lg.jp/docs/2025061900012/",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "生活保護（鳴門市）"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "鳴門市「生活自立相談支援センターよりそい」"
     },
     "jp-local-36-naruto-bousai": {
-      "url": "https://www.city.naruto.tokushima.jp/kurashi/bosai/saigai/saigai/hinan.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.naruto.lg.jp/docs/2026022400015/",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "（指定）緊急避難場所・指定避難所・指定福祉避難所（鳴門市）"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "鳴門市「緊急避難場所・指定避難所」"
     },
     "jp-local-36-yoshinogawa": {
       "url": "https://www.city.yoshinogawa.lg.jp/docs/2015061200038/",
@@ -6778,11 +6778,11 @@
       "evidence": "各種相談窓口 - 【美馬市】行政サイト"
     },
     "jp-local-37-takamatsu-bousai": {
-      "url": "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shobo/bosai_map/takamatsu_map/index.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shobo/bosai_map/takamatsu_map/hinanjo.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "高松市防災マップ｜高松市"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "高松市「避難所一覧」"
     },
     "jp-local-37-marugame-bousai": {
       "url": "https://www.city.marugame.lg.jp/site/bousaiinfo/2455.html",
@@ -7366,11 +7366,11 @@
       "evidence": "各種相談窓口/鹿児島県奄美市"
     },
     "jp-local-47-uruma": {
-      "url": "https://city.uruma.lg.jp/kurashi/123/1926",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.city.uruma.lg.jp/1004002000/contents/1926.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "住居確保給付金（生活困窮者自立支援事業）（うるま市）"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "うるま市「住居確保給付金（就職・生活支援パーソナル・サポート・センター）」"
     },
     "jp-local-47-uruma-hogo": {
       "url": "https://www.city.uruma.lg.jp/1004002000/contents/26672.html",
@@ -7891,11 +7891,11 @@
       "evidence": "甲斐市生活困窮者自立支援事業 - 甲斐市公式ウェブサイト（福祉課）"
     },
     "jp-local-19-kai-bousai": {
-      "url": "https://www.city.kai.yamanashi.jp/life/1/11/",
-      "checkedAt": "2026-12-19",
+      "url": "https://www.city.kai.yamanashi.jp/page/3314.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AI（調査担当）が公式ページを開いて題名と内容を確認（T-001）",
-      "evidence": "防災・防犯・消防 - 甲斐市公式ウェブサイト"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "甲斐市「災害時指定避難場所一覧」"
     },
     "jp-local-19-fuefuki": {
       "url": "https://www.city.fuefuki.yamanashi.jp/sekatsueng/kenko/fukushiippan/sekatsukonkyu.html",
@@ -8178,11 +8178,11 @@
       "evidence": "御所市避難所施設一覧 | 御所市"
     },
     "jp-local-30-kainan": {
-      "url": "https://www.city.kainan.lg.jp/kakubusho/kurashibu/shakaifukushika/oshirase/seikatukonkyuusyaziritusienseido/1416968864483.html",
-      "checkedAt": "2026-12-19",
+      "url": "https://www.city.kainan.lg.jp/kurashi/fukushi/seikatukonnkyu/1416969950454.html",
+      "checkedAt": "2026-12-22",
       "method": "fetched",
-      "how": "AI（調査担当）が公式ページを開いて題名と内容を確認（T-001）",
-      "evidence": "生活困窮者自立支援制度"
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "海南市「生活困窮者自立支援制度」"
     },
     "jp-local-30-gobo": {
       "url": "https://www.city.gobo.lg.jp/sosiki/siminfukusi/syakaifukusi/osirase/8433.html",
@@ -8645,6 +8645,13 @@
       "method": "fetched",
       "how": "AI（調査担当）が公式ページを開いて題名と内容を確認（T-001）",
       "evidence": "防災・安全 | うるま市公式ホームページ"
+    },
+    "jp-pref-35-bousai": {
+      "url": "https://www.bousai.pref.yamaguchi.lg.jp/",
+      "checkedAt": "2026-12-22",
+      "method": "fetched",
+      "how": "公式ページを開いて確認（2026-12-22）",
+      "evidence": "山口県防災Web"
     }
   }
 }

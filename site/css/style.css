@@ -278,8 +278,8 @@ body.doc { overflow: auto; }
   .panel { width: min(360px, calc(100vw - 32px)); }
 }
 
-/* ── スマートフォン（iPhone・Android）。横向きの大きいスマホ（幅861〜960px・高さ500px以下）も同じ扱いにする（2026-12-19） ─── */
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+/* ── スマートフォン（iPhone・Android）。横向きの大きいスマホ（幅861〜1100px・高さ500px以下）も同じ扱いにする（2026-12-19） ─── */
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   body { font-size: 14px; }
   .desktop-only { display: none !important; }
   .mobile-only { display: revert !important; }
@@ -478,10 +478,6 @@ body.doc { overflow: auto; }
 .note-list { font-size: 13px; color: var(--text-dim); }
 
 /* トップの常設リンク（福祉の相談先・セキュリティ対策） */
-.quick-links { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 13px; }
-.quick-links #quick-welfare { color: #c9c3f5; }
-.quick-links #quick-security { color: #f3a3ad; }
-.quick-links #quick-compare { color: #a9cdf2; }
 
 /* 確認から時間がたったリンクの表示 */
 .dir-stale, .guide-stale { display: block; font-size: 11.5px; color: #e8b35a; }
@@ -618,12 +614,9 @@ body:has(#loading:not([hidden])) .stage, body:has(#load-error:not([hidden])) .st
 .archive-flags { margin: 2px 0 4px; }
 
 /* トップ左下の案内（パソコン）：2列のボタンにそろえる。枠の色はスマートフォンのメニューと同じ */
-.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 .quick-chip { display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: rgba(255, 255, 255, 0.03); color: var(--text); font: inherit; font-size: 12.5px; line-height: 1.35; text-align: center; text-decoration: none; cursor: pointer; }
 .quick-chip:hover { background: rgba(255, 255, 255, 0.08); }
 .quick-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.quick-chip.q-purpose { border-color: rgba(242, 194, 122, 0.7); color: var(--accent); }
-.quick-chip.q-about { border-color: #7fc98f; }
 .quick-chip.q-welfare { border-color: var(--c-mental); }
 .quick-chip.q-security { border-color: var(--c-security); }
 .quick-chip.q-compare { border-color: #86b6ea; }
@@ -639,7 +632,7 @@ body:has(#loading:not([hidden])) .stage, body:has(#load-error:not([hidden])) .st
 html { scroll-padding-top: 84px; } /* 上の固定の帯に、移動先の見出しやフォーカスが隠れないように */
 body.doc .doc-wrap { font-size: 16px; line-height: 1.8; }
 body.doc .doc-wrap .note { font-size: 14px; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   /* 押しやすさ：ボタン・リンクの高さを44px以上に */
   .link-chip, .filter-btn, .more-btn, .cmp-tab, .kana-toggle, .quick-chip { min-height: 44px; }
   .guide-links li > a, .guide-links .guide-local a { display: inline-block; padding: 10px 0; }
@@ -655,8 +648,6 @@ body.doc .doc-wrap .note { font-size: 14px; }
 .mobile-quick { margin: 3px 4px 0; font-size: 11.5px; color: var(--text-dim); }
 .mobile-quick a { color: var(--accent); text-underline-offset: 3px; }
 .quick-chip.q-weekly { grid-column: 1 / -1; border-color: rgba(242, 194, 122, 0.85); background: rgba(242, 194, 122, 0.1); color: var(--accent); font-weight: 600; }
-.quick-chip.q-world3d { border-color: #b39ddb; }
-.quick-chip.q-site-security { border-color: #9fb3c8; }
 .drawer-action.drawer-weekly { border-color: rgba(242, 194, 122, 0.85); color: var(--accent); font-weight: 600; }
 /* 説明ページのタブ（更新一覧） */
 .doc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
@@ -671,9 +662,9 @@ body.doc .doc-wrap .note { font-size: 14px; }
 .log-kind.k-fix { border-color: #7fc98f; color: #a6dcb0; }
 .log-kind.k-audit { border-color: #86b6ea; color: #a9cdf2; }
 /* 今週のともしび・分野別・都道府県別の静的ページ */
-.week-list, .pref-list, .topic-list { list-style: none; padding: 0; margin: 0; }
-.week-list > li, .topic-list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.week-list h3, .topic-list h3 { margin: 0 0 4px; font-size: 16px; }
+.week-list { list-style: none; padding: 0; margin: 0; }
+.week-list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.week-list h3 { margin: 0 0 4px; font-size: 16px; }
 .item-meta { font-size: 12.5px; color: var(--text-dim); margin: 2px 0 6px; }
 .pref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr)); gap: 6px; padding: 0; list-style: none; }
 .pref-grid a { display: block; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; text-align: center; text-decoration: none; color: var(--text); }
@@ -688,9 +679,7 @@ body.doc .doc-wrap .note { font-size: 14px; }
 .w3d-info { min-height: 1.6em; font-size: 13.5px; margin: 8px 0; }
 .w3d-table-wrap { max-height: 360px; overflow: auto; }
 /* スマホのメニュー：文字が折れないよう、横幅いっぱいの1行にするボタン */
-.drawer-action.drawer-wide { grid-column: 1 / -1; white-space: nowrap; }
 .quick-chip.q-care { grid-column: 1 / -1; border-color: #8fc9b4; color: #bfe6d6; font-weight: 600; }
-.drawer-action.drawer-care { border-color: #8fc9b4; color: #bfe6d6; font-weight: 600; }
 
 /* v1.7 急な病気・けがの検索と都道府県別の救急相談の表 */
 .doc-wrap .toc ul { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-left: 0; list-style: none; }
@@ -715,7 +704,6 @@ body.doc .doc-wrap .note { font-size: 14px; }
   width: min(360px, 34vw); padding: 10px;
   background: rgba(10, 15, 22, 0.62); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(6px);
 }
-.quick-panel .quick-grid { margin-top: 0; }
 .quick-panel .quick-chip { min-height: 34px; font-size: 12px; padding: 5px 6px; }
 .quick-chip.q-welfare, .quick-panel .quick-chip.q-care { grid-column: auto; font-weight: 600; min-height: 42px; }
 .quick-chip.q-welfare { color: #d8d2f2; background: rgba(140, 130, 210, 0.08); }
@@ -760,14 +748,14 @@ body.list-open .quick-panel { display: none; }
 .quick-panel .q-care { --chip-dot: #8fc9b4; }
 .quick-panel .q-crime { --chip-dot: #c98fa0; }
 .quick-panel .q-security { --chip-dot: var(--c-security); }
-.quick-panel .q-weekly::before, .quick-panel .q-purpose::before, .quick-panel .q-about::before { display: none; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+.quick-panel .q-weekly::before { display: none; }
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .drawer-body > .drawer-action, .drawer-pages > .drawer-action { width: 100%; }
   .drawer-body > .drawer-action + .drawer-action { margin-top: 8px; }
   .drawer-tagline { margin: 10px 0 14px; line-height: 1.7; }
   #drawer-guide { margin: 0; }
   .drawer-pages { display: flex; flex-direction: column; gap: 8px; }
-  .drawer-action, .drawer-action.drawer-weekly, .drawer-action.drawer-care, .drawer-action.drawer-welfare { font-weight: 500; font-size: 14px; line-height: 1.4; }
+  .drawer-action, .drawer-action.drawer-weekly, .drawer-action.drawer-welfare { font-weight: 500; font-size: 14px; line-height: 1.4; }
   .drawer-action { border: 1px solid var(--line-strong); }
   .drawer-action.drawer-main { border-width: 2px; }
   #drawer-guide { border-color: #7fc98f; }
@@ -828,7 +816,7 @@ body.doc .doc-wrap .toc ul { padding-left: 0; }
 body.doc .doc-wrap, body.doc .doc-wrap p, body.doc .doc-wrap li { font-size: var(--fs-body); }
 body.doc .doc-wrap a { font-size: inherit; }
 body.doc .doc-wrap .item-meta { font-size: var(--fs-small); }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .drawer-action, .drawer-action.drawer-main { font-size: var(--fs-btn); border-width: var(--bw); }
 }
 
@@ -841,7 +829,7 @@ body.doc .doc-wrap .item-meta { font-size: var(--fs-small); }
   body.doc .doc-wrap > *:nth-child(3) { animation-delay: 0.1s; }
   body.doc .doc-wrap > *:nth-child(n + 4) { animation-delay: 0.15s; }
   @supports (animation-timeline: view()) {
-    body.doc .doc-wrap section, .hs-item, .connections-card { animation: ta-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+    body.doc .doc-wrap section, .hs-item { animation: ta-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
   }
   .quick-panel, .purpose-card { animation: ta-rise 0.8s ease 0.6s both; }
 }
@@ -850,7 +838,7 @@ body.doc .doc-wrap .item-meta { font-size: var(--fs-small); }
 .statusbar { align-items: baseline; }
 .status-right { order: 3; margin-left: auto; display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
 .clock { font-variant-numeric: tabular-nums; color: var(--text-dim); }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .status-right { order: 0; margin-left: 0; flex-direction: column; gap: 1px; align-items: flex-start; }
 }
 .purpose-card p { -webkit-line-clamp: 3 !important; }
@@ -892,12 +880,12 @@ body.cosmic .cosmos-sw:not([hidden]) { display: block; position: fixed; z-index:
 .cosmos-sw a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .cosmos-text { transition: none; } }
 body.cosmic .purpose-card, body.cosmic .quick-panel, body.cosmic #labels, body.cosmic .globe-controls, body.cosmic .layers, body.cosmic .sample-banner, body.cosmic .theme-note, body.cosmic .mobile-bar, body.cosmic .panel, body.cosmic .site-updated { animation: none !important; opacity: 0 !important; visibility: hidden; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .space-btn { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(var(--status-h, 64px) + 16px); z-index: 25; min-height: 34px; padding: 4px 12px; font-size: 13px; background: rgba(10, 15, 22, 0.7); }
 }
 .cosmos-text { justify-content: flex-start; padding-top: 58vh; }
 .cosmos-ja { word-break: keep-all; overflow-wrap: anywhere; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .cosmos-ja { font-size: 21px; letter-spacing: 0.1em; line-height: 1.8; }
   .cosmos-note { bottom: calc(var(--status-h, 64px) + 60px); padding: 0 16px; }
 }
@@ -906,7 +894,7 @@ body.cosmic .purpose-card, body.cosmic .quick-panel, body.cosmic #labels, body.c
 .welcome-back.on { opacity: 1; }
 .welcome-back span[lang="en"] { font-style: italic; color: rgba(220, 228, 245, 0.6); margin-left: 6px; }
 .cosmos-text { justify-content: flex-start; padding-top: 56vh; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .cosmos-text { justify-content: center; padding-top: 6vh; }
   .welcome-back { bottom: calc(var(--status-h, 64px) + 64px); }
 }
@@ -919,7 +907,7 @@ body.cosmic .purpose-card, body.cosmic .quick-panel, body.cosmic #labels, body.c
 .hub-cards p { margin: 6px 0 0 !important; font-size: var(--fs-small) !important; color: var(--text-dim); line-height: 1.6; }
 .qe-hubs { grid-column: 1 / -1; display: flex; gap: 6px 14px; flex-wrap: wrap; margin: 0 0 2px; font-size: 12.5px; }
 .qe-hubs a { color: var(--accent); }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) { .drawer-pages .qe-hubs { margin: 0 0 4px; font-size: 13.5px; } }
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) { .drawer-pages .qe-hubs { margin: 0 0 4px; font-size: 13.5px; } }
 
 /* ── 福祉のページ：読みやすさ・探しやすさを優先した見た目（文字を大きく、行間を広く、色と文字の両方で分野を示す） ───────── */
 body.care-ui {
@@ -976,19 +964,19 @@ body.care-ui .hub-cards a, body.doc .hub-cards a { display: block; font-size: 17
 /* 「おかえりなさい。」の場所：パソコンは地球儀の左の空いたところ、スマホは上のメニューの下 */
 .welcome-back { left: max(28px, 5vw); bottom: auto; top: calc(var(--header-h, 60px) + 22vh); align-items: flex-start; transform: translateY(10px); }
 .welcome-back.on { transform: translateY(0); }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .welcome-back { left: 50%; top: calc(var(--header-h, 104px) + 118px); bottom: auto; align-items: center; transform: translate(-50%, 10px); }
   .welcome-back.on { transform: translate(-50%, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .welcome-back, .welcome-back.on { transform: none; } }
-@media (prefers-reduced-motion: reduce) and (max-width: 860px), (prefers-reduced-motion: reduce) and (max-width: 960px) and (max-height: 500px) { .welcome-back, .welcome-back.on { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) and (max-width: 860px), (prefers-reduced-motion: reduce) and (max-width: 1100px) and (max-height: 500px) { .welcome-back, .welcome-back.on { transform: translateX(-50%); } }
 /* テーマで読む：一覧が本文より右にずれていたのと、テーマ名が小さかったのを直す */
 .doc-wrap .conn-list { padding-left: 0; }
 .conn-item h3 .text-btn { font-size: 15px; font-weight: 500; text-align: left; }
 .conn-item { padding: 12px 14px; }
 /* 余白の統一：カード・区切り線で並べる一覧は、本文と左端をそろえる（箇条書きの字下げを付けない） */
-body.doc .doc-wrap :is(.log-list, .week-list, .pref-list, .pref-grid, .topic-list, .conn-list, .hub-cards, .hs-results, .er-list) { padding-left: 0; }
-body.doc .doc-wrap :is(.log-list, .week-list, .topic-list) > li { margin: 0; }
+body.doc .doc-wrap :is(.log-list, .week-list, .pref-grid, .conn-list, .hub-cards, .hs-results) { padding-left: 0; }
+body.doc .doc-wrap :is(.log-list, .week-list) > li { margin: 0; }
 .quick-panel .qe-links { margin-left: 0; }
 
 /* ── v1.9.4 ───────── */
@@ -1090,9 +1078,9 @@ body.wb-on .labels { opacity: 0.25; }
 @media (prefers-reduced-motion: reduce) { .just-updated { animation-duration: 0.01s; } }
 .just-updated:focus { outline-style: solid; }
 #conn-head, #cmp-table, #hs-count, #archive-list { scroll-margin-top: 84px; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) { .just-updated { outline-offset: 8px; } } /* スマホは左右の余白が狭いので、枠を少し内側に */
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) { .just-updated { outline-offset: 8px; } } /* スマホは左右の余白が狭いので、枠を少し内側に */
 /* スマホ：テーマや指標を選ぶボタンを小さめにして、選んだ結果が画面に入りやすくする */
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .cmp-tabs { gap: 5px; }
   .cmp-tabs .cmp-tab { font-size: 13px; padding: 6px 10px; }
 }
@@ -1209,13 +1197,13 @@ html.framed body::before { content: "このページは、ほかのサイトの�
 .loading-slow a { pointer-events: auto; color: var(--accent); }
 /* スマホ：宇宙の言葉と注意書きを、下から順に積む（英語の行が2行に折り返しても、注意書きと重ならないように）。
    「地球へもどる」のボタンの上にそろえ、銀河の絵とも離す */
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .cosmos-text { justify-content: flex-end; padding-top: 0; padding-bottom: calc(var(--status-h, 64px) + 64px); }
   .cosmos-en { line-height: 1.6; }
   .cosmos-note { position: static; margin-top: 14px; padding: 0; line-height: 1.6; }
 }
 /* 横向きのスマホ（高さが低い）：文字を小さめにして、画面の中に収める */
-@media (max-width: 1000px) and (max-height: 500px) {
+@media (max-width: 1100px) and (max-height: 500px) {
   .cosmos-text { justify-content: flex-end; padding-top: 0; padding-bottom: calc(var(--status-h, 44px) + 52px); }
   .cosmos-ja { font-size: 18px; line-height: 1.5; margin-bottom: 4px; }
   .cosmos-en { font-size: 12px; }
@@ -1223,7 +1211,7 @@ html.framed body::before { content: "このページは、ほかのサイトの�
 }
 /* スマホの「おかえりなさい。」も、パソコンと同じく、うしろを暗くして読みやすく。
    スマホは横幅が狭く、ぼかしの縁取り（mask）を使うと文字の両端まで薄くなるため、暗さのグラデーションだけで縁を消す */
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   /* 2026-12：暗さを、文字のまわりの小さな塊ではなく、画面の横いっぱいまで広い楕円にして、ふちへなだらかに消す（パソコン版のように自然に） */
   .welcome-back { z-index: 26; padding: 26px 40px; border-radius: 0; background: none; }
   .welcome-back::before {
@@ -1247,7 +1235,7 @@ html.framed body::before { content: "このページは、ほかのサイトの�
   .quick-panel { left: max(20px, env(safe-area-inset-left)); right: auto; top: calc(var(--header-h, 60px) + 8px); bottom: auto; width: min(280px, 30vw); max-height: calc(100dvh - var(--header-h, 60px) - var(--status-h, 44px) - 20px); overflow-y: auto; }
 }
 /* 横向きのスマホ（幅960px以下で、高さが500px以下。大きいスマホの横向き（幅932pxなど）も含める。2026-12-19）：上の帯を1段にまとめ、下の帯を短くして、地球儀と宇宙の文字の場所を取る */
-@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) {
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto auto; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; column-gap: 10px; }
   .brand { grid-column: 1; grid-row: 1; }
   .brand-name { font-size: 15px; }
@@ -1287,7 +1275,7 @@ html.framed body::before { content: "このページは、ほかのサイトの�
 @media (prefers-reduced-motion: reduce) { .to-top:not([hidden]) { animation: none; } }
 @media print { .to-top { display: none !important; } html, body { height: auto !important; } }
 /* 印刷では、スクロールに合わせて浮かび上がる演出を止めて全部を表示する（画面外の節が白紙で印刷されるのを防ぐ。2026-12-17） */
-@media print { body.doc .doc-wrap > *, body.doc .doc-wrap section, .hs-item, .connections-card { animation: none !important; opacity: 1 !important; transform: none !important; } }
+@media print { body.doc .doc-wrap > *, body.doc .doc-wrap section, .hs-item { animation: none !important; opacity: 1 !important; transform: none !important; } }
 
 /* サイト共通のお知らせの窓（外のリンクの確認・宇宙へ。見た目は .welcome と同じ。site-dialog.js） */
 .site-dialog .site-dialog-label { margin: 4px 0 4px; font-size: 12.5px; color: var(--text-dim); }
@@ -1410,12 +1398,12 @@ html.light details.terms { background: rgba(0, 0, 0, 0.02); }
   .doc-wrap table { width: 100% !important; table-layout: auto; }
   .doc-wrap pre, .doc-wrap code, .doc-wrap a { overflow-wrap: anywhere; word-break: normal; white-space: normal; }
   .doc-wrap img, .doc-wrap svg, .doc-wrap canvas, .doc-wrap video { max-width: 100% !important; height: auto; }
-  .site-head, .doc-top, .menu-btn, .hamburger, .to-top, .skip { position: static !important; }
+  .doc-top, .menu-btn, .hamburger, .to-top, .skip { position: static !important; }
 }
 
 /* 説明ページの上の帯（スマホ）：右上の「メニュー」（≡）。広い画面では出さない（2026-12-19 運用者の依頼） */
 .doc-menu-btn { display: none; }
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .doc-menu-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 40px; min-height: 40px; padding: 6px 12px;
     border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.04); color: var(--text); cursor: pointer; font: inherit; font-size: 13px;
@@ -1444,7 +1432,7 @@ html.light .doc-menu-btn { background: rgba(255, 255, 255, 0.7); }
 .site-menu-group { margin: 12px 0 2px; font-size: 13px; color: var(--muted); }
 .site-menu-note { margin: 4px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
 html.light .site-menu-item { background: rgba(255, 255, 255, 0.75); }
-@media print { .doc-menu-btn { display: none !important; } }
+@media print { .doc-menu-btn { display: none !important; } .conn-graph-wrap svg { max-height: 240mm; } }
 
 /* 急な病気・けがのページ：命に関わる案内（119など）は出したまま、補足だけをタップで開く形にたたむ（2026-12-19 U-010） */
 details.er-fold { margin: 10px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
@@ -1458,7 +1446,7 @@ html.light details.er-fold { background: rgba(255, 255, 255, 0.7); }
 @media print { details.er-fold > *:not(summary) { display: block !important; } }
 
 /* スマホのトップ「災害のとき：」の行：リンクの途中で折り返さず、1行に収める（入らない幅では、リンク単位で次の行へ。2026-12-19 U-014） */
-@media (max-width: 860px), (max-width: 960px) and (max-height: 500px) {
+@media (max-width: 860px), (max-width: 1100px) and (max-height: 500px) {
   .mobile-quick { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2px; row-gap: 2px; line-height: 1.5; }
   .mobile-quick > a, .mobile-quick > span { white-space: nowrap; }
 }
@@ -1483,3 +1471,6 @@ html.light details.er-fold { background: rgba(255, 255, 255, 0.7); }
   main > :last-child, .doc-wrap > :last-child, main > section:last-of-type > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
   body > canvas, body > footer:empty, dialog:not([open]), [hidden] { display: none !important; }
 }
+
+/* お知らせの窓：選んでいるボタンの光る枠が、窓の端で切れないように */
+.site-dialog .site-dialog-row { padding: 0 3px; }

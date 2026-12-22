@@ -5,6 +5,8 @@
 //    リンク先は載せる前と定期的に最低限の確認をしているが、ほかのサイトの中身までは約束できないため。
 // 2. 「宇宙へ」を押したとき：光の明るさが変わる演出なので、やさしい注意を出してから始める（window.TomoshibiDialog.confirmSpace）。
 //
+// 3. 学習ページ（英単語・情報・心理学）を開いたとき：BGMを流すかどうかを選んでもらう（window.TomoshibiDialog.askStudyMusic）。
+//
 // 見た目は、トップの最初のお知らせ（.welcome。地球の緑と青）と同じにする。どの窓も右上の×・Esc・外側を押すと閉じる。
 // 文字はすべて textContent で入れる（HTML として解釈しない。trusted-types 'none' のため innerHTML は使わない）。
 // ブラウザには何も保存しない。押したリンクも記録しない。
@@ -50,7 +52,7 @@
     // ×は窓の右上に固定し、中身（body）だけをスクロールさせる（長い文でも×が見えなくならないように）
     const body = make('div', 'dlg-body');
     d.append(x, body);
-    build(body, close, say, now);
+    build(body, close, say);
     {
       const tools = make('div', 'dlg-tools');
       const kb = make('button', 'kana-toggle dlg-kana');
@@ -160,7 +162,7 @@
     }
     if (!/^https?:$/.test(url.protocol)) return false;
     const full = url.href;
-    return openDialog((d, close, say, now) => {
+    return openDialog((d, close, say) => {
       d.append(say(make('h2'), '外のサイトを開きます', 'そとの サイトを ひらきます', 'Opening an external site'));
       d.append(
         say(
@@ -242,6 +244,41 @@
     if (!shown) onGo();
   }
 
+  // 3. 学習ページ（英単語・情報・心理学）を開いたとき：BGMを流すかどうかを選んでもらう。流すほうを押したときだけ鳴る（×・Esc・外側で閉じると音なし）
+  function askStudyMusic(onYes) {
+    openDialog((d, close, say) => {
+      d.append(say(make('h2'), '学習中のBGM', 'がくしゅう ちゅうの BGM', 'Music while you study'));
+      d.append(
+        say(
+          make('p', 'welcome-lead'),
+          '静かなBGM（歌詞なし）を流しながら学べます。あとから「BGM」のボタンで、いつでも切り替えられます。',
+          'しずかな BGM（かしなし）を ながしながら まなべます。あとから「BGM」の ボタンで、いつでも きりかえられます。',
+          'You can study with quiet music (no lyrics). You can switch it on or off at any time with the “Music” button.'
+        )
+      );
+      const row = make('div', 'site-dialog-row');
+      const yes = say(make('button', 'welcome-close site-dialog-main'), 'BGMを流して始める', 'BGMを ながして はじめる', 'Start with music');
+      yes.type = 'button';
+      yes.addEventListener('click', () => {
+        close();
+        onYes();
+      });
+      const no = say(make('button', 'site-dialog-sub dlg-safe'), '音なしで始める', 'おとなしで はじめる', 'Start without music');
+      no.type = 'button';
+      no.addEventListener('click', close);
+      row.append(yes, no);
+      d.append(row);
+      d.append(
+        say(
+          make('p', 'welcome-sub'),
+          '「速さ」を変えると、BGMの速さも変わります。',
+          '「はやさ」を かえると、BGMの はやさも かわります。',
+          'The music follows the “Speed” setting.'
+        )
+      );
+    });
+  }
+
   // 外のサイトへのリンクを押したら、まず確認の窓を出す（キーボードの Enter、中クリック・Ctrl＋クリックでも）
   const external = (a) => {
     if (!a || a.dataset.direct === '1' || a.hasAttribute('download')) return null;
@@ -272,7 +309,7 @@
   window.addEventListener('click', onClick, true);
   window.addEventListener('auxclick', onClick, true);
 
-  // 3. スマホの画面では、どのページでも上の帯の右上に「メニュー」（≡）を出し、トップの地球儀と同じ並びの案内を開く（2026-12-19 運用者の依頼）。
+  // 4. スマホの画面では、どのページでも上の帯の右上に「メニュー」（≡）を出し、トップの地球儀と同じ並びの案内を開く（2026-12-19 運用者の依頼）。
   //    広い画面では CSS で隠す。吉岡美術館の展示のように上の帯がないページには付けない。リンクはこのサイトの中だけ。
   const MENU = [
     { ja: '目的と使い方', kn: 'もくてきと つかいかた', en: 'Purpose & how to use', href: './?open=guide#return', main: true },
@@ -366,5 +403,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMenuButton);
   else addMenuButton();
 
-  window.TomoshibiDialog = Object.freeze({ confirmLink, confirmSpace });
+  window.TomoshibiDialog = Object.freeze({ confirmLink, confirmSpace, askStudyMusic });
 })();

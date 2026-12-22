@@ -17,6 +17,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "#website", "name": "Tomoshibi Atlas", "alternateName": ["ともしびアトラス", "灯アトラス", "灯の地図", "ともしび", "トモシビ", "Tomoshibi", "TOMOSHIBI ATLAS", "Tomoshibi Atlas（ともしびアトラス）", "Atlas of Lights"], "description": "Tomoshibi Atlas（ともしびアトラス／灯の地図）は、Yutaka Yoshioka（吉岡有隆）が運営する非営利のサイトです。感染症・こころと福祉・医療研究の公的な情報と、AI（SI）やITのセキュリティ上の脅威、地震・災害などの防災情報、詐欺などの防犯情報を一つの地球儀で見比べられ、各国の福祉やこころの相談窓口の公式リンクもまとめています。", "inLanguage": ["ja", "en"], "author": {"@type": "Person", "@id": "#operator", "name": "Yutaka Yoshioka", "alternateName": ["吉岡有隆", "よしおかゆたか", "Yoshioka Yutaka", "YOSHIOKA YUTAKA", "yoshiokayutaka"], "description": "Tomoshibi Atlas（ともしびアトラス）の企画・デザイン・制作・運営。小説も書いています。", "knowsAbout": ["Webデザイン", "データベースサイト", "地球儀", "小説"]}, "creator": {"@id": "#operator"}, "publisher": {"@id": "#operator"}, "isAccessibleForFree": true, "keywords": "Tomoshibi Atlas, ともしびアトラス, 灯の地図, Yutaka Yoshioka, 吉岡有隆, 地球儀, 世界地図, 世界の情報, 感染症, 感染症情報, 福祉, 福祉情報, 相談窓口, 生活支援, こころの健康, 防災, 防災情報, 災害, 災害情報, 地震, 地震情報, 防犯, 防犯情報, 詐欺, 特殊詐欺, ITセキュリティ, サイバーセキュリティ, 脆弱性, 医療研究, AI, globe, world map, infectious diseases, outbreaks, welfare, mental health, disaster, earthquakes, crime prevention, scams, cyber security, 灯アトラス, ともしび, トモシビ, アトラス, あとらす, Tomoshibi, Atlas, TOMOSHIBI ATLAS, Yoshioka Yutaka, よしおかゆたか, yoshiokayutaka, 吉岡, よしおか, 有隆, ゆたか, 地球儀サイト, 公的情報, 公的情報の横断データベース, 横断データベース, 宇宙, 銀河, 今日の動物たち, 動物の豆知識, 暮らしの相談, ひとり親, 障がい福祉, 急な病気, 救急相談, ＃7119, 情報漏えい, フィッシング, 闇バイト, 世界をくらべる, 国際比較, 吉岡 ともしび, 吉岡 アトラス, 吉岡 地球儀, 吉岡 宇宙, 吉岡 サイト, 吉岡有隆 サイト, 吉岡有隆 地球儀, 吉岡有隆 デザイン, デザイン, Webデザイン, サイトデザイン, 全国横断型データベースサイト, 横断型データベース, データベースサイト, 世界横断データベース, 地球儀 サイト, 3D地球儀, 宇宙へ, 太陽系, 天の川銀河, 小説, 吉岡有隆 小説"}, {"@type": "WebPage", "@id": "#webpage", "name": "心理学のことば：心理学の用語カード｜Tomoshibi Atlas（ともしびアトラス）", "description": "臨床・社会・発達・研究法・犯罪・健康福祉の心理学用語720語を、カードでめくって覚えたり一覧で探したりできる学習ページです。心理学の検定や学び直しの補助に。運営：Yutaka Yoshioka（吉岡有隆）。", "inLanguage": "ja", "isPartOf": {"@id": "#website"}, "author": {"@id": "#operator"}}]}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="alternate" hreflang="en" href="psychology-words.en.html">
@@ -65,6 +66,7 @@
         <span class="sw-jump"><label>番号 <input id="swNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="swGo" type="button">この番号へ</button></span>
       </span>
       <button id="swMotion" type="button" aria-pressed="false">背景の動き：あり</button>
+      <button id="studyBgm" type="button" aria-pressed="false">BGM：なし</button>
     </div>
 
     <section id="swList" class="sw-list" aria-label="用語の一覧" hidden>
@@ -83,7 +85,7 @@
         <li>説明は、学ぶための短い要約です。病気や障がいの名前は、自分や他人を診断するためのものではありません。気になることがあるときは、医療機関や公的な相談窓口に相談してください。</li>
         <li>診断名は、主に米国精神医学会の診断の手引き（DSM-5-TR）などで使われる名前にしています。法律や制度の説明は2026年12月時点の内容で、改正されることがあります。</li>
         <li>何番目から見るかは「番号」に入れて「この番号へ」。分野や順番を切り替えて戻ると、その分野で見ていたところから続きます（ページを開いているあいだだけ）。</li>
-        <li>選んだ分野や進み具合は、ブラウザに保存しません。「資料の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。「背景の動き：なし」で、背景を止めた一枚の絵にできます。音は出ません。キーボード：スペースで一時停止・再開、← → で前へ・次へ。</li>
+        <li>選んだ分野や進み具合は、ブラウザに保存しません。「資料の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。「背景の動き：なし」で、背景を止めた一枚の絵にできます。BGMは最初は鳴りません。「BGM」のボタンで、いつでも流したり止めたりできます（歌詞のない音楽を、このページの中で作って鳴らしています）。キーボード：スペースで一時停止・再開、← → で前へ・次へ。</li>
         <li>用語や説明がまちがっていたら、<a href="about.html#feedback">ご意見・修正依頼フォーム（このサイトについて）</a>から気軽にお知らせください。</li>
       </ul>
       <p class="sw-back"><a href="learning.html#mind">← 学び直し・仕事の準備のページ（こころ・福祉・健康）へ</a></p>
@@ -95,6 +97,7 @@
   <script src="js/sw-ps-04.js" defer></script>
   <script src="js/sw-ps-05.js" defer></script>
   <script src="js/sw-ps-06.js" defer></script>
+  <script src="js/study-bgm.js" defer></script>
   <script src="js/study-words.js" type="module"></script>
 </body>
 </html>

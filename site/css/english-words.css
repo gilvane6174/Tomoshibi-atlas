@@ -65,6 +65,9 @@ html.light .ew-about a, html.light .ew-back a { color: #0d5f69; }
 .ew-ctrl input[type="number"] { width: 6.5em; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(170, 225, 232, .38); background: rgba(10, 34, 46, .78); color: #eaf7f8; font: inherit; font-size: 14px; }
 .ew-ctrl input[type="number"]:focus-visible { outline: 2px solid #a8eef2; outline-offset: 2px; }
 .ew-ctrl button[aria-pressed="true"]#ewMotion { background: rgba(90, 60, 30, .7); border-color: #f0c890; }
+/* BGMのボタン：流しているあいだは枠を明るくする */
+.ew-ctrl #studyBgm[aria-pressed="true"] { border-color: #a8eef2; background: rgba(24, 82, 92, .8); }
+html.light .ew-ctrl #studyBgm[aria-pressed="true"] { border-color: #1f6f78; background: #e0f2f3; }
 html.light .ew-ctrl input[type="number"] { background: #ffffff; color: #1d3a40; border-color: #9fc2c6; }
 html.light .ew-ctrl button[aria-pressed="true"]#ewMotion { background: #fbeedd; border-color: #c08a3e; color: #5a3a12; }
 /* 横向きで高さの低い画面：見出しを小さくまとめ、単語と意味が最初の画面に入るようにする（鼓動の輪は単語のまんなかから広がる。2026-12-18） */
@@ -92,4 +95,5 @@ html.light .ew-ctrl button[aria-pressed="true"]#ewMotion { background: #fbeedd; 
   .ew-jump label { display: grid; grid-template-columns: minmax(3.6em, max-content) minmax(0, 1fr); gap: 8px; align-items: center; }
   .ew-jump input[type="number"] { width: 100%; }
   .ew-ctrl > #ewBeat, .ew-ctrl > #ewMotion { grid-column: span 3; padding-left: 6px; padding-right: 6px; }
+  .ew-ctrl > #studyBgm { grid-column: 1 / -1; }
 }

@@ -17,6 +17,7 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "#website", "name": "Tomoshibi Atlas", "alternateName": ["ともしびアトラス", "灯アトラス", "灯の地図", "ともしび", "トモシビ", "Tomoshibi", "TOMOSHIBI ATLAS", "Tomoshibi Atlas（ともしびアトラス）", "Atlas of Lights"], "description": "Tomoshibi Atlas (ともしびアトラス, \"Atlas of Lights\") is a non-profit site run by Yutaka Yoshioka (吉岡有隆). It shows public information on infectious diseases, mental health and welfare, and medical research alongside AI (SI) and IT security threats, disaster and crime-prevention information on one globe, with official links to support services in each country.", "inLanguage": ["ja", "en"], "author": {"@type": "Person", "@id": "#operator", "name": "Yutaka Yoshioka", "alternateName": ["吉岡有隆", "よしおかゆたか", "Yoshioka Yutaka", "YOSHIOKA YUTAKA", "yoshiokayutaka"], "description": "Plans, designs, builds and runs Tomoshibi Atlas. Also writes novels.", "knowsAbout": ["Web design", "Database sites", "Globes", "Fiction writing"]}, "creator": {"@id": "#operator"}, "publisher": {"@id": "#operator"}, "isAccessibleForFree": true, "keywords": "Tomoshibi Atlas, ともしびアトラス, 灯の地図, Yutaka Yoshioka, 吉岡有隆, 地球儀, 世界地図, 世界の情報, 感染症, 感染症情報, 福祉, 福祉情報, 相談窓口, 生活支援, こころの健康, 防災, 防災情報, 災害, 災害情報, 地震, 地震情報, 防犯, 防犯情報, 詐欺, 特殊詐欺, ITセキュリティ, サイバーセキュリティ, 脆弱性, 医療研究, AI, globe, world map, infectious diseases, outbreaks, welfare, mental health, disaster, earthquakes, crime prevention, scams, cyber security, 灯アトラス, ともしび, トモシビ, アトラス, あとらす, Tomoshibi, Atlas, TOMOSHIBI ATLAS, Yoshioka Yutaka, よしおかゆたか, yoshiokayutaka, 吉岡, よしおか, 有隆, ゆたか, 地球儀サイト, 公的情報, 公的情報の横断データベース, 横断データベース, 宇宙, 銀河, 今日の動物たち, 動物の豆知識, 暮らしの相談, ひとり親, 障がい福祉, 急な病気, 救急相談, ＃7119, 情報漏えい, フィッシング, 闇バイト, 世界をくらべる, 国際比較, 吉岡 ともしび, 吉岡 アトラス, 吉岡 地球儀, 吉岡 宇宙, 吉岡 サイト, 吉岡有隆 サイト, 吉岡有隆 地球儀, 吉岡有隆 デザイン, デザイン, Webデザイン, サイトデザイン, 全国横断型データベースサイト, 横断型データベース, データベースサイト, 世界横断データベース, 地球儀 サイト, 3D地球儀, 宇宙へ, 太陽系, 天の川銀河, 小説, 吉岡有隆 小説"}, {"@type": "WebPage", "@id": "#webpage", "name": "Breathing Words (English vocabulary): words and meanings that slowly drift in | Tomoshibi Atlas — Yutaka Yoshioka", "description": "A quiet vocabulary page: English words and their Japanese meanings slowly appear and fade on a calm, breathing screen. About 12,000 words.", "inLanguage": "en", "isPartOf": {"@id": "#website"}, "author": {"@id": "#operator"}}]}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="ja" href="english-words.html">
   <link rel="stylesheet" href="css/style.css">
@@ -58,6 +59,7 @@
       <span class="ew-jump"><label>No. <input id="ewNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="ewGo" type="button">Go to this number</button></span>
       <button id="ewBeat" type="button" aria-pressed="true">Heartbeat: on</button>
       <button id="ewMotion" type="button" aria-pressed="false">Background motion: on</button>
+      <button id="studyBgm" type="button" aria-pressed="false">Music: off</button>
     </div>
 
     <section class="ew-about">
@@ -67,8 +69,9 @@
         <li>References: the CEFR-J Wordlist Version 1.6 (Tono Laboratory, Tokyo University of Foreign Studies, www.cefr-j.org) for difficulty, and the EJDict English–Japanese dictionary data (CC0, public domain) for meanings. The operator chose the words and edited the meanings.</li>
         <li>Only the most common core meaning is shown; it can differ in context. For important uses, please check a dictionary as well.</li>
         <li>To start from a particular word, type its number in “No.” and press “Go to this number”. If you switch level or order and come back, you continue where you were in that level (only while the page is open).</li>
-        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). There is no sound.</li>
+        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). Music is off at first; the “Music” button switches it on or off at any time (it has no lyrics and is made inside this page).</li>
         <li>“Background motion: off” turns the drifting specks and rings into a still picture.</li>
+        <li><strong>A note on words</strong>: so that you can understand real English, this list includes some vulgar, old-fashioned, discriminatory or hurtful words, with a note beside them. Listing a word does not mean we suggest using it. Words about the body, illness, disability, gender or origin can be taken differently by different people, so please check before using them.</li>
         <li>Keyboard: Space to pause, ← and → for back and next.</li>
         <li>If you find a misspelling or a wrong meaning, please let us know through the <a href="about.en.html#feedback">feedback form (About this site)</a>.</li>
       </ul>
@@ -86,6 +89,7 @@
   <script src="js/ew-09.js" defer></script>
   <script src="js/ew-10.js" defer></script>
   <script src="js/ew-11.js" defer></script>
+  <script src="js/study-bgm.js" defer></script>
   <script src="js/english-words.js" type="module"></script>
 </body>
 </html>

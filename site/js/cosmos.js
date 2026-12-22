@@ -831,7 +831,7 @@ export class Cosmos {
     const sb = rectOf(document.querySelector('.statusbar'));
     if (sb && sb.height && sb.top > h * 0.5) bottom = Math.min(bottom, sb.top - 8);
     const sp = rectOf(document.getElementById('btn-space'));
-    if (sp && sp.height && sp.top > h * 0.55 && window.matchMedia('(max-width: 860px), (max-width: 960px) and (max-height: 500px)').matches) bottom = Math.min(bottom, sp.top - 6);
+    if (sp && sp.height && sp.top > h * 0.55 && window.matchMedia('(max-width: 860px), (max-width: 1100px) and (max-height: 500px)').matches) bottom = Math.min(bottom, sp.top - 6);
     // 文字のまとまりの高さを、見えないまま計る
     const wasHidden = t.hidden;
     const vis = t.style.visibility;
@@ -1445,7 +1445,7 @@ export function setupCosmos(globe, t) {
       if (!wb) return;
       clearTimeout(wbTimer);
       // パソコン：地球儀のすぐ上の真ん中に出す（左下の説明の枠と重ならないように）。上に場所がなければ、地球儀の上のほうに重ねる
-      if (window.matchMedia('(min-width: 961px), (min-width: 861px) and (min-height: 501px)').matches && globe.cx) {
+      if (window.matchMedia('(min-width: 1101px), (min-width: 861px) and (min-height: 501px)').matches && globe.cx) {
         const R = (globe.baseRadius || 200) * (globe.zoom || 1);
         const head = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 60;
         let top = globe.cy - R - 92; // 枠の上下の余白（ぼかしの広がり）の分だけ上へ

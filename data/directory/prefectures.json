@@ -3576,10 +3576,10 @@
           },
           "nameKana": "よこすかし",
           "title": {
-            "ja": "横須賀市「避難所の開設情報」",
-            "en": "Yokosuka City: evacuation shelter opening status"
+            "ja": "横須賀市「避難場所」",
+            "en": "Yokosuka City: evacuation sites"
           },
-          "url": "https://www.city.yokosuka.kanagawa.jp/0525/hinanjyo.html"
+          "url": "https://www.city.yokosuka.kanagawa.jp/0525/bousainavi/sonae/hinan/hinanbasyo.html"
         },
         {
           "id": "jp-local-14-hiratsuka",
@@ -4321,7 +4321,7 @@
             "ja": "能美市「福祉と生活の総合相談窓口」",
             "en": "Nomi City: general consultation on welfare and daily life"
           },
-          "url": "https://www.city.nomi.ishikawa.jp/www/contents/1001000000213/index.html"
+          "url": "https://www.city.nomi.ishikawa.jp/docs/282.html"
         },
         {
           "id": "jp-local-17-nomi-bousai",
@@ -4336,7 +4336,7 @@
             "ja": "能美市「避難所一覧」",
             "en": "Nomi City: list of evacuation shelters"
           },
-          "url": "https://www.city.nomi.ishikawa.jp/www/contents/1001000000512/index.html"
+          "url": "https://www.city.nomi.ishikawa.jp/docs/508.html"
         },
         {
           "id": "jp-local-17-nanao-bousai",
@@ -4882,10 +4882,10 @@
           },
           "nameKana": "かいし",
           "title": {
-            "ja": "甲斐市「防災・防犯・消防」",
-            "en": "Kai City: disaster prevention, crime prevention and fire services"
+            "ja": "甲斐市「災害時指定避難場所一覧」",
+            "en": "Kai City: list of designated evacuation sites"
           },
-          "url": "https://www.city.kai.yamanashi.jp/life/1/11/"
+          "url": "https://www.city.kai.yamanashi.jp/page/3314.html"
         },
         {
           "id": "jp-local-19-fuefuki",
@@ -5062,10 +5062,10 @@
           },
           "nameKana": "いいだし",
           "title": {
-            "ja": "飯田市「こころの健康を支える相談窓口（生活・就労の相談を含む）」",
-            "en": "Iida City: consultation services including life and work support"
+            "ja": "飯田市「福祉課」",
+            "en": "Iida City: welfare division"
           },
-          "url": "https://www.city.iida.lg.jp/soshiki/15/kokoronokennkouwosasaeruiidasisoudannmadoguti.html"
+          "url": "https://www.city.iida.lg.jp/soshiki/5-2.html"
         },
         {
           "id": "jp-local-20-iida-bousai",
@@ -5363,10 +5363,10 @@
           },
           "nameKana": "たかやまし",
           "title": {
-            "ja": "高山市「福祉サービス総合相談支援センター」",
-            "en": "Takayama City: one-stop welfare consultation center"
+            "ja": "高山市「福祉課」",
+            "en": "Takayama City: welfare division"
           },
-          "url": "https://www.city.takayama.lg.jp/kurashi/1000026/1005439.html"
+          "url": "https://www.city.takayama.lg.jp/soshiki/1001841/1001842.html"
         },
         {
           "id": "jp-local-21-seki",
@@ -7576,10 +7576,10 @@
           },
           "nameKana": "かいなんし",
           "title": {
-            "ja": "海南市「災害時の避難場所・避難所について」",
-            "en": "Kainan City: evacuation sites and shelters"
+            "ja": "海南市「緊急・防災」",
+            "en": "Kainan City: emergency and disaster information"
           },
-          "url": "https://www.city.kainan.lg.jp/kakubusho/soumubu/kikikanrika/hinannitsuite/1498806296528.html"
+          "url": "https://www.city.kainan.lg.jp/kinkyubosai/index.html"
         },
         {
           "id": "jp-local-30-hashimoto",
@@ -7693,7 +7693,7 @@
             "ja": "海南市「生活困窮者自立支援制度」",
             "en": "Kainan City: support system for people in financial hardship"
           },
-          "url": "https://www.city.kainan.lg.jp/kakubusho/kurashibu/shakaifukushika/oshirase/seikatukonkyuusyaziritusienseido/1416968864483.html"
+          "url": "https://www.city.kainan.lg.jp/kurashi/fukushi/seikatukonnkyu/1416969950454.html"
         },
         {
           "id": "jp-local-30-gobo",
@@ -7812,10 +7812,10 @@
           },
           "nameKana": "よなごし",
           "title": {
-            "ja": "米子市「生活困窮者自立支援」",
-            "en": "Yonago City: support for people in hardship"
+            "ja": "米子市「福祉課」",
+            "en": "Yonago City: welfare division"
           },
-          "url": "https://www.city.yonago.lg.jp/41766.htm"
+          "url": "https://www.city.yonago.lg.jp/1158.htm"
         },
         {
           "id": "jp-local-31-yonago-bousai",
@@ -7940,10 +7940,10 @@
           },
           "nameKana": "とっとりし",
           "title": {
-            "ja": "鳥取市「市民相談」",
-            "en": "Tottori City: citizen consultation"
+            "ja": "鳥取市「くらしの相談窓口」",
+            "en": "Tottori City: daily-life consultation desk"
           },
-          "url": "https://www.city.tottori.lg.jp/www/contents/1190249441831/index.html"
+          "url": "https://www.city.tottori.lg.jp/page/3288.html"
         },
         {
           "id": "jp-local-31-yazu",
@@ -8362,10 +8362,10 @@
           },
           "nameKana": "そうじゃし",
           "title": {
-            "ja": "総社市「避難所・避難場所」",
-            "en": "Soja City: evacuation shelters and sites"
+            "ja": "総社市「総社市防災ポータル」",
+            "en": "Soja City: disaster portal"
           },
-          "url": "https://www.city.soja.okayama.jp/kikikanri/kurashi/bousai/hinan.html"
+          "url": "https://www.city.soja.okayama.jp/soshiki/7/1801.html"
         },
         {
           "id": "jp-local-33-tamano",
@@ -8762,6 +8762,15 @@
             "en": "Yamaguchi: support for people in financial hardship"
           },
           "url": "https://www.pref.yamaguchi.lg.jp/soshiki/44/18185.html"
+        },
+        {
+          "id": "jp-pref-35-bousai",
+          "role": "bousai",
+          "title": {
+            "ja": "山口県「山口県防災Web」",
+            "en": "Yamaguchi: disaster prevention website"
+          },
+          "url": "https://www.bousai.pref.yamaguchi.lg.jp/"
         }
       ],
       "local": [
@@ -9149,10 +9158,10 @@
           },
           "nameKana": "なるとし",
           "title": {
-            "ja": "鳴門市「生活にお困りのときは（生活保護）」",
-            "en": "Naruto City: when you are struggling to make ends meet"
+            "ja": "鳴門市「生活自立相談支援センターよりそい」",
+            "en": "Naruto City: self-reliance consultation center (Yorisoi)"
           },
-          "url": "https://www.city.naruto.tokushima.jp/kurashi/shakaifukushi/seikatsu/seiho/index.html"
+          "url": "https://www.city.naruto.lg.jp/docs/2025061900012/"
         },
         {
           "id": "jp-local-36-naruto-bousai",
@@ -9167,7 +9176,7 @@
             "ja": "鳴門市「緊急避難場所・指定避難所」",
             "en": "Naruto City: evacuation sites and shelters"
           },
-          "url": "https://www.city.naruto.tokushima.jp/kurashi/bosai/saigai/saigai/hinan.html"
+          "url": "https://www.city.naruto.lg.jp/docs/2026022400015/"
         },
         {
           "id": "jp-local-36-yoshinogawa",
@@ -9345,7 +9354,7 @@
             "ja": "香川県社会福祉協議会「生活福祉資金の貸付」",
             "en": "Kagawa Prefectural Council of Social Welfare: welfare loans (Seikatsu Fukushi Shikin)"
           },
-          "url": "https://www.kagawakenshakyo.or.jp/consultation/kashitsuke2.html"
+          "url": "https://kagawakenshakyo.or.jp/consultation/kashitsuke2.html"
         },
         {
           "id": "jp-local-37-takamatsu-bousai",
@@ -9357,10 +9366,10 @@
           },
           "nameKana": "たかまつし",
           "title": {
-            "ja": "高松市「防災マップ（避難所一覧など）」",
-            "en": "Takamatsu City: disaster map and shelter list"
+            "ja": "高松市「避難所一覧」",
+            "en": "Takamatsu City: shelter list"
           },
-          "url": "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shobo/bosai_map/takamatsu_map/index.html"
+          "url": "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shobo/bosai_map/takamatsu_map/hinanjo.html"
         },
         {
           "id": "jp-local-37-marugame-bousai",
@@ -11926,7 +11935,7 @@
             "ja": "うるま市「住居確保給付金（就職・生活支援パーソナル・サポート・センター）」",
             "en": "Uruma City: housing security benefit and personal support center"
           },
-          "url": "https://city.uruma.lg.jp/kurashi/123/1926"
+          "url": "https://www.city.uruma.lg.jp/1004002000/contents/1926.html"
         },
         {
           "id": "jp-local-47-uruma-hogo",

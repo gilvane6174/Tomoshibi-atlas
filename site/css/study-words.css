@@ -37,7 +37,8 @@ body.sw-open .sw-desc { visibility: visible; opacity: 1; }
 .sw-ctrl button, .sw-ctrl select, .sw-list input, .sw-list button { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--sw-line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
 .sw-ctrl select { border-radius: 10px; }
 .sw-ctrl label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
-.sw-ctrl #swPause[aria-pressed="true"] { border-color: var(--sw-acc); }
+.sw-ctrl #swPause[aria-pressed="true"], .sw-ctrl #studyBgm[aria-pressed="true"] { border-color: var(--sw-acc); }
+.sw-ctrl #studyBgm[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--sw-acc); }
 /* 選択肢の一覧：暗い表示では暗い地に明るい文字、明るい表示では白地に濃い文字（OSの一覧でも読めるように） */
 body.sw select { color-scheme: dark; }
 body.sw option { background: #101a30; color: #eef3fb; }
@@ -101,5 +102,5 @@ html.light .sw-ctrl input[type="number"] { background: #fff; }
   .sw-jump { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
   .sw-jump label { display: grid; grid-template-columns: minmax(3.2em, max-content) minmax(0, 1fr); gap: 8px; align-items: center; }
   .sw-jump input[type="number"] { width: 100%; }
-  .sw-ctrl > #swMotion { grid-column: 1 / -1; }
+  .sw-ctrl > #swMotion, .sw-ctrl > #studyBgm { grid-column: span 3; padding-left: 6px; padding-right: 6px; }
 }

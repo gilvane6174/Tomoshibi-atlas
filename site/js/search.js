@@ -5,16 +5,23 @@ import { countryName } from './data.js';
 
 const norm = (s) => s.normalize('NFKC').toLowerCase().replace(/[\s・･]/g, '');
 // ひらがな → カタカナ（「けにあ」でも「ケニア」に当たるように）
+// 漢字で始まる国・地域を、読みやよく使う呼び方でも探せるようにする
+const READINGS = {
+  JPN: ['ニホン', 'ニッポン'], KOR: ['カンコク'], PRK: ['キタチョウセン'], CHN: ['チュウゴク'], TWN: ['タイワン'], HKG: ['ホンコン'], ESH: ['ニシサハラ'],
+  GNQ: ['セキドウギニア'], CAF: ['チュウオウアフリカ'], TLS: ['ヒガシティモール'], ZAF: ['ミナミアフリカ'], SSD: ['ミナミスーダン'], MKD: ['キタマケドニア'],
+  MNP: ['キタマリアナショトウ'], ATA: ['ナンキョク'], USA: ['米国', 'ベイコク'], GBR: ['英国', 'エイコク'],
+};
 const kata = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
 export function setupSearch(input, list, countries, onChoose) {
-  const index = countries.map((c) => ({ c, keys: [norm(c.ja), norm(c.enName || ''), ...c.en.map(norm)].filter(Boolean) }));
+  const index = countries.map((c) => ({ c, keys: [c.ja, c.enName || '', ...c.en, ...(READINGS[c.id] || [])].map((k) => kata(norm(k))).filter(Boolean) }));
   let results = [];
   let active = -1;
 
   const close = () => {
     list.hidden = true;
     input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
     active = -1;
   };
   const choose = (c) => {
@@ -56,13 +63,15 @@ export function setupSearch(input, list, countries, onChoose) {
   input.addEventListener('input', () => {
     const q = kata(norm(input.value));
     if (!q) return close();
+    const exact = []; // 名前がぴったり同じものを先頭に（Niger で Nigeria が先に出ないように）
     const starts = [];
     const contains = [];
     for (const { c, keys } of index) {
-      if (keys.some((k) => k.startsWith(q))) starts.push(c);
+      if (keys.includes(q)) exact.push(c);
+      else if (keys.some((k) => k.startsWith(q))) starts.push(c);
       else if (keys.some((k) => k.includes(q))) contains.push(c);
     }
-    results = [...starts, ...contains].slice(0, 8);
+    results = [...exact, ...starts, ...contains].slice(0, 8);
     active = results.length ? 0 : -1;
     render();
   });

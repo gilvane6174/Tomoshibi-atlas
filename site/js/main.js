@@ -18,7 +18,9 @@ const $ = (id) => document.getElementById(id);
 const d3 = window.d3;
 const PANELS = ['detail-panel', 'list-panel', 'guide-panel'];
 // スマホの画面か（縦向き、または横向きの大きいスマホ：幅960px以下で高さ500px以下）。CSS の @media と同じ条件
-const isNarrow = () => window.innerWidth <= 860 || (window.innerWidth <= 960 && window.innerHeight <= 500);
+// CSS（style.css の狭い画面の指定）と同じ条件を使う。片方だけ変えると、表示と操作がずれる
+const NARROW = window.matchMedia('(max-width: 860px), (max-width: 1100px) and (max-height: 500px)');
+const isNarrow = () => NARROW.matches;
 
 // 読み込み中の表示を消す／読み込めなかったときの表示を出す（12秒後の案内は CSS だけで出す。style.css の .loading-slow）
 function hideLoading() {
@@ -262,6 +264,7 @@ async function start() {
   // 失敗しても組み立て時の一覧をそのまま表示する（quake-live.js）
   let quakeAt = 0;
   let quakeBusy = false;
+  const quakeBase = { layer: data.layers.quake, meta: data.meta.layers.quake }; // 組み立て時の一覧（オフにしたら、ここへ戻す）
   let quakeLiveFailed = false; // 最新の読み込みに失敗して、組み立て時の一覧を出しているあいだ（画面下に知らせる）
   // USGS から直接読み込むかどうか（2026-12-18）。画面下のボタンで切り替える。ブラウザには保存しない。
   // ?usgs=0 で開くと、最初から読み込まない（ブックマークしておけば毎回オフで使える）。オフのあいだは、組み立て時の一覧だけを出す
@@ -276,28 +279,36 @@ async function start() {
   $('usgs-toggle')?.addEventListener('click', () => {
     usgsOn = !usgsOn;
     if (usgsOn) quakeAt = 0; // オンに戻したら、すぐ最新を読みにいく
-    else quakeLiveFailed = false;
+    else {
+      quakeLiveFailed = false;
+      data.layers.quake = quakeBase.layer;
+      data.meta.layers.quake = quakeBase.meta;
+      showQuakes();
+    }
     syncUsgsButton();
     updateStatus();
     syncUrl();
     if (usgsOn) liveQuakes();
   });
+  function showQuakes() {
+    renderChrome();
+    if (state.current !== 'quake') return;
+    labels.setItems(data.layers.quake.items, data.countryMap, layerById('quake'));
+    refreshPanels();
+  }
   async function liveQuakes() {
     if (!usgsOn || data.meta.mode !== 'live' || state.current !== 'quake' || quakeBusy || document.hidden || Date.now() - quakeAt < 10 * 60000) return;
     quakeBusy = true;
     quakeAt = Date.now();
     try {
-      if (await refreshQuakes(data)) {
+      // 読み込んでいるあいだにオフにされたら、届いた結果は使わない
+      if (await refreshQuakes(data, Date.now(), () => usgsOn)) {
         quakeLiveFailed = false;
-        renderChrome();
-        if (state.current === 'quake') {
-          labels.setItems(data.layers.quake.items, data.countryMap, layerById('quake'));
-          refreshPanels();
-        }
+        showQuakes();
       }
     } catch {
       // 読み込めないときは、組み立て時の一覧のまま。古い一覧を最新と思われないよう、画面下に知らせる
-      quakeLiveFailed = true;
+      quakeLiveFailed = usgsOn;
       if (state.current === 'quake') updateStatus();
     } finally {
       quakeBusy = false;
@@ -424,7 +435,10 @@ async function start() {
       $('detail-body').prepend(p);
     }
   }
+  // 現在地ボタンを続けて押したときは、最後に押した分の結果だけを画面に反映する（古い結果で国の詳細が開き直らないように）
+  let locateSeq = 0;
   function openCountry(id, { fly, keepRotation = false, sun = null, fromLocate = false }) {
+    if (!fromLocate) locateSeq++; // 自分で国を選んだら、あとから届いた現在地の結果で開き直さない
     // 現在地から推定した国は、共有用の URL に書かない（閲覧者のおおよその場所が URL・履歴に残らないように）
     state.countryFromLocate = fromLocate;
     const c = data.countryMap.get(id);
@@ -690,6 +704,7 @@ async function start() {
     syncRotateButton();
   });
   $('btn-reset').addEventListener('click', () => {
+    locateSeq++;
     hidePanel('detail-panel');
     globe.setHere(null);
     globe.reset(() => syncRotateButton());
@@ -718,9 +733,12 @@ async function start() {
         for (let i = 0; i < ring.length - 1; i++) {
           let [x1, y1] = ring[i];
           let [x2, y2] = ring[i + 1];
-          if (Math.abs(x2 - x1) > 180) continue; // 日付変更線をまたぐ辺は飛ばす
+          // 経度の差は、近い方の回り（−180〜180度）で数える（日付変更線の近くでも、すぐ隣の島が見つかるように）
+          x1 = ((x1 - lon + 540) % 360) - 180;
+          x2 = ((x2 - lon + 540) % 360) - 180;
+          if (Math.abs(x2 - x1) > 180) continue; // 地球の裏側をまたぐ辺は飛ばす
           if (Math.abs(y1 - lat) > 2 && Math.abs(y2 - lat) > 2) continue;
-          x1 = (x1 - lon) * kx; x2 = (x2 - lon) * kx; y1 = (y1 - lat) * ky; y2 = (y2 - lat) * ky;
+          x1 *= kx; x2 *= kx; y1 = (y1 - lat) * ky; y2 = (y2 - lat) * ky;
           const dx = x2 - x1, dy = y2 - y1;
           const len2 = dx * dx + dy * dy;
           const t = len2 ? Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / len2)) : 0;
@@ -732,8 +750,6 @@ async function start() {
     return best && best.d <= maxKm ? best.id : null;
   }
 
-  // 現在地ボタンを続けて押したときは、最後に押した分の結果だけを画面に反映する（古い結果で国の詳細が開き直らないように）
-  let locateSeq = 0;
   function locate() {
     if (!('geolocation' in navigator)) return toast(t('locate.unsupported'));
     const seq = ++locateSeq;
