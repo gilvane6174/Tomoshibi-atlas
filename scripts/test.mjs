@@ -38,8 +38,9 @@ import { normalizeKev, parseJpcertRdf, inspectJpcertRdf } from './fetch-security
 import { validateItems, validateChangelog, validateDirectoryDoc, validateCuratedDocs, validateConnectionsDoc, NATURES, validateSecurityLogDoc, validateSecurityLog, validateHealthGuideDoc, validateHealthGuide, validateErLinesDoc, validateHealthChecksDoc } from './validate-data.mjs';
 import { natureOf, NATURE_LABELS } from '../site/js/nature.js';
 import { applySupersede } from './lib/supersede.mjs';
+import { publicChangelog, lostRecords } from './lib/history.mjs';
 import { checkNode } from './lib/node-guard.mjs';
-import { parseSiteUrl } from './lib/seo.mjs';
+import { parseSiteUrl, writeSeo } from './lib/seo.mjs';
 import { isAllowedUrl, cleanText, readJson, findAttackDetail, siWithoutExplanation } from './lib/safety.mjs';
 import { normalizeQuake, processQuakes, placeToCountries, inspectQuakes, quakeStatusOf } from './fetch-usgs.mjs';
 import { isDue, nextLog, cleanLog, carriedItems, FETCH_EVERY_HOURS } from './lib/fetch-plan.mjs';
@@ -316,6 +317,26 @@ test('共有画像：付帯情報なし・構造が正しいPNGだけを通す',
   assert.equal(checkCleanPng(png), null);
   assert.ok(checkCleanPng(Buffer.concat([png, Buffer.from('extra')])));
   assert.ok(checkCleanPng(png.subarray(0, png.length - 12)));
+});
+
+test('共有画像：どのページにも1枚ずつ付き、美術館のページは美術館の絵になる（目印が無いページも抜けない）', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'ta-og-'));
+  try {
+    const page = (lang, mark) => `<!doctype html>\n<html lang="${lang}">\n<head>\n${mark ? '  <!-- seo:abs -->\n' : ''}</head>\n<body></body></html>`;
+    mkdirSync(join(tmp, 'museum'));
+    for (const [name, mark] of [['index.html', true], ['about.html', true], ['about.en.html', true], ['welfare-pref.html', false], ['404.html', false], ['museum/index.html', false], ['museum/index.en.html', false]]) writeFileSync(join(tmp, name), page(name.includes('.en.') ? 'en' : 'ja', mark));
+    const image = (name) => [...readFileSync(join(tmp, name), 'utf8').matchAll(/property="og:image" content="([^"]+)"/g)].map((m) => m[1]);
+    const site = 'https://example.github.io/x/';
+    writeSeo(tmp, { siteUrl: site });
+    assert.deepEqual(image('museum/index.html'), [`${site}og-image.png`]); // 美術館の絵が置かれる前
+    for (const name of ['museum/index.html', 'museum/index.en.html']) writeFileSync(join(tmp, name), page('ja', false));
+    writeFileSync(join(tmp, 'og-museum.png'), '');
+    writeSeo(tmp, { siteUrl: site });
+    for (const name of ['welfare-pref.html', '404.html', 'about.html']) assert.ok(image(name).every((u) => u === `${site}og-image.png`) && image(name).length, name);
+    for (const name of ['museum/index.html', 'museum/index.en.html']) assert.deepEqual(image(name), [`${site}og-museum.png`]);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test('変更範囲の検査（scope-guard）：AI・外部の PR は data/curated の2ファイルの変更だけ', () => {
@@ -625,7 +646,7 @@ test('検査の回避・ワーム関連：skip-checks などを見つけ、check
       rmSync(join(tmp, f));
     }
     // 同じ名前のフォルダ（中身が無害なテキストでも）・入れ子・大文字小文字の違いも拒否する
-    for (const d of ['scripts/.napi_cache', 'site/js/.NAPI_CACHE', 'site/deep/nest/.napi_cache', 'docs/.Claude', 'site/addon.node']) {
+    for (const d of ['scripts/.napi_cache', 'site/js/.NAPI_CACHE', 'site/deep/nest/.napi_cache', 'docs/.Claude', '.agents', 'site/addon.node']) {
       mkdirSync(join(tmp, d), { recursive: true });
       writeFileSync(join(tmp, d, 'README.txt'), 'harmless');
       const r = run();
@@ -791,7 +812,7 @@ test('週次の候補の追加：AI（--by ai-curator）が作った2ファイ�
   }
 });
 
-test('説明ページ・画面のプログラムの外部リンク：許可リストか、置いてよいページを決めた URL だけ（応援チップは about だけ）', () => {
+test('説明ページ・画面のプログラムの外部リンク：許可リストか、置いてよいページを決めた URL だけ（応援チップは about と美術館の入口だけ）', () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tmp = mkdtempSync(join(tmpdir(), 'ta-links-'));
   try {
@@ -813,6 +834,21 @@ test('説明ページ・画面のプログラムの外部リンク：許可リ�
     }
     writeFileSync(js, js0);
     assert.equal(run().status, 0);
+    // 美術館：入口に限り、決めた応援チップと note のリンクだけを通す。ほかの URL・ほかの展示・リンク以外の形は止める
+    const put = (rel, html) => {
+      const file = join(tmp, rel);
+      const before = readFileSync(file, 'utf8');
+      writeFileSync(file, before.replace('</body>', () => html + '</body>'));
+      const { status } = run();
+      writeFileSync(file, before);
+      return status;
+    };
+    const four = ['https://ofuse.me/yoshiokayutaka', 'https://buymeacoffee.com/yoshiokayutaka', 'https://gilvane6174.github.io/index.html', 'https://note.com/yoshiokayutaka'];
+    const link = (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">x</a>`;
+    for (const page of ['site/museum/index.html', 'site/museum/index.en.html']) assert.equal(put(page, four.map(link).join('')), 0, `${page} で決めた4つのリンクが通らない`);
+    for (const u of four) assert.notEqual(put('site/museum/breathing-room/index.html', link(u)), 0, `展示のページの ${u} を拒否していない`);
+    for (const bad of ['<a href="https://ofuse.me/other" rel="noopener">x</a>', '<a href="https://ofuse.me/yoshiokayutaka/x" rel="noopener">x</a>', '<a href="https://evil.example/" rel="noopener">x</a>', '<img src="https://ofuse.me/yoshiokayutaka">', '<p>https://note.com/yoshiokayutaka</p>'])
+      assert.notEqual(put('site/museum/index.html', bad), 0, `美術館の入口の ${bad} を拒否していない`);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -847,7 +883,7 @@ test('乗っ取り対策：push での起動は main だけ、AI のツールの
       assert.notEqual(run().status, 0, `起動条件 ${JSON.stringify(rep)} を拒否していない`);
     }
     writeFileSync(wf, w0);
-    for (const f of ['.mcp.json', 'site/mcp.json', 'docs/CLAUDE.local.md', 'scripts/.aider.conf.yml']) {
+    for (const f of ['.mcp.json', 'site/mcp.json', 'docs/CLAUDE.local.md', 'scripts/.aider.conf.yml', 'docs/SKILL.md', 'skills-lock.json']) {
       writeFileSync(join(tmp, f), '{}');
       assert.notEqual(run().status, 0, `${f} を拒否していない`);
       rmSync(join(tmp, f));
@@ -1828,6 +1864,26 @@ test('WHO のニュース（2026-12-12 E回）：見出しの語で「予防」�
   assert.deepEqual(dy.items.map((i) => i.title.en), ['World AIDS Day 2026: Ending AIDS starts with access']);
   assert.equal(dy.items[0].layer, 'observances');
   assert.ok(pv.errors + dy.errors >= 2); // 形の異常なリンクは除く
+});
+
+test('更新履歴：何件あっても全部を新しい順に出し、古い記録が減ったら見つける', () => {
+  const day = (n) => new Date(Date.UTC(2026, 9, 25) + n * 86400000).toISOString().slice(0, 10);
+  const many = Array.from({ length: 500 }, (_, i) => ({ date: day(Math.floor(i / 5)), by: 'operator', summary: { ja: `${i}`, en: `${i}` }, ids: [], note: '出さない' }));
+  const out = publicChangelog(many);
+  assert.equal(out.length, 500);
+  assert.equal(out[0].summary.ja, '499');
+  assert.equal(out.at(-1).summary.ja, '0');
+  assert.ok(!('note' in out[0]));
+  const real = JSON.parse(readFileSync(new URL('../data/curated/changelog.json', import.meta.url), 'utf8')).entries;
+  assert.equal(publicChangelog(real).length, real.length);
+  // 減った記録だけを見つける（文の直し・間への追加は通す）
+  assert.deepEqual(lostRecords(real, real), []);
+  assert.deepEqual(lostRecords(real, real.slice(1)), [real[0].date]);
+  assert.deepEqual(lostRecords(many, [many[0], { ...many[0] }, ...many.slice(1)]), []);
+  const one = (ja) => ({ date: '2026-12-01', summary: { ja } });
+  assert.deepEqual(lostRecords([one('地震の分野の説明を直した')], [one('地震の分野の説明と見出しを直した')]), []); // 文の直しは通す
+  assert.deepEqual(lostRecords([one('地震の分野の説明を直した')], [one('学習ページに音楽を足した')]), ['2026-12-01']); // 同じ日の別の記録への置きかえは見つける
+  assert.equal(lostRecords(many, []).length, 500);
 });
 
 for (const [name, fn] of queue) {

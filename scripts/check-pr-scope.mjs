@@ -4,6 +4,7 @@
 // すべての PR：コミットの作者メールが GitHub の noreply であること、コミットメッセージと PR の題名・本文に個人情報・秘密情報が無いこと
 // 運用者の PR：範囲の制限なし。運用者の PR と認める条件は scripts/lib/owner-pr.mjs（scope-guard.mjs と同じ判定）。
 //   作成者＝MAINTAINER_LOGIN・同じリポジトリ・curated/ 以外のブランチ・GitHub App を通さずに作られたと API で確かめられたこと
+//   ただし、更新履歴とセキュリティ対策の記録を減らす変更は、運用者の PR でも止める
 // Dependabot：.github/ 内の Actions 設定のみ
 // それ以外（AI・bot・外部の人、および curated/ ブランチ）：
 //   - 変更してよいのは data/curated/entries.json と data/curated/changelog.json の2つだけ（追加・削除・リンク化は不可）
@@ -19,6 +20,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { scanText } from './check-privacy.mjs';
 import { applySupersede } from './lib/supersede.mjs';
 import { todayJst } from './lib/safety.mjs';
+import { lostRecords } from './lib/history.mjs';
 import { ownerExemption, fetchViaApp, describeViaApp, SKIP_CHECKS } from './lib/owner-pr.mjs';
 
 const env = process.env;
@@ -76,7 +78,7 @@ const isDependabot = PR_AUTHOR === 'dependabot[bot]';
 // 運用者が差分を読んだことを PR の本文に書いてもらう（AI が手伝った変更に、安全設計の変更が紛れ込んで素通りしないように）。
 // 注意：これは「人が書いた」ことを証明する仕組みではない（運用者の名義で動く AI が本文を書けば通る）。うっかり素通りさせないための確認の印。
 // 本当の境界は、AI に運用者の権限を持たせないこと（docs/GITHUB-SETTINGS.md 6章）と、main の保護（4章）
-export const SAFETY_FILES = /^(\.github\/|scripts\/(check-[\w-]+|scope-guard|validate-data|build|add-candidates|fetch-[\w-]+)\.mjs$|scripts\/lib\/|scripts\/allowed-sources\.json$|AGENTS\.md$|ops\/|docs\/SECURITY-DESIGN\.md$|docs\/GITHUB-SETTINGS\.md$|\.githooks\/|package\.json$)/;
+export const SAFETY_FILES = /^(\.github\/|scripts\/(check-[\w-]+|scope-guard|validate-data|build|test|add-candidates|fetch-[\w-]+)\.mjs$|scripts\/lib\/|scripts\/allowed-sources\.json$|AGENTS\.md$|ops\/|docs\/SECURITY-DESIGN\.md$|docs\/GITHUB-SETTINGS\.md$|\.githooks\/|package\.json$)/;
 const SAFETY_ACK = '安全設計の変更を確認済み';
 // HTML のコメント（<!-- … -->）を取り除く。取り除いた後に新しいコメントの始まりができる書き方（<!<!-- -->-- など）にも対応するため、
 // 変わらなくなるまで繰り返し、最後に閉じられていないコメントの始まりから後ろを捨てる（GitHub の表示でも、その後ろは見えない）
@@ -93,6 +95,19 @@ const safetyChanged = changes.map((c) => c.path).filter((p) => SAFETY_FILES.test
 if (safetyChanged.length) {
   console.log(`::warning::安全設計のファイルが ${safetyChanged.length} 件変わっています。差分（Files changed）を必ず読んでください：${safetyChanged.slice(0, 30).join('、')}${safetyChanged.length > 30 ? ' ほか' : ''}`);
   if (isOwnerPr && !withoutComments(PR_BODY).includes(SAFETY_ACK)) fail(`安全設計のファイルが変わっています（${safetyChanged.length} 件）。差分を読んだうえで、PR の本文に「${SAFETY_ACK}」と書いてください`);
+}
+
+// 更新履歴とセキュリティ対策の記録は、だれの PR でも減らさない（文の直しと、抜けていた記録の追加はできる）
+for (const p of ['data/curated/changelog.json', 'data/curated/security-log.json']) {
+  if (!changes.some((c) => c.path === p)) continue;
+  let lost;
+  try {
+    lost = lostRecords(show(BASE_SHA, p).entries, show(HEAD_SHA, p).entries);
+  } catch {
+    fail(`${p} を読めません（削除・形式の誤り）`);
+    continue;
+  }
+  if (lost.length) fail(`${p}：以前の記録が ${lost.length} 件無くなっています（${lost.slice(0, 5).join('、')}）。古い記録は消さずに残してください`);
 }
 
 if (isOwner) {

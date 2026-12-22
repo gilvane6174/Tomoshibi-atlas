@@ -154,8 +154,8 @@ const GITHUB_ROOT_ALLOWED = new Set(['CODEOWNERS', 'dependabot.yml', 'pull_reque
 // 2026年のサプライチェーン攻撃（Mini Shai-Hulud）は .claude/ や .vscode/ に自動実行の設定を仕込んで広がった。
 // AI のコーディングツールに読ませる設定・指示のファイル（MCP サーバーの設定や、AI への指示書を仕込まれる手口がある。
 // 2026年10月のワームは、AI のツールに MCP サーバーの設定を書き込んで居座った）。このリポジトリでは AGENTS.md だけを使う
-const AI_CONFIG_NAMES = new Set(['.mcp.json', 'mcp.json', 'claude.md', 'claude.local.md', 'gemini.md', '.cursorrules', '.windsurfrules', '.clinerules', '.aider.conf.yml', 'copilot-instructions.md']);
-const TOOL_DIRS = new Set(['.claude', '.vscode', '.idea', '.cursor', '.devcontainer', '.husky', '.windsurf', '.gemini', '.codex', '.continue', '.zed', '.kiro', '.amazonq', '.roo', '.clinerules', '.mcp.json', '.cursorrules', '.windsurfrules', 'CLAUDE.md', 'GEMINI.md']);
+const AI_CONFIG_NAMES = new Set(['.mcp.json', 'mcp.json', 'claude.md', 'claude.local.md', 'gemini.md', '.cursorrules', '.windsurfrules', '.clinerules', '.aider.conf.yml', 'copilot-instructions.md', 'skill.md', 'skills-lock.json', 'agents.override.md']);
+const TOOL_DIRS = new Set(['.claude', '.vscode', '.idea', '.cursor', '.devcontainer', '.husky', '.windsurf', '.gemini', '.codex', '.continue', '.zed', '.kiro', '.amazonq', '.roo', '.clinerules', '.mcp.json', '.cursorrules', '.windsurfrules', 'CLAUDE.md', 'GEMINI.md', '.agents', '.agent', '.skills', '.opencode', '.cline']);
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     if (['.git', 'node_modules', '_site'].includes(name)) continue;
@@ -224,7 +224,8 @@ for (const name of readdirSync(resolve(ROOT, 'site')).filter((n) => n.endsWith('
 }
 
 // 5.1 吉岡美術館（site/museum/ の下の展示。2026-12-12 追加）：トップの階層と同じ安全の決まりを、下の階層のページとスクリプトにも当てる。
-//     外部への通信・外部の読み込み・外部リンクは無し（SVG の名前空間の宣言だけは除く）
+//     外部への通信・外部の読み込み・外部リンクは無し（SVG の名前空間の宣言だけは除く）。
+//     例外は、入口（museum/index）に置く、運用者の応援チップ・個人サイト・note のリンクだけ（allowed-sources.json の pageLinks に、URL とページの両方が完全一致で書いてあるもの）
 {
   const MUSEUM = 'site/museum';
   const files = [];
@@ -237,10 +238,13 @@ for (const name of readdirSync(resolve(ROOT, 'site')).filter((n) => n.endsWith('
   };
   if (existsSync(resolve(ROOT, MUSEUM))) walkMu(MUSEUM);
   const noNs = (t) => t.replace(/xmlns(?::\w+)?="http:\/\/www\.w3\.org\/[^"]*"/g, '').replace(/'http:\/\/www\.w3\.org\/2000\/svg'/g, '');
+  const pageLinks = readCode('scripts/allowed-sources.json').pageLinks || [];
+  // 許可したリンク（<a href="…"> の形で、URL が完全に一致するもの）だけを取り除いてから、残りに外部の URL が無いかを調べる
+  const noAllowed = (t, rel) => pageLinks.filter((l) => (l.pages || []).includes(rel.slice('site/'.length))).reduce((s, l) => s.replaceAll(`<a href="${l.url}" `, '<a '), t);
   for (const rel of files) {
     if (!/\.(html|js|css)$/.test(rel)) { errors.push(`${rel}: 美術館に置けるのは html・js・css だけ`); continue; }
     const text = read(rel);
-    if (/https?:\/\//i.test(noNs(text).replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/, ''))) errors.push(`${rel}: 美術館のファイルに外部の URL を書かない`);
+    if (/https?:\/\//i.test(noAllowed(noNs(text), rel).replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/, ''))) errors.push(`${rel}: 美術館のファイルに外部の URL を書かない`);
     if (/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|innerHTML|outerHTML|insertAdjacentHTML|eval)\b/.test(rel.endsWith('.js') ? text.replace(/\/\/.*$/gm, '') : '')) errors.push(`${rel}: 美術館のスクリプトでは、通信・保存・HTML の文字列の挿入・eval を使わない`);
     if (!rel.endsWith('.html')) continue;
     const csp = text.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);

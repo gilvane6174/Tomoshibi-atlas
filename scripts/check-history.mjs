@@ -78,7 +78,7 @@ if (process.argv.includes('--strict')) {
     if (!files.length) continue;
     const buf = execFileSync('git', ['cat-file', 'blob', sha], { maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] });
     if (buf.includes(0)) {
-      if (!files.every((f) => f === 'site/og-image.png')) bad.push(`${sha.slice(0, 7)} ${files[0]}: 文字以外のファイルが履歴にある`);
+      if (!files.every((f) => f === 'site/og-image.png' || f === 'site/og-museum.png')) bad.push(`${sha.slice(0, 7)} ${files[0]}: 文字以外のファイルが履歴にある`);
       else {
         // 共有画像は、過去のすべての版も付帯情報（文字・撮影情報・位置情報など）が無いことを確かめる
         const why = checkCleanPng(buf);

@@ -83,8 +83,8 @@ function walk(dir, findings) {
       continue;
     }
     const ext = extname(name).toLowerCase();
-    // 例外：SNS共有用の画像1枚だけ。埋め込み情報（撮影情報・文字情報・位置情報など）の無いPNGであることを確かめる
-    if (rel === 'site/og-image.png') {
+    // 例外：SNS共有用の画像2枚（サイト全体・吉岡美術館）だけ。埋め込み情報（撮影情報・文字情報・位置情報など）の無いPNGであることを確かめる
+    if (rel === 'site/og-image.png' || rel === 'site/og-museum.png') {
       const why = checkCleanPng(readNoFollow(full, { expect: st }).buf);
       if (why) findings.push(`${rel}  ${why}`);
       continue;

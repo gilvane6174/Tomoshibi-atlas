@@ -3147,6 +3147,22 @@
     {
       "host": "www.city.bungotakada.oita.jp",
       "label": "市区町村の公式サイト（豊後高田市）"
+    },
+    {
+      "host": "www.bousai.pref.yamaguchi.lg.jp",
+      "label": "都道府県の公式サイト（防災）"
+    },
+    {
+      "host": "www.city.naruto.lg.jp",
+      "label": "鳴門市（公式。2026年に移った先のドメイン）"
+    },
+    {
+      "host": "kagawakenshakyo.or.jp",
+      "label": "社会福祉協議会（香川県社会福祉協議会）"
+    },
+    {
+      "host": "www.j-poison-ic.jp",
+      "label": "日本中毒情報センター（公益財団法人）"
     }
   ],
   "fetchEndpoints": {
@@ -3514,7 +3530,7 @@
       "host": "zoo.kyiv.ua"
     }
   ],
-  "_pageLinksNote": "説明ページ（site/*.html）と画面のプログラム（site/js/*.js）に直接書く外部リンクのうち、上の linkHosts・directoryHosts・animalHosts に当たらないものは、ここに URL を完全一致で書いたものだけを許す（scripts/check-repo.mjs が検査）。pages はそのリンクを置いてよいページ。決済サービス（応援チップ）は、説明ページ（about）だけに置き、手動掲載のデータやリンク集には使えない。",
+  "_pageLinksNote": "説明ページ（site/*.html）と画面のプログラム（site/js/*.js）に直接書く外部リンクのうち、上の linkHosts・directoryHosts・animalHosts に当たらないものは、ここに URL を完全一致で書いたものだけを許す（scripts/check-repo.mjs が検査）。pages はそのリンクを置いてよいページ。決済サービス（応援チップ）は、説明ページ（about）と吉岡美術館の入口（museum/index）だけに置き、手動掲載のデータやリンク集には使えない。運用者の note と個人サイトも、美術館の入口だけに置く。",
   "pageLinks": [
     {
       "url": "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=53",
@@ -3613,7 +3629,9 @@
       "url": "https://ofuse.me/yoshiokayutaka",
       "pages": [
         "about.html",
-        "about.en.html"
+        "about.en.html",
+        "museum/index.html",
+        "museum/index.en.html"
       ],
       "label": "開発応援チップ（OFUSE・日本語）"
     },
@@ -3621,9 +3639,27 @@
       "url": "https://buymeacoffee.com/yoshiokayutaka",
       "pages": [
         "about.html",
-        "about.en.html"
+        "about.en.html",
+        "museum/index.html",
+        "museum/index.en.html"
       ],
       "label": "開発応援チップ（Buy Me a Coffee・英語）"
+    },
+    {
+      "url": "https://gilvane6174.github.io/index.html",
+      "pages": [
+        "museum/index.html",
+        "museum/index.en.html"
+      ],
+      "label": "運用者の自己紹介と個人サイト（美術館の入口だけ）"
+    },
+    {
+      "url": "https://note.com/yoshiokayutaka",
+      "pages": [
+        "museum/index.html",
+        "museum/index.en.html"
+      ],
+      "label": "運営者の小説・エッセイ・記事（note）"
     },
     {
       "url": "https://aws.amazon.com/jp/certification/",
@@ -4921,6 +4957,14 @@
       "label": "国際電気通信連合（ITU）「Facts and Figures 2025」の報道発表（世界の見えない格差。国連の専門機関。2026-12-17 110回で追加、同日に運用者が承認）"
     },
     {
+      "url": "https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx",
+      "pages": [
+        "invisible-inequalities.en.html",
+        "invisible-inequalities.html"
+      ],
+      "label": "国際電気通信連合（ITU）「Facts and Figures 2026」の報道発表（世界の見えない格差。国連の専門機関。2026-12-22 に2025年版から差し替え）"
+    },
+    {
       "url": "https://www.police.pref.hyogo.lg.jp/seikatu/saitai/add/image/bisai/bisai_06.pdf",
       "pages": [
         "why-mistakes.en.html",
@@ -4951,6 +4995,14 @@
         "learning.html"
       ],
       "label": "大学ポートレート（独立行政法人 大学改革支援・学位授与機構。学び直しの大学をさがす。トップページだが検索の入口として注意書きつきで掲載。2026-12-18 117回で運用者の依頼により追加。2026-12-18 運用者が承認）"
+    },
+    {
+      "url": "https://www.jaeic.or.jp/about/1k2kmk.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "建築技術教育普及センター（建築士試験の実施機関）"
     }
   ],
   "_securityLogNote": "このサイトの安全対策の記録（data/curated/security-log.json）の出典に限って使ってよいホスト（完全一致・サブドメインを含めない）。製品の開発元の公式の発表だけ。民間のセキュリティ企業・報道は名前だけを書き、リンクしない。手動掲載（entries.json）やリンク集には使えない。",
