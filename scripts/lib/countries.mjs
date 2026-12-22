@@ -20,6 +20,8 @@ export function matchCountry(name) {
 
 // 「A, B and C」のような列挙を分解して ISO3 の配列にする。1つでも不明なら null（部分一致で置かない）
 export function matchCountryList(text) {
+  const whole = matchCountry(text); // 名前そのものに and が入る国（Bosnia and Herzegovina など）を先に見る
+  if (whole) return [whole];
   const parts = text.split(/,\s*|\s+and\s+|\s*;\s*/).map((s) => s.trim()).filter(Boolean);
   const ids = parts.map(matchCountry);
   return ids.every(Boolean) ? [...new Set(ids)] : null;

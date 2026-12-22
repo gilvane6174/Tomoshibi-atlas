@@ -15,6 +15,7 @@ import { dropJapanDuplicates } from '../site/js/quake-core.js';
 import { validateItems, validateCuratedPair, validateDirectory, validateEvidence, validateAnimals, validatePrefectures, validateConnections } from './validate-data.mjs';
 import { pickDaily, toItems } from './lib/animals.mjs';
 import { applySupersede } from './lib/supersede.mjs';
+import { publicChangelog } from './lib/history.mjs';
 import { fitCount, RULES, MAX_BY_LAYER } from './importance-rules.mjs';
 import { isShownLink } from './lib/link-shown.mjs';
 import { writeSeo, parseSiteUrl } from './lib/seo.mjs';
@@ -465,8 +466,8 @@ async function main() {
     const fs = Object.entries(feeds).filter(([, f]) => f.layer === layer);
     if (fs.length) meta.layers[layer].feeds = Object.fromEntries(fs.map(([k, f]) => [k, { status: f.status, raw: f.raw, dropped: f.dropped }]));
   }
-  // 更新履歴（公開用：日付・作業者の種別・要約・対象idのみ）
-  const log = changelog.entries.map(({ date, by, summary, ids }) => ({ date, by, summary, ids })).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 100);
+  // 更新履歴（全件。古い記録も消さない）
+  const log = publicChangelog(changelog.entries);
   writeFileSync(resolve(OUT, 'data/changelog.json'), JSON.stringify({ mode: meta.mode, entries: log }));
   // 過去の記録の一覧（データベース）：手動で掲載した情報（entries.json）を、表示から外れたものも含めてすべて出す。
   // 自動取得の情報は保存しない（Actions に書き込み権限を持たせないため。2026-10-27 運用者の決定）
@@ -572,7 +573,7 @@ async function main() {
       console.error(`検査失敗のため公開を中止: 組み立てたページ ${name}：${errs.join('／')}`);
       process.exit(1);
     };
-    const week = pickWeekly(curated.items, now.getTime());
+    const week = pickWeekly(applySupersede(curated.items, now.getTime()), now.getTime());
     writeFileSync(resolve(OUT, 'data/weekly.json'), JSON.stringify({ from: week.from, to: week.to, filled: week.filled, ids: week.items.map((x) => x.id) }));
     for (const [name, lang, feed] of [['weekly.html', 'ja', 'feed.xml'], ['weekly.en.html', 'en', 'feed.en.xml']]) {
       const tpl = readFileSync(resolve(OUT, name), 'utf8');

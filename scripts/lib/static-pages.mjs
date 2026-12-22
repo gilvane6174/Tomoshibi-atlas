@@ -132,14 +132,14 @@ export const ER7119 = {
   '22': ['all', '15'], '23': ['part', '15', '名古屋市'], '24': ['none'], '25': ['all', '15'], '26': ['all', 'all'], '27': ['all', 'all'], '28': ['all', 'all'],
   '29': ['all', 'all'], '30': ['part', 'all', '田辺市とその周辺の市町'], '31': ['all', '15'], '32': ['none'], '33': ['all', 'all'], '34': ['all', 'all', '大崎上島町を除く'],
   '35': ['all', '15', '萩市・阿武町を除く。岩国市・和木町は広島の窓口で全年齢、携帯電話からかけるときの番号は広島市の案内で確認'], '36': ['all', '15'], '37': ['all', '15'], '38': ['all', '15'], '39': ['all', 'all'],
-  '40': ['all', 'all'], '41': ['none'], '42': ['all', 'all'], '43': ['all', '15'], '44': ['all', '15'], '45': ['none'], '46': ['none', null, '県が導入を検討中です。2026年2月に県の検討委員会が、24時間・県内全域での導入を提言しました。始める時期は決まっていません'], '47': ['all', 'all', '北大東村・与那国町を除く'],
+  '40': ['all', 'all'], '41': ['none'], '42': ['all', 'all'], '43': ['all', '15'], '44': ['all', '15'], '45': ['none'], '46': ['none', null, '県が2027年4月1日からの開始を目指しています（2026年11月の県の発表。まだ始まっていません）'], '47': ['all', 'all', '対象の地域は、県の案内で確かめてください'],
 };
 const AGE = { all: '全年齢', 15: '概ね15歳以上（15歳未満は＃8000）' };
 export function er7119Text(code) {
   const [st, age, note] = ER7119[code] || [];
   if (st === 'all') return `＃7119：実施（${note ? note + '・' : ''}${AGE[age]}）`;
   if (st === 'part') return `＃7119：一部の地域で実施（${note}・${AGE[age]}）`;
-  if (st === 'none') return `＃7119：実施していません（${note ? note + '。' : ''}都道府県・市町村の救急相談の窓口をご確認ください）`; // 鹿児島県の補足は県の検討委員会の資料による（2026-12-15 確認。始まったら消防庁の一覧と県の公式で確かめて直す）
+  if (st === 'none') return `＃7119：実施していません（${note ? note + '。' : ''}都道府県・市町村の救急相談の窓口をご確認ください）`; // 鹿児島県の補足は、県議会での知事の説明（県の公式ページ、2026-11-26 更新）による（2026-12-22 確認。始まったら消防庁の一覧と県の公式で確かめて直す）
   return '＃7119：確認中';
 }
 // 「急な病気・けがのとき」のページの、都道府県ごとの救急相談の表
@@ -185,8 +185,8 @@ const NOTE_KANA = {
   '田辺市とその周辺の市町': 'たなべしと その まわりの しちょう',
   '大崎上島町を除く': 'おおさきかみじまちょうを のぞく',
   '萩市・阿武町を除く。岩国市・和木町は広島の窓口で全年齢、携帯電話からかけるときの番号は広島市の案内で確認': 'はぎし・あぶちょうを のぞく。いわくにし・わきちょうは ひろしまの まどぐちで ぜんねんれい、けいたい でんわから かける ときの ばんごうは ひろしましの あんないで たしかめる',
-  '県が導入を検討中です。2026年2月に県の検討委員会が、24時間・県内全域での導入を提言しました。始める時期は決まっていません': 'けんが はじめる ことを けんとう して います。2026ねん 2がつに けんの いいんかいが、24じかん・けんぜんたいで はじめる ことを ていげん しました。はじめる じきは きまって いません',
-  '北大東村・与那国町を除く': 'きただいとうそん・よなぐにちょうを のぞく',
+  '県が2027年4月1日からの開始を目指しています（2026年11月の県の発表。まだ始まっていません）': 'けんが 2027ねん 4がつ ついたち からの かいしを めざして います（2026ねん 11がつの けんの はっぴょう。まだ はじまって いません）',
+  '対象の地域は、県の案内で確かめてください': 'たいしょうの ちいきは、けんの あんないで たしかめて ください',
 };
 // er7119Text のひらがな版（表に ひらがな表示を付けるため）
 export function er7119Kana(code) {
@@ -222,8 +222,8 @@ const NOTE_EN = {
   '田辺市とその周辺の市町': 'Tanabe City and nearby cities and towns',
   '大崎上島町を除く': 'except Osakikamijima Town',
   '萩市・阿武町を除く。岩国市・和木町は広島の窓口で全年齢、携帯電話からかけるときの番号は広島市の案内で確認': 'except Hagi City and Abu Town; in Iwakuni City and Waki Town, the Hiroshima line answers for all ages, and if you call from a mobile phone, check the number in the City of Hiroshima\u2019s guide',
-  '県が導入を検討中です。2026年2月に県の検討委員会が、24時間・県内全域での導入を提言しました。始める時期は決まっていません': 'The prefecture is considering it. In February 2026 a prefectural committee recommended a 24-hour service covering the whole prefecture. No start date has been decided',
-  '北大東村・与那国町を除く': 'except Kitadaito Village and Yonaguni Town',
+  '県が2027年4月1日からの開始を目指しています（2026年11月の県の発表。まだ始まっていません）': 'The prefecture aims to start it on 1 April 2027 (announced in November 2026; not yet in service)',
+  '対象の地域は、県の案内で確かめてください': 'please check the areas covered with the prefecture',
 };
 const HOURS_EN = {
   '全日24時間': 'every day, 24 hours',
@@ -410,12 +410,12 @@ export function renderTerms(html, lang) {
   const out = [];
   if (lang === 'en') {
     out.push('    <details class="terms" id="terms">', `      <summary>Words used on this page (${list.length}): short explanations</summary>`);
-    out.push('      <p class="item-meta">Short, plain explanations of the systems and services mentioned on this page. Using them is nothing to be ashamed of; they exist for everyone. Conditions and amounts can change, so please check the details with each office.</p>');
+    out.push('      <p class="item-meta">Short, plain explanations of the systems and services mentioned on this page. Using them is nothing to be ashamed of. Conditions and amounts differ by program and by person, and can change. If you are not sure whether you qualify, it is fine to ask the office first.</p>');
     out.push('      <dl class="terms-list">');
     for (const t of list) out.push(`        <dt>${esc(t.en)}</dt><dd>${esc(t.de)}</dd>`);
   } else {
     out.push('    <details class="terms" id="terms">', `      <summary>${kanaPair(`このページのことばの説明（${list.length}語）`, `この ページの ことばの せつめい（${list.length}ご）`)}</summary>`);
-    out.push(`      <p class="item-meta">${kanaPair('このページに出てくる制度や窓口のことばを、短く説明します。どれも、必要な人がだれでも使えるものです。使うことを恥ずかしく思う必要はありません。条件や金額は変わることがあるので、くわしくはそれぞれの窓口で確かめてください。', 'この ページに でてくる せいどや まどぐちの ことばを、みじかく せつめい します。どれも、ひつような ひとが だれでも つかえる もの です。つかう ことを はずかしく おもう ひつようは ありません。じょうけんや きんがくは かわる ことが あるので、くわしくは それぞれの まどぐちで たしかめて ください。')}</p>`);
+    out.push(`      <p class="item-meta">${kanaPair('このページに出てくる制度や窓口のことばを、短く説明します。使うことを恥ずかしく思う必要はありません。使える条件や金額は制度や人によって違い、変わることもあります。当てはまるか分からないときも、まず窓口に聞いて大丈夫です。', 'この ページに でてくる せいどや まどぐちの ことばを、みじかく せつめい します。つかう ことを はずかしく おもう ひつようは ありません。つかえる じょうけんや きんがくは せいどや ひとに よって ちがい、かわる ことも あります。あてはまるか わからない ときも、まず まどぐちに きいて だいじょうぶ です。')}</p>`);
     out.push('      <dl class="terms-list">');
     for (const t of list) out.push(`        <dt>${kanaPair(t.ja, t.kana)}</dt><dd>${kanaPair(t.d, t.dk)}</dd>`);
   }

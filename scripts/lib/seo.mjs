@@ -78,6 +78,8 @@ const PAGES = [
   // 2026-12-17：文明リスタート・ノート（もしも文明が止まったら）
   ['restart-notes.html', 'restart-notes.html', 'ja'],
   ['restart-notes.en.html', 'restart-notes.en.html', 'en'],
+  ['bousai-pocket.html', 'bousai-pocket.html', 'ja'],
+  ['bousai-pocket.en.html', 'bousai-pocket.en.html', 'en'],
   // 2026-12-17（108回）：目的から探す・人生の再建ノート・知らないと受けられない支援・ともしび道具箱・食の安全・こころの応急手当
   ['start.html', 'start.html', 'ja'],
   ['start.en.html', 'start.en.html', 'en'],
@@ -133,7 +135,7 @@ const PAGES = [
 // 2026-12-11：急な病気・けが（emergency-care）と安全に暮らす（safety）に英語版を追加
 // 2026-12-16：情報・セキュリティのことば（it-words）と心理学のことば（psychology-words）を追加
 // 2026-12-12：防犯・情報漏えい・障がい福祉・ひとり親・暮らしの相談の5ページに英語版を追加
-for (const n of ['weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world']) {
+for (const n of ['weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket']) {
   PAIR_EXTRA[`${n}.html`] = [`${n}.html`, `${n}.en.html`];
   PAIR_EXTRA[`${n}.en.html`] = [`${n}.html`, `${n}.en.html`];
 }
@@ -143,7 +145,7 @@ const PAIRS = { ...PAIRS_BASE, ...PAIR_EXTRA };
 const NESTED = [
   ['museum/index.html', 'museum/index.en.html'],
   ['museum/breathing-room/index.html', 'museum/breathing-room/index.en.html'],
-  // 2026-12-14 K1：展示を戻した（運用者の第6版）。英語版の無い展示（柔らかな檻・あかるいみらい）は、英語版ができてから足す
+  // 2026-12-14 K1：展示を戻した（運用者の第6版）
   ['museum/snow-keeping-room/index.html', 'museum/snow-keeping-room/index.en.html'],
   ['museum/unseen-lighthouse/index.html', 'museum/unseen-lighthouse/index.en.html'],
   ['museum/nameless-garden/index.html', 'museum/nameless-garden/index.en.html'],
@@ -163,9 +165,25 @@ const NESTED = [
   ['museum/loom-of-light/index.html', 'museum/loom-of-light/index.en.html'],
   ['museum/little-planet/index.html', 'museum/little-planet/index.en.html'],
   ['museum/station-without-passengers/index.html', 'museum/station-without-passengers/index.en.html'],
+  ['museum/soft-cage/index.html', 'museum/soft-cage/index.en.html'],
+  ['museum/bright-future/index.html', 'museum/bright-future/index.en.html'],
 ];
-// 英語版の無い美術館の展示（柔らかな檻・あかるいみらい）。ページの中身は変えずに、サイトマップにだけ載せる（2026-12-17）
-const NESTED_JA_ONLY = ['museum/soft-cage/index.html', 'museum/bright-future/index.html'];
+// SNS で共有したときの画像（どちらも 1200×630）。吉岡美術館のページは美術館の絵、ほかのページはすべてサイト共通の地球儀の絵
+const IMAGES = {
+  site: { file: 'og-image.png', ja: 'ともしびアトラス：小さな灯のともる夜の地球儀', en: 'Tomoshibi Atlas — a dark globe with small lights' },
+  museum: { file: 'og-museum.png', ja: '吉岡美術館：光の粒でできた水の立方体の中を泳ぐ鯨', en: 'Yoshioka Museum — a whale swimming inside a cube of water made of light' },
+};
+function imageTags(base, kind, lang) {
+  const { file, [lang]: alt } = IMAGES[kind];
+  const url = esc(base + file);
+  return [`<meta property="og:image" content="${url}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(alt)}">`, `<meta name="twitter:image" content="${url}">`];
+}
+// 決めた目印（seo:abs）の場所に入れる。目印の無いページは </head> の直前に入れる（目印が抜けても、共有画像や canonical が消えないように）
+const MARK = /<!-- seo:abs[^>]*-->/;
+const putTags = (html, tags) => {
+  if (MARK.test(html)) return html.replace(MARK, () => tags.join('\n  '));
+  return tags.length ? html.replace('</head>', () => `  ${tags.join('\n  ')}\n</head>`) : html;
+};
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // extraPaths：組み立て時に作ったページ（都道府県別のページなど。日本語だけ）を sitemap に足す
@@ -173,6 +191,8 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
   const base = parseSiteUrl(siteUrl);
   // 組み立て結果に実際にあるページだけで組を作る（英語版がまだ無い段階でも、無いページへのリンクを書かない）
   const files = new Set(readdirSync(out));
+  // 美術館の絵がまだ置かれていない段階では、サイト共通の絵を使う（無い画像を指さない）
+  const museumArt = files.has(IMAGES.museum.file) ? 'museum' : 'site';
   const have = (p) => p === '' || p.startsWith('?') || files.has(p);
   const pairOf = (name) => (PAIRS[name] && PAIRS[name].every(have) ? PAIRS[name] : null);
   for (const name of readdirSync(out).filter((n) => n.endsWith('.html'))) {
@@ -191,15 +211,14 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
       // 地球儀のページは ?lang=en で英語版になるため、canonical は付けない（英語版が重複扱いで除外されるのを防ぐ）
       if (name !== 'index.html') tags.push(`<link rel="canonical" href="${esc(base + self)}">`);
       tags.push(`<meta property="og:url" content="${esc(base + self)}">`);
-      // SNS で共有したときの画像（地球儀とサイト名。1200×630）
-      tags.push(`<meta property="og:image" content="${esc(base)}og-image.png">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Tomoshibi Atlas — a dark globe with small lights">', `<meta name="twitter:image" content="${esc(base)}og-image.png">`);
       tags.push(`<link rel="alternate" hreflang="ja" href="${esc(base + ja)}">`, `<link rel="alternate" hreflang="en" href="${esc(base + en)}">`, `<link rel="alternate" hreflang="x-default" href="${esc(base + ja)}">`);
     }
+    if (base) tags.push(...imageTags(base, 'site', /<html[^>]*\blang="en"/.test(html) ? 'en' : 'ja'));
     if (name === 'index.html') {
       if (google && VERIFY.test(google)) tags.push(`<meta name="google-site-verification" content="${google}">`);
       if (bing && VERIFY.test(bing)) tags.push(`<meta name="msvalidate.01" content="${bing}">`);
     }
-    html = html.replace(/<!-- seo:abs[^>]*-->/, tags.join('\n  '));
+    html = putTags(html, tags);
     writeFileSync(file, html);
   }
   // 入れ子のページ（相対の hreflang を絶対URLに置き換え、canonical などを付ける）
@@ -214,14 +233,13 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
       if (base) {
         html = html.replace(/[ \t]*<link rel="alternate" hreflang="(?:ja|en)" href="(?!https:)[^"]*">\n/g, '');
         tags.push(`<link rel="canonical" href="${esc(base + self)}">`, `<meta property="og:url" content="${esc(base + self)}">`);
-        tags.push(`<meta property="og:image" content="${esc(base)}og-image.png">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Tomoshibi Atlas — a dark globe with small lights">', `<meta name="twitter:image" content="${esc(base)}og-image.png">`);
+        tags.push(...imageTags(base, museumArt, self.endsWith('.en.html') ? 'en' : 'ja'));
         tags.push(`<link rel="alternate" hreflang="ja" href="${esc(base + ja)}">`, `<link rel="alternate" hreflang="en" href="${esc(base + en)}">`, `<link rel="alternate" hreflang="x-default" href="${esc(base + ja)}">`);
       }
-      html = html.replace(/<!-- seo:abs[^>]*-->/, tags.join('\n  '));
+      html = putTags(html, tags);
       writeFileSync(file, html);
     }
   }
-  for (const p of NESTED_JA_ONLY) if (existsSync(resolve(out, p))) nestedHave.push(p);
   const robots = ['User-agent: *', 'Allow: /'];
   if (base) {
     robots.push(`Sitemap: ${base}sitemap.xml`);
