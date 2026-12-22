@@ -96,7 +96,7 @@ const goNum = () => jump(parseInt($('ewNum').value, 10));
 $('ewGo').addEventListener('click', goNum);
 $('ewNum').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goNum(); } });
 D.addEventListener('keydown', (e) => {
-  if (e.target.closest('select, input, textarea')) return;
+  if (e.target.closest('select, input, textarea, button, a, dialog')) return;
   if (e.key === ' ') { e.preventDefault(); setPause(!paused); }
   else if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
@@ -133,7 +133,10 @@ function measure() {
     if (r.width && r.bottom > 0 && r.top < H) calm.push([r.left - 22, r.top - 18, r.right + 22, r.bottom + 18]);
   }
 }
+let dirty = true; // 止めているあいだは、大きさや明るさが変わったときだけ描き直す
 function resize() {
+  if (!x) return;
+  dirty = true;
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
@@ -166,6 +169,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (D.hidden) return;
   const still = reduce.matches || !motionOn, light = D.documentElement.classList.contains('light');
+  if (still && !dirty && light === lightNow) return;
+  dirty = !still;
   // 止めているあいだは時間も止める（粒のまたたきも止まる）
   const t = still ? tStill : (tStill = (now - t0) / 1000);
   lightNow = light;
@@ -216,7 +221,7 @@ function frame(now) {
     }
   }
 }
-requestAnimationFrame(frame);
+if (x) requestAnimationFrame(frame); // 絵を描けないブラウザでは、背景なしで単語だけを出す
 // 動きを減らす設定では、泡を止める（鼓動の波紋も出さない）
 
 const startAt = readHash();

@@ -17,6 +17,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "#website", "name": "Tomoshibi Atlas", "alternateName": ["ともしびアトラス", "灯アトラス", "灯の地図", "ともしび", "トモシビ", "Tomoshibi", "TOMOSHIBI ATLAS", "Tomoshibi Atlas（ともしびアトラス）", "Atlas of Lights"], "description": "Tomoshibi Atlas（ともしびアトラス／灯の地図）は、Yutaka Yoshioka（吉岡有隆）が運営する非営利のサイトです。感染症・こころと福祉・医療研究の公的な情報と、AI（SI）やITのセキュリティ上の脅威、地震・災害などの防災情報、詐欺などの防犯情報を一つの地球儀で見比べられ、各国の福祉やこころの相談窓口の公式リンクもまとめています。", "inLanguage": ["ja", "en"], "author": {"@type": "Person", "@id": "#operator", "name": "Yutaka Yoshioka", "alternateName": ["吉岡有隆", "よしおかゆたか", "Yoshioka Yutaka", "YOSHIOKA YUTAKA", "yoshiokayutaka"], "description": "Tomoshibi Atlas（ともしびアトラス）の企画・デザイン・制作・運営。小説も書いています。", "knowsAbout": ["Webデザイン", "データベースサイト", "地球儀", "小説"]}, "creator": {"@id": "#operator"}, "publisher": {"@id": "#operator"}, "isAccessibleForFree": true, "keywords": "Tomoshibi Atlas, ともしびアトラス, 灯の地図, Yutaka Yoshioka, 吉岡有隆, 地球儀, 世界地図, 世界の情報, 感染症, 感染症情報, 福祉, 福祉情報, 相談窓口, 生活支援, こころの健康, 防災, 防災情報, 災害, 災害情報, 地震, 地震情報, 防犯, 防犯情報, 詐欺, 特殊詐欺, ITセキュリティ, サイバーセキュリティ, 脆弱性, 医療研究, AI, globe, world map, infectious diseases, outbreaks, welfare, mental health, disaster, earthquakes, crime prevention, scams, cyber security, 灯アトラス, ともしび, トモシビ, アトラス, あとらす, Tomoshibi, Atlas, TOMOSHIBI ATLAS, Yoshioka Yutaka, よしおかゆたか, yoshiokayutaka, 吉岡, よしおか, 有隆, ゆたか, 地球儀サイト, 公的情報, 公的情報の横断データベース, 横断データベース, 宇宙, 銀河, 今日の動物たち, 動物の豆知識, 暮らしの相談, ひとり親, 障がい福祉, 急な病気, 救急相談, ＃7119, 情報漏えい, フィッシング, 闇バイト, 世界をくらべる, 国際比較, 吉岡 ともしび, 吉岡 アトラス, 吉岡 地球儀, 吉岡 宇宙, 吉岡 サイト, 吉岡有隆 サイト, 吉岡有隆 地球儀, 吉岡有隆 デザイン, デザイン, Webデザイン, サイトデザイン, 全国横断型データベースサイト, 横断型データベース, データベースサイト, 世界横断データベース, 地球儀 サイト, 3D地球儀, 宇宙へ, 太陽系, 天の川銀河, 小説, 吉岡有隆 小説"}, {"@type": "WebPage", "@id": "#webpage", "name": "ことばの深呼吸（英単語）：ゆっくり浮かぶ英単語と意味｜Tomoshibi Atlas（ともしびアトラス）", "description": "深呼吸するような静かな画面に、英単語と日本語の意味がぼんやり浮かんでは消えていく、英単語の学習ページです。中学1年相当からビジネスまで、約1万2千語。運営：Yutaka Yoshioka（吉岡有隆）。", "inLanguage": "ja", "isPartOf": {"@id": "#website"}, "author": {"@id": "#operator"}}]}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="alternate" hreflang="en" href="english-words.en.html">
@@ -58,6 +59,7 @@
       <span class="ew-jump"><label>番号 <input id="ewNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="ewGo" type="button">この番号へ</button></span>
       <button id="ewBeat" type="button" aria-pressed="true">背景の鼓動：あり</button>
       <button id="ewMotion" type="button" aria-pressed="false">背景の動き：あり</button>
+      <button id="studyBgm" type="button" aria-pressed="false">BGM：なし</button>
     </div>
 
     <section class="ew-about">
@@ -67,8 +69,9 @@
         <li>参考資料：難しさの区分を考えるときに「CEFR-J Wordlist Version 1.6」（東京外国語大学 投野由紀夫研究室、www.cefr-j.org）を、意味をまとめるときに英和辞書データ「EJDict」（CC0・パブリックドメイン）を参考にしました。単語の選び方と意味の書き方は運営者が編集しています。</li>
         <li>意味は、よく使う中心の意味だけです。文によっては別の意味になることがあります。大事な場面では辞書でも確かめてください。</li>
         <li>何番目から見るかは「番号」に入れて「この番号へ」。レベルや順番を切り替えて戻ると、そのレベルで見ていたところから続きます（ページを開いているあいだだけ）。</li>
-        <li>選んだレベルや進み具合は、ブラウザに保存しません。「本の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。音は出ません。</li>
+        <li>選んだレベルや進み具合は、ブラウザに保存しません。「本の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。BGMは最初は鳴りません。「BGM」のボタンで、いつでも流したり止めたりできます（歌詞のない音楽を、このページの中で作って鳴らしています）。</li>
         <li>「背景の動き：なし」で、背景の粒と輪を止めた一枚の絵にできます。</li>
+        <li><strong>ことばの注意</strong>：実際の英文を読んで分かるように、下品な言い方、古い言い方、人を差別したり傷つけたりする言い方も、注意を付けて載せています。使うことをすすめるものではありません。体や病気、障がい、性別、出身などを表す語は、人によって受け取り方が違うので、使う前に確かめてください。</li>
         <li>キーボード：スペースで一時停止、← → で前へ・次へ。</li>
         <li>単語のつづりや意味がまちがっていたら、<a href="about.html#feedback">ご意見・修正依頼フォーム（このサイトについて）</a>から気軽にお知らせください。</li>
       </ul>
@@ -86,6 +89,7 @@
   <script src="js/ew-09.js" defer></script>
   <script src="js/ew-10.js" defer></script>
   <script src="js/ew-11.js" defer></script>
+  <script src="js/study-bgm.js" defer></script>
   <script src="js/english-words.js" type="module"></script>
 </body>
 </html>

@@ -19,10 +19,12 @@ export function keysOf(item) {
   return [item.name, item.kana, ...(item.aliases || [])].map(normalizeHealth).filter(Boolean);
 }
 
-// 一致の強さ：完全一致 3・前方一致 2・部分一致 1・なし 0
+// 一致の強さ：見出しの症状名と同じ 4・別名と同じ 3・前方一致 2・部分一致 1・なし 0
+// （「めまい」で、別名にめまいを持つほかの病気より「めまい・ふらつき」を先に出す）
 export function scoreHealth(item, query) {
   const q = normalizeHealth(query);
   if (!q) return 0;
+  if ([item.name, item.kana].some((s) => String(s || '').split(/[・（）()、]/).some((p) => normalizeHealth(p) === q))) return 4;
   let best = 0;
   for (const k of keysOf(item)) {
     if (k === q) return 3;

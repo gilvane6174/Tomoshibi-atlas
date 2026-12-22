@@ -81,13 +81,13 @@
     <div id="view-3d" role="tabpanel" aria-labelledby="tab-3d" hidden>
       <p>Pick three World Bank indicators and view countries and areas as points in 3D. Drag or use the arrow keys to rotate.</p>
     <div class="w3d-controls" id="w3d-controls">
-      <label><span id="w3d-x-label"></span> <select id="w3d-x"></select></label>
-      <label><span id="w3d-y-label"></span> <select id="w3d-y"></select></label>
-      <label><span id="w3d-z-label"></span> <select id="w3d-z"></select></label>
-      <button type="button" id="w3d-rotate"></button>
-      <button type="button" id="w3d-zoom-in"></button>
-      <button type="button" id="w3d-zoom-out"></button>
-      <button type="button" id="w3d-reset"></button>
+      <label><span id="w3d-x-label">Left–right axis</span> <select id="w3d-x"></select></label>
+      <label><span id="w3d-y-label">Up–down axis</span> <select id="w3d-y"></select></label>
+      <label><span id="w3d-z-label">Front–back axis</span> <select id="w3d-z"></select></label>
+      <button type="button" id="w3d-rotate">Stop rotating</button>
+      <button type="button" id="w3d-zoom-in">Zoom in</button>
+      <button type="button" id="w3d-zoom-out">Zoom out</button>
+      <button type="button" id="w3d-reset">Reset view</button>
     </div>
     <div class="w3d-wrap">
       <canvas id="w3d-canvas" class="w3d-canvas" tabindex="0" aria-label="A 3D chart of countries and areas by three indicators. The values are also listed in the table below"></canvas>

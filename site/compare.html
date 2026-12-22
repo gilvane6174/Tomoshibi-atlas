@@ -81,13 +81,13 @@
     <div id="view-3d" role="tabpanel" aria-labelledby="tab-3d" hidden>
       <p>世界銀行の公開データから3つの指標を選び、国・地域を立体の点として眺めます。ドラッグや矢印キーで回せます。</p>
     <div class="w3d-controls" id="w3d-controls">
-      <label><span id="w3d-x-label"></span> <select id="w3d-x"></select></label>
-      <label><span id="w3d-y-label"></span> <select id="w3d-y"></select></label>
-      <label><span id="w3d-z-label"></span> <select id="w3d-z"></select></label>
-      <button type="button" id="w3d-rotate"></button>
-      <button type="button" id="w3d-zoom-in"></button>
-      <button type="button" id="w3d-zoom-out"></button>
-      <button type="button" id="w3d-reset"></button>
+      <label><span id="w3d-x-label">左右の軸</span> <select id="w3d-x"></select></label>
+      <label><span id="w3d-y-label">上下の軸</span> <select id="w3d-y"></select></label>
+      <label><span id="w3d-z-label">奥行きの軸</span> <select id="w3d-z"></select></label>
+      <button type="button" id="w3d-rotate">回転を止める</button>
+      <button type="button" id="w3d-zoom-in">近づける</button>
+      <button type="button" id="w3d-zoom-out">遠ざける</button>
+      <button type="button" id="w3d-reset">最初の向きに戻す</button>
     </div>
     <div class="w3d-wrap">
       <canvas id="w3d-canvas" class="w3d-canvas" tabindex="0" aria-label="3つの指標で国・地域を並べた立体のグラフ。値は下の表でも読めます"></canvas>

@@ -122,6 +122,7 @@
   {
     let opened = [];
     addEventListener('beforeprint', () => {
+      if (opened.length) return; // 続けて呼ばれても、最初の状態を覚えておく
       opened = [...document.querySelectorAll('details:not([open])')];
       for (const d of opened) d.open = true;
     });

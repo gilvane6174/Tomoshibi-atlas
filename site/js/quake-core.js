@@ -20,8 +20,8 @@ export function placeToCountries(place, matchCountryList) {
   if (DISPUTED.test(place)) return [];
   const last = place.split(',').pop().trim();
   if (AMBIGUOUS.has(last.toLowerCase())) return [];
-  const alias = PLACE_ALIASES[last.toLowerCase()];
-  if (alias) return [alias];
+  const key = last.toLowerCase();
+  if (Object.hasOwn(PLACE_ALIASES, key)) return [PLACE_ALIASES[key]]; // 表に自分で書いた名前だけを見る（constructor などの文字列に反応しない）
   return matchCountryList(last.replace(/ region$/i, '')) || [];
 }
 

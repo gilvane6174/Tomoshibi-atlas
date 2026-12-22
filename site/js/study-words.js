@@ -92,7 +92,7 @@ const listing = () => !$('swList').hidden;
 for (const id of ['swField', 'swOrder']) $(id).addEventListener('change', () => { build(); if (listing()) { clearT(); shown = 60; renderList(); } else show(); });
 $('swSpeed').addEventListener('change', () => { if (!listing()) show(); });
 D.addEventListener('keydown', (e) => {
-  if (e.target.closest('select, input, textarea, button, a') || !$('swList').hidden) return;
+  if (e.target.closest('select, input, textarea, button, a, dialog') || !$('swList').hidden) return;
   if (e.key === ' ') { e.preventDefault(); setPause(!paused); }
   else if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);

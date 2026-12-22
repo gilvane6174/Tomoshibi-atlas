@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-12-19",
+  "reviewedAt": "2026-12-22",
   "items": [
     {
       "id": "research-2025-ai-who-tb-cad",
@@ -4034,7 +4034,8 @@
         "url": "https://www.mhlw.go.jp/toukei/saikin/hw/hihogosya/m2026/dl/07-01.pdf"
       },
       "sourceType": "public_agency",
-      "nature": "preliminary"
+      "nature": "preliminary",
+      "topic": "jpn-public-assistance-monthly"
     },
     {
       "id": "welfare-2026-uk-opinions-cost-of-living-aug",
@@ -4366,8 +4367,8 @@
         "en": "Japan fraud losses near 261 billion yen by end of September (NPA, preliminary)"
       },
       "summary": {
-        "ja": "警察庁によれば、2026年9月末の特殊詐欺の認知件数は33,329件、被害額は約2,610.4億円（暫定値）で、前年同期より件数・額とも増えた。被害額はSNS型投資詐欺が991.0億円で最も多く、ニセ警察詐欺が842.8億円で続く。不安なときは警察相談専用電話 #9110 で相談できる。",
-        "en": "NPA: 33,329 fraud cases and about 261.04 billion yen in losses by end of September 2026 (preliminary), both up. SNS investment scams caused the most losses. Advice line: #9110."
+        "ja": "警察庁によれば、2026年9月末の特殊詐欺の認知件数は33,329件、被害額は約2,610.4億円（暫定値）で、前年同期より件数・額とも増えた。被害額はSNS型投資詐欺が991.0億円で最も多く、ニセ警察詐欺が842.8億円で続く。2026年からSNS型投資詐欺・ロマンス詐欺も含む集計。不安なときは #9110 へ。",
+        "en": "33,329 cases and about 261.04 billion yen by end of September 2026 (preliminary), both up. From 2026 the count includes SNS investment and romance scams. Advice: #9110."
       },
       "attribution": {
         "ja": "警察庁の発表（2026年11月）によれば",
@@ -4398,8 +4399,8 @@
         "en": "Japan fraud losses near 286 billion yen by end of October (NPA, preliminary)"
       },
       "summary": {
-        "ja": "警察庁によれば、2026年10月末の特殊詐欺の認知件数は36,931件、被害額は約2,864.2億円（暫定値）で、前年同期より件数・額とも増えた。被害額はSNS型投資詐欺が1,041.5億円で最も多く、ニセ警察詐欺が970.8億円で続く。不安なときは警察相談専用電話 #9110 で相談できる。",
-        "en": "NPA: 36,931 fraud cases and about 286.42 billion yen in losses by end of October 2026 (preliminary), both up. SNS investment scams caused the most losses. Advice line: #9110."
+        "ja": "警察庁によれば、2026年10月末の特殊詐欺の認知件数は36,931件、被害額は約2,864.2億円（暫定値）で、前年同期より件数・額とも増えた。被害額はSNS型投資詐欺が1,041.5億円で最も多く、ニセ警察詐欺が970.8億円で続く。2026年からSNS型投資詐欺・ロマンス詐欺も含む集計。不安なときは #9110 へ。",
+        "en": "36,931 cases and about 286.42 billion yen by end of October 2026 (preliminary), both up. From 2026 the count includes SNS investment and romance scams. Advice: #9110."
       },
       "attribution": {
         "ja": "警察庁の発表（2026年12月）によれば",
@@ -4647,7 +4648,7 @@
       },
       "summary": {
         "ja": "親の責務を明確にし、親権・養育費・親子交流などのルールを見直した。離婚後は共同親権か単独親権かを選べる。父母が決められないときは家庭裁判所が子の利益から判断し、子への虐待のおそれや、DVのおそれなどで共同での親権の行使が難しいときなど、共同親権が子の利益を害する場合は単独親権と定める。",
-        "en": "Revises rules on custody, support and contact. If parents cannot agree, the court decides and must set sole custody where joint custody would harm the child, e.g. fear of abuse or DV."
+        "en": "Divorced parents may have joint or sole parental responsibility. If they cannot agree, a court decides, and must choose sole where joint would harm the child, e.g. fear of abuse or DV."
       },
       "attribution": {
         "ja": "法務省の案内によれば",
@@ -4663,7 +4664,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2025-10-31",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-22",
       "source": {
         "name": "法務省 / Ministry of Justice",
         "url": "https://www.moj.go.jp/MINJI/minji07_00357.html"
@@ -5313,12 +5314,12 @@
       "id": "programs-2026-jpn-disability-fee-revision-direction",
       "layer": "programs",
       "title": {
-        "ja": "日本：障がい福祉サービスの報酬改定（2027年度）の方向性を議論",
-        "en": "Japan: direction of the FY2027 disability service fee revision discussed"
+        "ja": "日本：障がい福祉サービスの報酬改定（2027年度）の基本的な方向性をまとめる",
+        "en": "Japan: basic direction of the FY2027 disability service fee revision set out"
       },
       "summary": {
-        "ja": "厚生労働省の検討チームが12月17日、2027年度の障がい福祉サービス等の報酬改定の基本的な方向性（案）を話し合った。くわしい内容はこれから決まる。今の利用条件や自己負担が変わったという知らせではない。",
-        "en": "An MHLW team met on 17 Dec to discuss a draft direction for FY2027 disability service fees. Details are still to be decided; current eligibility and costs do not change."
+        "ja": "厚生労働省の検討チームが12月17日、2027年度の障がい福祉サービス等の報酬改定について、基本的な方向性をまとめた。具体的な単価や基準はこれから決まる。今の利用条件や自己負担が変わったという知らせではない。",
+        "en": "On 17 Dec an MHLW team set out the basic direction for FY2027 disability service fees. Actual rates and rules are still to be decided; current eligibility and costs do not change."
       },
       "attribution": {
         "ja": "厚生労働省の案内によれば",
@@ -5334,10 +5335,10 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-12-17",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-22",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
-        "url": "https://www.mhlw.go.jp/stf/newpage_78063.html"
+        "url": "https://www.mhlw.go.jp/stf/newpage_78081.html"
       },
       "sourceType": "public_agency",
       "nature": "official"
@@ -5384,7 +5385,7 @@
       },
       "summary": {
         "ja": "厚生労働省によれば、2026年度の地域別最低賃金は47都道府県で54〜65円引き上げられ、全国加重平均は時給1,177円（前年度1,121円）。10月1日から12月2日までに順に適用される。",
-        "en": "Per the Ministry of Health, 2026 regional minimum wages rose by 54–65 yen in all 47 prefectures; the national weighted average is 1,177 yen an hour (1,121 last year)."
+        "en": "Regional minimum wages rose by 54–65 yen in all 47 prefectures; the weighted average is 1,177 yen an hour (1,121 last year). They take effect prefecture by prefecture from 1 Oct to 2 Dec 2026."
       },
       "attribution": {
         "ja": "厚生労働省の発表によれば",
@@ -5400,7 +5401,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-04",
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-22",
       "source": {
         "name": "厚生労働省 / MHLW",
         "url": "https://www.mhlw.go.jp/stf/newpage_75950.html"
@@ -5815,7 +5816,7 @@
       },
       "summary": {
         "ja": "原則、両親とも14日以上の育児休業をとると最大28日間、休業前の賃金の13％相当を上乗せ（通常の給付と合わせて手取りでおよそ10割相当の目安。ひとり親などは配偶者の育休を条件としない）。2歳未満の子のための時短勤務中は、原則として時短中の賃金の10％。雇用保険の条件や支給の上限があり、全員が同じ額を受け取れるわけではない。",
-        "en": "If both parents take 14+ days of leave, 13% of prior wages is usually added for up to 28 days (single parents exempt). Shorter hours for a child under 2: usually 10% of that pay. Caps apply."
+        "en": "Both parents taking 14+ days: usually +13% of wages, up to 28 days (single parents: partner’s leave not required). Shorter hours for a child under 2: usually 10% of pay. Caps apply."
       },
       "attribution": {
         "ja": "厚生労働省の案内によれば",
@@ -5831,7 +5832,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2025-04-01",
-      "checkedAt": "2026-12-17",
+      "checkedAt": "2026-12-22",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
         "url": "https://www.mhlw.go.jp/content/11900000/001599643.pdf"
@@ -6064,7 +6065,8 @@
         "url": "https://www.jma.go.jp/jma/press/2612/19b/202612190045.html"
       },
       "sourceType": "public_agency",
-      "nature": "official"
+      "nature": "official",
+      "topic": "hokkaido-sanriku-subsequent-quake"
     },
     {
       "id": "research-2026-jma-new-disaster-weather-info-survey",
@@ -6096,6 +6098,292 @@
       "source": {
         "name": "気象庁 / Japan Meteorological Agency",
         "url": "https://www.jma.go.jp/jma/press/2612/16a/press_20261216.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221",
+      "layer": "disaster",
+      "title": {
+        "ja": "北海道・三陸沖後発地震注意情報：地震から1週間程度は「特別な備え」を（12月21日時点）",
+        "en": "Hokkaido/Sanriku advisory: extra readiness for about a week (as of 21 Dec 2026)"
+      },
+      "summary": {
+        "ja": "政府は、12月18日の北海道東方沖の地震（M7.4・暫定値）から1週間程度、北海道から千葉県の太平洋側を中心とする対象地域で、すぐ逃げられる備えと日頃の備えの確認を呼びかけている。大きな地震が必ず起きるという知らせではない。期間が終わっても、日頃の備えは続ける。最新の状況は気象庁・防災庁の発表で確かめてください。",
+        "en": "After the M7.4 (preliminary) quake of 18 Dec, designated areas from Hokkaido to Chiba are asked to be ready to flee at once for about a week. It is not a forecast. See JMA for updates."
+      },
+      "attribution": {
+        "ja": "気象庁の資料（2026年12月21日）によれば",
+        "en": "According to the JMA (21 December 2026)"
+      },
+      "tags": [
+        "disaster"
+      ],
+      "topic": "hokkaido-sanriku-subsequent-quake",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "気象庁 / Japan Meteorological Agency",
+        "url": "https://www.jma.go.jp/jma/press/2612/21a/kaisetsu202612211600.pdf"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "disaster-2026-jpn-heavy-snow-december-20",
+      "layer": "disaster",
+      "title": {
+        "ja": "日本：12月20日からの大雪、軽井沢で24時間に34cm（12月21日朝の時点）",
+        "en": "Japan: heavy snow from 20 Dec 2026, 34 cm in 24 hours in Karuizawa"
+      },
+      "summary": {
+        "ja": "12月21日6時までの24時間の降雪は、長野県の菅平で36cm、軽井沢で34cm。大雪などで高速道路4路線20区間が通行止め、在来線は3事業者4路線が運転を見合わせた（21日朝の時点）。道路や鉄道の今の状況は、各管理者の案内で確かめてください。",
+        "en": "In 24 hours to 6 AM on 21 Dec, Sugadaira had 36 cm and Karuizawa 34 cm of snow. That morning 20 expressway sections were closed and four rail lines suspended. Check with operators."
+      },
+      "attribution": {
+        "ja": "国土交通省の発表（第1報・2026年12月21日）によれば",
+        "en": "According to MLIT (first report, 21 December 2026)"
+      },
+      "tags": [
+        "disaster"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism",
+        "url": "https://www.mlit.go.jp/saigai/saigai_261221.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "preliminary"
+    },
+    {
+      "id": "crime-2026-jpn-refund-recovery-trouble",
+      "layer": "crime",
+      "title": {
+        "ja": "「だまし取られたお金を取り戻せる」とうたう業者とのトラブルに注意",
+        "en": "Japan: beware of firms promising to recover money lost to scams"
+      },
+      "summary": {
+        "ja": "投資詐欺などの被害にあった人が、返金を期待させる広告を見て契約し、高い費用を払ってもお金がほとんど戻らないという相談が寄せられている。急かされてもすぐに契約せず、費用と内容を確かめる。困ったら消費者ホットライン188へ。",
+        "en": "Some scam victims pay high fees to firms advertising refunds and get little or nothing back. Do not sign in a hurry; check the fees and terms. In Japan, call the consumer hotline 188 for advice."
+      },
+      "attribution": {
+        "ja": "国民生活センターの発表（2026年12月1日）によれば",
+        "en": "According to the National Consumer Affairs Center of Japan (1 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-01",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "国民生活センター / National Consumer Affairs Center of Japan",
+        "url": "https://www.kokusen.go.jp/news/data/n-20261201_1.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-winter-bath-choking",
+      "layer": "prevent",
+      "title": {
+        "ja": "冬は入浴中の事故と、餅などをのどに詰まらせる事故に注意（高齢の方）",
+        "en": "Japan: winter bathing and choking accidents among older people"
+      },
+      "summary": {
+        "ja": "2025年に65歳以上で亡くなった人は、不慮の溺死・溺水が9,318人、不慮の窒息が7,248人（入浴や餅だけの数ではない）。どちらも1月に多い。消費者庁は、寒い時期の入浴と、餅を食べる機会が増える年末年始に注意を呼びかけている。",
+        "en": "In 2025, 9,318 people aged 65+ in Japan died from accidental drowning and 7,248 from accidental choking (all causes), peaking in January. Take care with baths in the cold and with mochi."
+      },
+      "attribution": {
+        "ja": "消費者庁の案内（2026年12月11日）によれば",
+        "en": "According to the Consumer Affairs Agency (11 December 2026)"
+      },
+      "tags": [
+        "statistics"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "消費者庁 / Consumer Affairs Agency, Japan",
+        "url": "https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20261211"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-who-respiratory-virus-guidance",
+      "layer": "prevent",
+      "title": {
+        "ja": "WHO、インフルエンザ・新型コロナ・RSウイルスをまとめて防ぐ手引きを紹介",
+        "en": "WHO guidance on preventing influenza, COVID-19 and RSV together"
+      },
+      "summary": {
+        "ja": "3つの呼吸器ウイルスの予防と対策を一体で進めるための、WHOで初めての世界向けの資料。ワクチン・抗ウイルス薬・公衆衛生の対策を組み合わせ、国ごとの事情に合わせて計画を作る手がかりをまとめている。国の担当者などに向けた内容。",
+        "en": "WHO's first global resource on preventing and controlling influenza, COVID-19 and RSV together. It covers vaccines, antivirals and public health measures, and is written mainly for national planners."
+      },
+      "attribution": {
+        "ja": "WHOの記事（2026年12月18日）によれば",
+        "en": "According to WHO (18 December 2026)"
+      },
+      "tags": [
+        "policy"
+      ],
+      "countries": [],
+      "placeBasis": "global",
+      "importance": "minor",
+      "publishedAt": "2026-12-18",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "世界保健機関（WHO） / World Health Organization",
+        "url": "https://www.who.int/news-room/feature-stories/detail/new-who-guidance-to-support-integrated-prevention-and-control-of-respiratory-viruses"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-who-covid-vaccine-antigen-december",
+      "layer": "prevent",
+      "title": {
+        "ja": "WHOの専門家グループ、新型コロナワクチンの株は「LP.8.1」の推奨を継続",
+        "en": "WHO advisers keep LP.8.1 as the recommended COVID-19 vaccine antigen"
+      },
+      "summary": {
+        "ja": "新型コロナワクチンの成分を検討するWHOの専門家グループが見解を公表した。XFGやNB.1.8.1など、ほかの株も、流行中の株への十分な効果が示されれば使えるとし、新しい成分のワクチンを待つために接種を遅らせないよう求めている。日本で受けられるワクチンや対象は、厚生労働省や自治体の案内で確かめてください。",
+        "en": "WHO advisers kept monovalent LP.8.1 as the recommended antigen; others such as XFG or NB.1.8.1 may be used if shown to work well against circulating strains. Do not delay vaccination to wait."
+      },
+      "attribution": {
+        "ja": "WHOの声明（2026年12月21日）によれば",
+        "en": "According to WHO (21 December 2026)"
+      },
+      "tags": [
+        "policy"
+      ],
+      "countries": [],
+      "placeBasis": "global",
+      "importance": "minor",
+      "publishedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "世界保健機関（WHO） / World Health Organization",
+        "url": "https://www.who.int/news/item/21-12-2026-statement-on-the-antigen-composition-of-covid-19-vaccines"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-japan-public-assistance-september",
+      "layer": "welfare",
+      "title": {
+        "ja": "生活保護の被保護者調査（2026年9月分概数）",
+        "en": "Japan public assistance recipients survey (September 2026, preliminary)"
+      },
+      "summary": {
+        "ja": "2026年9月の被保護実人員は1,963,743人（前年同月比1.1%減）、被保護実世帯数は1,640,954世帯（同0.3%減）。保護の申請件数は21,414件で同4.8%減だった（概数。保護を停止中の人・世帯も含む）。",
+        "en": "In September 2026, 1,963,743 people received public assistance (down 1.1% year on year) in 1,640,954 households (down 0.3%). Applications numbered 21,414, down 4.8% (preliminary figures)."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表（2026年12月）によれば",
+        "en": "According to Japan's Ministry of Health, Labour and Welfare (December 2026)"
+      },
+      "tags": [
+        "statistics",
+        "support"
+      ],
+      "topic": "jpn-public-assistance-monthly",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/hihogosya/m2026/dl/09-01.pdf"
+      },
+      "sourceType": "public_agency",
+      "nature": "preliminary"
+    },
+    {
+      "id": "research-2026-chrome-159-december-17-update",
+      "layer": "research",
+      "title": {
+        "ja": "Chrome 安定版の更新（2026年12月17日）：16件のセキュリティ修正",
+        "en": "Chrome Stable update (17 Dec 2026) with 16 security fixes"
+      },
+      "summary": {
+        "ja": "12月15日に続く更新で、安定版はWindows・Macは159.0.8154.112/.113、Linuxは159.0.8154.112になった。重大なものを含む16件のセキュリティ修正が入っている。数日から数週間かけて順に届くので、Chromeの更新を確かめ、再起動して適用する。",
+        "en": "Chrome Stable is now 159.0.8154.112/.113 (Windows, Mac) or .112 (Linux), with 16 security fixes including a critical one. It rolls out over days or weeks. Update and restart Chrome."
+      },
+      "attribution": {
+        "ja": "Googleの公式の発表（2026年12月17日）によれば",
+        "en": "According to Google (17 December 2026)"
+      },
+      "tags": [
+        "security"
+      ],
+      "topic": "chrome-december-update",
+      "countries": [],
+      "placeBasis": "global",
+      "importance": "minor",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "Google Chrome Releases（2026年12月17日） / Chrome Releases",
+        "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"
+      },
+      "sourceType": "vendor"
+    },
+    {
+      "id": "research-2026-ipa-ai-security-tips",
+      "layer": "research",
+      "title": {
+        "ja": "IPA「AI利用者のためのセキュリティ豆知識」（2026年4月公開）",
+        "en": "IPA: security tips for people who use AI (published April 2026)"
+      },
+      "summary": {
+        "ja": "AIにもセキュリティにも詳しくない人に向けた、スライド形式の資料。AIに教えてはいけない情報、画面の中身をAIと共有するブラウザの使い分け、AIの答えの確かめ方などをまとめている。",
+        "en": "Slides for people who are new to both AI and security: what not to tell an AI service, separating uses of AI browsers that share your screen content, and checking answers. In Japanese."
+      },
+      "attribution": {
+        "ja": "IPA（情報処理推進機構）の発表（2026年4月2日）によれば",
+        "en": "According to IPA, Japan (2 April 2026)"
+      },
+      "tags": [
+        "security"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-04-02",
+      "checkedAt": "2026-12-22",
+      "source": {
+        "name": "IPA（情報処理推進機構） / Information-technology Promotion Agency, Japan",
+        "url": "https://www.ipa.go.jp/digital/ai/security/ai_security_tips.html"
       },
       "sourceType": "public_agency",
       "nature": "official"

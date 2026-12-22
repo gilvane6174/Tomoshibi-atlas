@@ -121,7 +121,7 @@ html[lang="ja"] .mu-title-sub { letter-spacing: 0.6em; padding-left: 0.6em; }
 }
 /* 「このページの上へ」ボタン（theme.js が出す。サイト全体と同じく、パソコンの幅だけ右下に） */
 .to-top { display: none; }
-@media (min-width: 961px), (min-width: 861px) and (min-height: 501px) {
+@media (min-width: 1101px), (min-width: 861px) and (min-height: 501px) {
   .to-top:not([hidden]) {
     position: fixed; right: 28px; bottom: 32px; z-index: 50; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(196, 240, 138, 0.4);
@@ -191,7 +191,7 @@ html.light .mu-caution { color: #7a6f62; }
 html.light .mu-dot { background: #7f9c86; box-shadow: 0 0 0 4px rgba(127, 156, 134, 0.18); }
 html.light .mu-top .theme-btn { background: rgba(255, 255, 255, 0.6); }
 html.light .mu-brand-sub { color: #6a6258; }
-@media (min-width: 961px), (min-width: 861px) and (min-height: 501px) {
+@media (min-width: 1101px), (min-width: 861px) and (min-height: 501px) {
   html.light .to-top:not([hidden]) { background: radial-gradient(circle at 38% 32%, #fffaf2, #ece4d6); color: #4a443c; border-color: rgba(127, 156, 134, 0.55); box-shadow: 0 6px 18px rgba(90, 70, 40, 0.16), 0 0 0 4px rgba(127, 156, 134, 0.1); }
 }
 html.light .mu-plaque { background: rgba(255, 252, 246, 0.92); border-color: rgba(110, 92, 70, 0.22); box-shadow: 0 4px 14px rgba(90, 70, 40, 0.08); color: #4a443c; }
@@ -253,3 +253,11 @@ html .mu-lead.mu-heavy-note { white-space: normal; margin-top: 10px; font-size: 
 html.light .mu-fold { border-color: rgba(138, 106, 52, 0.3); background: rgba(255, 255, 255, 0.6); }
 html.light .mu-fold > summary { color: #5a4a30; }
 @media (prefers-reduced-motion: reduce) { .mu-fold > summary::before { transition: none; } }
+
+/* 「展示について」の下の、応援と note への案内（小さく、目立たせない） */
+.mu-more { margin: 0 14px; padding: 10px 0 12px; border-top: 1px solid var(--mu-line); font-size: 12.5px; line-height: 1.7; color: var(--mu-dim); }
+.mu-more p { margin: 0; }
+.mu-more p + p:not(.mu-more-s) { margin-top: 8px; }
+.mu-more a { display: inline-block; padding: 4px 0; color: var(--mu-text); text-decoration-color: var(--mu-dim); }
+.mu-more a:hover { color: var(--mu-gold); }
+.mu-more-s { font-size: 12px; }

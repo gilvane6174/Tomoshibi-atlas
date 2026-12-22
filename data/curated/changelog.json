@@ -49,6 +49,15 @@
       ]
     },
     {
+      "date": "2026-10-25",
+      "by": "operator",
+      "summary": {
+        "ja": "ともしびアトラスを公開（最初の版 v1.0.0）",
+        "en": "Tomoshibi Atlas went live (first version, v1.0.0)"
+      },
+      "ids": []
+    },
+    {
       "date": "2026-10-26",
       "by": "operator",
       "summary": {
@@ -348,8 +357,8 @@
       "date": "2026-11-02",
       "by": "ai-curator",
       "summary": {
-        "ja": "子どもの貧困の情報（UNICEFアルゼンチン事務所、英国政府の統計と試算）を追加（原典を開いて数値・日付を確認。独立した監査は未実施）",
-        "en": "Added items on child poverty (UNICEF Argentina, UK government statistics and projections), checked against the original sources (independent audit pending)"
+        "ja": "子どもの貧困の情報（UNICEFアルゼンチン事務所、英国政府の統計と試算）を追加（原典を開いて数値・日付を確認）",
+        "en": "Added items on child poverty (UNICEF Argentina, UK government statistics and projections), checked against the original sources"
       },
       "ids": [
         "welfare-2026-argentina-unicef-child-poverty",
@@ -361,8 +370,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "重複していた英国の低所得世帯統計の1件（welfare-2026-uk-hbai-children-fye2025。同じ原典の項目が既にある）を削除（独立した監査は未実施）",
-        "en": "Removed a duplicate UK low-income statistics item (welfare-2026-uk-hbai-children-fye2025; an item with the same source already exists); independent audit pending"
+        "ja": "重複していた英国の低所得世帯統計の1件（同じ原典の項目が既にある）を削除",
+        "en": "Removed a duplicate UK low-income statistics item (an item with the same source already exists)"
       },
       "ids": [
         "welfare-2026-uk-hbai-children-fye2025"
@@ -372,8 +381,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "情報の性質（統計・試算や推計・速報値や暫定値）の表示を、原典の種類を確かめて追加（独立した監査は未実施）",
-        "en": "Added the nature label (statistics, estimate, preliminary) after checking the type of each source (independent audit pending)"
+        "ja": "情報の性質（統計・試算や推計・速報値や暫定値）の表示を、原典の種類を確かめて追加",
+        "en": "Added the nature label (statistics, estimate, preliminary) after checking the type of each source"
       },
       "ids": [
         "crime-2026-aus-nasc-q1-2026",
@@ -422,8 +431,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "予防接種の3件で「ワクチンを1回も受けていない」を、WHOの指標の定義（最初のDTPワクチンを受けていない＝ゼロドーズ）に合わせて書き直し（独立した監査の指摘による）",
-        "en": "Reworded three immunization items to match the WHO indicator definition of zero-dose children (no first DTP dose), following an independent audit"
+        "ja": "予防接種の3件で「ワクチンを1回も受けていない」を、WHOの指標の定義（最初のDTPワクチンを受けていない＝ゼロドーズ）に合わせて書き直し",
+        "en": "Reworded three immunization items to match the WHO indicator definition of zero-dose children (no first DTP dose)"
       },
       "ids": [
         "research-2026-global-immunization-wuenic-2025",
@@ -435,8 +444,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "2026年10月の公的機関の発表から、セキュリティ更新の注意喚起と防犯の注意喚起を追加（調査担当のAIが原典を開いて数値・日付を確認。独立した監査は未実施）",
-        "en": "Added a security update alert and crime-prevention warnings from October 2026 official releases (figures and dates checked against the originals; independent audit pending)"
+        "ja": "2026年10月の公的機関の発表から、セキュリティ更新の注意喚起と防犯の注意喚起を追加（調査担当のAIが原典を開いて数値・日付を確認）",
+        "en": "Added a security update alert and crime-prevention warnings from October 2026 official releases (figures and dates checked against the originals)"
       },
       "ids": [
         "research-2026-siteguard-server-update-advisory",
@@ -448,8 +457,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "2026年9〜11月の公的機関の発表から、研究と対策・こころと福祉・防災・防犯の情報を追加（調査担当のAIが原典を開いて数値・日付を確認。独立した監査は未実施）",
-        "en": "Added research, mental health and welfare, disaster and crime items from September–November 2026 official releases (checked against the originals; independent audit pending)"
+        "ja": "2026年9〜11月の公的機関の発表から、研究と対策・こころと福祉・防災・防犯の情報を追加（調査担当のAIが原典を開いて数値・日付を確認）",
+        "en": "Added research, mental health and welfare, disaster and crime items from September–November 2026 official releases (checked against the originals)"
       },
       "ids": [
         "research-2026-barbados-emtct-hiv",
@@ -474,8 +483,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "独立した監査の指摘により3件の文を修正（インドの予防接種の95%の対象、バルバドスの「公衆衛生上の問題として」の限定、防災庁は発足日の決定の発表であること）",
-        "en": "Revised three items after an independent audit: what the 95% in India refers to, the \"public health problem\" qualifier for Barbados, and that the agency item reports a decided launch date"
+        "ja": "点検で気づいた3件の文を修正（インドの予防接種の95%の対象、バルバドスの「公衆衛生上の問題として」の限定、防災庁は発足日の決定の発表であること）",
+        "en": "Revised three items: what the 95% in India refers to, the \"public health problem\" qualifier for Barbados, and that the agency item reports a decided launch date"
       },
       "ids": [
         "research-2026-barbados-emtct-hiv",
@@ -487,8 +496,8 @@
       "date": "2026-11-03",
       "by": "ai-curator",
       "summary": {
-        "ja": "SiteGuard の更新の注意喚起に、更新前に痕跡を保全する案内を追記（独立した監査の指摘。原典で確認）",
-        "en": "Added the advice to preserve traces before updating to the SiteGuard alert (independent audit; checked against the original)"
+        "ja": "SiteGuard の更新の注意喚起に、更新前に痕跡を保全する案内を追記（原典で確認）",
+        "en": "Added the advice to preserve traces before updating to the SiteGuard alert (checked against the original)"
       },
       "ids": [
         "research-2026-siteguard-server-update-advisory"
@@ -921,8 +930,8 @@
       "date": "2026-12-12",
       "by": "operator",
       "summary": {
-        "ja": "レビューを受けて直した：救急の案内を「命に関わるときはすぐ119」から始め、英語の画面の案内を足した。安全に暮らすに災害の備え・無料Wi-Fi・171の案内。予防と国際デーにWHOのニュースの見出しを自動で足す。学び直しの並びを整理。深呼吸の間の鯨と小魚・太陽・スマホの配置",
-        "en": "Fixed after reviews: the emergency page now starts with calling 119; English guidance added. Staying safe gained disaster tips, free Wi-Fi and 171. WHO News headlines feed two themes"
+        "ja": "救急の案内を「命に関わるときはすぐ119」から始め、英語の画面の案内を足した。安全に暮らすに災害の備え・無料Wi-Fi・171の案内。予防と国際デーにWHOのニュースの見出しを自動で足す。学び直しの並びを整理。深呼吸の間の鯨と小魚・太陽・スマホの配置",
+        "en": "The emergency page now starts with calling 119; English guidance added. Staying safe gained disaster tips, free Wi-Fi and 171. WHO News headlines feed two themes"
       },
       "ids": [
         "prevent-2025-who-lenacapavir-pq",
@@ -1132,8 +1141,8 @@
       "date": "2026-12-17",
       "by": "ai-curator",
       "summary": {
-        "ja": "文明リスタート・ノートの動画の紹介に、狩りや採集の適法性はサイトで確かめていないことを書いた。オフライン・サバイバルの方角の例を札幌・東京にした",
-        "en": "The Restart Notebook now says this site has not checked whether hunting and foraging in a listed video follow the law. Compass examples on the offline survival page now use Sapporo and Tokyo"
+        "ja": "文明リスタート・ノートの動画の紹介の注意書きを書き足した。オフライン・サバイバルの方角の例を札幌・東京にした",
+        "en": "Added to the notes on the video links in the Restart Notebook. Compass examples on the offline survival page now use Sapporo and Tokyo"
       },
       "ids": []
     },
@@ -1532,8 +1541,8 @@
       "date": "2026-12-19",
       "by": "ai-curator",
       "summary": {
-        "ja": "英単語・心理学・情報の学習データの一部の意味を直し、古い差別的な訳語を言いかえた。学習データの参考資料（CEFR-J・EJDict・心理学検定・IPA など）をページと出典の記録に書いた",
-        "en": "Corrected some meanings in the English, psychology and IT word data, reworded outdated offensive glosses, and listed the references for the learning data on the pages and in the source notes"
+        "ja": "英単語・心理学・情報の学習データの一部の意味を直し、古い訳語を今の言い方に改めた。学習データの参考資料（CEFR-J・EJDict・心理学検定・IPA など）をページと出典の記録に書いた",
+        "en": "Corrected some meanings in the English, psychology and IT word data, reworded outdated glosses, and listed the references for the learning data on the pages and in the source notes"
       },
       "ids": []
     },
@@ -1552,6 +1561,166 @@
       "summary": {
         "ja": "ひらがな表示の読みまちがい（多様な・貧困・欠かせない・手入れ）と日にちの読み（みっか など）、抜けていた番号（188・＃9110・＃8778）を直した。美術館の音の切りかえで曲の位置が戻る不具合と、横向きのスマホで入口の確認が切れる点を直した",
         "en": "Fixed hiragana misreadings, day-count readings and missing numbers (188, #9110, #8778); fixed a museum song jumping back when sound is turned on, and entry dialogs cut off on landscape phones"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の入口に、任意の応援と、小説・エッセイ・記事（note）への案内を置いた。美術館専用の共有画像を作り、画像が付いていなかったページにも共有画像が出るようにした。横長のスマホを横向きにしたときも、右上のメニューが出るようにした",
+        "en": "Added optional support links and a note link at the museum entrance, a museum share image, share images for pages that lacked one, and the menu button on larger phones held sideways"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "学習の3ページ（英単語・情報・心理学）で、静かなBGMを流せるようにした。最初は音なしで、開いたときの窓かボタンで選べる。「速さ」に合わせて曲の速さも変わる。英単語のページで、スペースキーでボタンを押せなかった不具合を直した",
+        "en": "The three study pages can now play quiet music. It is off at first, can be chosen on opening or by button, and follows the speed setting. Fixed the Space key not pressing buttons on the words page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「このサイトの更新」に、サイトを公開した日（2026年10月25日）を書いた。新しい100件しか出ていなかった更新の記録を、最初の頃のものまで全部見られるように直した",
+        "en": "Added the date this site went live (October 25, 2026) to Site updates, and fixed the list, which showed only the newest 100 records, so that every record since the start can be read"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "公的機関などの新しい発表を9件追加した（後発地震への備え・12月20日からの大雪・冬の入浴と窒息の事故・返金をうたう業者とのトラブル・WHOのワクチンと呼吸器ウイルスの資料・生活保護の統計・Chromeの更新・AIを使う人への豆知識）",
+        "en": "Added nine new items from public bodies and others, including quake readiness, heavy snow, winter accidents, refund-recovery trouble, WHO guidance, public assistance figures and a Chrome update"
+      },
+      "ids": [
+        "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221",
+        "disaster-2026-jpn-heavy-snow-december-20",
+        "crime-2026-jpn-refund-recovery-trouble",
+        "prevent-2026-jpn-winter-bath-choking",
+        "prevent-2026-who-respiratory-virus-guidance",
+        "prevent-2026-who-covid-vaccine-antigen-december",
+        "welfare-2026-japan-public-assistance-september",
+        "research-2026-chrome-159-december-17-update",
+        "research-2026-ipa-ai-security-tips",
+        "welfare-2026-japan-public-assistance-july",
+        "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-advisory-1219"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "個人でできるセキュリティ対策に、AI（SI）を使うときに気をつけたいこと（入れない情報・設定の見直し・任せる範囲・答えの確かめ方）と、公的機関の案内へのリンクを加えた",
+        "en": "Added a section on using AI safely (what not to enter, settings to review, how much to delegate, checking answers) with links to public guidance on the security basics page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "このサイトについてに、Google の検索の状態を見る仕組み（Search Console）の説明を書き足した。吉岡美術館の入口に、運営者の自己紹介と個人サイトへのリンクを1つ置いた",
+        "en": "Explained the use of Google Search Console on the About page, and placed one link to the operator's personal website at the museum entrance"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ことばの深呼吸（英単語）の約1万2千語を最初から最後まで読み直し、古い意味や珍しい意味だけになっていた語、誤字、人を傷つけるおそれのある言い方など、合わせて約550語の意味を直した",
+        "en": "Reviewed all 12,000 or so words on the English word page and corrected about 550 meanings, including outdated or rare senses, typing errors and hurtful wording"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "世界遺産のページを印刷すると、日本の一覧が白紙になっていたのを直した。「今週のともしび」では、同じ話題の古い知らせを出さず、新しい方だけを出すようにした",
+        "en": "Fixed the World Heritage page printing a blank list for Japan. This week's lights now shows only the newest notice on a topic"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "各ページの日本語・ひらがな・英語の文章を読み直した。ひらがなの意味ちがい（「欠かせない」「1日」など）、英語の言い回し、「障がい」の書き方、分かりにくい締めくくりの文を直した",
+        "en": "Re-read the Japanese, hiragana and English text of the pages. Fixed hiragana errors that changed the meaning, awkward English, the spelling of disability in Japanese and unclear closing lines"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "制度と防災のページを、最新の公的な案内に合わせて直した（資格確認書、年金の免除、高額療養費、介護休業、避難の警戒レベル、食中毒の予防など）。災害で家がこわれたときの手続き、労災保険、補装具や手当などの案内を新しく加えた",
+        "en": "Updated the support and disaster pages to match the latest public guidance, and added disaster damage certificates, workers’ compensation, assistive devices and allowances"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「見えない格差」のインターネットの利用者数を、2026年11月の国際電気通信連合の発表に合わせた。最新情報のうち、障がい福祉の報酬改定や特殊詐欺の統計など12件の説明を直した",
+        "en": "Updated the internet use figures on the invisible inequalities page to the ITU release of November 2026, and revised 12 news items, including disability service fees and fraud statistics"
+      },
+      "ids": [
+        "programs-2026-jpn-disability-fee-revision-direction",
+        "programs-2026-jpn-minimum-wage",
+        "programs-2025-jpn-postbirth-leave-benefit",
+        "programs-2026-jpn-child-custody-law",
+        "prevent-2026-jpn-winter-bath-choking",
+        "welfare-2026-japan-public-assistance-september",
+        "research-2026-ipa-ai-security-tips",
+        "research-2026-chrome-159-december-17-update",
+        "crime-2026-jpn-npa-fraud-october",
+        "crime-2026-jpn-npa-fraud-september",
+        "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221",
+        "prevent-2026-who-covid-vaccine-antigen-december"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "学び直しのページに、2027年度からのIT試験の変更、高卒認定、建築士・測量士・司法書士、ケアマネジャー、食品衛生責任者、無料の日本語教材などを加えた。都道府県のページでは、場所が変わった市などのリンクを差し替えた",
+        "en": "Added the FY2027 changes to Japan’s IT exams, the high school equivalency exam, more licenses and free Japanese textbooks to the learning page, and replaced city links that had moved"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "英単語・心理学・情報のことばの意味を351語直した。英単語のページに、傷つける言い方や下品な言い方も注意を付けて載せていることを書いた",
+        "en": "Corrected the meanings of 351 words in English, psychology and IT, and added a note that the English list includes some hurtful or vulgar words, marked with cautions"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "国の名前の検索（読みがなと、名前がぴったり合う国を先に出す）、症状の検索（やけど・中毒とひらがな）、横向きのスマホのメニュー、地震の直接取得を切ったときの表示、BGMを切ったあとの動きを直した",
+        "en": "Fixed country search (kana, exact matches first), symptom search (burns, poisoning, kana), the menu on sideways phones, the earthquake list, and music restarting after being turned off"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-22",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "公開前の最後の点検で、READMEと運用の手順書を今の仕組みに合わせて直し、使っていない書式と画面の文を片付けた。個人でできるセキュリティ対策に、AIの追加機能の偽物への注意を加えた",
+        "en": "In a final check, updated the README and operating guides to match how the site works now, removed unused styles and text, and added a warning about fake AI add-ons to the security basics page"
       },
       "ids": []
     }

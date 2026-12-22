@@ -17,6 +17,7 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "#website", "name": "Tomoshibi Atlas", "alternateName": ["ともしびアトラス", "灯アトラス", "灯の地図", "ともしび", "トモシビ", "Tomoshibi", "TOMOSHIBI ATLAS", "Tomoshibi Atlas（ともしびアトラス）", "Atlas of Lights"], "description": "Tomoshibi Atlas (ともしびアトラス, \"Atlas of Lights\") is a non-profit site run by Yutaka Yoshioka (吉岡有隆). It shows public information on infectious diseases, mental health and welfare, and medical research alongside AI (SI) and IT security threats, disaster and crime-prevention information on one globe, with official links to support services in each country.", "inLanguage": ["ja", "en"], "author": {"@type": "Person", "@id": "#operator", "name": "Yutaka Yoshioka", "alternateName": ["吉岡有隆", "よしおかゆたか", "Yoshioka Yutaka", "YOSHIOKA YUTAKA", "yoshiokayutaka"], "description": "Plans, designs, builds and runs Tomoshibi Atlas. Also writes novels.", "knowsAbout": ["Web design", "Database sites", "Globes", "Fiction writing"]}, "creator": {"@id": "#operator"}, "publisher": {"@id": "#operator"}, "isAccessibleForFree": true, "keywords": "Tomoshibi Atlas, ともしびアトラス, 灯の地図, Yutaka Yoshioka, 吉岡有隆, 地球儀, 世界地図, 世界の情報, 感染症, 感染症情報, 福祉, 福祉情報, 相談窓口, 生活支援, こころの健康, 防災, 防災情報, 災害, 災害情報, 地震, 地震情報, 防犯, 防犯情報, 詐欺, 特殊詐欺, ITセキュリティ, サイバーセキュリティ, 脆弱性, 医療研究, AI, globe, world map, infectious diseases, outbreaks, welfare, mental health, disaster, earthquakes, crime prevention, scams, cyber security, 灯アトラス, ともしび, トモシビ, アトラス, あとらす, Tomoshibi, Atlas, TOMOSHIBI ATLAS, Yoshioka Yutaka, よしおかゆたか, yoshiokayutaka, 吉岡, よしおか, 有隆, ゆたか, 地球儀サイト, 公的情報, 公的情報の横断データベース, 横断データベース, 宇宙, 銀河, 今日の動物たち, 動物の豆知識, 暮らしの相談, ひとり親, 障がい福祉, 急な病気, 救急相談, ＃7119, 情報漏えい, フィッシング, 闇バイト, 世界をくらべる, 国際比較, 吉岡 ともしび, 吉岡 アトラス, 吉岡 地球儀, 吉岡 宇宙, 吉岡 サイト, 吉岡有隆 サイト, 吉岡有隆 地球儀, 吉岡有隆 デザイン, デザイン, Webデザイン, サイトデザイン, 全国横断型データベースサイト, 横断型データベース, データベースサイト, 世界横断データベース, 地球儀 サイト, 3D地球儀, 宇宙へ, 太陽系, 天の川銀河, 小説, 吉岡有隆 小説"}, {"@type": "WebPage", "@id": "#webpage", "name": "Words of IT & Security: flash cards for IT and security terms | Tomoshibi Atlas — Yutaka Yoshioka", "description": "About 1,050 IT terms (computers, networks, security, cloud and AI) as flash cards and a searchable list, in Japanese for IT exam study.", "inLanguage": "en", "isPartOf": {"@id": "#website"}, "author": {"@id": "#operator"}}]}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="alternate" hreflang="ja" href="it-words.html">
@@ -65,6 +66,7 @@
         <span class="sw-jump"><label>No. <input id="swNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="swGo" type="button">Go to this number</button></span>
       </span>
       <button id="swMotion" type="button" aria-pressed="false">Background motion: on</button>
+      <button id="studyBgm" type="button" aria-pressed="false">Music: off</button>
     </div>
 
     <section id="swList" class="sw-list" aria-label="List of terms" hidden>
@@ -83,7 +85,7 @@
         <li>Each explanation gives the core meaning only. Standards and product specifications change; check official sources such as IPA, NIST or the vendor before relying on them (content as of December 2026).</li>
         <li>There are no attack steps or tool instructions here. Probing other people's systems without permission is against the law.</li>
         <li>To start from a particular term, type its number in “No.” and press “Go to this number”. If you switch field or order and come back, you continue where you were in that field (only while the page is open).</li>
-        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). “Background motion: off” turns the background into a still picture. There is no sound. Keyboard: Space pauses and resumes; ← and → go back and forward.</li>
+        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). “Background motion: off” turns the background into a still picture. Music is off at first; the “Music” button switches it on or off at any time (it has no lyrics and is made inside this page). Keyboard: Space pauses and resumes; ← and → go back and forward.</li>
         <li>If you find a mistake, please tell us with the <a href="about.en.html#feedback">feedback form (About this site)</a>.</li>
       </ul>
       <p class="sw-back"><a href="learning.en.html#it">← Back to Learning and work (IT)</a></p>
@@ -98,6 +100,7 @@
   <script src="js/sw-it-08.js" defer></script>
   <script src="js/sw-it-09.js" defer></script>
   <script src="js/sw-it-10.js" defer></script>
+  <script src="js/study-bgm.js" defer></script>
   <script src="js/study-words.js" type="module"></script>
 </body>
 </html>

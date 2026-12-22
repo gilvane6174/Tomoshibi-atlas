@@ -100,3 +100,12 @@ body.heritage a:focus-visible, body.heritage input:focus-visible { outline: 2px 
   .wh-cards { grid-template-columns: 1fr; }
 }
 .wh-panel:focus { outline: none; }
+
+/* 印刷：下へ進むと現れる演出を止め、まだ画面に出ていない所（日本の世界遺産の一覧など）も紙に出す（2026-12-22） */
+@media print {
+  .wh-js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .wh-scene, .wh-down-wrap { display: none !important; }
+  .wh-hero { min-height: 0 !important; padding: 0 0 6mm !important; }
+  .wh-panel { box-shadow: none !important; }
+  .wh-cards > li { break-inside: avoid; }
+}

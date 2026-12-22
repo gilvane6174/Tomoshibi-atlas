@@ -103,11 +103,13 @@ async function fetchFeed() {
   }
 }
 
-// 直接取得して、data.layers.quake と data.meta.layers.quake を更新する。成功したら true
-export async function refreshQuakes(data, now = Date.now()) {
+// 直接取得して、data.layers.quake と data.meta.layers.quake を更新する。更新したら true
+// wanted：届いた時点でまだ使うかどうか（読み込んでいるあいだにオフにされたら、何も変えない）
+export async function refreshQuakes(data, now = Date.now(), wanted = () => true) {
   const doc = data.layers.quake;
   if (!doc || doc.status === 'preparing') return false;
   const fresh = parseLiveQuakes(await fetchFeed(), data.countries, now);
+  if (!wanted()) return false;
   const items = mergeQuakes(fresh, doc.items, now, LIVE_RULES);
   data.layers.quake = { ...doc, status: undefined, items };
   data.meta.layers.quake = { ...(data.meta.layers.quake || {}), kind: 'auto', count: items.length, retrievedAt: new Date(now).toISOString(), live: true };
