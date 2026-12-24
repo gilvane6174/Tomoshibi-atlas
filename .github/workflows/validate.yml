@@ -9,7 +9,7 @@ name: Validate
 
 on:
   pull_request:
-    branches: [main] # main 宛ての PR だけを受け付ける（宛先を変えて検査をすり抜けるのを防ぐ）
+    branches: [main] # main 宛ての PR だけを受け付ける
     types: [opened, synchronize, reopened, edited, ready_for_review] # 宛先の変更（edited）でも検査し直す
 
 permissions: {}

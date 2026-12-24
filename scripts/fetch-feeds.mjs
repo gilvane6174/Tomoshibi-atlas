@@ -48,7 +48,7 @@ export const FEEDS = [
   // 「事前準備のお願い」（修正版の公開の予告）は、対策の公表前の情報になるため取り込まない（ops/CURATION.md「対策の公表を待つ」）
   { key: 'ipaAlert', layer: 'security', country: 'JPN', lang: 'ja', host: 'www.ipa.go.jp', source: 'IPA（情報処理推進機構）重要なセキュリティ情報', maxShown: 10, path: /^\/security\/security-alert\/\d{4}\/[a-z0-9_-]+\.html$/i, exclude: /事前準備|事前の準備|予告/ },
   { key: 'cdcMmwr', layer: 'research', country: 'USA', lang: 'en', host: 'www.cdc.gov', source: 'US CDC Morbidity and Mortality Weekly Report (MMWR)', maxShown: 8 },
-  // WHO のニュース（2026-12-12 E回で追加。灯の「予防と医療の備え」「国際デー・啓発の日」）。
+  // WHO のニュース（2026-12-12 に追加。灯の「予防と医療の備え」「国際デー・啓発の日」）。
   // 1つの取得先（WHO のニュースの一覧。JSON）から、見出しの語で2つの分野に分ける。見出し・公表日・原典リンクだけ（本文は取得しない）。
   // 国際機関の発表なので、場所は「世界全体」（countries は空）。リンク先は www.who.int/news/item/ 以下だけ
   {

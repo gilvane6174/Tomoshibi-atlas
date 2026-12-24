@@ -8,7 +8,7 @@ import './lib/node-guard.mjs';
 import { cpSync, rmSync, mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ROOT, readData, readCode, isAllowedUrl, isDirectoryUrl } from './lib/safety.mjs';
-import { buildCompare } from './fetch-worldbank.mjs';
+import { buildCompare, keepLast } from './fetch-worldbank.mjs';
 const { enabledFetchers, fetchEndpoints } = readCode('scripts/allowed-sources.json');
 import { quakeStatusOf } from './fetch-usgs.mjs';
 import { dropJapanDuplicates } from '../site/js/quake-core.js';
@@ -19,13 +19,20 @@ import { publicChangelog } from './lib/history.mjs';
 import { fitCount, RULES, MAX_BY_LAYER } from './importance-rules.mjs';
 import { isShownLink } from './lib/link-shown.mjs';
 import { writeSeo, parseSiteUrl } from './lib/seo.mjs';
-import { pickWeekly, renderWeekly, renderRss, renderPrefIndex, renderPrefPage, renderErTable, renderErTableEn, unlinkUnchecked, kanaPair, prefKanaOf, prefFile, replaceBlock, renderTerms, unwrapBlock, replaceHead, verifyGenerated } from './lib/static-pages.mjs';
-import { validateSecurityLog, validateHealthGuide, validateCountryProfiles, validateNotListed } from './validate-data.mjs';
+import { applyYearEnd } from './lib/yearend.mjs';
+import { prefFileEn, prefNameEn, renderPrefHeadEn, renderPrefIndexEn, renderPrefPageEn } from './lib/pref-en.mjs';
+import { pickWeekly, renderWeekly, renderRss, renderPrefIndex, renderPrefPage, renderErTable, renderErTableEn, unlinkUnchecked, kanaPair, prefKanaOf, prefFile, replaceBlock, linkTerms, stripCssComments, renderTerms, unwrapBlock, replaceHead, verifyGenerated, keepHashNumbers } from './lib/static-pages.mjs';
+import { validateSecurityLog, validateHealthGuide, validateCountryProfiles, validateNotListed, validateDays } from './validate-data.mjs';
 import { readHealthChecks, isEverChecked as isHumanChecked, emergencyUrls, strictPublish, HUMAN_CHECK_DAYS, EMERGENCY_PAGE_EN } from './lib/health-checks.mjs';
 import { isDue, nextLog, readPublished, carriedItems, cleanLog } from './lib/fetch-plan.mjs';
 import { withinDays } from './importance-rules.mjs';
+import { dailyWord } from './lib/daily-word.mjs';
 import { cleanValidators, useValidators, forgetValidator, learnedValidators } from './lib/http.mjs';
 const STRICT = strictPublish();
+
+// 公開しない古いファイル（下の組み立ての最初で使う）
+const UNUSED_MUSEUM = ['stillness.js', 'your-sound/song-audio-1.js', 'your-sound/song-audio-2.js', 'your-sound/song-audio-3.js', 'breathing-painting/dark-breath.js', 'breathing-painting/dark-breath.css', 'forest-without-time/forest.js', 'forest-without-time/forest.css', 'uncatalogued-constellations/constellations.js', 'uncatalogued-constellations/constellations.css'];
+const escHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // 確認・改装中（運用者が main に ops/MAINTENANCE を置いたとき）：公的機関からの取得をせずに組み立て、トップを「確認・改装中」にする。
 // 主な取得元（WHO・CISA）の障害で公開が止まっているときでも、この表示に切り替えられるようにするため（取得の失敗で止まらない）
@@ -70,6 +77,7 @@ async function main() {
   errors.push(...validateSecurityLog());
   errors.push(...validateHealthGuide());
   errors.push(...validateNotListed());
+  errors.push(...validateDays());
   const { schemaVersion, reviewedAt, categories, countries, international, social } = readData('data/directory/links.json');
   // リンク集は「確認の記録」がある（AIが公式ページを開いて確認した fetched、または運用者が確認した operator）ものだけを公開する。
   // 記録のないもの・確認できなかったものは、確認できるまで表示しない（ops/LINK-SAFETY.md「迷ったら載せない」）
@@ -295,7 +303,7 @@ async function main() {
     }
     accept(key, 'disaster', got, maxShown);
   }
-  // 地震（日本）：気象庁の「震源・震度に関する情報」から、最大震度５弱以上の地震だけ（2026-12-10 運用者の決定 N-027）。
+  // 地震（日本）：気象庁の「震源・震度に関する情報」から、最大震度５弱以上の地震だけ（2026-12-10 運用者の決定）。
   // 新しく出た電文だけを取りに行くため、前回公開した項目（jmaquakes-）に足していく。失敗しても公開は止めない（前回の項目を引き継ぐ）
   if (enabledFetchers.jmaQuakes) {
     const q = await import('./fetch-jma-quake.mjs');
@@ -374,7 +382,7 @@ async function main() {
     items: fitCount(applySupersede(curatedOf('mental', 'welfare'), now), null, now, MAX_BY_LAYER.care ?? undefined).map((it) => ({ ...it, layer: 'care', sub: it.layer })),
   };
   // 灯（ともしび）の分野（2026-12-12 追加）：予防と医療の備え・新しい支援の制度・国際デーと啓発・助け合いとボランティア。
-  // 手動掲載に、WHO のニュースの見出し（予防・国際デー。2026-12-12 E回）を足す（自動の分は情報源ごとの上限つき）
+  // 手動掲載に、WHO のニュースの見出し（予防・国際デー。2026-12-12）を足す（自動の分は情報源ごとの上限つき）
   for (const layer of ['prevent', 'programs', 'observances', 'volunteer']) {
     const hasFeed = Object.values(feeds).some((f) => f.layer === layer);
     layers[layer] = { kind: hasFeed ? 'mixed' : 'curated', ...(hasFeed ? { retrievedAt: fetchedAt(layer) } : {}), reviewedAt: curated.reviewedAt, items: fitCount(applySupersede([...curatedOf(layer), ...extra[layer]], now), null, now, MAX_BY_LAYER[layer] ?? undefined) };
@@ -399,14 +407,45 @@ async function main() {
 
   rmSync(OUT, { recursive: true, force: true });
   cpSync(resolve(ROOT, 'site'), OUT, { recursive: true });
+  // 見た目の指定（CSS）は、公開するものから説明の文（コメント）と空行を外して軽くする（2026-12-23。中身は変えない）
+  for (const f of readdirSync(resolve(OUT, 'css')).filter((n) => n.endsWith('.css'))) {
+    const p = resolve(OUT, 'css', f);
+    writeFileSync(p, stripCssComments(readFileSync(p, 'utf8')));
+  }
+  // どのページからも読まれていない美術館の古いファイル（以前の版の絵と音源、約5MB）は、公開するものに入れない。
+  // リポジトリから消したあとは、この一覧も消してよい。どこかのページが読み込むようになったら、ここで止める
+  for (const f of UNUSED_MUSEUM) {
+    const name = f.split('/').pop();
+    const dir = resolve(ROOT, 'site/museum', f.split('/').slice(0, -1).join('/'));
+    for (const page of ['index.html', 'index.en.html']) if (existsSync(resolve(dir, page)) && readFileSync(resolve(dir, page), 'utf8').includes(`"${name}"`)) throw new Error(`公開から外すファイルをページが読み込んでいる: ${f}`);
+    rmSync(resolve(OUT, 'museum', f), { force: true });
+  }
+  // 「このサイトの更新」：JavaScript が使えないとき・データを読めないときのために、新しい20件を文字で入れておく（使えるときは updates.js が全部の一覧に置き換える）
+  {
+    const log = readData('data/curated/changelog.json').entries.slice(-20).reverse();
+    for (const [page, lang] of [['updates.html', 'ja'], ['updates.en.html', 'en']]) {
+      const f = resolve(OUT, page);
+      const li = log.map((e) => `<li><time datetime="${escHtml(e.date)}">${escHtml(e.date)}</time> ${escHtml(e.summary[lang])}</li>`).join('');
+      writeFileSync(f, readFileSync(f, 'utf8').replace(/<div id="changelog">[^<]*<\/div>/, () => `<div id="changelog"><ul>${li}</ul></div>`));
+    }
+  }
   mkdirSync(resolve(OUT, 'data/layers'), { recursive: true });
+  // 年末年始の相談窓口の案内：12月20日〜1月3日（日本時間）だけ出す。その年の内容に入れ替えていなければ、公式の一覧への短い案内にする
+  for (const [f, lang] of [['kokoro-care.html', 'ja'], ['kokoro-care.en.html', 'en']]) {
+    const p = resolve(OUT, f);
+    if (!existsSync(p)) continue;
+    const r = applyYearEnd(readFileSync(p, 'utf8'), lang, now.getTime());
+    if (r.state === 'generic') console.warn(`${f}：年末年始の相談窓口の案内が、まだ今年の内容ではない。公式の一覧への案内だけを出す（docs/OPERATIONS.md）`);
+    writeFileSync(p, r.html);
+  }
   // 福祉・住まい・支援制度のことばの説明（2026-12-18）：<!-- gen:terms --> のあるページに、本文に出てくることばの説明を入れる。
   // ほかの差し替えより先に行う（あとの処理が、このページを元のページとして読むため）
   for (const f of readdirSync(OUT).filter((n) => n.endsWith('.html'))) {
     const p = resolve(OUT, f);
     const src = readFileSync(p, 'utf8');
     if (!src.includes('<!-- gen:terms -->')) continue;
-    const html = replaceBlock(src, 'terms', renderTerms(src, f.endsWith('.en.html') ? 'en' : 'ja'));
+    const lang = f.endsWith('.en.html') ? 'en' : 'ja';
+    const html = replaceBlock(linkTerms(src, lang), 'terms', renderTerms(src, lang));
     const errs = verifyGenerated(html, src, () => true);
     if (errs.length) throw new Error(`${f}：${errs.join('／')}`);
     writeFileSync(p, html);
@@ -414,6 +453,7 @@ async function main() {
 
   // 宇宙へ画面の宇宙天気（米国 NOAA SWPC の尺度 R・S・G のいまの値）。取れなくても公開は止めない（その表示が出ないだけ）
   let spaceWeather = null;
+  let prevSw = null;
   if (enabledFetchers.swpcScales) {
     const m = await import('./fetch-swpc.mjs');
     try {
@@ -421,8 +461,8 @@ async function main() {
         const file = resolve(process.env.TA_SNAPSHOT_DIR, 'swpcScales.json');
         if (existsSync(file)) spaceWeather = m.inspectSwpc(JSON.parse(readFileSync(file, 'utf8')), now.getTime());
       } else if (LIVE) {
-        const prevSw = m.cleanSpaceWeather(prevMeta?.spaceWeather);
-        if (prevSw && !isDue('swpcScales', prevLog, now.getTime(), { force })) {
+        prevSw = m.cleanSpaceWeather(prevMeta?.spaceWeather);
+        if (!isDue('swpcScales', prevLog, now.getTime(), { force })) {
           spaceWeather = prevSw;
           fetchLog.swpcScales = nextLog(prevLog, 'swpcScales', 'skipped');
         } else {
@@ -442,8 +482,59 @@ async function main() {
       }
     } catch (e) {
       console.log(`::warning::swpcScales を取得できなかった（${e.message}）`);
-      spaceWeather = null;
+      spaceWeather = prevSw; // 取れない回は、前回の値を残す（観測の時刻は画面に出る）
     }
+  }
+  // 「今日の世界」のデータ：天気（空港の観測）・何の日・今日の英単語。天気が取れなくても公開は止めない（天気の欄に、公式ページの案内だけが出る）
+  let weather = null;
+  if (enabledFetchers.metar) {
+    const m = await import('./fetch-metar.mjs');
+    try {
+      if (SNAPSHOT) {
+        const file = resolve(process.env.TA_SNAPSHOT_DIR, 'metar.json');
+        if (existsSync(file)) weather = m.inspectMetar(JSON.parse(readFileSync(file, 'utf8')), Date.parse(snapAt));
+      } else if (LIVE) {
+        const prev = m.cleanWeather((await readPublished('data/today.json'))?.weather, now.getTime());
+        // 前回の観測が残っていなくても、決めた間隔（続けて失敗したあとの待ち時間）は守る
+        fetchLog.metarMore = nextLog(prevLog, 'metarMore', 'skipped');
+        if (!isDue('metar', prevLog, now.getTime(), { force })) {
+          weather = prev;
+          fetchLog.metar = nextLog(prevLog, 'metar', 'skipped');
+        } else {
+          try {
+            const wantMore = isDue('metarMore', prevLog, now.getTime(), { force });
+            const got = await m.fetchMetar(now.getTime(), { wantMore, prev });
+            weather = got.weather;
+            if (wantMore) fetchLog.metarMore = nextLog(prevLog, 'metarMore', got.moreError ? 'fail' : 'ok', now.getTime());
+            if (got.moreError) console.log(`::warning::metarMore を取得できなかった（${got.moreError}）`);
+            fetchLog.metar = nextLog(prevLog, 'metar', 'ok', now.getTime());
+          } catch (e) {
+            weather = prev; // 前回の観測が6時間以内なら、それを使う（観測の時刻は画面に出る）
+            fetchLog.metar = nextLog(prevLog, 'metar', 'fail', now.getTime());
+            console.log(`::warning::metar を取得できなかった（${e.message}）`);
+          }
+        }
+      }
+    } catch (e) {
+      console.log(`::warning::metar の処理に失敗した（${e.message}）`);
+    }
+  }
+  {
+    // 非営利の情報源の見出し（自由に使える利用条件のものだけ）。取りに行かない回・取れない回は、公開中の分を使う
+    let open = [];
+    if (LIVE) {
+      const o = await import('./fetch-open-news.mjs');
+      const prev = o.cleanOpenNews((await readPublished('data/today.json'))?.open, now.getTime());
+      const res = await o.fetchOpenNews((key) => isDue(key, prevLog, now.getTime(), { force }), now.getTime());
+      for (const s of o.OPEN_SOURCES) {
+        const r = res[s.key];
+        fetchLog[s.key] = nextLog(prevLog, s.key, !r ? 'skipped' : r.error ? 'fail' : 'ok', now.getTime());
+        if (r?.error) console.log(`::warning::${s.key} を取得できなかった（${r.error}）`);
+      }
+      open = o.cleanOpenNews([...Object.values(res).flatMap((r) => r.items || []), ...prev], now.getTime());
+    }
+    const { days } = readData('data/curated/days.json');
+    writeFileSync(resolve(OUT, 'data/today.json'), JSON.stringify({ builtAt: now.toISOString(), weather, days, word: dailyWord(todayJ), open }));
   }
   const meta = { builtAt: now.toISOString(), mode: OFFLINE ? 'offline' : SNAPSHOT ? 'snapshot' : 'live', layers: {} };
   for (const [layer, v] of Object.entries(layers)) {
@@ -508,21 +599,23 @@ async function main() {
   // 「世界をくらべる」：世界銀行の指標（補助の情報。取得できなくても公開は止めない。確認版では取得しない）
   {
     const countryIds = new Set(readCode('site/data/geo/country-index.json').map((c) => c.id));
-    // 年単位の統計なので、半日に1回だけ取りに行く。それ以外の回は、前回公開した内容（指標の並びが同じときだけ）を使う
+    // 年単位の統計なので、24時間に1回だけ取りに行く。それ以外の回は、前回公開した内容（指標の並びが同じときだけ）を使う。
+    // 続けて失敗しているときも、決めた間隔（待ち時間）を守る
     let compare = null;
-    if (LIVE && !isDue('worldBank', prevLog, now.getTime(), { force })) {
+    if (LIVE) {
       const prev = await readPublished('data/compare.json');
       const keys = (doc) => (Array.isArray(doc?.indicators) ? doc.indicators.map((i) => i.key).join(',') : '');
-      const fresh = await buildCompare({ countryIds, offline: true, now });
-      if (prev && keys(prev) === keys(fresh) && prev.indicators.some((i) => i.status === 'ok')) {
+      const same = prev && keys(prev) === keys(await buildCompare({ countryIds, offline: true, now }));
+      if (same && !isDue('worldBank', prevLog, now.getTime(), { force })) {
         compare = { retrievedAt: prev.retrievedAt ?? null, indicators: prev.indicators };
         fetchLog.worldBank = nextLog(prevLog, 'worldBank', 'skipped');
+      } else {
+        const fresh = await buildCompare({ countryIds, offline: false, now });
+        fetchLog.worldBank = nextLog(prevLog, 'worldBank', fresh.indicators.some((i) => i.status === 'ok') ? 'ok' : 'fail', now.getTime());
+        compare = keepLast(fresh, same ? prev : null);
       }
     }
-    if (!compare) {
-      compare = await buildCompare({ countryIds, offline: OFFLINE || SNAPSHOT, now });
-      if (LIVE) fetchLog.worldBank = nextLog(prevLog, 'worldBank', compare.indicators.some((i) => i.status === 'ok') ? 'ok' : 'fail', now.getTime());
-    }
+    if (!compare) compare = await buildCompare({ countryIds, offline: true, now });
     for (const ind of compare.indicators)
       if (!isAllowedUrl(ind.source.url)) {
         console.error(`検査失敗のため公開を中止: ${ind.key} の出典のURLが許可リストに無い`);
@@ -539,6 +632,15 @@ async function main() {
   }
   writeFileSync(resolve(OUT, 'data/meta.json'), JSON.stringify(meta));
   writeFileSync(resolve(OUT, 'data/directory.json'), JSON.stringify(directory));
+  {
+    // 日本の外から見たときに出す、その国の公式サイト（公開するリンク集から4件まで。今日の世界だけで使う小さなファイル）
+    const links = {};
+    for (const [id, v] of Object.entries(directory.countries)) {
+      const urls = new Set();
+      links[id] = ['safety', 'outbreak', 'security', 'welfare', 'research', 'mental'].flatMap((k) => (v[k] || []).slice(0, 2)).filter((l) => !urls.has(l.url) && urls.add(l.url)).slice(0, 4).map((l) => ({ name: l.name, url: l.url }));
+    }
+    writeFileSync(resolve(OUT, 'data/today-places.json'), JSON.stringify(links));
+  }
   // このサイトの安全対策の記録（更新一覧のページ・安全対策のページで表示。新しい順）
   {
     const sec = readData('data/curated/security-log.json');
@@ -625,7 +727,7 @@ async function main() {
       const name = prefFile(p);
       const title = `${p.ja}の福祉・暮らしの相談先と災害情報（生活の困りごと・こころの健康・防災）｜Tomoshibi Atlas（ともしびアトラス）`;
       const desc = `${p.ja}の、生活の困りごと・こころの健康の公式の相談先と、災害・防災の公式情報、主な市区町村・社会福祉協議会の相談ページへのリンク。公式サイトだけを載せています。運営：Yutaka Yoshioka（吉岡有隆）。`;
-      let html = replaceHead(tpl, { title, desc });
+      let html = replaceHead(tpl, { title, desc }).replaceAll('"welfare-pref.en.html"', `"${prefFileEn(p)}"`);
       html = replaceBlock(html, 'prefhead', `    <h1>${kanaPair(`${p.ja}の福祉・暮らしの相談先と災害情報`, `${prefKanaOf(p)}の ふくし・くらしの そうだんさきと さいがい じょうほう`)}</h1>\n    <p><button class="kana-toggle" data-kana-switch aria-pressed="false" hidden>ひらがなで よむ</button></p>\n    <p class="kana-alt item-meta">せつめいを ひらがなで しめして います。こうしき ページの なまえや、まどぐちの じかんの いちぶは、かんじの まま です。</p>\n    <p class="lead"><a href="welfare-pref.html">${kanaPair('都道府県別の一覧', 'とどうふけん べつの いちらん')}</a>${kanaPair('へ戻る', 'へ もどる')}</p>`);
       {
         const body = renderPrefPage(p, prefs, okDir, erLines);
@@ -642,6 +744,37 @@ async function main() {
       writeFileSync(resolve(OUT, name), html);
       extraPaths.push(name);
     }
+    // 英語版（ひな形があるときだけ作る）
+    if (existsSync(resolve(OUT, 'welfare-pref.en.html'))) {
+      const tplEn = readFileSync(resolve(OUT, 'welfare-pref.en.html'), 'utf8');
+      const hc = readHealthChecks();
+      const eUrls = emergencyUrls();
+      const put = (name, html) => {
+        const done = unlinkUnchecked(html, (u) => STRICT && eUrls.has(u) && !isHumanChecked(u, hc, now), ' (link waiting for the operator\'s check)');
+        const errs = verifyGenerated(done, tplEn, okDir);
+        if (errs.length) fail(name, errs);
+        writeFileSync(resolve(OUT, name), done);
+      };
+      for (const p of prefs) {
+        const name = prefFileEn(p);
+        const title = `${prefNameEn(p)}: where to get help and disaster information | Tomoshibi Atlas — Yutaka Yoshioka`;
+        const desc = `Official help pages for daily life and mental health, disaster information, and the help pages of main cities and social welfare councils in ${prefNameEn(p)}, Japan.`;
+        const body = renderPrefPageEn(p, prefs, okDir, erLines);
+        const terms = renderTerms(`<main>${body}</main>`, 'en');
+        // 言語の切り替えは、同じ都道府県の日本語のページへ
+        let html = replaceHead(tplEn, { title, desc }).replaceAll('"welfare-pref.html"', `"${prefFile(p)}"`);
+        html = replaceBlock(html, 'prefhead', renderPrefHeadEn(p));
+        put(name, replaceBlock(html, 'pref', terms ? `${body}\n${terms}` : body));
+        extraPaths.push(name);
+      }
+      put('welfare-pref.en.html', replaceBlock(replaceBlock(tplEn, 'pref', renderPrefIndexEn(prefs)), 'prefhead', tplEn.match(/<!-- gen:prefhead -->([\s\S]*?)<!-- \/gen:prefhead -->/)[1]));
+    }
+  }
+  for (const f of readdirSync(OUT)) {
+    if (!f.endsWith('.html')) continue;
+    const page = readFileSync(resolve(OUT, f), 'utf8');
+    const kept = keepHashNumbers(page);
+    if (kept !== page) writeFileSync(resolve(OUT, f), kept);
   }
   writeSeo(OUT, { siteUrl: process.env.SITE_URL, repo: process.env.GITHUB_REPOSITORY, google: process.env.GOOGLE_SITE_VERIFICATION, bing: process.env.BING_SITE_VERIFICATION, now, extraPaths });
   // 見つからないページ（404.html）：GitHub Pages は、どの深さの存在しない URL にもこのページを返すため、

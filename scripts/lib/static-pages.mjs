@@ -124,22 +124,22 @@ export function renderPrefIndex(prefs) {
 // 救急の電話相談（＃7119）の実施状況。消防庁「救急安心センター事業（♯7119）」のページの一覧を、運用者が写したもの（確認日 checkedAt）
 // [状況, 対象年齢, 補足] 状況：all … 都道府県のほぼ全域（補足に除く地域）／ part … 一部の地域だけ／ none … 実施していない
 // 対象年齢：all … 全年齢／ 15 … 概ね15歳以上（15歳未満は＃8000）。見直しのときは出典の最新の一覧で47都道府県すべてを照合する
-export const ER_SOURCE = { name: '消防庁「救急安心センター事業（♯7119）」の実施地域の一覧', url: 'https://www.fdma.go.jp/mission/enrichment/appropriate/appropriate007.html', checkedAt: '2026-12-10' }; // 2026-12-10 消防庁の一覧（令和8年7月現在等）と47都道府県の実施状況を照合して一致。窓口名・受付時間の照合は data/curated/er-lines.json の verifiedAt
+export const ER_SOURCE = { name: '消防庁「救急安心センター事業（♯7119）」の実施地域の一覧', url: 'https://www.fdma.go.jp/mission/enrichment/appropriate/appropriate007.html', checkedAt: '2026-12-24' }; // 2026-12-24 消防庁の一覧（令和8年7月現在等）と47都道府県の実施状況を照合して一致（新潟県・香川県の受付時間は、一覧より新しい県の公式ページに合わせている）。窓口名・受付時間の照合は data/curated/er-lines.json の verifiedAt
 export const ER7119 = {
   '01': ['part', 'all', '札幌市とその周辺の市町村'], '02': ['all', '15'], '03': ['all', '15'], '04': ['all', '15'], '05': ['all', '15'], '06': ['all', '15'], '07': ['all', '15'],
-  '08': ['all', '15'], '09': ['all', '15'], '10': ['all', 'all'], '11': ['all', 'all'], '12': ['all', '15'], '13': ['all', 'all'], '14': ['all', 'all'],
+  '08': ['all', '15'], '09': ['all', '15'], '10': ['all', 'all'], '11': ['all', 'all'], '12': ['all', '15'], '13': ['all', 'all', '島しょ部を除く'], '14': ['all', 'all'],
   '15': ['all', '15'], '16': ['all', '15'], '17': ['all', '15'], '18': ['all', '15'], '19': ['all', 'all'], '20': ['all', '15'], '21': ['all', 'all'],
   '22': ['all', '15'], '23': ['part', '15', '名古屋市'], '24': ['none'], '25': ['all', '15'], '26': ['all', 'all'], '27': ['all', 'all'], '28': ['all', 'all'],
   '29': ['all', 'all'], '30': ['part', 'all', '田辺市とその周辺の市町'], '31': ['all', '15'], '32': ['none'], '33': ['all', 'all'], '34': ['all', 'all', '大崎上島町を除く'],
   '35': ['all', '15', '萩市・阿武町を除く。岩国市・和木町は広島の窓口で全年齢、携帯電話からかけるときの番号は広島市の案内で確認'], '36': ['all', '15'], '37': ['all', '15'], '38': ['all', '15'], '39': ['all', 'all'],
-  '40': ['all', 'all'], '41': ['none'], '42': ['all', 'all'], '43': ['all', '15'], '44': ['all', '15'], '45': ['none'], '46': ['none', null, '県が2027年4月1日からの開始を目指しています（2026年11月の県の発表。まだ始まっていません）'], '47': ['all', 'all', '対象の地域は、県の案内で確かめてください'],
+  '40': ['all', 'all'], '41': ['none'], '42': ['all', 'all'], '43': ['all', '15'], '44': ['all', '15'], '45': ['none'], '46': ['none', null, '県は2027年4月1日の開始を目指しています'], '47': ['all', 'all', '北大東村を除く'],
 };
 const AGE = { all: '全年齢', 15: '概ね15歳以上（15歳未満は＃8000）' };
 export function er7119Text(code) {
   const [st, age, note] = ER7119[code] || [];
   if (st === 'all') return `＃7119：実施（${note ? note + '・' : ''}${AGE[age]}）`;
   if (st === 'part') return `＃7119：一部の地域で実施（${note}・${AGE[age]}）`;
-  if (st === 'none') return `＃7119：実施していません（${note ? note + '。' : ''}都道府県・市町村の救急相談の窓口をご確認ください）`; // 鹿児島県の補足は、県議会での知事の説明（県の公式ページ、2026-11-26 更新）による（2026-12-22 確認。始まったら消防庁の一覧と県の公式で確かめて直す）
+  if (st === 'none') return `＃7119：実施していません。${note ? note + '。それまでは、' : ''}都道府県・市町村の救急相談の窓口をご確認ください`; // 鹿児島県の補足は、県議会での知事の説明（県の公式ページ、2026-11-26 更新）による（2026-12-22 確認。始まったら消防庁の一覧と県の公式で確かめて直す）
   return '＃7119：確認中';
 }
 // 「急な病気・けがのとき」のページの、都道府県ごとの救急相談の表
@@ -183,10 +183,11 @@ const NOTE_KANA = {
   '札幌市とその周辺の市町村': 'さっぽろしと その まわりの しちょうそん',
   '名古屋市': 'なごやし',
   '田辺市とその周辺の市町': 'たなべしと その まわりの しちょう',
+  '島しょ部を除く': 'しまの ちいきを のぞく',
   '大崎上島町を除く': 'おおさきかみじまちょうを のぞく',
   '萩市・阿武町を除く。岩国市・和木町は広島の窓口で全年齢、携帯電話からかけるときの番号は広島市の案内で確認': 'はぎし・あぶちょうを のぞく。いわくにし・わきちょうは ひろしまの まどぐちで ぜんねんれい、けいたい でんわから かける ときの ばんごうは ひろしましの あんないで たしかめる',
-  '県が2027年4月1日からの開始を目指しています（2026年11月の県の発表。まだ始まっていません）': 'けんが 2027ねん 4がつ ついたち からの かいしを めざして います（2026ねん 11がつの けんの はっぴょう。まだ はじまって いません）',
-  '対象の地域は、県の案内で確かめてください': 'たいしょうの ちいきは、けんの あんないで たしかめて ください',
+  '県は2027年4月1日の開始を目指しています': 'けんは 2027ねん 4がつ ついたちの かいしを めざして います',
+  '北大東村を除く': 'きただいとうそんを のぞく',
 };
 // er7119Text のひらがな版（表に ひらがな表示を付けるため）
 export function er7119Kana(code) {
@@ -194,7 +195,7 @@ export function er7119Kana(code) {
   const n = note ? NOTE_KANA[note] || note : '';
   if (st === 'all') return `＃7119：じっし（${n ? n + '・' : ''}${AGE_KANA[age]}）`;
   if (st === 'part') return `＃7119：いちぶの ちいきで じっし（${n}・${AGE_KANA[age]}）`;
-  if (st === 'none') return `＃7119：じっし して いません（${n ? n + '。' : ''}とどうふけん・しちょうそんの きゅうきゅう そうだんの まどぐちを ごかくにん ください）`;
+  if (st === 'none') return `＃7119：じっし して いません。${n ? n + '。それまでは、' : ''}とどうふけん・しちょうそんの きゅうきゅう そうだんの まどぐちを ごかくにん ください`;
   return '＃7119：かくにんちゅう';
 }
 // ＃7119 がつながらないとき（直通の番号はここには載せず、消防庁の一覧へ案内する）
@@ -220,21 +221,22 @@ const NOTE_EN = {
   '札幌市とその周辺の市町村': 'Sapporo and nearby cities, towns and villages',
   '名古屋市': 'Nagoya City',
   '田辺市とその周辺の市町': 'Tanabe City and nearby cities and towns',
+  '島しょ部を除く': 'except the islands',
   '大崎上島町を除く': 'except Osakikamijima Town',
   '萩市・阿武町を除く。岩国市・和木町は広島の窓口で全年齢、携帯電話からかけるときの番号は広島市の案内で確認': 'except Hagi City and Abu Town; in Iwakuni City and Waki Town, the Hiroshima line answers for all ages, and if you call from a mobile phone, check the number in the City of Hiroshima\u2019s guide',
-  '県が2027年4月1日からの開始を目指しています（2026年11月の県の発表。まだ始まっていません）': 'The prefecture aims to start it on 1 April 2027 (announced in November 2026; not yet in service)',
-  '対象の地域は、県の案内で確かめてください': 'please check the areas covered with the prefecture',
+  '県は2027年4月1日の開始を目指しています': 'The prefecture aims to start it on 1 April 2027 (announced in November 2026; not yet in service)',
+  '北大東村を除く': 'except Kitadaito Village',
 };
-const HOURS_EN = {
+export const HOURS_EN = {
   '全日24時間': 'every day, 24 hours',
-  '全日：午後6時〜翌午前8時': 'every day: 6 pm to 8 am the next morning',
-  '平日・土曜：午後7時〜翌午前8時／日曜・祝日：午前8時〜翌午前8時（お盆・年末年始を含む）': 'weekdays and Saturdays: 7 pm to 8 am the next morning / Sundays and public holidays: 8 am to 8 am the next morning (including the Obon and New Year holidays)',
-  '平日：午後7時〜翌午前8時／土日祝・年末年始：午前8時〜翌午前8時': 'weekdays: 7 pm to 8 am the next morning / weekends, public holidays and the New Year holidays: 8 am to 8 am the next morning',
-  '平日：午後7時〜翌午前9時／土曜：午後1時〜翌午前9時／日祝：午前9時〜翌午前9時': 'weekdays: 7 pm to 9 am the next morning / Saturdays: 1 pm to 9 am the next morning / Sundays and public holidays: 9 am to 9 am the next morning',
-  '月〜土：午後6時〜翌午前8時／日祝・年末年始：24時間': 'Monday to Saturday: 6 pm to 8 am the next morning / Sundays, public holidays and the New Year holidays: 24 hours',
-  '月〜土：午後6時〜翌午前8時／日祝：午前8時〜翌午前8時（春の大型連休・年末年始は24時間）': 'Monday to Saturday: 6 pm to 8 am the next morning / Sundays and public holidays: 8 am to 8 am the next morning (24 hours during the spring long holidays and the New Year holidays)',
-  '月〜金：午後4時〜翌午前10時／土日祝：午前10時〜翌午前10時': 'Monday to Friday: 4 pm to 10 am the next morning / weekends and public holidays: 10 am to 10 am the next morning',
-  '月〜金：午後6時〜翌午前8時／土日祝：24時間': 'Monday to Friday: 6 pm to 8 am the next morning / weekends and public holidays: 24 hours',
+  '全日：午後6時〜翌午前8時': 'every day: 6 PM to 8 AM the next morning',
+  '平日・土曜：午後7時〜翌午前8時／日曜・祝日：午前8時〜翌午前8時（お盆・年末年始を含む）': 'weekdays and Saturdays: 7 PM to 8 AM the next morning / Sundays and public holidays: 8 AM to 8 AM the next morning (including the Obon and New Year holidays)',
+  '平日：午後7時〜翌午前8時／土日祝・年末年始：午前8時〜翌午前8時': 'weekdays: 7 PM to 8 AM the next morning / weekends, public holidays and the New Year holidays: 8 AM to 8 AM the next morning',
+  '平日：午後7時〜翌午前9時／土曜：午後1時〜翌午前9時／日祝：午前9時〜翌午前9時': 'weekdays: 7 PM to 9 AM the next morning / Saturdays: 1 PM to 9 AM the next morning / Sundays and public holidays: 9 AM to 9 AM the next morning',
+  '月〜土：午後6時〜翌午前8時／日祝・年末年始：24時間': 'Monday to Saturday: 6 PM to 8 AM the next morning / Sundays, public holidays and the New Year holidays: 24 hours',
+  '月〜土：午後6時〜翌午前8時／日祝：午前8時〜翌午前8時（春の大型連休・年末年始は24時間）': 'Monday to Saturday: 6 PM to 8 AM the next morning / Sundays and public holidays: 8 AM to 8 AM the next morning (24 hours during the spring long holidays and the New Year holidays)',
+  '月〜金：午後4時〜翌午前10時／土日祝：午前10時〜翌午前10時': 'Monday to Friday: 4 PM to 10 AM the next morning / weekends and public holidays: 10 AM to 10 AM the next morning',
+  '月〜金：午後6時〜翌午前8時／土日祝：24時間': 'Monday to Friday: 6 PM to 8 AM the next morning / weekends and public holidays: 24 hours',
 };
 export function er7119En(code) {
   const [st, age, note] = ER7119[code] || [];
@@ -263,6 +265,14 @@ export function renderErTableEn(prefs, er) {
   return out.join('\n');
 }
 
+// こころの相談先が、県とは別に市にもある所（政令指定都市。2026-12-23 時点の20市）
+export const MIND_LIST = 'https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/yakubutsuranyou_taisaku/hoken_fukushi/index.html';
+export const MIND_NOTE = {
+  '01': ['札幌市', 'さっぽろし'], '04': ['仙台市', 'せんだいし'], '11': ['さいたま市', 'さいたまし'], '12': ['千葉市', 'ちばし'], '14': ['横浜市・川崎市・相模原市', 'よこはまし・かわさきし・さがみはらし'],
+  '15': ['新潟市', 'にいがたし'], '22': ['静岡市・浜松市', 'しずおかし・はままつし'], '23': ['名古屋市', 'なごやし'], '26': ['京都市', 'きょうとし'], '27': ['大阪市・堺市', 'おおさかし・さかいし'],
+  '28': ['神戸市', 'こうべし'], '33': ['岡山市', 'おかやまし'], '34': ['広島市', 'ひろしまし'], '40': ['北九州市・福岡市', 'きたきゅうしゅうし・ふくおかし'], '43': ['熊本市', 'くまもとし'],
+};
+
 export function renderPrefPage(p, prefs, isOkUrl, er) {
   const out = [];
   const shown = (p.links || []).filter((l) => isOkUrl(l.url));
@@ -272,6 +282,11 @@ export function renderPrefPage(p, prefs, isOkUrl, er) {
     out.push('    <ul>');
     for (const l of shown) out.push(`      <li>${esc(ROLE[l.role] ? `【${ROLE[l.role]}】` : '')}<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(t(l.title, 'ja'))}</a></li>`);
     out.push('    </ul>');
+    const mind = MIND_NOTE[p.code];
+    if (mind && shown.some((l) => l.role === 'mind')) {
+      const list = (txt) => `<a href="${MIND_LIST}" target="_blank" rel="noopener noreferrer">${esc(txt)}</a>`;
+      out.push(`    <p class="item-meta">${kanaRaw(`${esc(mind[0])}に住む人には、こころの健康の相談を受ける市のセンターがあります。電話番号は${list('厚生労働省「全国の精神保健福祉センター」')}に載っています。`, `${esc(mind[1])}に すむ ひとには、こころの けんこうの そうだんを うける しの センターが あります。でんわ ばんごうは ${list('こうせい ろうどうしょう「ぜんこくの せいしん ほけん ふくし センター」')}に のって います。`)}</p>`);
+    }
   } else out.push(`    <p>${kanaPair('確認できた公式のページを準備しています。下の「困りごと別の探し方」から、国の相談先をご覧ください。', 'かくにん できた こうしきの ページを じゅんび して います。したの「こまりごと べつの さがしかた」から、くにの そうだんさきを ごらん ください。')}</p>`);
   // 役所の公式サイト：都道府県庁のトップと、市区町村（市役所・区役所・町村役場）の公式サイトを探す国の案内
   const top = prefTopUrl(p);
@@ -294,7 +309,7 @@ export function renderPrefPage(p, prefs, isOkUrl, er) {
   out.push(`    <p class="item-meta">${kanaPair('リンク先は、運用者またはAIが公式のページであることを確かめたものだけです（確認の記録が無いものは載せていません）。窓口の受付時間や内容は、リンク先でご確認ください。', 'リンクさきは、うんようしゃ または AI が こうしきの ページで あることを たしかめた もの だけ です（かくにんの きろくが ない ものは のせて いません）。まどぐちの うけつけ じかんや ないようは、リンクさきで ごかくにん ください。')}</p>`);
   out.push(`    <h2>${kanaPair('急な病気・けがの電話相談', 'きゅうな びょうき・けがの でんわ そうだん')}</h2>`);
   const centers = erCentersOf(p.code, er).map((c) => `\n      <li>${erCenterHtml(c)}</li>`).join('');
-  out.push(`    <ul>\n      <li>${kanaPair(er7119Text(p.code), er7119Kana(p.code))}</li>${centers}\n      <li>${kanaPair('＃8000（子どもの急な病気）：実施', '＃8000（こどもの きゅうな びょうき）：じっし')}</li>\n      <li>${kanaRaw(`【病院・診療所を探す】<a href="https://www.iryou.teikyouseido.mhlw.go.jp/" target="_blank" rel="noopener noreferrer">医療情報ネット（ナビイ）</a>（厚生労働省）で、${esc(p.ja)}の病院・診療所を、場所・診療科・いま診てもらえるかなどから探せます。`, `【びょういん・しんりょうじょを さがす】<a href="https://www.iryou.teikyouseido.mhlw.go.jp/" target="_blank" rel="noopener noreferrer">いりょう じょうほう ネット（ナビイ）</a>で、${esc(prefKanaOf(p))}の びょういんを さがせます。`)}</li>\n    </ul>`);
+  out.push(`    <ul>\n      <li>${kanaPair(er7119Text(p.code), er7119Kana(p.code))}</li>${centers}\n      <li>${kanaPair('＃8000（子どもの急な病気）：実施（夜間・休日が中心。時間は都道府県で違います）', '＃8000（こどもの きゅうな びょうき）：じっし（よる・やすみの ひが ちゅうしん。じかんは とどうふけんで ちがいます）')}</li>\n      <li>${kanaRaw(`【病院・診療所を探す】<a href="https://www.iryou.teikyouseido.mhlw.go.jp/" target="_blank" rel="noopener noreferrer">医療情報ネット（ナビイ）</a>（厚生労働省）で、${esc(p.ja)}の病院・診療所を、場所・診療科・いま診てもらえるかなどから探せます。`, `【びょういん・しんりょうじょを さがす】<a href="https://www.iryou.teikyouseido.mhlw.go.jp/" target="_blank" rel="noopener noreferrer">いりょう じょうほう ネット（ナビイ）</a>で、${esc(prefKanaOf(p))}の びょういんを さがせます。`)}</li>\n    </ul>`);
   out.push(`    <p class="item-meta">${kanaPair(ER_NO_CONNECT.replace('下の消防庁', '消防庁'), ER_NO_CONNECT_KANA)}</p>`);
   const src = `<a href="${esc(ER_SOURCE.url)}" target="_blank" rel="noopener noreferrer">${esc(ER_SOURCE.name)}</a>`;
   // ひらがな表示では、出典の名前も読みで出す（リンク先は同じ）
@@ -325,6 +340,7 @@ export function unlinkUnchecked(html, shouldUnlink, note = '（リンクは運�
   return html.replace(/<a href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, text) => (shouldUnlink(href.replace(/&amp;/g, '&')) ? `<span class="link-pending">${text}<small>${note}</small></span>` : all));
 }
 
+import { PUBLIC_TEL } from '../check-privacy.mjs';
 import { prefTopUrl, MUNI_SEARCH, PREF_KANA } from '../../site/js/pref-top.js';
 // 「ひらがなで よむ」用：漢字の表示と読みを並べる（切り替えは CSS）
 export const kanaPair = (std, alt) => `<span class="kana-std">${esc(std)}</span><span class="kana-alt">${esc(alt)}</span>`;
@@ -368,7 +384,11 @@ export function replaceHead(html, { title, desc }) {
 
 // 出来上がったページの検査：CSP と script の数が元のページと同じ・イベント属性なし・外部リンクは許可の判定を通るもの・印が残っていない
 // 電話をかけるリンクは、救急と警察の番号だけを許す（急な病気・けが、防犯のページの控えめなボタン。2026-11-20 運用者が承認）
-export const TEL_OK = new Set(['tel:119', 'tel:%237119', 'tel:%238000', 'tel:110', 'tel:%239110']);
+// 2026-12-23 追加（運用者の承認）：公的な相談の短い番号（女性・DV・性暴力・消費者・児童）と、公開の相談電話（check-privacy.mjs の PUBLIC_TEL）
+export const TEL_OK = new Set([
+  ...['119', '%237119', '%238000', '110', '%239110', '188', '189', '%238778', '%238008', '%238891'].map((n) => `tel:${n}`),
+  ...PUBLIC_TEL.map((n) => `tel:${n.replaceAll('-', '')}`),
+]);
 export function verifyGenerated(html, template, isOkUrl) {
   const errors = [];
   const csp = (h) => (h.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/) || [])[1];
@@ -404,6 +424,58 @@ export function termsFor(html, lang) {
   const text = pageTextForTerms(html, lang);
   return TERMS.filter((t) => (lang === 'en' ? t.enMatch : t.match).some((m) => text.includes(lang === 'en' ? m.toLowerCase() : m)));
 }
+const termId = (t) => `term-${TERMS.indexOf(t) + 1}`;
+// 本文に最初に出てくる1か所だけ、ことばから説明へのリンクを張る（2026-12-23）。押すと小さな窓で説明が出る（site-dialog.js）。
+// 見出し・リンク・ボタン・目次・ひらがな表示の文・ことばの説明そのものの中には張らない。張りすぎないよう、1つのことばにつき1か所・1ページ8か所まで
+export function linkTerms(html, lang) {
+  const list = termsFor(html, lang);
+  const start = html.indexOf('<main');
+  const end = html.lastIndexOf('</main>');
+  if (!list.length || start < 0 || end < start) return html;
+  const SKIP = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'button', 'summary', 'nav', 'script', 'style', 'noscript', 'dl', 'label', 'select', 'svg', 'details', 'table', 'strong']);
+  const VOID = new Set(['br', 'img', 'input', 'hr', 'meta', 'link', 'wbr', 'col', 'source', 'path', 'circle', 'use']);
+  const left = new Set(list);
+  let made = 0;
+  const stack = [];
+  const out = [];
+  for (const part of html.slice(start, end).split(/(<!--[\s\S]*?-->|<[^>]*>)/)) {
+    if (!part) continue;
+    if (part.startsWith('<')) {
+      const m = part.match(/^<(\/?)([a-z][a-z0-9]*)/i);
+      if (m && !VOID.has(m[2].toLowerCase()) && !part.endsWith('/>')) {
+        const tag = m[2].toLowerCase();
+        if (m[1]) {
+          const i = stack.map((x) => x.tag).lastIndexOf(tag);
+          if (i >= 0) stack.length = i;
+        } else stack.push({ tag, skip: SKIP.has(tag) || /class="[^"]*\b(?:kana-alt|page-oneline|item-meta|er-call)\b/.test(part) });
+      }
+      out.push(part);
+      continue;
+    }
+    if (!left.size || stack.some((x) => x.skip) || !stack.some((x) => x.tag === 'p' || x.tag === 'li')) {
+      out.push(part);
+      continue;
+    }
+    // 1つの文のかたまりの中では、最初に見つかった1つだけ
+    let hit = null;
+    const hay = lang === 'en' ? part.toLowerCase() : part;
+    for (const t of left) {
+      for (const w of lang === 'en' ? t.enMatch : t.match) {
+        const i = hay.indexOf(lang === 'en' ? w.toLowerCase() : w);
+        if (i >= 0 && (!hit || i < hit.i || (i === hit.i && w.length > hit.w.length))) hit = { t, i, w };
+      }
+    }
+    if (!hit) {
+      out.push(part);
+      continue;
+    }
+    left.delete(hit.t);
+    if (lang === 'en') hit.w += part.slice(hit.i + hit.w.length).match(/^[a-z]*/i)[0]; // 複数形などの語尾まで含める
+    if ((made += 1) >= 8) left.clear(); // 1ページに8か所まで
+    out.push(part.slice(0, hit.i), `<a class="term-link" href="#${termId(hit.t)}">${part.slice(hit.i, hit.i + hit.w.length)}</a>`, part.slice(hit.i + hit.w.length));
+  }
+  return html.slice(0, start) + out.join('') + html.slice(end);
+}
 export function renderTerms(html, lang) {
   const list = termsFor(html, lang);
   if (!list.length) return '';
@@ -412,13 +484,34 @@ export function renderTerms(html, lang) {
     out.push('    <details class="terms" id="terms">', `      <summary>Words used on this page (${list.length}): short explanations</summary>`);
     out.push('      <p class="item-meta">Short, plain explanations of the systems and services mentioned on this page. Using them is nothing to be ashamed of. Conditions and amounts differ by program and by person, and can change. If you are not sure whether you qualify, it is fine to ask the office first.</p>');
     out.push('      <dl class="terms-list">');
-    for (const t of list) out.push(`        <dt>${esc(t.en)}</dt><dd>${esc(t.de)}</dd>`);
+    for (const t of list) out.push(`        <dt id="${termId(t)}">${esc(t.en)}</dt><dd>${esc(t.de)}</dd>`);
   } else {
     out.push('    <details class="terms" id="terms">', `      <summary>${kanaPair(`このページのことばの説明（${list.length}語）`, `この ページの ことばの せつめい（${list.length}ご）`)}</summary>`);
     out.push(`      <p class="item-meta">${kanaPair('このページに出てくる制度や窓口のことばを、短く説明します。使うことを恥ずかしく思う必要はありません。使える条件や金額は制度や人によって違い、変わることもあります。当てはまるか分からないときも、まず窓口に聞いて大丈夫です。', 'この ページに でてくる せいどや まどぐちの ことばを、みじかく せつめい します。つかう ことを はずかしく おもう ひつようは ありません。つかえる じょうけんや きんがくは せいどや ひとに よって ちがい、かわる ことも あります。あてはまるか わからない ときも、まず まどぐちに きいて だいじょうぶ です。')}</p>`);
     out.push('      <dl class="terms-list">');
-    for (const t of list) out.push(`        <dt>${kanaPair(t.ja, t.kana)}</dt><dd>${kanaPair(t.d, t.dk)}</dd>`);
+    for (const t of list) out.push(`        <dt id="${termId(t)}">${kanaPair(t.ja, t.kana)}</dt><dd>${kanaPair(t.d, t.dk)}</dd>`);
   }
   out.push('      </dl>', '    </details>');
   return out.join('\n');
+}
+
+// CSS のコメントと空行を外す（引用符の中＝絵の埋め込みなどには触らない）
+export function stripCssComments(css) {
+  return css.replace(/("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|\/\*[\s\S]*?\*\//g, (m, q) => q || '').replace(/[ \t]+$/gm, '').replace(/\n{2,}/g, '\n').trimStart();
+}
+
+// 「＃7119」「＃8000」のような番号が、行の終わりで「＃」と数字に分かれないようにする（読み間違いを防ぐ）。
+// 本文の文字だけを対象にし、タグの中・題名・プログラム・選択肢には触れない
+export function keepHashNumbers(html) {
+  const at = html.indexOf('<body');
+  if (at < 0) return html;
+  let skip = null;
+  return html.slice(0, at) + html.slice(at).split(/(<[^>]*>)/).map((part) => {
+    if (part.startsWith('<')) {
+      const m = part.match(/^<(\/?)(script|style|textarea|option|title)\b/i);
+      if (m) skip = m[1] ? null : m[2];
+      return part;
+    }
+    return skip ? part : part.replace(/[＃#]\d{4}(?!\d)/g, '<span class="nb">$&</span>');
+  }).join('');
 }

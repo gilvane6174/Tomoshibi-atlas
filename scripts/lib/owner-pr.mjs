@@ -16,8 +16,7 @@
 //      （GitHub がアプリ経由の PR で実際に performed_via_github_app に値を入れるかは、使うアプリごとに未検証。確かめるまでは、
 //       「null なら人間が作った」とみなす判定を使わず、運用者の PR も制限する。確かめ方は docs/GITHUB-SETTINGS.md 6.2）
 //
-// 限界（docs/SECURITY-DESIGN.md に記載）：PR の作成後に、アプリが運用者の名義でコミットを追加した場合、コミットの情報だけでは
-// アプリ経由かどうかを区別できない。そのため、AI の連携アプリには普段このリポジトリへの書き込みを許可しない（運用者の設定）。
+// AI の連携アプリには、普段このリポジトリへの書き込みを許可しない（運用者の設定。docs/GITHUB-SETTINGS.md 6.2）。
 
 // viaApp：performed_via_github_app の値。null＝アプリを通していない、オブジェクト＝アプリ経由、undefined＝確かめられない
 export const VERIFIED_MODE = 'verified-null';

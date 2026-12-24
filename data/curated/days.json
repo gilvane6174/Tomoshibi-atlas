@@ -1,0 +1,685 @@
+{
+  "_note": "「今日の世界」（site/today.html）の「何の日」。毎年同じ日のものだけ。祝日・振替休日・二十四節気は site/js/today.js が計算する。un：国連の国際デーの一覧で確かめたもの、jp：国や国の機関が定めた日、cu：年中行事・過去のできごと。運用者だけが変える",
+  "checkedAt": "2026-12-23",
+  "days": [
+    {
+      "date": "01-04",
+      "kind": "un",
+      "ja": "世界点字デー",
+      "jaKana": "せかい てんじ デー",
+      "en": "World Braille Day"
+    },
+    {
+      "date": "01-07",
+      "kind": "cu",
+      "ja": "七草がゆの日（人日の節句）",
+      "jaKana": "ななくさがゆの ひ（じんじつの せっく）",
+      "en": "Nanakusa: seven-herb rice porridge day"
+    },
+    {
+      "date": "01-10",
+      "kind": "jp",
+      "ja": "110番の日",
+      "jaKana": "110ばんの ひ",
+      "en": "Police emergency number (110) day"
+    },
+    {
+      "date": "01-17",
+      "kind": "jp",
+      "ja": "防災とボランティアの日（阪神・淡路大震災が起きた日）",
+      "jaKana": "ぼうさいと ボランティアの ひ（はんしん・あわじ だいしんさいが おきた ひ）",
+      "en": "Disaster Prevention and Volunteer Day (1995 Kobe earthquake)"
+    },
+    {
+      "date": "01-24",
+      "kind": "un",
+      "ja": "教育の国際デー",
+      "jaKana": "きょういくの こくさい デー",
+      "en": "International Day of Education"
+    },
+    {
+      "date": "01-26",
+      "kind": "jp",
+      "ja": "文化財防火デー",
+      "jaKana": "ぶんかざい ぼうか デー",
+      "en": "Cultural Property Fire Prevention Day"
+    },
+    {
+      "date": "02-02",
+      "kind": "un",
+      "ja": "世界湿地の日",
+      "jaKana": "せかい しっちの ひ",
+      "en": "World Wetlands Day"
+    },
+    {
+      "date": "02-11",
+      "kind": "un",
+      "ja": "科学における女性と女児の国際デー",
+      "jaKana": "かがくの なかの じょせいと おんなのこの こくさい デー",
+      "en": "International Day of Women and Girls in Science"
+    },
+    {
+      "date": "02-13",
+      "kind": "un",
+      "ja": "世界ラジオの日",
+      "jaKana": "せかい ラジオの ひ",
+      "en": "World Radio Day"
+    },
+    {
+      "date": "02-14",
+      "kind": "cu",
+      "ja": "バレンタインデー",
+      "jaKana": "バレンタインデー",
+      "en": "Valentine’s Day"
+    },
+    {
+      "date": "02-20",
+      "kind": "un",
+      "ja": "世界社会正義の日",
+      "jaKana": "せかい しゃかい せいぎの ひ",
+      "en": "World Day of Social Justice"
+    },
+    {
+      "date": "02-21",
+      "kind": "un",
+      "ja": "国際母語デー",
+      "jaKana": "こくさい ぼご デー",
+      "en": "International Mother Language Day"
+    },
+    {
+      "date": "03-03",
+      "kind": "cu",
+      "ja": "ひな祭り（桃の節句）",
+      "jaKana": "ひなまつり（ももの せっく）",
+      "en": "Hinamatsuri: Dolls’ Festival"
+    },
+    {
+      "date": "03-03",
+      "kind": "un",
+      "ja": "世界野生生物の日",
+      "jaKana": "せかい やせい せいぶつの ひ",
+      "en": "World Wildlife Day"
+    },
+    {
+      "date": "03-08",
+      "kind": "un",
+      "ja": "国際女性デー",
+      "jaKana": "こくさい じょせい デー",
+      "en": "International Women’s Day"
+    },
+    {
+      "date": "03-11",
+      "kind": "cu",
+      "ja": "東日本大震災が起きた日（2011年）",
+      "jaKana": "ひがしにほん だいしんさいが おきた ひ（2011ねん）",
+      "en": "Anniversary of the 2011 Great East Japan Earthquake"
+    },
+    {
+      "date": "03-14",
+      "kind": "un",
+      "ja": "国際数学の日",
+      "jaKana": "こくさい すうがくの ひ",
+      "en": "International Day of Mathematics"
+    },
+    {
+      "date": "03-20",
+      "kind": "un",
+      "ja": "国際幸福デー",
+      "jaKana": "こくさい こうふく デー",
+      "en": "International Day of Happiness"
+    },
+    {
+      "date": "03-21",
+      "kind": "un",
+      "ja": "世界ダウン症の日",
+      "jaKana": "せかい ダウンしょうの ひ",
+      "en": "World Down Syndrome Day"
+    },
+    {
+      "date": "03-22",
+      "kind": "un",
+      "ja": "世界水の日",
+      "jaKana": "せかい みずの ひ",
+      "en": "World Water Day"
+    },
+    {
+      "date": "03-23",
+      "kind": "un",
+      "ja": "世界気象デー",
+      "jaKana": "せかい きしょう デー",
+      "en": "World Meteorological Day"
+    },
+    {
+      "date": "04-02",
+      "kind": "un",
+      "ja": "世界自閉症啓発デー",
+      "jaKana": "せかい じへいしょう けいはつ デー",
+      "en": "World Autism Awareness Day"
+    },
+    {
+      "date": "04-07",
+      "kind": "un",
+      "ja": "世界保健デー",
+      "jaKana": "せかい ほけん デー",
+      "en": "World Health Day"
+    },
+    {
+      "date": "04-18",
+      "kind": "jp",
+      "ja": "発明の日",
+      "jaKana": "はつめいの ひ",
+      "en": "Invention Day"
+    },
+    {
+      "date": "04-22",
+      "kind": "un",
+      "ja": "国際マザーアース・デー",
+      "jaKana": "こくさい マザーアース・デー",
+      "en": "International Mother Earth Day"
+    },
+    {
+      "date": "04-23",
+      "kind": "un",
+      "ja": "世界本の日・著作権デー",
+      "jaKana": "せかい ほんの ひ・ちょさくけん デー",
+      "en": "World Book and Copyright Day"
+    },
+    {
+      "date": "04-23",
+      "kind": "jp",
+      "ja": "子ども読書の日",
+      "jaKana": "こども どくしょの ひ",
+      "en": "Children’s Reading Day"
+    },
+    {
+      "date": "04-28",
+      "kind": "un",
+      "ja": "職場での安全と健康のための世界デー",
+      "jaKana": "しょくばでの あんぜんと けんこうの ための せかい デー",
+      "en": "World Day for Safety and Health at Work"
+    },
+    {
+      "date": "05-03",
+      "kind": "un",
+      "ja": "世界報道自由デー",
+      "jaKana": "せかい ほうどう じゆう デー",
+      "en": "World Press Freedom Day"
+    },
+    {
+      "date": "05-12",
+      "kind": "jp",
+      "ja": "看護の日",
+      "jaKana": "かんごの ひ",
+      "en": "Nursing Day"
+    },
+    {
+      "date": "05-15",
+      "kind": "un",
+      "ja": "国際家族デー",
+      "jaKana": "こくさい かぞく デー",
+      "en": "International Day of Families"
+    },
+    {
+      "date": "05-20",
+      "kind": "un",
+      "ja": "世界ミツバチの日",
+      "jaKana": "せかい ミツバチの ひ",
+      "en": "World Bee Day"
+    },
+    {
+      "date": "05-22",
+      "kind": "un",
+      "ja": "国際生物多様性の日",
+      "jaKana": "こくさい せいぶつ たようせいの ひ",
+      "en": "International Day for Biological Diversity"
+    },
+    {
+      "date": "05-31",
+      "kind": "un",
+      "ja": "世界禁煙デー",
+      "jaKana": "せかい きんえん デー",
+      "en": "World No-Tobacco Day"
+    },
+    {
+      "date": "06-01",
+      "kind": "jp",
+      "ja": "気象記念日・電波の日",
+      "jaKana": "きしょう きねんび・でんぱの ひ",
+      "en": "Meteorological Day and Radio Wave Day"
+    },
+    {
+      "date": "06-05",
+      "kind": "un",
+      "ja": "世界環境デー（日本の「環境の日」）",
+      "jaKana": "せかい かんきょう デー（にほんの「かんきょうの ひ」）",
+      "en": "World Environment Day (also Environment Day in Japan)"
+    },
+    {
+      "date": "06-07",
+      "kind": "un",
+      "ja": "世界食品安全の日",
+      "jaKana": "せかい しょくひん あんぜんの ひ",
+      "en": "World Food Safety Day"
+    },
+    {
+      "date": "06-08",
+      "kind": "un",
+      "ja": "世界海洋デー",
+      "jaKana": "せかい かいよう デー",
+      "en": "World Oceans Day"
+    },
+    {
+      "date": "06-10",
+      "kind": "jp",
+      "ja": "時の記念日",
+      "jaKana": "ときの きねんび",
+      "en": "Time Day"
+    },
+    {
+      "date": "06-14",
+      "kind": "un",
+      "ja": "世界献血者デー",
+      "jaKana": "せかい けんけつしゃ デー",
+      "en": "World Blood Donor Day"
+    },
+    {
+      "date": "06-20",
+      "kind": "un",
+      "ja": "世界難民の日",
+      "jaKana": "せかい なんみんの ひ",
+      "en": "World Refugee Day"
+    },
+    {
+      "date": "06-23",
+      "kind": "cu",
+      "ja": "沖縄慰霊の日",
+      "jaKana": "おきなわ いれいの ひ",
+      "en": "Okinawa Memorial Day"
+    },
+    {
+      "date": "07-07",
+      "kind": "cu",
+      "ja": "七夕",
+      "jaKana": "たなばた",
+      "en": "Tanabata: Star Festival"
+    },
+    {
+      "date": "07-11",
+      "kind": "un",
+      "ja": "世界人口デー",
+      "jaKana": "せかい じんこう デー",
+      "en": "World Population Day"
+    },
+    {
+      "date": "07-15",
+      "kind": "un",
+      "ja": "世界ユース技能デー",
+      "jaKana": "せかい ユース ぎのう デー",
+      "en": "World Youth Skills Day"
+    },
+    {
+      "date": "07-20",
+      "kind": "un",
+      "ja": "国際月面デー",
+      "jaKana": "こくさい げつめん デー",
+      "en": "International Moon Day"
+    },
+    {
+      "date": "07-28",
+      "kind": "un",
+      "ja": "世界肝炎デー",
+      "jaKana": "せかい かんえん デー",
+      "en": "World Hepatitis Day"
+    },
+    {
+      "date": "07-30",
+      "kind": "un",
+      "ja": "国際フレンドシップ・デー",
+      "jaKana": "こくさい フレンドシップ・デー",
+      "en": "International Day of Friendship"
+    },
+    {
+      "date": "08-01",
+      "kind": "jp",
+      "ja": "水の日",
+      "jaKana": "みずの ひ",
+      "en": "Water Day"
+    },
+    {
+      "date": "08-06",
+      "kind": "cu",
+      "ja": "広島に原子爆弾が投下された日（1945年）",
+      "jaKana": "ひろしまに げんしばくだんが おとされた ひ（1945ねん）",
+      "en": "Hiroshima atomic bombing (1945)"
+    },
+    {
+      "date": "08-09",
+      "kind": "cu",
+      "ja": "長崎に原子爆弾が投下された日（1945年）",
+      "jaKana": "ながさきに げんしばくだんが おとされた ひ（1945ねん）",
+      "en": "Nagasaki atomic bombing (1945)"
+    },
+    {
+      "date": "08-10",
+      "kind": "jp",
+      "ja": "道の日",
+      "jaKana": "みちの ひ",
+      "en": "Road Day"
+    },
+    {
+      "date": "08-12",
+      "kind": "un",
+      "ja": "国際青少年デー",
+      "jaKana": "こくさい せいしょうねん デー",
+      "en": "International Youth Day"
+    },
+    {
+      "date": "08-15",
+      "kind": "jp",
+      "ja": "戦没者を追悼し平和を祈念する日（終戦の日）",
+      "jaKana": "せんそうで なくなった ひとを しのび へいわを ねがう ひ（しゅうせんの ひ）",
+      "en": "Day for mourning the war dead and praying for peace"
+    },
+    {
+      "date": "08-19",
+      "kind": "un",
+      "ja": "世界人道デー",
+      "jaKana": "せかい じんどう デー",
+      "en": "World Humanitarian Day"
+    },
+    {
+      "date": "09-01",
+      "kind": "jp",
+      "ja": "防災の日（関東大震災が起きた日）",
+      "jaKana": "ぼうさいの ひ（かんとう だいしんさいが おきた ひ）",
+      "en": "Disaster Prevention Day (1923 Great Kanto Earthquake)"
+    },
+    {
+      "date": "09-05",
+      "kind": "un",
+      "ja": "国際チャリティー・デー",
+      "jaKana": "こくさい チャリティー・デー",
+      "en": "International Day of Charity"
+    },
+    {
+      "date": "09-08",
+      "kind": "un",
+      "ja": "国際識字デー",
+      "jaKana": "こくさい しきじ デー",
+      "en": "International Literacy Day"
+    },
+    {
+      "date": "09-09",
+      "kind": "jp",
+      "ja": "救急の日",
+      "jaKana": "きゅうきゅうの ひ",
+      "en": "Emergency Medical Services Day"
+    },
+    {
+      "date": "09-10",
+      "kind": "un",
+      "ja": "世界自殺予防デー（つらいときは一人で抱えず相談を）",
+      "jaKana": "せかい じさつ よぼう デー（つらい ときは ひとりで かかえず そうだんを）",
+      "en": "World Suicide Prevention Day (please reach out if you are struggling)"
+    },
+    {
+      "date": "09-17",
+      "kind": "un",
+      "ja": "世界患者安全の日",
+      "jaKana": "せかい かんじゃ あんぜんの ひ",
+      "en": "World Patient Safety Day"
+    },
+    {
+      "date": "09-21",
+      "kind": "un",
+      "ja": "国際平和デー",
+      "jaKana": "こくさい へいわ デー",
+      "en": "International Day of Peace"
+    },
+    {
+      "date": "09-23",
+      "kind": "un",
+      "ja": "手話言語の国際デー",
+      "jaKana": "しゅわ げんごの こくさい デー",
+      "en": "International Day of Sign Languages"
+    },
+    {
+      "date": "09-27",
+      "kind": "un",
+      "ja": "世界観光の日",
+      "jaKana": "せかい かんこうの ひ",
+      "en": "World Tourism Day"
+    },
+    {
+      "date": "10-01",
+      "kind": "un",
+      "ja": "国際高齢者デー",
+      "jaKana": "こくさい こうれいしゃ デー",
+      "en": "International Day of Older Persons"
+    },
+    {
+      "date": "10-05",
+      "kind": "un",
+      "ja": "世界教師デー",
+      "jaKana": "せかい きょうし デー",
+      "en": "World Teachers’ Day"
+    },
+    {
+      "date": "10-10",
+      "kind": "un",
+      "ja": "世界メンタルヘルスデー",
+      "jaKana": "せかい メンタルヘルス デー",
+      "en": "World Mental Health Day"
+    },
+    {
+      "date": "10-11",
+      "kind": "un",
+      "ja": "国際ガールズ・デー",
+      "jaKana": "こくさい ガールズ・デー",
+      "en": "International Day of the Girl Child"
+    },
+    {
+      "date": "10-13",
+      "kind": "un",
+      "ja": "国際防災の日",
+      "jaKana": "こくさい ぼうさいの ひ",
+      "en": "International Day for Disaster Risk Reduction"
+    },
+    {
+      "date": "10-14",
+      "kind": "jp",
+      "ja": "鉄道の日",
+      "jaKana": "てつどうの ひ",
+      "en": "Railway Day"
+    },
+    {
+      "date": "10-16",
+      "kind": "un",
+      "ja": "世界食料デー",
+      "jaKana": "せかい しょくりょう デー",
+      "en": "World Food Day"
+    },
+    {
+      "date": "10-17",
+      "kind": "un",
+      "ja": "貧困撲滅のための国際デー",
+      "jaKana": "まずしさを なくす ための こくさい デー",
+      "en": "International Day for the Eradication of Poverty"
+    },
+    {
+      "date": "10-18",
+      "kind": "jp",
+      "ja": "統計の日",
+      "jaKana": "とうけいの ひ",
+      "en": "Statistics Day"
+    },
+    {
+      "date": "10-24",
+      "kind": "un",
+      "ja": "国連デー",
+      "jaKana": "こくれん デー",
+      "en": "United Nations Day"
+    },
+    {
+      "date": "10-31",
+      "kind": "cu",
+      "ja": "ハロウィーン",
+      "jaKana": "ハロウィーン",
+      "en": "Halloween"
+    },
+    {
+      "date": "11-05",
+      "kind": "jp",
+      "ja": "津波防災の日・世界津波の日",
+      "jaKana": "つなみ ぼうさいの ひ・せかい つなみの ひ",
+      "en": "Tsunami Preparedness Day and World Tsunami Awareness Day"
+    },
+    {
+      "date": "11-09",
+      "kind": "jp",
+      "ja": "119番の日",
+      "jaKana": "119ばんの ひ",
+      "en": "Fire and ambulance number (119) day"
+    },
+    {
+      "date": "11-14",
+      "kind": "un",
+      "ja": "世界糖尿病デー",
+      "jaKana": "せかい とうにょうびょう デー",
+      "en": "World Diabetes Day"
+    },
+    {
+      "date": "11-15",
+      "kind": "cu",
+      "ja": "七五三",
+      "jaKana": "しちごさん",
+      "en": "Shichi-Go-San: festival for children"
+    },
+    {
+      "date": "11-16",
+      "kind": "un",
+      "ja": "国際寛容デー",
+      "jaKana": "こくさい かんよう デー",
+      "en": "International Day for Tolerance"
+    },
+    {
+      "date": "11-19",
+      "kind": "un",
+      "ja": "世界トイレの日",
+      "jaKana": "せかい トイレの ひ",
+      "en": "World Toilet Day"
+    },
+    {
+      "date": "11-20",
+      "kind": "un",
+      "ja": "世界こどもの日",
+      "jaKana": "せかい こどもの ひ",
+      "en": "World Children’s Day"
+    },
+    {
+      "date": "11-25",
+      "kind": "un",
+      "ja": "女性に対する暴力撤廃の国際デー",
+      "jaKana": "じょせいへの ぼうりょくを なくす こくさい デー",
+      "en": "International Day for the Elimination of Violence against Women"
+    },
+    {
+      "date": "12-01",
+      "kind": "un",
+      "ja": "世界エイズデー",
+      "jaKana": "せかい エイズ デー",
+      "en": "World AIDS Day"
+    },
+    {
+      "date": "12-03",
+      "kind": "un",
+      "ja": "国際障害者デー",
+      "jaKana": "こくさい しょうがいしゃ デー",
+      "en": "International Day of Persons with Disabilities"
+    },
+    {
+      "date": "12-05",
+      "kind": "un",
+      "ja": "国際ボランティア・デー",
+      "jaKana": "こくさい ボランティア・デー",
+      "en": "International Volunteer Day"
+    },
+    {
+      "date": "12-10",
+      "kind": "un",
+      "ja": "人権デー",
+      "jaKana": "じんけん デー",
+      "en": "Human Rights Day"
+    },
+    {
+      "date": "12-11",
+      "kind": "un",
+      "ja": "国際山岳デー",
+      "jaKana": "こくさい さんがく デー",
+      "en": "International Mountain Day"
+    },
+    {
+      "date": "12-12",
+      "kind": "un",
+      "ja": "ユニバーサル・ヘルス・カバレッジ国際デー",
+      "jaKana": "ユニバーサル・ヘルス・カバレッジ こくさい デー",
+      "en": "International Universal Health Coverage Day"
+    },
+    {
+      "date": "12-18",
+      "kind": "un",
+      "ja": "国際移住者デー",
+      "jaKana": "こくさい いじゅうしゃ デー",
+      "en": "International Migrants Day"
+    },
+    {
+      "date": "12-20",
+      "kind": "un",
+      "ja": "人間の連帯国際デー",
+      "jaKana": "にんげんの れんたい こくさい デー",
+      "en": "International Human Solidarity Day"
+    },
+    {
+      "date": "12-23",
+      "kind": "cu",
+      "ja": "東京タワーが完成した日（1958年）",
+      "jaKana": "とうきょう タワーが かんせい した ひ（1958ねん）",
+      "en": "Tokyo Tower completed (1958)"
+    },
+    {
+      "date": "12-24",
+      "kind": "cu",
+      "ja": "クリスマス・イブ",
+      "jaKana": "クリスマス・イブ",
+      "en": "Christmas Eve"
+    },
+    {
+      "date": "12-24",
+      "kind": "un",
+      "ja": "国際サイバー犯罪防止デー",
+      "jaKana": "こくさい サイバー はんざい ぼうし デー",
+      "en": "International Anti-Cybercrime Day"
+    },
+    {
+      "date": "12-25",
+      "kind": "cu",
+      "ja": "クリスマス",
+      "jaKana": "クリスマス",
+      "en": "Christmas Day"
+    },
+    {
+      "date": "12-27",
+      "kind": "un",
+      "ja": "国際疫病対策の日",
+      "jaKana": "えきびょう たいさくの こくさい デー",
+      "en": "International Day of Epidemic Preparedness"
+    },
+    {
+      "date": "12-31",
+      "kind": "cu",
+      "ja": "大みそか",
+      "jaKana": "おおみそか",
+      "en": "Omisoka: New Year’s Eve"
+    }
+  ]
+}

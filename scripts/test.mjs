@@ -2,34 +2,37 @@
 // 使い方: node scripts/test.mjs
 
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, mkdirSync, existsSync, symlinkSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, mkdirSync, existsSync, symlinkSync, lstatSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { collectUrls, visibleLength, mdSafe, judgeContent, looksLikeInjection, groupOfWhere, selectGroups, groupForDate, isoWeek, isJapanese, isKnownBlocked, todoLines, headlineText } from './check-links.mjs';
-import { esc as escStatic, pickWeekly, renderWeekly, renderRss, renderPrefPage, replaceBlock, verifyGenerated, renderTerms, termsFor } from './lib/static-pages.mjs';
+import { esc as escStatic, pickWeekly, renderWeekly, renderRss, renderPrefPage, replaceBlock, verifyGenerated, renderTerms, termsFor, keepHashNumbers } from './lib/static-pages.mjs';
 import { TERMS } from './lib/terms.mjs';
+import { applyYearEnd, yearEndSeason } from './lib/yearend.mjs';
+import { prefFileEn, renderPrefPageEn } from './lib/pref-en.mjs';
 import { makeScale, project } from '../site/js/world3d.js';
 import { normalizeHealth, searchHealth } from '../site/js/health-search.js';
 import { moonAge, planetLongitudes } from '../site/js/cosmos.js';
+import { shouldPublish } from './should-publish.mjs';
 import { ER7119, er7119Text, renderErTable, unlinkUnchecked, TEL_OK } from './lib/static-pages.mjs';
 import { isHumanChecked, isEverChecked, daysSinceCheck, emergencyUrls, humanDue, strictPublish, CHECKED_BY, HEALTH_FAIL_DAYS } from './lib/health-checks.mjs';
 import { keepaliveMessage } from './check-keepalive.mjs';
 import { readNoFollow } from './lib/safety.mjs';
 import { parseLiveQuakes, usgsEventUrl, cleanPlace, LIVE_RULES, readLimited } from '../site/js/quake-live.js';
 import { mergeQuakes, dropJapanDuplicates } from '../site/js/quake-core.js';
-import { parseWorldBank, WB_INDICATORS, ALL_INDICATORS, buildCompare } from './fetch-worldbank.mjs';
+import { parseWorldBank, WB_INDICATORS, ALL_INDICATORS, buildCompare, keepLast } from './fetch-worldbank.mjs';
 import { WORK_INDICATORS, parseIloSdmx, parseEurostat, EUROSTAT_GEO } from './fetch-labour-ai.mjs';
 import { RULES as IMP_RULES, SHOW as IMP_SHOW } from './importance-rules.mjs';
 import { isShownLink } from './lib/link-shown.mjs';
 import { statusModel } from '../site/js/status.js';
-import { checkCleanPng, scanText } from './check-privacy.mjs';
+import { checkCleanPng, scanText, dropPublicTel } from './check-privacy.mjs';
 import { checkOutput } from './check-output.mjs';
 import { judge } from './scope-guard.mjs';
 import { ownerExemption, SKIP_CHECKS } from './lib/owner-pr.mjs';
-import { pickDaily, toItems } from './lib/animals.mjs';
+import { pickDaily, toItems, leadOrder } from './lib/animals.mjs';
 import { fitCount } from './importance-rules.mjs';
 import { parseFeed, parseFeedDate } from './lib/feed.mjs';
 import { FEEDS, inspectFeed, normalizeFeedItem, decodeFeed, reiwaUpdatedDate, isAiHeadline } from './fetch-feeds.mjs';
@@ -43,14 +46,20 @@ import { checkNode } from './lib/node-guard.mjs';
 import { parseSiteUrl, writeSeo } from './lib/seo.mjs';
 import { isAllowedUrl, cleanText, readJson, findAttackDetail, siWithoutExplanation } from './lib/safety.mjs';
 import { normalizeQuake, processQuakes, placeToCountries, inspectQuakes, quakeStatusOf } from './fetch-usgs.mjs';
-import { isDue, nextLog, cleanLog, carriedItems, FETCH_EVERY_HOURS } from './lib/fetch-plan.mjs';
+import { isDue, backoffHours, nextLog, cleanLog, carriedItems, FETCH_EVERY_HOURS } from './lib/fetch-plan.mjs';
 import { inspectGdacs, gdacsReportUrl } from './fetch-gdacs.mjs';
 import { isTopPageUrl } from './lib/top-links.mjs';
 import { inspectReliefweb, reliefwebUrl, reliefwebPageUrl, isValidAppname, fetchReliefweb } from './fetch-reliefweb.mjs';
 import { inspectJma } from './fetch-jma.mjs';
 import { readQuakeEntries, pickDetails, readQuakeDetail, normalizeJmaQuake, mergeJmaQuakes, isQuakeDetailUrl, timeKey, fetchJmaQuakes, JMA_QUAKE_MAX_DETAIL } from './fetch-jma-quake.mjs';
 import { inspectSwpc, cleanSpaceWeather } from './fetch-swpc.mjs';
+import { inspectMetar, cleanWeather, weatherKind, STATIONS, METAR_KEEP_HOURS } from './fetch-metar.mjs';
+import { dailyWord, wordOrder } from './lib/daily-word.mjs';
+import { pickOfDay } from './lib/daily-order.mjs';
+import { cleanOpenNews, inspectOpenNews, OPEN_SOURCES } from './fetch-open-news.mjs';
+import { ZONES, ALIASES } from '../site/js/places.js';
 import { cleanValidators } from './lib/http.mjs';
+import { sceneFor, seasonFor } from '../site/js/season-days.js';
 
 const NOW = Date.parse('2026-10-25T00:00:00Z');
 let n = 0;
@@ -1077,6 +1086,25 @@ test('見出しの AI 関連の印：語の区切りで判定し、AIDS・Thai �
   for (const s of ['AIDS response', 'Thai officials', 'Said Ai', 'Maintenance notice', '台風の被害']) assert.ok(!isAiHeadline(s), s);
 });
 
+test('＃7119 などの番号：本文の中だけ、行の終わりで分かれない印を付ける', () => {
+  const html = '<title>＃7119</title><body><p title="＃8000">＃7119と#8000、#12345</p><script>"#9110"</script><a href="#1234">＃9110</a>';
+  assert.equal(keepHashNumbers(html), '<title>＃7119</title><body><p title="＃8000"><span class="nb">＃7119</span>と<span class="nb">#8000</span>、#12345</p><script>"#9110"</script><a href="#1234"><span class="nb">＃9110</span></a>');
+});
+
+test('世界をくらべる：一部の指標が取れない回は、前回の値と取得日を残す', () => {
+  const ok = (key, v) => ({ key, status: 'ok', values: { JPN: v }, count: 1 });
+  const bad = (key, status = 'failed') => ({ key, status, values: {}, count: 0 });
+  const prev = { retrievedAt: 'A', indicators: [ok('a', 1), ok('b', 2), bad('c')] };
+  const r = keepLast({ retrievedAt: 'B', indicators: [ok('a', 9), bad('b'), bad('c')] }, prev);
+  assert.deepEqual(r.indicators.map((i) => i.status), ['ok', 'ok', 'failed']);
+  assert.equal(r.indicators[0].values.JPN, 9);
+  assert.equal(r.indicators[1].values.JPN, 2);
+  assert.equal(r.retrievedAt, 'A');
+  assert.equal(keepLast({ retrievedAt: 'B', indicators: [bad('a', 'disabled')] }, prev).indicators[0].status, 'disabled');
+  assert.equal(keepLast({ retrievedAt: 'B', indicators: [ok('a', 9)] }, prev).retrievedAt, 'B');
+  assert.equal(keepLast({ retrievedAt: 'B', indicators: [bad('a')] }, null).indicators[0].status, 'failed');
+});
+
 test('世界をくらべる：世界銀行の応答から、地図にある国の最新の値と年だけを取り出し、異常な値・地域の集計は除く', async () => {
   const ind = WB_INDICATORS.find((x) => x.code === 'SI.POV.GINI');
   const ids = new Set(['JPN', 'BRA', 'ZAF']);
@@ -1111,7 +1139,7 @@ test('世界をくらべる：世界銀行の応答から、地図にある国�
   assert.equal(d.errors, 0);
 });
 
-test('働く人の暮らしとAI（N-026）：ILOSTAT の SDMX と Eurostat の JSON-stat から、国ごとの最新の値と年だけを取り出す', async () => {
+test('働く人の暮らしとAI：ILOSTAT の SDMX と Eurostat の JSON-stat から、国ごとの最新の値と年だけを取り出す', async () => {
   const ids = new Set(['JPN', 'DEU', 'GRC', 'FRA']);
   const now = Date.parse('2026-12-13T00:00:00Z');
   const mw = WORK_INDICATORS.find((x) => x.key === 'iloMinWage');
@@ -1475,6 +1503,12 @@ test('急な病気・けがの検索（2026-11）：ひらがな・カタカナ�
   assert.ok(!out.includes(`href="${u}"`) && out.includes('確認待ち') && out.includes('href="about.html"'));
   assert.ok(emergencyUrls().size >= 10 && [...emergencyUrls().values()].every((w) => w.startsWith('health')));
   assert.ok(TEL_OK.has('tel:119') && TEL_OK.has('tel:110') && TEL_OK.has('tel:%239110') && !TEL_OK.has('tel:117'));
+  // どのページでも、電話のリンクは決めた番号だけ。番号を隠すスマホでも分かるよう、読み上げの名前に窓口名を入れる
+  for (const f of readdirSync(new URL('../site/', import.meta.url)).filter((n) => n.endsWith('.html'))) {
+    const html = readFileSync(new URL(`../site/${f}`, import.meta.url), 'utf8');
+    for (const [, u] of html.matchAll(/href="(tel:[^"]*)"/g)) assert.ok(TEL_OK.has(u), `${f}: ${u}`);
+    for (const [tag] of html.matchAll(/<a class="er-tel tel-btn"[^>]*>/g)) assert.match(tag, /aria-label="[^"]{6,}"/, f);
+  }
   // 通知漏れの防止：12月7日に確認 → 1月4日（毎月最初の週）は「今月の確認がまだ」で知らせる → 確認しないままなら毎週知らせ、2月1日も知らせる
   const one = new Map([[u, 'health x']]);
   const ck = { [u]: '2026-12-07' };
@@ -1555,6 +1589,13 @@ test('毎時の公開（2026-12）：情報源ごとの間隔・失敗が続い�
   assert.deepEqual(cleanLog(dirty), { nasaNews: { attemptedAt: '2026-12-05T00:43:00Z', fails: 2 } });
   assert.equal(cleanLog([]), null);
   assert.equal(cleanLog('x'), null);
+  // 続けて失敗した情報源は、前回のデータが空でも待ち時間を守る
+  {
+    const now = Date.parse('2026-12-23T12:00:00Z');
+    const log = { metarMore: { attemptedAt: '2026-12-23T10:00:00Z', fails: 6 }, scidevNews: { attemptedAt: '2026-12-22T12:00:00Z', fails: 12 } };
+    assert.equal(isDue('metarMore', log, now), false);
+    assert.equal(isDue('scidevNews', log, now), false);
+  }
   for (const k of ['gdacsAlerts', 'jmaWarnings', 'usgsQuakes', 'worldBank']) assert.ok(FETCH_EVERY_HOURS[k] >= 1);
   // 前回の項目の引き継ぎは、その情報源の id のものだけ
   const layer = { items: [{ id: 'kev-1' }, { id: 'jpcert-2' }, { id: 'gdacsalerts-3' }, { id: 'fsanews-4' }] };
@@ -1563,10 +1604,19 @@ test('毎時の公開（2026-12）：情報源ごとの間隔・失敗が続い�
   assert.deepEqual(carriedItems(null, 'fsaNews'), []);
 });
 
-test('毎時の公開（2026-12）：deploy.yml は毎時43分・書き込み権限なし', () => {
+test('毎時の公開（2026-12）：deploy.yml は毎時43分と予備の13分・書き込み権限なし・自己テストは毎回', () => {
   const y = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
   assert.match(y, /- cron: '43 \* \* \* \*'/);
   assert.doesNotMatch(y, /cron: '43 3,15/);
+  assert.match(y, /- cron: '13 \* \* \* \*'/);
+  assert.match(y, /- name: Self test\n\s+run: node scripts\/test\.mjs/);
+  assert.match(y, /build:\n\s+needs: gate\n/);
+  const now = Date.parse('2026-12-23T10:13:00Z');
+  assert.equal(shouldPublish('schedule', '2026-12-23T09:44:00Z', now), false); // 43分の回が動いていれば、予備は何もしない
+  assert.equal(shouldPublish('schedule', '2026-12-23T08:44:00Z', now), true); // 抜けていれば補う
+  assert.equal(shouldPublish('push', '2026-12-23T10:12:00Z', now), true);
+  for (const bad of [undefined, 'x', '2027-01-01T00:00:00Z']) assert.equal(shouldPublish('schedule', bad, now), true);
+  assert.deepEqual([0, 3, 6, 12].map(backoffHours), [0, 3, 12, 72]);
   assert.match(y, /contents: read/);
 });
 
@@ -1698,7 +1748,7 @@ test('トップページへのリンクの見分け（2026-12）', () => {
   assert.equal(isTopPageUrl('not a url'), false);
 });
 
-// ── 地震（日本）：気象庁の「震源・震度に関する情報」（2026-12-10 N-027 の①） ──
+// ── 地震（日本）：気象庁の「震源・震度に関する情報」（2026-12-10） ──
 const JQ_NOW = Date.parse('2026-12-10T03:00:00Z');
 const jqUrl = (n) => `https://www.data.jma.go.jp/developer/xml/data/2026121001${String(n).padStart(4, '0')}_0_VXSE53_010000.xml`;
 const jqEntry = (title, content, updated, href) =>
@@ -1842,7 +1892,7 @@ test('情報源の名前：英語の画面では「日本語名 / 英語名」�
   assert.equal(sourceName('知らない名前', 'en'), '知らない名前');
 });
 
-test('WHO のニュース（2026-12-12 E回）：見出しの語で「予防」と「国際デー」に分け、リンク先は news/item 以下だけ。場所は世界全体', async () => {
+test('WHO のニュース（2026-12-12）：見出しの語で「予防」と「国際デー」に分け、リンク先は news/item 以下だけ。場所は世界全体', async () => {
   const { FEEDS, inspectFeed, parseWhoNews } = await import('./fetch-feeds.mjs');
   const now = Date.parse('2026-12-12T00:00:00Z');
   const json = JSON.stringify({ value: [
@@ -1884,6 +1934,130 @@ test('更新履歴：何件あっても全部を新しい順に出し、古い�
   assert.deepEqual(lostRecords([one('地震の分野の説明を直した')], [one('地震の分野の説明と見出しを直した')]), []); // 文の直しは通す
   assert.deepEqual(lostRecords([one('地震の分野の説明を直した')], [one('学習ページに音楽を足した')]), ['2026-12-01']); // 同じ日の別の記録への置きかえは見つける
   assert.equal(lostRecords(many, []).length, 500);
+  // 安全対策の記録には、検査の細かい作り（ファイル名・部品の名前・版の番号）を書かない
+  const sec = JSON.parse(readFileSync(new URL('../data/curated/security-log.json', import.meta.url), 'utf8')).entries;
+  for (const e of sec) assert.ok(!/scripts\/|\.mjs|scope-guard|v\d+\.\d+\.\d+|\d+\.\d+\.\d+|運用者の(?:端末|手元)/.test(JSON.stringify([e.title, e.summary, e.impact])), e.title.ja);
+});
+
+test('今日の世界：空港の観測は決めた場所・正しい範囲・新しいものだけを使い、異常な応答は取得失敗にする', () => {
+  const now = Date.parse('2026-12-23T02:00:00Z');
+  const ob = (id, over = {}) => ({ icaoId: id, obsTime: now / 1000 - 1800, temp: 9.4, altim: 1027.5, rawOb: `METAR ${id} 230130Z 32007KT 9999 FEW030 BKN/// 09/00 Q1030 NOSIG`, ...over });
+  const list = STATIONS.map((id) => ob(id));
+  const got = inspectMetar([...list, ob('XXXX')], now);
+  assert.equal(Object.keys(got.stations).length, STATIONS.length);
+  assert.deepEqual(got.stations.RJTT, { temp: 9, hpa: 1028, wx: 'mostlyCloudy', at: now - 1800000 });
+  assert.equal(got.observedTo, '2026-12-23T01:30:00.000Z');
+  // 範囲外・古い・文字の値は、その場所だけ除く
+  const bad = inspectMetar([ob('RJTT', { temp: 99 }), ob('RJCC', { altim: '1030' }), ob('RJSS', { obsTime: now / 1000 - (METAR_KEEP_HOURS + 1) * 3600 }), ...list.slice(3)], now);
+  assert.ok(!bad.stations.RJTT && !bad.stations.RJCC && !bad.stations.RJSS);
+  assert.throws(() => inspectMetar(list.slice(0, 3), now), /too few/);
+  assert.throws(() => inspectMetar({ error: 'x' }, now));
+  assert.equal(cleanWeather({ stations: { RJTT: { temp: 9, hpa: 1030, wx: '<b>', at: now } } }, now), null);
+  assert.equal(cleanWeather(got, now + 7 * 3600000), null); // 古くなった前回の値は出さない
+  for (const [raw, kind] of [['230100Z 10011KT 9999 -RA FEW020 BKN100', 'lightRain'], ['230120Z AUTO 16003KT 0750 FG OVC001', 'fog'], ['230100Z 05007KT 9999 VCTS BKN040', 'thunder'], ['230100Z 20004KT 2000 HZ NSC', 'haze'], ['230100Z 05007KT 3000 +SHRA OVC010', 'heavyRain'], ['230100Z 05007KT 3000 -SN OVC010', 'snow'], ['230130Z 15003KT CAVOK 17/05 Q1020 NOSIG', 'clear'], ['230120Z 16003KT 9999 SCT040 01/01 Q1017 TEMPO 0200 FG', 'partlyCloudy']])
+    assert.equal(weatherKind('METAR XXXX ' + raw), kind, raw);
+});
+
+test('今日の世界：非営利の情報源は、決めたサイト・決めた場所の見出しだけを使い、つらい話題と求人は除く', () => {
+  const now = Date.parse('2026-12-23T02:00:00Z');
+  const atom = (e) => `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">${e.map(([t, l, d]) => `<entry><title>${t}</title><link rel="alternate" href="${l}"/><published>${d}</published></entry>`).join('')}</feed>`;
+  const D = '2026-12-17T00:00:00.000Z', O = 'https://ourworldindata.org/data-insights/';
+  const got = inspectOpenNews(OPEN_SOURCES[1], atom([['In Ethiopia, most young adults can read', O + 'in-ethiopia-read', D], ['Suicide rates are higher', O + 'suicide-rates', D], ['x', 'https://evil.example/data-insights/abc', D], ['y', 'http://ourworldindata.org/data-insights/abc', D], ['old', O + 'old-one', '2026-01-01T00:00:00Z'], ['q', O + 'abc?utm=1', D]]), now);
+  assert.deepEqual(got.map((i) => i.url), [O + 'in-ethiopia-read']);
+  assert.equal(got[0].source, 'Our World in Data');
+  assert.deepEqual(cleanOpenNews(got, now), got); // 公開中の分を読み直しても同じ
+  assert.deepEqual(cleanOpenNews([{ ...got[0], url: 'https://www.scidev.net/global/opinions/some-opinion/', source: 'SciDev.Net' }], now), []);
+  assert.deepEqual(cleanOpenNews('x', now), []);
+  assert.throws(() => inspectOpenNews(OPEN_SOURCES[0], '<html>', now));
+});
+
+test('今日の世界：時刻帯の対応表は、国のデータにある国だけで、古い名前も今の時刻帯につながる', () => {
+  const ids = new Set(JSON.parse(readFileSync(new URL('../site/data/geo/country-index.json', import.meta.url), 'utf8')).map((c) => c.id));
+  const zones = new Set();
+  for (const l of ZONES.split('\n')) {
+    const [id, z] = l.split('|');
+    assert.ok(ids.has(id), id);
+    for (const x of z.split(';')) { const [tz, lat, lon] = x.split(','); assert.ok(Math.abs(+lat) <= 90 && Math.abs(+lon) <= 180, x); zones.add(tz); }
+  }
+  for (const l of ALIASES.split('\n')) assert.ok(zones.has(l.split(' ')[1]), l);
+  assert.ok(zones.has('Asia/Tokyo'));
+});
+
+test('今日の動物・今日の英単語：全部が一巡するまで同じものが出ず、一巡のあとも同じ間隔をあける', () => {
+  const day = (n) => new Date(Date.UTC(2026, 11, 23) + n * 86400000).toISOString().slice(0, 10);
+  const facts = JSON.parse(readFileSync(new URL('../data/curated/animals.json', import.meta.url), 'utf8')).facts;
+  const order = leadOrder(facts), lead = facts.map((_, n) => pickOfDay(order, day(n)));
+  assert.equal(pickDaily(facts, day(5))[0].id, lead[5].id);
+  assert.equal(new Set(lead.map((f) => f.id)).size, facts.length);
+  assert.equal(pickDaily(facts, day(facts.length))[0].id, lead[0].id); // 一巡したら、また最初から
+  const last = new Map(); // 同じ動物の別の話も、続けては出さない
+  lead.concat(lead).forEach((f, n) => { assert.ok(!last.has(f.animal.ja) || n - last.get(f.animal.ja) >= 14, `${f.animal.ja} の間隔が短い`); last.set(f.animal.ja, n); });
+  // 末尾に話を足しても、これまでの順番は変わらない
+  const added = { ...facts[0], id: 'zz-new', animal: { ja: '新しい動物', en: 'New' } };
+  if (facts.length >= 270) assert.deepEqual(leadOrder([...facts, added]).slice(0, 270).map((f) => f.id), leadOrder(facts).slice(0, 270).map((f) => f.id));
+  const words = wordOrder();
+  assert.ok(words.length > 1000);
+  assert.equal(new Set(words.map((w) => w[1])).size, words.length);
+  assert.equal(dailyWord(day(words.length)).en, dailyWord(day(0)).en);
+});
+
+test('公開の相談電話は、決めたページの決めた番号だけ、個人情報の検査を通す', () => {
+  const ok = ['0120', '279', '338'].join('-'), other = ['0120', '279', '339'].join('-');
+  assert.deepEqual(scanText(dropPublicTel('site/kokoro-care.html', `電話 ${ok}`)), []);
+  assert.ok(scanText(dropPublicTel('site/kokoro-care.html', `電話 ${other}`)).includes('電話番号らしき数字'));
+  assert.ok(scanText(dropPublicTel('site/about.html', `電話 ${ok}`)).includes('電話番号らしき数字'));
+});
+
+test('季節の演出：決めた日にだけ出て、どの演出にも3つの言い方の文と絵がある', () => {
+  const at = (y, m, d) => seasonFor(new Date(y, m - 1, d, 12));
+  const want = [[2026, 12, 23, null], [2026, 12, 24, 'christmas'], [2026, 12, 25, 'christmas'], [2026, 12, 26, null], [2026, 12, 28, null], [2026, 12, 29, 'yearend'], [2026, 12, 31, 'yearend'], [2027, 1, 1, 'newyear'], [2027, 1, 3, 'newyear'], [2027, 1, 4, null], [2027, 2, 14, 'kindness'], [2027, 4, 22, 'earthday'], [2027, 7, 7, 'stars'], [2027, 9, 15, 'moon'], [2028, 10, 3, 'moon'], [2027, 10, 31, 'lantern'], [2027, 11, 1, null]];
+  for (const [y, m, d, id] of want) assert.equal(at(y, m, d), id, `${y}-${m}-${d}`);
+  // 見ている人の時計の日付で決まる（日の変わり目の前後）
+  assert.equal(seasonFor(new Date(2026, 11, 23, 23, 59, 59)), null);
+  assert.equal(seasonFor(new Date(2026, 11, 24, 0, 0, 0)), 'christmas');
+  assert.equal(sceneFor(new Date(2026, 11, 23, 12)), 'welcome'); // 決まった日でなければ、ふだんの絵
+  assert.equal(sceneFor(new Date(2026, 11, 24, 12)), 'christmas');
+  const src = readFileSync('site/js/season.js', 'utf8');
+  for (const id of new Set(['welcome', ...want.map((w) => w[3]).filter(Boolean)])) {
+    assert.match(src, new RegExp(`\\n  ${id}: \\{ ja: '[^']+', kana: '[ぁ-んァ-ヶー、。 ]+', en: '[^']+' \\}`), id);
+    assert.match(src, new RegExp(`\\n  ${id}: \\(E, d\\) =>`), id);
+  }
+  // 送信・保存・時計以外の情報は使わない
+  assert.ok(!/fetch\(|localStorage|sessionStorage|cookie|geolocation|XMLHttpRequest|sendBeacon/.test(src));
+});
+
+test('年末年始の案内：12月20日〜1月3日（日本時間）だけ出し、前の年の内容は出さない', () => {
+  const at = (s) => Date.parse(`${s}+09:00`);
+  for (const [s, y] of [['2026-12-19T23:59:59', null], ['2026-12-20T00:00:00', 2026], ['2027-01-03T23:59:59', 2026], ['2027-01-04T00:00:00', null], ['2027-07-01T12:00:00', null], ['2027-12-31T12:00:00', 2027]]) assert.equal(yearEndSeason(at(s)), y, s);
+  for (const [f, lang] of [['site/kokoro-care.html', 'ja'], ['site/kokoro-care.en.html', 'en']]) {
+    const src = readFileSync(f, 'utf8');
+    const year = Number((src.match(/data-yearend="(\d{4})"/) || [])[1]);
+    if (!year) continue; // 検査だけを先に取り込んだ段階
+    assert.equal(applyYearEnd(src, lang, at(`${year}-12-25T12:00:00`)).state, 'current');
+    const off = applyYearEnd(src, lang, at(`${year + 1}-06-01T12:00:00`));
+    assert.equal(off.state, 'hidden');
+    assert.ok(!off.html.includes('data-yearend') && off.html.includes('id="talk"'));
+    const next = applyYearEnd(src, lang, at(`${year + 1}-12-25T12:00:00`));
+    assert.equal(next.state, 'generic');
+    assert.ok(!next.html.includes(String(year) + (lang === 'ja' ? '年12月29日' : ' to 3 January')) && next.html.includes('mamorouyokokoro/soudan/tel'));
+  }
+});
+
+test('都道府県別のページ：英語版は日本語版と同じリンクを出し、日英の組になる', () => {
+  const prefs = JSON.parse(readFileSync('data/directory/prefectures.json', 'utf8')).prefectures;
+  const er = { ...JSON.parse(readFileSync('data/curated/er-lines.json', 'utf8')), show: true };
+  const links = (h) => [...new Set([...h.matchAll(/href="(https:[^"]+)"/g)].map((m) => m[1]))].sort();
+  for (const p of prefs) {
+    const en = renderPrefPageEn(p, prefs, () => true, er);
+    assert.deepEqual(links(en), links(renderPrefPage(p, prefs, () => true, er)), p.en);
+    assert.ok(!/undefined|null/.test(en), p.en);
+  }
+  assert.equal(prefFileEn(prefs[0]), 'welfare-pref-01.en.html');
+});
+
+test('今日の英単語：同じ日なら同じ語を選び、つらい話題の語は選ばない', () => {
+  assert.deepEqual(dailyWord('2026-12-23'), dailyWord('2026-12-23'));
+  assert.equal(dailyWord('2026-12-23', [[1, 'victim', '被害者、犠牲者'], [2, 'gentle', '優しい']]).en, 'gentle');
 });
 
 for (const [name, fn] of queue) {
