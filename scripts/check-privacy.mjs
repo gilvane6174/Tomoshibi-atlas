@@ -19,6 +19,12 @@ const TEXT_EXT = new Set(['.md', '.json', '.mjs', '.js', '.html', '.css', '.yml'
 // 誤検知の例外（運用者だけが変更できる）。[ファイル, 種類]
 export const ALLOW = [['scripts/test.mjs', 'メールアドレス']];
 
+// 載せてよい公開の相談電話（運用者だけが変更できる）。番号が完全に一致し、決めたページにあるときだけ、検査の前に取り除く。
+// 厚生労働省「まもろうよ こころ」の電話相談のページと、TELL の公式ページで確かめた番号（2026-12-23）
+export const PUBLIC_TEL = [['0120', '279', '338'], ['0120', '279', '226'], ['0800', '300', '8355']].map((n) => n.join('-'));
+const PUBLIC_TEL_PAGES = new Set(['site/kokoro-care.html', 'site/kokoro-care.en.html']);
+export const dropPublicTel = (rel, line) => (PUBLIC_TEL_PAGES.has(rel) ? PUBLIC_TEL.reduce((t, n) => t.replace(new RegExp(`(?<![\\d-])${n}(?![\\d-])|"tel:${n.replaceAll('-', '')}"`, 'g'), ''), line) : line);
+
 // 検出パターン（パターン自体が引っかからないよう、一部の文字列を分割して組み立てている）
 const at = '@';
 export const RULES = [
@@ -108,7 +114,7 @@ function walk(dir, findings) {
       .toString('utf8')
       .split('\n')
       .forEach((line, i) => {
-        for (const label of scanText(line)) {
+        for (const label of scanText(dropPublicTel(rel, line))) {
           if (ALLOW.some(([f, l]) => f === rel && l === label)) continue;
           findings.push(`${rel}:${i + 1}  ${label}`);
         }

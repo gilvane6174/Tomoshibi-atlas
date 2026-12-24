@@ -1,4 +1,4 @@
-// 「世界をくらべる」の「働く人の暮らしとAI」（N-026。2026-12-13 運用者の決定）の指標。
+// 「世界をくらべる」の「働く人の暮らしとAI」（2026-12-13 運用者の決定）の指標。
 // 取得先は scripts/allowed-sources.json の fetchEndpoints（ilo・eu で始まるキー）だけ。取得の流れは fetch-worldbank.mjs と同じ
 // （24時間ごと・リダイレクトは追わない・大きさの上限・失敗しても公開は止めない）。
 // 国際労働機関（ILO）の ILOSTAT（SDMX の JSON）と、欧州統計局（Eurostat）の API（JSON-stat 2.0）から、国ごとの最新の値と年だけを取り出す。

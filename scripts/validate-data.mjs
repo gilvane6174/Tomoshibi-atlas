@@ -658,6 +658,27 @@ export function validateHealthGuide(rel = 'data/curated/health-guide.json') {
 // 探したが、いまは載せていないもの（data/directory/not-listed.json）。2026-12 追加。
 // 公開の画面には理由の種類に応じた決まった文だけを出すので、ここでは形と言葉の長さ・見えない文字を調べる
 export const NOT_LISTED_REASONS = ['safety', 'unverified', 'policy', 'notfound'];
+// 何の日（今日の世界）：毎年同じ日のものだけ。3つの言葉がそろい、ひらがなの欄に漢字が無いこと
+export function validateDays(rel = 'data/curated/days.json') {
+  const doc = readData(rel);
+  if (!isObj(doc) || !Array.isArray(doc.days) || !/^\d{4}-\d{2}-\d{2}$/.test(doc.checkedAt || '')) return [`${rel}: 形式が不正`];
+  const errors = [];
+  if (readFileSync(resolve(DATA_ROOT, rel), 'utf8') !== JSON.stringify(doc, null, 2) + '\n') errors.push(`${rel} 決まった書式（インデント2・\\uエスケープなし・末尾改行）で保存されていない`);
+  const seen = new Set();
+  doc.days.forEach((d, i) => {
+    const at = `${rel} days[${i}]`;
+    if (!isObj(d) || Object.keys(d).join() !== 'date,kind,ja,jaKana,en') return errors.push(`${at}: キーは date・kind・ja・jaKana・en`);
+    const t = new Date(`2028-${d.date}T00:00:00Z`); // うるう年で確かめる（2月29日も通す）
+    if (!/^\d{2}-\d{2}$/.test(d.date) || Number.isNaN(t.getTime()) || t.toISOString().slice(5, 10) !== d.date) errors.push(`${at}.date: 月-日（MM-DD）`);
+    if (!['un', 'jp', 'cu'].includes(d.kind)) errors.push(`${at}.kind は un / jp / cu`);
+    for (const k of ['ja', 'jaKana', 'en']) if (typeof d[k] !== 'string' || !d[k].trim() || d[k].length > 100 || /[<>]|https?:/i.test(d[k]) || hasInvisible(d[k])) errors.push(`${at}.${k}: 100文字以内の文（HTML・URL・見えない文字なし）`);
+    if (/\p{Script=Han}/u.test(d.jaKana)) errors.push(`${at}.jaKana: 漢字を使わない`);
+    if (seen.has(d.date + d.ja)) errors.push(`${at}: 重複`);
+    seen.add(d.date + d.ja);
+  });
+  return errors;
+}
+
 export function validateNotListed(rel = 'data/directory/not-listed.json') {
   const errors = [];
   const doc = readData(rel);
@@ -697,6 +718,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ...validateSecurityLog(),
     ...validateHealthGuide(),
     ...validateNotListed(),
+    ...validateDays(),
   ];
   if (errors.length) {
     console.error(`検査失敗: ${errors.length}件`);

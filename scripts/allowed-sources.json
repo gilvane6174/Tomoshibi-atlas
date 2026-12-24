@@ -429,17 +429,17 @@
     {
       "host": "www.nicter.jp",
       "path": "^/$",
-      "label": "NICTERWEB（情報通信研究機構のダークネット観測の公開ページ）。トップページだけ（2026-12-10 追加。N-055。2026-12-17 運用者が承認）"
+      "label": "NICTERWEB（情報通信研究機構のダークネット観測の公開ページ）。トップページだけ（2026-12-10 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.nhs.uk",
       "path": "^/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/$",
-      "label": "英国 国民保健サービス（NHS）。こころの急ぎの相談先のページだけ（2026-12-10 追加。N-038。2026-12-17 運用者が承認）"
+      "label": "英国 国民保健サービス（NHS）。こころの急ぎの相談先のページだけ（2026-12-10 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.healthdirect.gov.au",
       "path": "^/mental-health-crisis-support$",
-      "label": "オーストラリア healthdirect（政府が資金を出す健康情報サービス）。こころの危機のときの相談先のページだけ（2026-12-10 追加。N-038。2026-12-17 運用者が承認）"
+      "label": "オーストラリア healthdirect（政府が資金を出す健康情報サービス）。こころの危機のときの相談先のページだけ（2026-12-10 追加。2026-12-17 運用者が承認）"
     },
     {
       "host": "www.moj.go.jp",
@@ -3200,12 +3200,17 @@
     "iloHours": "https://sdmx.ilo.org/rest/data/ILO,DF_HOW_TEMP_SEX_NB/.A.HOW_TEMP_NB.SEX_T?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
     "iloSocProt": "https://sdmx.ilo.org/rest/data/ILO,DF_SDG_0131_SEX_SOC_RT/.A.SDG_0131_RT.SEX_T.SOC_CONTIG_TOTAL?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
     "euAiUse": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=EN&indic_is=E_AI_TANY&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K&sinceTimePeriod=2021",
+    "metar": "https://aviationweather.gov/api/data/metar?ids=RJTT,RJCC,RJSS,RJGG,RJOO,RJOA,RJFF,ROAH,RKSS,ZBAA,WSSS,VIDP,OMDB,HECA,HKJK,EGLL,LFPG,EDDB,KJFK,KLAX,SBGR,YSSY,NZAA,PHNL,YMML,YBBN,YPPH,NZWN,KORD,KDEN,KMIA,KSEA,PANC,EGPH,EDDM,RKPK,VABB,SBBR,LFML,CYUL,NZCH&format=json",
+    "metarMore": "https://aviationweather.gov/api/data/metar?ids=CYYZ,CYVR,MMMX,SAEZ,SCEL,SKBO,SPJC,LEMD,LPPT,LIRF,EHAM,EBBR,LSZH,LOWW,EKCH,ENGM,ESSA,EFHK,EIDW,EPWA,LKPR,LHBP,LROP,LGAV,LTFM,UUEE,OERK,LLBG,OJAI,OTHH,OPKC,VGHS,VCBI,VNKT,VTBS,VVNB,VVTS,WMKK,WIII,RPLL,RCTP,VHHH,ZSPD,ZMCK,FAOR,DNMM,DGAA,HAAB,GMMN&format=json",
+    "owidArticles": "https://ourworldindata.org/atom.xml",
+    "owidInsights": "https://ourworldindata.org/atom-data-insights.xml",
+    "scidevNews": "https://www.scidev.net/global/global_rss.xml",
     "swpcScales": "https://services.swpc.noaa.gov/products/noaa-scales.json",
     "reliefwebDisasters": "https://api.reliefweb.int/v2/disasters",
     "whoNewsPrevent": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60",
     "whoNewsDays": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60"
   },
-  "_fetchPatternsNote": "fetchEndpoints の決まった URL のほかに、形を決めて取りに行ってよい URL（正規表現。https・? や # なし）。jmaQuakeDetail：気象庁の防災情報XMLの個別の電文のうち「震源・震度に関する情報」（VXSE53）だけ。長期フィード eqvol_l.xml の項目のリンクから取る（scripts/fetch-jma-quake.mjs。2026-12-10 運用者の決定 N-027）",
+  "_fetchPatternsNote": "fetchEndpoints の決まった URL のほかに、形を決めて取りに行ってよい URL（正規表現。https・? や # なし）。jmaQuakeDetail：気象庁の防災情報XMLの個別の電文のうち「震源・震度に関する情報」（VXSE53）だけ。長期フィード eqvol_l.xml の項目のリンクから取る（scripts/fetch-jma-quake.mjs。2026-12-10 運用者の決定）",
   "fetchPatterns": {
     "jmaQuakeDetail": "^https://www\\.data\\.jma\\.go\\.jp/developer/xml/data/[0-9]{14}_[0-9]+_VXSE53_[0-9]{6}\\.xml$"
   },
@@ -3243,6 +3248,10 @@
     "iloHours": true,
     "iloSocProt": true,
     "euAiUse": true,
+    "metar": true,
+    "owidArticles": true,
+    "owidInsights": true,
+    "scidevNews": true,
     "swpcScales": true,
     "reliefwebDisasters": false,
     "whoNewsPrevent": true,
@@ -3532,6 +3541,250 @@
   ],
   "_pageLinksNote": "説明ページ（site/*.html）と画面のプログラム（site/js/*.js）に直接書く外部リンクのうち、上の linkHosts・directoryHosts・animalHosts に当たらないものは、ここに URL を完全一致で書いたものだけを許す（scripts/check-repo.mjs が検査）。pages はそのリンクを置いてよいページ。決済サービス（応援チップ）は、説明ページ（about）と吉岡美術館の入口（museum/index）だけに置き、手動掲載のデータやリンク集には使えない。運用者の note と個人サイトも、美術館の入口だけに置く。",
   "pageLinks": [
+    {
+      "url": "https://ourworldindata.org/faqs",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "Our World in Data（非営利。利用条件 CC BY 4.0 の案内。今日の世界の出典）"
+    },
+    {
+      "url": "https://www.scidev.net/global/content/media.html",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "SciDev.Net（非営利の科学ニュース。利用条件 CC BY 2.0 の案内。今日の世界の出典）"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "クリエイティブ・コモンズ 表示 4.0（今日の世界の出典の利用条件）"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.0/",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "クリエイティブ・コモンズ 表示 2.0（今日の世界の出典の利用条件）"
+    },
+    {
+      "url": "https://severeweather.wmo.int/",
+      "pages": [
+        "js/today.js"
+      ],
+      "label": "世界気象機関（WMO）の世界の警報の案内（今日の世界。日本の外から見たとき）"
+    },
+    {
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings",
+      "pages": [
+        "js/today.js"
+      ],
+      "label": "英国気象庁（Met Office）の警報"
+    },
+    {
+      "url": "https://www.weather.gov/alerts",
+      "pages": [
+        "js/today.js"
+      ],
+      "label": "米国 国立気象局（NWS）の警報"
+    },
+    {
+      "url": "https://www.weather.gc.ca/warnings/index_e.html",
+      "pages": [
+        "js/today.js"
+      ],
+      "label": "カナダ環境・気候変動省の警報"
+    },
+    {
+      "url": "https://www.bom.gov.au/australia/warnings/",
+      "pages": [
+        "js/today.js"
+      ],
+      "label": "オーストラリア気象局の警報"
+    },
+    {
+      "url": "https://vigilance.meteofrance.fr/fr",
+      "pages": [
+        "js/today.js"
+      ],
+      "label": "フランス気象局の警報"
+    },
+    {
+      "url": "https://aviationweather.gov/data/metar/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "米国 国立気象局 航空気象センターの空港の気象観測（今日の世界の天気の出典）"
+    },
+    {
+      "url": "https://www.weather.gov/disclaimer",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "米国 国立気象局の利用条件（パブリックドメイン。今日の世界の出典の欄）"
+    },
+    {
+      "url": "https://www.gdacs.org/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "GDACS（国連・欧州委員会の世界災害警報）の入口"
+    },
+    {
+      "url": "https://eco.mtk.nao.ac.jp/koyomi/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国立天文台 暦計算室（こよみ・月・日の出）"
+    },
+    {
+      "url": "https://www.unic.or.jp/news_press/info/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国連広報センターのお知らせ（日本語）"
+    },
+    {
+      "url": "https://www.unic.or.jp/activities/international_observances/days/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国連広報センターの国際デーの一覧（日本語）"
+    },
+    {
+      "url": "https://x.com/WHO",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "世界保健機関の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/enisa_eu",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "ENISAの公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/CDCgov",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "米国CDCの公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/NIH",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "米国NIHの公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/ncsc",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "英国NCSCの公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/MHLWitter",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "厚生労働省の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/JapanCyberGov",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国家サイバー統括室の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/jpcert",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "JPCERT/CCの公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/IPAjp",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "IPAの公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/JIHS2025",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国立健康危機管理研究機構の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/caa_shohishacho",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "消費者庁の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/KodomoKatei",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "こども家庭庁の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/JMA_bousai",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "気象庁防災情報（気象庁の2019年10月4日の報道発表で確認）の公式X（今日の世界の「公式リンク」）"
+    },
+    {
+      "url": "https://x.com/FDMA_JAPAN",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "総務省消防庁（消防庁の運用ポリシーのページで確認）の公式X（今日の世界の「公式リンク」）"
+    },
     {
       "url": "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=53",
       "pages": [
@@ -4660,7 +4913,8 @@
       "pages": [
         "safety.html",
         "offline-survival.html",
-        "offline-survival.en.html"
+        "offline-survival.en.html",
+        "safety.en.html"
       ],
       "label": "安全に暮らすの「関連する団体」：日本赤十字社「講習について」（救急法などの講習の案内）。トップページへのリンクから置き換え（2026-12-12 AIが公式ページを開いて確認。置き換えは運営者が依頼）（2026-12-17：電気もネットもない日の知識のページにも置く。運用者の承認）"
     },
@@ -4914,7 +5168,7 @@
         "life-restart.en.html",
         "life-restart.html"
       ],
-      "label": "全国健康保険協会（協会けんぽ）「傷病手当金」（人生の再建ノート・知らないと受けられない支援。公的な医療保険の保険者。2026-12-17 108回で追加、同日に運用者が承認）"
+      "label": "全国健康保険協会（協会けんぽ）「傷病手当金」（人生の再建ノート・知らないと受けられない支援。公的な医療保険の保険者。2026-12-17 に追加、同日に運用者が承認）"
     },
     {
       "url": "https://www.jarl.org/Japanese/6_Hajimeyo/JARL_AMAdonnamono.pdf",
@@ -4922,7 +5176,7 @@
         "offline-survival.en.html",
         "offline-survival.html"
       ],
-      "label": "一般社団法人日本アマチュア無線連盟（JARL）「アマチュア無線ってどんなもの？」（オフライン・サバイバルのSOS・モールス信号の学ぶ入口。民間の団体と明記。2026-12-17 運用者の決定「民間も注意書きつきで載せる」に基づき108回で追加、同日に運用者が承認）"
+      "label": "一般社団法人日本アマチュア無線連盟（JARL）「アマチュア無線ってどんなもの？」（オフライン・サバイバルのSOS・モールス信号の学ぶ入口。民間の団体と明記。2026-12-17 運用者の決定「民間も注意書きつきで載せる」に基づき追加、同日に運用者が承認）"
     },
     {
       "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
@@ -4930,7 +5184,7 @@
         "restart-notes.en.html",
         "restart-notes.html"
       ],
-      "label": "Intel「How to Build a Gaming PC」（文明リスタート・ノート第5章、PCの組み立ての流れ。メーカーの解説で自社製品の紹介を含むと明記。2026-12-17 運用者の決定「民間も注意書きつきで載せる」に基づき108回で追加、同日に運用者が承認）"
+      "label": "Intel「How to Build a Gaming PC」（文明リスタート・ノート第5章、PCの組み立ての流れ。メーカーの解説で自社製品の紹介を含むと明記。2026-12-17 運用者の決定「民間も注意書きつきで載せる」に基づき追加、同日に運用者が承認）"
     },
     {
       "url": "https://cir.nii.ac.jp/",
@@ -4938,7 +5192,7 @@
         "knowledge-archive.en.html",
         "knowledge-archive.html"
       ],
-      "label": "国立情報学研究所「CiNii Research」（人類の知識保管庫。論文・本・研究データの検索。大学共同利用機関。2026-12-17 109回で追加。利用規程を確認し、運用者が承認）"
+      "label": "国立情報学研究所「CiNii Research」（人類の知識保管庫。論文・本・研究データの検索。大学共同利用機関。2026-12-17 に追加。利用規程を確認し、運用者が承認）"
     },
     {
       "url": "https://www.aozora.gr.jp/",
@@ -4946,7 +5200,7 @@
         "knowledge-archive.en.html",
         "knowledge-archive.html"
       ],
-      "label": "青空文庫（人類の知識保管庫。著作権の切れた作品などをボランティアが入力・公開する民間の電子図書館と明記。LINK-SAFETY.md 7番の例外(4)の考え方で、2026-12-17 109回で追加。青空文庫の案内で、URLつきの紹介に報告・許諾は不要と確認し、運用者が承認）"
+      "label": "青空文庫（人類の知識保管庫。著作権の切れた作品などをボランティアが入力・公開する民間の電子図書館と明記。LINK-SAFETY.md 7番の例外(4)の考え方で、2026-12-17 に追加。青空文庫の案内で、URLつきの紹介に報告・許諾は不要と確認し、運用者が承認）"
     },
     {
       "url": "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-facts-and-figures.aspx",
@@ -4954,7 +5208,7 @@
         "invisible-inequalities.en.html",
         "invisible-inequalities.html"
       ],
-      "label": "国際電気通信連合（ITU）「Facts and Figures 2025」の報道発表（世界の見えない格差。国連の専門機関。2026-12-17 110回で追加、同日に運用者が承認）"
+      "label": "国際電気通信連合（ITU）「Facts and Figures 2025」の報道発表（世界の見えない格差。国連の専門機関。2026-12-17 に追加、同日に運用者が承認）"
     },
     {
       "url": "https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx",
@@ -4970,7 +5224,7 @@
         "why-mistakes.en.html",
         "why-mistakes.html"
       ],
-      "label": "兵庫県警察「避難スイッチ」の資料（人はなぜ間違えるのか。正常性バイアス・同調・オオカミ少年効果。2026-12-17 110回で追加、同日に運用者が承認）"
+      "label": "兵庫県警察「避難スイッチ」の資料（人はなぜ間違えるのか。正常性バイアス・同調・オオカミ少年効果。2026-12-17 に追加、同日に運用者が承認）"
     },
     {
       "url": "https://www.kyoukaikenpo.or.jp/faq/benefit/index.html",
@@ -4978,7 +5232,7 @@
         "hidden-support.en.html",
         "hidden-support.html"
       ],
-      "label": "全国健康保険協会（協会けんぽ）「よくあるご質問（給付）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 117回で追加。2026-12-18 運用者が承認）"
+      "label": "全国健康保険協会（協会けんぽ）「よくあるご質問（給付）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 に追加。2026-12-18 運用者が承認）"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/security/personal_info.html",
@@ -4986,7 +5240,7 @@
         "crime-prevention.en.html",
         "crime-prevention.html"
       ],
-      "label": "警視庁「ホームページやSNS等に載せる個人情報に注意」（防犯の住まいの防犯。公的機関。2026-12-18 117回で運用者の依頼により追加。2026-12-18 運用者が承認）"
+      "label": "警視庁「ホームページやSNS等に載せる個人情報に注意」（防犯の住まいの防犯。公的機関。2026-12-18 に運用者の依頼により追加。2026-12-18 運用者が承認）"
     },
     {
       "url": "https://portraits.niad.ac.jp/",
@@ -4994,7 +5248,7 @@
         "learning.en.html",
         "learning.html"
       ],
-      "label": "大学ポートレート（独立行政法人 大学改革支援・学位授与機構。学び直しの大学をさがす。トップページだが検索の入口として注意書きつきで掲載。2026-12-18 117回で運用者の依頼により追加。2026-12-18 運用者が承認）"
+      "label": "大学ポートレート（独立行政法人 大学改革支援・学位授与機構。学び直しの大学をさがす。トップページだが検索の入口として注意書きつきで掲載。2026-12-18 に運用者の依頼により追加。2026-12-18 運用者が承認）"
     },
     {
       "url": "https://www.jaeic.or.jp/about/1k2kmk.html",
@@ -5003,6 +5257,28 @@
         "learning.en.html"
       ],
       "label": "建築技術教育普及センター（建築士試験の実施機関）"
+    },
+    {
+      "url": "https://telljp.com/lifeline/",
+      "pages": [
+        "kokoro-care.en.html"
+      ],
+      "label": "TELL Lifeline（非営利。英語の電話・チャット相談）"
+    },
+    {
+      "url": "https://telljp.com/tell-hours/",
+      "pages": [
+        "kokoro-care.en.html"
+      ],
+      "label": "TELL Lifeline の受付時間"
+    },
+    {
+      "url": "https://www.jyoubun-center.or.jp/slit/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "聴力障害者情報文化センター（手話通訳技能認定試験の実施団体）"
     }
   ],
   "_securityLogNote": "このサイトの安全対策の記録（data/curated/security-log.json）の出典に限って使ってよいホスト（完全一致・サブドメインを含めない）。製品の開発元の公式の発表だけ。民間のセキュリティ企業・報道は名前だけを書き、リンクしない。手動掲載（entries.json）やリンク集には使えない。",

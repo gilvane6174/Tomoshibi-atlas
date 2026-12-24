@@ -14,5 +14,6 @@
 | [../docs/SECURITY-DESIGN.md](../docs/SECURITY-DESIGN.md) | 安全設計と、参考にした実際の攻撃事例 | 運用者・監査担当 |
 | [../docs/GITHUB-SETTINGS.md](../docs/GITHUB-SETTINGS.md) | GitHub 側で運用者が行う設定 | 運用者 |
 | [../docs/OPERATIONS.md](../docs/OPERATIONS.md) | 日々の運用・トラブル時の対応 | 運用者 |
+| [../docs/MUSEUM.md](../docs/MUSEUM.md)・[../docs/SOURCES.md](../docs/SOURCES.md) | 美術館の作り・情報源の利用条件 | 運用者 |
 
 これらの手順書の変更は、運用者だけが行う（CODEOWNERS と CI の範囲検査で強制）。

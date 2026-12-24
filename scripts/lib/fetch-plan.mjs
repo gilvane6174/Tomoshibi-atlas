@@ -12,6 +12,8 @@ export const FETCH_EVERY_HOURS = {
   usgsQuakes: 1,
   jmaWarnings: 1, // 気象庁の長期フィード（毎時更新・数日分）
   jmaQuakes: 1, // 気象庁の地震（最大震度５弱以上）。新しく出た電文だけを取りに行く（2026-12-10）
+  metar: 1, // 空港の気象観測（30分〜1時間ごとに更新。決めた空港を2回の通信でまとめて取る。2026-12-23）
+  metarMore: 1, // 同じ観測の2回目の通信（そのほかの国）。失敗したら、こちらだけ間隔を空ける
   // 2時間ごと：災害のあいだは1日に何度も更新されるもの
   gdacsAlerts: 2,
   fdmaDisaster: 2,
@@ -31,11 +33,14 @@ export const FETCH_EVERY_HOURS = {
   whoNewsPrevent: 12, // WHO のニュース（予防・国際デー。同じ一覧を1回だけ取りに行く。2026-12-12）
   whoNewsDays: 12,
   swpcScales: 12,
+  owidArticles: 12, // 非営利の情報源（更新は週に数回。2026-12-23）
+  owidInsights: 12,
+  scidevNews: 12,
   // 24時間ごと：年単位の統計（世界銀行・ILO・Eurostat の指標を1回ずつ読む）
   worldBank: 24,
 };
-// 続けて失敗したら、次に取りに行くまで待つ時間（時間）。3回で3時間、6回以上で12時間
-export const backoffHours = (fails) => (fails >= 6 ? 12 : fails >= 3 ? 3 : 0);
+// 続けて失敗したら、次に取りに行くまで待つ時間（時間）。3回で3時間、6回以上で12時間、12回以上で3日（ずっと失敗している相手を叩き続けない。1回成功すればもとの間隔に戻る）
+export const backoffHours = (fails) => (fails >= 12 ? 72 : fails >= 6 ? 12 : fails >= 3 ? 3 : 0);
 // 間隔のちょうど手前で動いたときに1回分飛ばさないよう、10分の余裕をみる
 const SLACK_MS = 10 * 60 * 1000;
 

@@ -270,3 +270,17 @@ export async function buildCompare({ countryIds, offline, now }) {
   }
   return { retrievedAt: offline ? null : now.toISOString(), indicators };
 }
+
+// 取れなかった指標だけ、前回公開した値を残す（一部の失敗で、出ていた値が消えないように）。
+// 残したときは、取得日も前回のまま（古い値を新しく見せない）
+export function keepLast(fresh, prev) {
+  if (!Array.isArray(prev?.indicators)) return fresh;
+  const old = new Map(prev.indicators.filter((i) => i.status === 'ok').map((i) => [i.key, i]));
+  let kept = false;
+  const indicators = fresh.indicators.map((i) => {
+    if (i.status === 'ok' || i.status === 'disabled' || !old.has(i.key)) return i;
+    kept = true;
+    return old.get(i.key);
+  });
+  return { ...fresh, retrievedAt: kept ? prev.retrievedAt ?? null : fresh.retrievedAt, indicators };
+}

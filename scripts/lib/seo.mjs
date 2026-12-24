@@ -35,6 +35,8 @@ const PAGES = [
   ['welfare-guide.en.html', 'welfare-guide.en.html', 'en'],
   ['compare.html', 'compare.html', 'ja'],
   ['compare.en.html', 'compare.en.html', 'en'],
+  ['today.html', 'today.html', 'ja'], // 2026-12-23：今日の世界
+  ['today.en.html', 'today.en.html', 'en'],
   ['weekly.html', 'weekly.html', 'ja'],
   ['weekly.en.html', 'weekly.en.html', 'en'],
   ['updates.html', 'updates.html', 'ja'],
@@ -42,6 +44,7 @@ const PAGES = [
   ['site-security.html', 'site-security.html', 'ja'],
   ['site-security.en.html', 'site-security.en.html', 'en'],
   ['welfare-pref.html', 'welfare-pref.html', 'ja'],
+  ['welfare-pref.en.html', 'welfare-pref.en.html', 'en'],
   ['crime-prevention.html', 'crime-prevention.html', 'ja'],
   ['crime-prevention.en.html', 'crime-prevention.en.html', 'en'],
   ['data-leak.html', 'data-leak.html', 'ja'],
@@ -80,7 +83,7 @@ const PAGES = [
   ['restart-notes.en.html', 'restart-notes.en.html', 'en'],
   ['bousai-pocket.html', 'bousai-pocket.html', 'ja'],
   ['bousai-pocket.en.html', 'bousai-pocket.en.html', 'en'],
-  // 2026-12-17（108回）：目的から探す・人生の再建ノート・知らないと受けられない支援・ともしび道具箱・食の安全・こころの応急手当
+  // 2026-12-17：目的から探す・人生の再建ノート・知らないと受けられない支援・ともしび道具箱・食の安全・こころの応急手当
   ['start.html', 'start.html', 'ja'],
   ['start.en.html', 'start.en.html', 'en'],
   ['life-restart.html', 'life-restart.html', 'ja'],
@@ -93,7 +96,7 @@ const PAGES = [
   ['food-safety.en.html', 'food-safety.en.html', 'en'],
   ['kokoro-care.html', 'kokoro-care.html', 'ja'],
   ['kokoro-care.en.html', 'kokoro-care.en.html', 'en'],
-  // 2026-12-17（109回）：災害と多様な人々・情報の真偽・人を操る仕組み・社会との距離・支える人を支える・大切なものを失ったあと・人類の知識保管庫・文明の裏側
+  // 2026-12-17：災害と多様な人々・情報の真偽・人を操る仕組み・社会との距離・支える人を支える・大切なものを失ったあと・人類の知識保管庫・文明の裏側
   ['disaster-diversity.html', 'disaster-diversity.html', 'ja'],
   ['disaster-diversity.en.html', 'disaster-diversity.en.html', 'en'],
   ['info-check.html', 'info-check.html', 'ja'],
@@ -110,7 +113,7 @@ const PAGES = [
   ['knowledge-archive.en.html', 'knowledge-archive.en.html', 'en'],
   ['behind-civilization.html', 'behind-civilization.html', 'ja'],
   ['behind-civilization.en.html', 'behind-civilization.en.html', 'en'],
-  // 2026-12-17（110回）：新ページ9つ
+  // 2026-12-17：新ページ9つ
   ['if-world-stopped.html', 'if-world-stopped.html', 'ja'],
   ['if-world-stopped.en.html', 'if-world-stopped.en.html', 'en'],
   ['earth-history.html', 'earth-history.html', 'ja'],
@@ -135,7 +138,7 @@ const PAGES = [
 // 2026-12-11：急な病気・けが（emergency-care）と安全に暮らす（safety）に英語版を追加
 // 2026-12-16：情報・セキュリティのことば（it-words）と心理学のことば（psychology-words）を追加
 // 2026-12-12：防犯・情報漏えい・障がい福祉・ひとり親・暮らしの相談の5ページに英語版を追加
-for (const n of ['weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket']) {
+for (const n of ['today', 'weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket']) {
   PAIR_EXTRA[`${n}.html`] = [`${n}.html`, `${n}.en.html`];
   PAIR_EXTRA[`${n}.en.html`] = [`${n}.html`, `${n}.en.html`];
 }
@@ -186,7 +189,7 @@ const putTags = (html, tags) => {
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// extraPaths：組み立て時に作ったページ（都道府県別のページなど。日本語だけ）を sitemap に足す
+// extraPaths：組み立て時に作ったページ（都道府県別のページなど）を sitemap に足す
 export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), extraPaths = [] }) {
   const base = parseSiteUrl(siteUrl);
   // 組み立て結果に実際にあるページだけで組を作る（英語版がまだ無い段階でも、無いページへのリンクを書かない）
@@ -194,7 +197,15 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
   // 美術館の絵がまだ置かれていない段階では、サイト共通の絵を使う（無い画像を指さない）
   const museumArt = files.has(IMAGES.museum.file) ? 'museum' : 'site';
   const have = (p) => p === '' || p.startsWith('?') || files.has(p);
-  const pairOf = (name) => (PAIRS[name] && PAIRS[name].every(have) ? PAIRS[name] : null);
+  // 都道府県別のページは、番号が同じ日英のページを組にする
+  const prefPair = (name) => {
+    const m = name.match(/^(welfare-pref(?:-\d{2})?)(?:\.en)?\.html$/);
+    return m ? [`${m[1]}.html`, `${m[1]}.en.html`] : null;
+  };
+  const pairOf = (name) => {
+    const pair = PAIRS[name] || prefPair(name);
+    return pair && pair.every(have) ? pair : null;
+  };
   for (const name of readdirSync(out).filter((n) => n.endsWith('.html'))) {
     const file = resolve(out, name);
     let html = readFileSync(file, 'utf8');
