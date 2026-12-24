@@ -571,9 +571,9 @@
             "en": "Long-term care service information system"
           },
           "desc": {
-            "ja": "介護サービスの事業所などを、地域からさがせる国のシステムです。",
-            "jaKana": "かいご サービスの じぎょうしょ などを、ちいきから さがせる くにの システム です。",
-            "en": "A national system to search for care service providers by area (Japanese)."
+            "ja": "介護サービスの事業所などを、地域からさがせる国のシステムです。2026年12月12日から止まっているため、急ぐときは市区町村の窓口か地域包括支援センターへ。",
+            "jaKana": "かいご サービスの じぎょうしょ などを、ちいきから さがせる くにの システム です。いまは とまって いるため、いそぐ ときは しくちょうそんの まどぐちか ちいき ほうかつ しえん センターへ。",
+            "en": "Search for care service providers by area (Japanese). Not available since 12 December 2026; please ask your city office."
           },
           "url": "https://www.kaigokensaku.mhlw.go.jp/"
         },

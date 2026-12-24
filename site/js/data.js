@@ -33,11 +33,11 @@ export const DIR_LAYERS = { care: ['welfare', 'mental'], outbreak: ['outbreak'],
 
 // 応答が返ってこないまま待ち続けないよう、待つ時間に上限を設ける（上限を過ぎたら失敗として扱い、エラーの案内へ進む）
 const LOAD_TIMEOUT_MS = 25000;
-async function getJson(path) {
+async function getJson(path, opt = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), LOAD_TIMEOUT_MS);
   try {
-    const res = await fetch(path, { cache: 'no-cache', signal: ctl.signal });
+    const res = await fetch(path, { cache: 'no-cache', signal: ctl.signal, ...opt });
     if (!res.ok) throw new Error(`load failed: ${path}`);
     return await res.json();
   } finally {
@@ -61,7 +61,7 @@ export async function loadAll() {
   const data = { meta, countries, countryMap, shapes, layers, directory: null };
   // 公式リンク集は補助情報で大きいため、地球儀に要るデータを読み終えてから読み始める（2026-12-11。回線が遅いときにトップの表示を先にする）。
   // 読めなくても地球儀は表示し、読めたら開いている国の欄を描き直す（main.js）
-  data.directoryReady = getJson('data/directory.json')
+  data.directoryReady = getJson('data/directory.json', { priority: 'low' })
     .catch(() => null)
     .then((d) => (data.directory = d));
   return data;
@@ -84,7 +84,7 @@ export const formatDate = (iso) =>
   iso ? new Intl.DateTimeFormat(locale(), { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—';
 export const formatDateTime = (iso) =>
   iso
-    ? new Intl.DateTimeFormat(locale(), { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)) +
+    ? new Intl.DateTimeFormat(locale(), { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit' }).format(new Date(iso)) +
       (lang === 'en' ? ' (JST)' : '（日本時間）')
     : '—';
 

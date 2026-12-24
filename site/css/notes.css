@@ -100,7 +100,7 @@ html.light .survival .door-quiet { --door: #4d5e2c; }
   html.sv-print-card .survival .tk-card { font-size: 11px; padding: 3mm 4mm !important; }
   html.sv-print-card .survival .tk-card input { height: 6.5mm; min-height: 0; }
 }
-/* 入口の箱の並びは、左右の余白をそろえる（説明ページの箇条書きの字下げが当たって、スマホで全体が右へずれ、左寄りの見た目になっていた。2026-12-19 U-012） */
+/* 入口の箱の並びは、左右の余白をそろえる（説明ページの箇条書きの字下げが当たって、スマホで全体が右へずれ、左寄りの見た目になっていた。2026-12-19） */
 body.survival .doc-wrap .door-grid { padding-left: 0; padding-right: 0; }
 @media (max-width: 480px) {
   body.survival .doc-wrap .door { padding: 14px 14px 12px 16px; }

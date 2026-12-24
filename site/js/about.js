@@ -10,7 +10,7 @@ const BY = isEn ? { operator: 'Operator', ai: 'AI assistant (reviewed by the ope
 const locale = isEn ? 'en-US' : 'ja-JP';
 const fmt = (iso, time) =>
   iso
-    ? new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', ...(time ? { hour: '2-digit', minute: '2-digit' } : {}) }).format(new Date(iso)) +
+    ? new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', ...(time ? { hour: locale.startsWith('en') ? 'numeric' : '2-digit', minute: '2-digit' } : {}) }).format(new Date(iso)) +
       (time ? (isEn ? ' (JST)' : '（日本時間）') : '')
     : '—';
 const el = (tag, text) => {

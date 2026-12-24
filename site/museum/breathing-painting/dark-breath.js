@@ -464,7 +464,7 @@
     else if (phase === 'game' && game.bird && game.fail < 0 && game.okT < 0) { const b = game.bird; b.x = F.x - F.w * 0.05; b.y = F.y; b.free = true; b.flyT = T; game.okT = T; game.saved++; emit('saved', game.saved); }
   });
   const speedBtn = $('speed');
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const restart = $('restart'); if (restart) restart.addEventListener('click', () => { resetBreath(); setPhase('breath'); });
   const textBtn = $('textBtn'), textSec = $('text');
   if (textBtn && textSec) textBtn.addEventListener('click', () => { const open = !textSec.classList.contains('on'); textSec.classList.toggle('on', open); textBtn.setAttribute('aria-expanded', String(open)); });

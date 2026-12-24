@@ -2,6 +2,7 @@
 // 文字はすべて textContent で入れる（HTML として解釈しない）。出典のリンクは https のものだけ（組み立て時に許可リストで検査済み）。
 // 外部への通信はしない（同じサイトの JSON だけを読む）。
 import { revealResults } from './reveal.js';
+import { showPaged } from './pager.js';
 
 const isEn = document.documentElement.lang === 'en';
 const locale = isEn ? 'en-US' : 'ja-JP';
@@ -76,14 +77,15 @@ async function showSiteLog() {
   const target = document.getElementById('changelog');
   try {
     const log = await getJson('data/changelog.json');
-    target.replaceChildren();
-    const ul = el('ul', 'log-list');
-    for (const e of log.entries) {
-      const li = el('li');
-      li.append(el('span', 'log-date', fmt(e.date)), document.createTextNode(pick(e.summary)), el('span', 'item-meta', isEn ? ` (${BY[e.by.split('-')[0]] || e.by})` : `（${BY[e.by.split('-')[0]] || e.by}）`));
-      ul.append(li);
-    }
-    target.append(ul);
+    showPaged(target, log.entries, (entries) => {
+      const ul = el('ul', 'log-list');
+      for (const e of entries) {
+        const li = el('li');
+        li.append(el('span', 'log-date', fmt(e.date)), document.createTextNode(pick(e.summary)), el('span', 'item-meta', isEn ? ` (${BY[e.by.split('-')[0]] || e.by})` : `（${BY[e.by.split('-')[0]] || e.by}）`));
+        ul.append(li);
+      }
+      return ul;
+    });
   } catch {
     target.textContent = isEn ? 'The update history could not be loaded.' : '更新履歴を読み込めませんでした。';
   }
@@ -117,10 +119,11 @@ async function showSecurityLog() {
   const target = document.getElementById('security-log');
   try {
     const log = await getJson('data/security-log.json');
-    target.replaceChildren();
-    const ul = el('ul', 'log-list');
-    for (const e of log.entries) ul.append(securityItem(e));
-    target.append(ul);
+    showPaged(target, log.entries, (entries) => {
+      const ul = el('ul', 'log-list');
+      for (const e of entries) ul.append(securityItem(e));
+      return ul;
+    });
   } catch {
     target.textContent = isEn ? 'The security record could not be loaded.' : 'セキュリティ対策の記録を読み込めませんでした。';
   }

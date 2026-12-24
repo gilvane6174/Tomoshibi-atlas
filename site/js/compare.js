@@ -30,7 +30,7 @@ const fmt = (v, ind) => {
   return ind.unit === '%' ? `${s}%` : ind.unit === 'intl$' ? (isEn ? `$${s}` : `${s}国際ドル`) : s;
 };
 // 取得日時は日本時間で表示し、JST／日本時間を必ず付ける（英語版で閲覧者の国の時刻と誤解されないように）
-const fmtDate = (iso) => new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)) + (isEn ? ' JST' : '（日本時間）');
+const fmtDate = (iso) => new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: isEn ? 'numeric' : '2-digit', minute: '2-digit' }).format(new Date(iso)) + (isEn ? ' JST' : '（日本時間）');
 
 const state = { i: 0, sort: 'desc', filter: '' }; // sort: desc（値の大きい順）／asc（値の小さい順）／name（名前の順）
 
@@ -147,7 +147,7 @@ function render(data, countries) {
     ]);
     if (!Array.isArray(data?.indicators) || !data.indicators.length || !Array.isArray(countries)) throw new Error('shape');
     // 取得を止めている指標（利用条件の確認待ちなど。status: disabled）は表示しない
-    // 「働く人の暮らしとAI」の指標（group: 'work'）は、値の順に並べる表には出さない（その画面の名前の順の表と散布図だけ。N-026）
+    // 「働く人の暮らしとAI」の指標（group: 'work'）は、値の順に並べる表には出さない（その画面の名前の順の表と散布図だけ。）
     data.indicators = data.indicators.filter((x) => x.status !== 'disabled' && x.group !== 'work');
     const input = document.getElementById('cmp-filter');
     input.addEventListener('input', () => {

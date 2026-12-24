@@ -217,6 +217,7 @@
     if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); dpr *= s; }
     if (w === W && h === H && fA) return;
     W = w; H = h; cv.width = W; cv.height = H; src.width = W; src.height = H;
+    for (const o of [fA, fB2]) if (o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.f); } // 前の大きさの下地を片づける
     fA = fbo(Math.max(2, W >> 2), Math.max(2, H >> 2)); fB2 = fbo(Math.max(2, W >> 2), Math.max(2, H >> 2));
     const cell = (P0.cell || 3) * (wantLite() ? 1.8 : 1) * Math.max(1, dpr * 0.8);
     buildPoints(W, H, cell);

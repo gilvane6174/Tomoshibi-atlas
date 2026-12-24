@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "_note": "日本の47都道府県の、福祉・生活支援の公式ページ（福祉の探し方ページで表示）。各都道府県の公式ドメインのページだけ。確認の記録は evidence.json。リンクがない県は、全国共通の窓口の案内を表示する。",
-  "reviewedAt": "2026-12-19",
+  "reviewedAt": "2026-12-23",
   "prefectures": [
     {
       "code": "01",
@@ -571,6 +571,15 @@
           "url": "https://www.pref.iwate.jp/kurashikankyou/fukushi/seikatujiritsusien/1003572.html"
         },
         {
+          "id": "jp-pref-03-mind",
+          "role": "mind",
+          "title": {
+            "ja": "岩手県「岩手県精神保健福祉センター」",
+            "en": "Iwate Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.iwate.jp/seishinhoken/index.html"
+        },
+        {
           "id": "jp-pref-03-bousai",
           "role": "bousai",
           "title": {
@@ -828,6 +837,15 @@
             "en": "Miyagi: help for people struggling to make ends meet, with consultation offices"
           },
           "url": "https://www.pref.miyagi.jp/soshiki/syahuku/konkyusya1.html"
+        },
+        {
+          "id": "jp-pref-04-mind",
+          "role": "mind",
+          "title": {
+            "ja": "宮城県「精神保健福祉センター」",
+            "en": "Miyagi Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.miyagi.jp/soshiki/seihocnt/index.html"
         },
         {
           "id": "jp-pref-04-bousai",
@@ -1089,6 +1107,15 @@
           "url": "https://www.pref.akita.lg.jp/pages/archive/9336"
         },
         {
+          "id": "jp-pref-05-mind",
+          "role": "mind",
+          "title": {
+            "ja": "秋田県「精神保健福祉センター」",
+            "en": "Akita Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.akita.lg.jp/pages/genre/seiho"
+        },
+        {
           "id": "jp-pref-05-bousai",
           "role": "bousai",
           "title": {
@@ -1348,6 +1375,15 @@
           "url": "https://www.pref.yamagata.jp/090014/kenfuku/fukushi/seikatsuhogo/jiritsushien.html"
         },
         {
+          "id": "jp-pref-06-mind",
+          "role": "mind",
+          "title": {
+            "ja": "山形県精神保健福祉センター",
+            "en": "Yamagata: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.yamagata.jp/091013/kenfuku/shogai/iryo/hokenfukushicenter/seishinhokencenter.html"
+        },
+        {
           "id": "jp-pref-06-bousai",
           "role": "bousai",
           "title": {
@@ -1605,6 +1641,15 @@
             "en": "Fukushima: hardship support, with offices for every municipality"
           },
           "url": "https://www.pref.fukushima.lg.jp/sec/21025a/jiritsusokushinmoderu2.html"
+        },
+        {
+          "id": "jp-pref-07-mind",
+          "role": "mind",
+          "title": {
+            "ja": "福島県「精神保健福祉センター」",
+            "en": "Fukushima Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.fukushima.lg.jp/sec/21840a/"
         },
         {
           "id": "jp-pref-07-bousai",
@@ -2119,6 +2164,15 @@
           "url": "https://www.pref.tochigi.lg.jp/e12/seikatusienn.html"
         },
         {
+          "id": "jp-pref-09-mind",
+          "role": "mind",
+          "title": {
+            "ja": "栃木県「栃木県精神保健福祉センター」",
+            "en": "Tochigi Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.tochigi.lg.jp/e67/welfare/hoken-eisei/seishin/1282106649278.html"
+        },
+        {
           "id": "jp-pref-09-bousai",
           "role": "bousai",
           "title": {
@@ -2375,6 +2429,15 @@
             "en": "Gunma: consultation offices for people in financial hardship"
           },
           "url": "https://www.pref.gunma.jp/page/1672.html"
+        },
+        {
+          "id": "jp-pref-10-mind",
+          "role": "mind",
+          "title": {
+            "ja": "群馬県「こころの健康センター」",
+            "en": "Gunma Prefecture: Mental Health Center"
+          },
+          "url": "https://www.pref.gunma.jp/07/p11700016.html"
         },
         {
           "id": "jp-pref-10-bousai",
@@ -2889,6 +2952,15 @@
           "url": "https://www.pref.chiba.lg.jp/kenshidou/seikatukonkyuu.html"
         },
         {
+          "id": "jp-pref-12-mind",
+          "role": "mind",
+          "title": {
+            "ja": "千葉県「こころの電話相談（精神保健福祉センター）」",
+            "en": "Chiba Prefecture: mental health phone line (Mental Health and Welfare Center)"
+          },
+          "url": "https://www.pref.chiba.lg.jp/shoufuku/soudan/index.html"
+        },
+        {
           "id": "jp-pref-12-bousai",
           "role": "bousai",
           "title": {
@@ -3159,10 +3231,10 @@
           "id": "jp-pref-13-mind",
           "role": "mind",
           "title": {
-            "ja": "東京都立中部総合精神保健福祉センター（港区・新宿区など10区）",
-            "en": "Tokyo: Central General Mental Health and Welfare Center (10 wards incl. Minato, Shinjuku)"
+            "ja": "東京都立（総合）精神保健福祉センター（3か所の担当地域と相談の電話）",
+            "en": "Tokyo: the three Mental Health and Welfare Centers (areas and phone numbers)"
           },
-          "url": "https://www.fukushi.metro.tokyo.lg.jp/chusou/index.html"
+          "url": "https://www.fukushi.metro.tokyo.lg.jp/shougai/shisetsu/c_tantou"
         },
         {
           "id": "jp-pref-13-bousai",
@@ -3894,6 +3966,15 @@
           "url": "https://www.pref.toyama.jp/1200/kurashi/kenkou/iryou/kj00017123.html"
         },
         {
+          "id": "jp-pref-16-mind",
+          "role": "mind",
+          "title": {
+            "ja": "富山県心の健康センター",
+            "en": "Toyama: Mental Health Center"
+          },
+          "url": "https://www.pref.toyama.jp/kurashi/kenkou/kenkou/kokoro/index.html"
+        },
+        {
           "id": "jp-pref-16-bousai",
           "role": "bousai",
           "title": {
@@ -4152,6 +4233,15 @@
             "en": "Ishikawa: support for people in financial hardship"
           },
           "url": "https://www.pref.ishikawa.lg.jp/kousei/safetynet/index.html"
+        },
+        {
+          "id": "jp-pref-17-mind",
+          "role": "mind",
+          "title": {
+            "ja": "石川県「石川県こころの健康センター」",
+            "en": "Ishikawa Prefecture: Mental Health Center"
+          },
+          "url": "https://www.pref.ishikawa.lg.jp/fukusi/kokoro-home/kokoro/top.html"
         },
         {
           "id": "jp-pref-17-bousai",
@@ -4414,6 +4504,15 @@
           "url": "https://www.pref.fukui.lg.jp/doc/tihuku/seikatukonkyu.html"
         },
         {
+          "id": "jp-pref-18-mind",
+          "role": "mind",
+          "title": {
+            "ja": "福井県「ふくいの精神保健福祉（ホッとサポートふくい）」",
+            "en": "Fukui Prefecture: Mental Health and Welfare Center (Hot Support Fukui)"
+          },
+          "url": "https://www.pref.fukui.lg.jp/doc/soudansyo/seisin1.html"
+        },
+        {
           "id": "jp-pref-18-bousai",
           "role": "bousai",
           "title": {
@@ -4671,6 +4770,15 @@
             "en": "Yamanashi: consultation windows for people in financial hardship"
           },
           "url": "https://www.pref.yamanashi.jp/hokensom/jiritsusoudanshien.html"
+        },
+        {
+          "id": "jp-pref-19-mind",
+          "role": "mind",
+          "title": {
+            "ja": "山梨県「山梨県立精神保健福祉センター」",
+            "en": "Yamanashi Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.yamanashi.jp/seishin-hk/index.html"
         },
         {
           "id": "jp-pref-19-bousai",
@@ -5185,6 +5293,15 @@
           "url": "https://www.pref.gifu.lg.jp/soshiki/11219/"
         },
         {
+          "id": "jp-pref-21-mind",
+          "role": "mind",
+          "title": {
+            "ja": "岐阜県精神保健福祉センター",
+            "en": "Gifu: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.gifu.lg.jp/soshiki/22606/"
+        },
+        {
           "id": "jp-pref-21-bousai",
           "role": "bousai",
           "title": {
@@ -5441,6 +5558,15 @@
             "en": "Shizuoka: public assistance and support for people in financial hardship"
           },
           "url": "https://www.pref.shizuoka.jp/kenkofukushi/shakaifukushi/seikatsuhogo/index.html"
+        },
+        {
+          "id": "jp-pref-22-mind",
+          "role": "mind",
+          "title": {
+            "ja": "静岡県「精神保健福祉センター」",
+            "en": "Shizuoka: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.shizuoka.jp/kenkofukushi/shogaifukushi/seishinhoken/1004161/index.html"
         },
         {
           "id": "jp-pref-22-bousai",
@@ -5701,6 +5827,15 @@
           "url": "https://www.pref.aichi.jp/soshiki/chiikifukushi/seikatsukonkyu.html"
         },
         {
+          "id": "jp-pref-23-mind",
+          "role": "mind",
+          "title": {
+            "ja": "愛知県「精神保健福祉センター」",
+            "en": "Aichi Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.aichi.jp/soshiki/seishin-c/"
+        },
+        {
           "id": "jp-pref-23-bousai",
           "role": "bousai",
           "title": {
@@ -5956,6 +6091,15 @@
             "en": "Mie: consultation windows for people in financial hardship"
           },
           "url": "https://www.pref.mie.lg.jp/FUKUSHI/HP/88169000001.htm"
+        },
+        {
+          "id": "jp-pref-24-mind",
+          "role": "mind",
+          "title": {
+            "ja": "三重県「こころの健康センター（精神保健福祉センター）」",
+            "en": "Mie Prefecture: Mental Health Center"
+          },
+          "url": "https://www.pref.mie.lg.jp/KOKOROC/HP/"
         },
         {
           "id": "jp-pref-24-bousai",
@@ -6467,6 +6611,15 @@
           "url": "https://www.pref.kyoto.jp/ss-shien/seikatukonkyusya1.html"
         },
         {
+          "id": "jp-pref-26-mind",
+          "role": "mind",
+          "title": {
+            "ja": "京都府「京都府精神保健福祉総合センター」",
+            "en": "Kyoto Prefecture: Comprehensive Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.kyoto.jp/health/"
+        },
+        {
           "id": "jp-pref-26-bousai",
           "role": "bousai",
           "title": {
@@ -6723,6 +6876,15 @@
             "en": "Osaka: support system for people in hardship and where to consult"
           },
           "url": "https://www.pref.osaka.lg.jp/o090020/shakaiengo/seikon_gaiyou/index.html"
+        },
+        {
+          "id": "jp-pref-27-mind",
+          "role": "mind",
+          "title": {
+            "ja": "大阪府「こころの電話相談（こころの健康総合センター）」",
+            "en": "Osaka Prefecture: mental health phone lines (Mental Health Center)"
+          },
+          "url": "https://www.pref.osaka.lg.jp/o100220/kokoronokenko/soudan2/telsoudan.html"
         },
         {
           "id": "jp-pref-27-bousai",
@@ -6984,6 +7146,15 @@
           "url": "https://web.pref.hyogo.lg.jp/kf03/seikatsukonkyu.html"
         },
         {
+          "id": "jp-pref-28-mind",
+          "role": "mind",
+          "title": {
+            "ja": "兵庫県「精神保健福祉センターとは」",
+            "en": "Hyogo Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://web.pref.hyogo.lg.jp/kf21/hw35_000000005.html"
+        },
+        {
           "id": "jp-pref-28-bousai",
           "role": "bousai",
           "title": {
@@ -7242,6 +7413,15 @@
           "url": "https://www.pref.nara.lg.jp/n063/39628.html"
         },
         {
+          "id": "jp-pref-29-mind",
+          "role": "mind",
+          "title": {
+            "ja": "奈良県「相談窓口（奈良県精神保健福祉センター）」",
+            "en": "Nara Prefecture: Mental Health and Welfare Center: where to get help"
+          },
+          "url": "https://www.pref.nara.lg.jp/n087/38622.html"
+        },
+        {
           "id": "jp-pref-29-bousai",
           "role": "bousai",
           "title": {
@@ -7497,6 +7677,15 @@
             "en": "Wakayama: hardship support system with a list of consultation windows"
           },
           "url": "https://www.pref.wakayama.lg.jp/prefg/040100/seikatukonkyu/seikatukonkyu.html"
+        },
+        {
+          "id": "jp-pref-30-mind",
+          "role": "mind",
+          "title": {
+            "ja": "和歌山県精神保健福祉センター",
+            "en": "Wakayama: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.wakayama.lg.jp/prefg/050301/050301/index1.html"
         },
         {
           "id": "jp-pref-30-bousai",
@@ -8256,6 +8445,15 @@
           "url": "https://www.pref.okayama.lg.jp/page/689589.html"
         },
         {
+          "id": "jp-pref-33-mind",
+          "role": "mind",
+          "title": {
+            "ja": "岡山県「精神保健福祉相談について」",
+            "en": "Okayama Prefecture: Mental Health and Welfare Center: consultations"
+          },
+          "url": "https://www.pref.okayama.lg.jp/page/detail-29616.html"
+        },
+        {
           "id": "jp-pref-33-bousai",
           "role": "bousai",
           "title": {
@@ -8764,6 +8962,15 @@
           "url": "https://www.pref.yamaguchi.lg.jp/soshiki/44/18185.html"
         },
         {
+          "id": "jp-pref-35-mind",
+          "role": "mind",
+          "title": {
+            "ja": "山口県精神保健福祉センター",
+            "en": "Yamaguchi: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.yamaguchi.lg.jp/soshiki/47/178400.html"
+        },
+        {
           "id": "jp-pref-35-bousai",
           "role": "bousai",
           "title": {
@@ -9035,6 +9242,15 @@
             "en": "Tokushima: consultation on public assistance and support for people in hardship"
           },
           "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/chiikifukushi/7245697/"
+        },
+        {
+          "id": "jp-pref-36-mind",
+          "role": "mind",
+          "title": {
+            "ja": "徳島県「徳島県精神保健福祉センター」",
+            "en": "Tokushima Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/shogaifukushi/2013061800050"
         },
         {
           "id": "jp-pref-36-bousai",
@@ -9546,6 +9762,15 @@
           "url": "https://www.pref.ehime.jp/page/14914.html"
         },
         {
+          "id": "jp-pref-38-mind",
+          "role": "mind",
+          "title": {
+            "ja": "愛媛県「愛媛県心と体の健康センター」",
+            "en": "Ehime Prefecture: Mental and Physical Health Center"
+          },
+          "url": "https://www.pref.ehime.jp/h25118/index.html"
+        },
+        {
           "id": "jp-pref-38-bousai",
           "role": "bousai",
           "title": {
@@ -9801,6 +10026,15 @@
             "en": "Kochi: list of consultation windows for everyday life problems"
           },
           "url": "https://www.pref.kochi.lg.jp/doc/konnannanayamisoudan/"
+        },
+        {
+          "id": "jp-pref-39-mind",
+          "role": "mind",
+          "title": {
+            "ja": "高知県「心の健康相談について」",
+            "en": "Kochi Prefecture: Mental Health and Welfare Center: mental health consultations"
+          },
+          "url": "https://www.pref.kochi.lg.jp/doc/kokorono/"
         },
         {
           "id": "jp-pref-39-bousai",
@@ -10061,6 +10295,15 @@
           "url": "https://www.pref.fukuoka.lg.jp/contents/seikatukonkyuusyajiritusiennseido.html"
         },
         {
+          "id": "jp-pref-40-mind",
+          "role": "mind",
+          "title": {
+            "ja": "福岡県精神保健福祉センター",
+            "en": "Fukuoka: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.fukuoka.lg.jp/soshiki/4404407/"
+        },
+        {
           "id": "jp-pref-40-bousai",
           "role": "bousai",
           "title": {
@@ -10318,6 +10561,15 @@
           "url": "https://www.pref.saga.lg.jp/kiji00310113/index.html"
         },
         {
+          "id": "jp-pref-41-mind",
+          "role": "mind",
+          "title": {
+            "ja": "佐賀県「佐賀県精神保健福祉センター」",
+            "en": "Saga Prefecture: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.saga.lg.jp/list02684.html"
+        },
+        {
           "id": "jp-pref-41-bousai",
           "role": "bousai",
           "title": {
@@ -10569,10 +10821,19 @@
           "id": "jp-pref-42-main",
           "role": "main",
           "title": {
-            "ja": "長崎県「くらしの困りごとをご相談ください！（生活困窮者自立支援制度）」",
+            "ja": "長崎県「生活困窮者自立支援制度」（市や町ごとの相談窓口）",
             "en": "Nagasaki: consult about everyday hardship (livelihood support system)"
           },
-          "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/shakaihukushi/hogo-jiritsu/495589.html"
+          "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/fukushi/shakaifukushi/hogo-jiritsu/"
+        },
+        {
+          "id": "jp-pref-42-mind",
+          "role": "mind",
+          "title": {
+            "ja": "長崎県「長崎こども・女性・障がい者支援センター」（こころの相談）",
+            "en": "Nagasaki: Children, Women and Disability Support Center (mental health advice)"
+          },
+          "url": "https://www.pref.nagasaki.jp/section/na-shien-c/index.html"
         },
         {
           "id": "jp-pref-42-bousai",
@@ -10831,6 +11092,15 @@
           "url": "https://www.pref.kumamoto.jp/soshiki/34/50796.html"
         },
         {
+          "id": "jp-pref-43-mind",
+          "role": "mind",
+          "title": {
+            "ja": "熊本県「精神保健福祉センター」",
+            "en": "Kumamoto: Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.kumamoto.jp/soshiki/40/"
+        },
+        {
           "id": "jp-pref-43-bousai",
           "role": "bousai",
           "title": {
@@ -11083,6 +11353,15 @@
             "en": "Oita: livelihood support system and consultation windows by municipality"
           },
           "url": "https://www.pref.oita.jp/soshiki/12000/seikatsukonkyu02.html"
+        },
+        {
+          "id": "jp-pref-44-mind",
+          "role": "mind",
+          "title": {
+            "ja": "大分県「大分県こころとからだの相談支援センター」",
+            "en": "Oita Prefecture: Mental and Physical Health Consultation Center"
+          },
+          "url": "https://www.pref.oita.jp/site/kokorotokarada/"
         },
         {
           "id": "jp-pref-44-bousai",
@@ -11339,6 +11618,15 @@
             "en": "Miyazaki: special support site for people in financial hardship"
           },
           "url": "https://www.pref.miyazaki.lg.jp/mina-terasu/index.html"
+        },
+        {
+          "id": "jp-pref-45-mind",
+          "role": "mind",
+          "title": {
+            "ja": "宮崎県「こころの悩みの相談窓口（県の自殺対策のページ）」",
+            "en": "Miyazaki Prefecture: where to get help with mental health (suicide prevention page)"
+          },
+          "url": "https://www.pref.miyazaki.lg.jp/fukushihoken/kurashi/shakaifukushi/20191203100441.html"
         },
         {
           "id": "jp-pref-45-bousai",
@@ -11854,6 +12142,15 @@
             "en": "Okinawa: list of self-reliance support consultation centres"
           },
           "url": "https://www.pref.okinawa.lg.jp/kyoiku/seikatufukushi/1007920/1033704.html"
+        },
+        {
+          "id": "jp-pref-47-mind",
+          "role": "mind",
+          "title": {
+            "ja": "沖縄県立総合精神保健福祉センター",
+            "en": "Okinawa: Prefectural General Mental Health and Welfare Center"
+          },
+          "url": "https://www.pref.okinawa.lg.jp/iryokenko/kenko/1018573/1017869/"
         },
         {
           "id": "jp-pref-47-bousai",

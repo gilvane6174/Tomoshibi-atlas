@@ -123,7 +123,7 @@
     let opened = [];
     addEventListener('beforeprint', () => {
       if (opened.length) return; // 続けて呼ばれても、最初の状態を覚えておく
-      opened = [...document.querySelectorAll('details:not([open])')];
+      opened = [...document.querySelectorAll('details:not([open]):not(.guide-region)')]; // 全国の都道府県の一覧だけは、開いてある地方だけを紙に載せる（全部だと80ページを超える）
       for (const d of opened) d.open = true;
     });
     addEventListener('afterprint', () => {
@@ -134,7 +134,7 @@
 
   // ほかのページから「#power」などの節へのリンクで開いたとき、文字や部品の読み込みで縦の長さが変わり、
   // 着いた場所がずれることがある（スマホで多い）。読み込みが終わったら、その節の見出しへもう一度合わせる。
-  // 読む人が自分で動かしたあとは何もしない（2026-12-19 U-007・U-013）
+  // 読む人が自分で動かしたあとは何もしない（2026-12-19）
   (function keepHash() {
     // 節の名前は英数字とハイフンだけ（それ以外は何もしない）
     const id = location.hash.slice(1);

@@ -1,4 +1,6 @@
 /* 言葉を救う海：この展示だけの見た目。共通の stillness.css / museum-ui.css のあとに読む */
+/* 流す言葉の欄：文字は打てない。触れると言葉が変わる */
+#word { cursor: pointer; }
 /* パソコンの幅では、最後に出る文字（結末の言葉）を少し大きく。スマホ（720px 以下）は今のまま */
 @media (min-width: 721px) {
   body[data-work="sea"] #ending .e1 { font-size: 17px; letter-spacing: 0.22em; }
@@ -13,3 +15,4 @@
 }
 /* 画面に常に出ていた案内文は出さない（作者の指示「説明文現れるの不要」） */
 body[data-work="sea"] .st-hint { display: none !important; }
+.st-say input, .st-say button { touch-action: manipulation; }

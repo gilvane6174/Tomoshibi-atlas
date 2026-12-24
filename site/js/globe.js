@@ -1,6 +1,9 @@
 // 地球儀の描画と操作（自動回転・ドラッグ・ホイール拡大・指定地点への移動）。
 // d3-geo（同梱）の正射図法で canvas に描く。外部通信なし。
 
+import { CITY_LIGHTS } from './city-lights.js';
+import { makeEarthMap } from './earth-map.js';
+
 const d3 = window.d3;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,9 +102,6 @@ export class Globe {
   #updateSun() {
     const [lon, lat] = subsolarPoint();
     this.sun = [lon, lat];
-    const anti = [lon + 180 > 180 ? lon - 180 : lon + 180, -lat];
-    const circle = (r) => d3.geoCircle().center(anti).radius(r).precision(2)();
-    this.night = { golden: circle(96), dark: circle(90), deep: circle(84) };
     this.dirty = true;
   }
 
@@ -343,6 +343,18 @@ export class Globe {
   }
 
   #loop(t) {
+    // ゆっくり回っているだけのときは、1秒30コマで十分（電池を節約する）。指で動かしたとき・寄せるときは、そのままの細かさで描く
+    // 季節の演出が出ているあいだは、後ろの地球儀を休ませる（演出がかくつかないように。終わったら続きから回る）
+    if (document.body.classList.contains('season-on')) {
+      this.lastT = t;
+      this.dirty = true;
+      requestAnimationFrame((n) => this.#loop(n));
+      return;
+    }
+    if (this.lastT && t - this.lastT < 31 && !this.dirty && !this.intro && !this.anim) {
+      requestAnimationFrame((n) => this.#loop(n));
+      return;
+    }
     const dt = this.lastT ? Math.min(0.1, (t - this.lastT) / 1000) : 0;
     this.lastT = t;
     if (this.intro) {
@@ -388,6 +400,151 @@ export class Globe {
     return [-sx, sy]; // 画面の y は下向き
   }
 
+  // 陸の色と雲：世界全体の平らな絵（earth-map.js）を1回だけ作り、いまの向きの球に写す。
+  // 絵は少しずつ作り、できあがったらふわっと現れる（最初の表示を待たせない）。色は気候のおおまかな印象、雲は作りもの（実際の天気ではない）
+  #dayMap(t) {
+    if (!this.dayStart) {
+      this.dayStart = true;
+      const go = () => makeEarthMap().then((flat) => {
+        this.dayFlat = flat;
+        this.dayAt = performance.now();
+        this.dirty = true;
+      });
+      setTimeout(go, 250);
+    }
+    if (!this.dayFlat) return null;
+    if (!this.day) {
+      const N = this.w < 700 ? 288 : 440; // 球に写す絵の細かさ
+      const mk = () => {
+        const c = document.createElement('canvas');
+        c.width = c.height = N;
+        const g = c.getContext('2d');
+        return { c, g, d: g.createImageData(N, N) };
+      };
+      // 円の中の点ごとの、見る人から見た向き（右・上・手前）を先に計算しておく
+      const px = [];
+      for (let j = 0; j < N; j++) {
+        for (let i = 0; i < N; i++) {
+          let x = ((i + 0.5) / N) * 2 - 1;
+          let y = 1 - ((j + 0.5) / N) * 2;
+          const rr = x * x + y * y;
+          if (rr > 1.04) continue;
+          const q = rr > 0.998 ? Math.sqrt(0.998 / rr) : 1;
+          x *= q;
+          y *= q;
+          px.push(j * N + i, x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y)));
+        }
+      }
+      this.day = { flat: this.dayFlat, land: mk(), cloud: mk(), px: Float32Array.from(px), key: '' };
+    }
+    const on = reduceMotion ? 1 : Math.min(1, (performance.now() - this.dayAt) / 1200);
+    if (on < 1) this.dirty = true;
+    const D = this.day;
+    const rot = this.projection.rotate();
+    const key = rot.map((v) => v.toFixed(2)).join();
+    if (key !== D.key) {
+      D.key = key;
+      // 画面の右・上・手前が、地球のどの向きにあたるか（3本の軸を、回転を戻して求める）
+      const inv = d3.geoRotation(rot);
+      const ax = (lon, lat) => {
+        const [a, b] = inv.invert([lon, lat]);
+        return [Math.cos(b * RAD) * Math.cos(a * RAD), Math.cos(b * RAD) * Math.sin(a * RAD), Math.sin(b * RAD)];
+      };
+      const X = ax(90, 0);
+      const Y = ax(0, 90);
+      const Z = ax(0, 0);
+      const { w, h, land, cloud } = D.flat;
+      const a = new Uint32Array(D.land.d.data.buffer);
+      const b = new Uint32Array(D.cloud.d.data.buffer);
+      const P = D.px;
+      const kx = w / (2 * Math.PI);
+      const ky = h / Math.PI;
+      for (let k = 0; k < P.length; k += 4) {
+        const x = P[k + 1];
+        const y = P[k + 2];
+        const z = P[k + 3];
+        const vx = x * X[0] + y * Y[0] + z * Z[0];
+        const vy = x * X[1] + y * Y[1] + z * Z[1];
+        const vz = x * X[2] + y * Y[2] + z * Z[2];
+        const u = ((Math.atan2(vy, vx) + Math.PI) * kx) | 0;
+        const v = ((Math.PI / 2 - Math.asin(vz > 1 ? 1 : vz < -1 ? -1 : vz)) * ky) | 0;
+        const q = (v >= h ? h - 1 : v) * w + (u >= w ? 0 : u);
+        a[P[k]] = land[q];
+        b[P[k]] = cloud[q];
+      }
+      D.land.g.putImageData(D.land.d, 0, 0);
+      D.cloud.g.putImageData(D.cloud.d, 0, 0);
+    }
+    return { land: D.land.c, cloud: D.cloud.c, on };
+  }
+
+  // 昼と夜の陰：太陽の当たり具合を、球の丸みに沿って小さな絵（128×128）で計算し、引きのばして重ねる。
+  // 昼から夜へ切れ目なく暗くなり、境目に淡い夕焼け色が入る。ぼかしの機能（ctx.filter）は使わないので、どの端末でも同じに見える
+  #shade(night, dusk) {
+    const N = 128;
+    if (!this.shadeCanvas) {
+      this.shadeCanvas = document.createElement('canvas');
+      this.shadeCanvas.width = this.shadeCanvas.height = N;
+      this.shadeCtx = this.shadeCanvas.getContext('2d');
+      this.shadeData = this.shadeCtx.createImageData(N, N);
+    }
+    const d = this.shadeData.data;
+    // 見ている向きから見た、太陽の方向（x＝右、y＝下、z＝手前）
+    const [lon, lat] = d3.geoRotation(this.projection.rotate())(this.sun);
+    const sx = Math.cos(lat * RAD) * Math.sin(lon * RAD);
+    const sy = -Math.sin(lat * RAD);
+    const sz = Math.cos(lat * RAD) * Math.cos(lon * RAD);
+    for (let j = 0, k = 0; j < N; j++) {
+      const y = ((j + 0.5) / N) * 2 - 1;
+      for (let i = 0; i < N; i++, k += 4) {
+        const x = ((i + 0.5) / N) * 2 - 1;
+        const rr = x * x + y * y;
+        const q = rr > 1 ? 1 / Math.sqrt(rr) : 1; // ふちの外は、ふちの明るさをのばす
+        const light = x * q * sx + y * q * sy + (rr < 1 ? Math.sqrt(1 - rr) : 0) * sz; // 1＝真昼、0＝日の出・日の入り、負＝夜
+        const u = Math.min(1, Math.max(0, (0.12 - light) / 0.34));
+        const n = night * u * u * (3 - 2 * u);
+        const e = (light + 0.01) / 0.13;
+        const w = dusk * Math.exp(-e * e);
+        const al = n + w - n * w;
+        d[k] = (4 * n * (1 - w) + 236 * w) / (al || 1);
+        d[k + 1] = (9 * n * (1 - w) + 150 * w) / (al || 1);
+        d[k + 2] = (22 * n * (1 - w) + 104 * w) / (al || 1);
+        d[k + 3] = al * 255;
+      }
+    }
+    this.shadeCtx.putImageData(this.shadeData, 0, 0);
+    return this.shadeCanvas;
+  }
+
+  // 夜の側の、大きな都市の小さな灯（city-lights.js。飾り）
+  #drawCityLights(r) {
+    const { ctx, projection } = this;
+    if (r < 40) return;
+    const rad = Math.PI / 180;
+    const vec = ([lon, lat]) => [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
+    this.cities ||= CITY_LIGHTS.map((c) => ({ at: [c[0], c[1]], s: c[2], v: vec(c) }));
+    this.cityGlow ||= makeGlow('255, 206, 140');
+    const [sx, sy, sz] = vec(this.sun);
+    const [ex, ey, ez] = vec(this.center);
+    const size = Math.min(1.5, Math.max(0.6, r / 330));
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const c of this.cities) {
+      const [x, y, z] = c.v;
+      const front = x * ex + y * ey + z * ez; // 見えている側か（ふちに近いほど 0）
+      if (front < 0.08) continue;
+      const dark = -(x * sx + y * sy + z * sz); // 夜の深さ（0＝日の入りのころ）
+      const a = Math.min(1, Math.max(0, (dark - 0.02) / 0.22)) * Math.min(1, (front - 0.08) * 4) * (0.42 + 0.16 * c.s);
+      if (a < 0.03) continue;
+      const p = projection(c.at);
+      if (!p) continue;
+      const w = (5 + c.s * 2.6) * size;
+      ctx.globalAlpha = a;
+      ctx.drawImage(this.cityGlow, p[0] - w / 2, p[1] - w / 2, w, w);
+    }
+    ctx.restore();
+  }
+
   // 背景の星：夜側の方向に濃く、昼側は目をこらすと見える程度
   #drawStars(t, cx, cy) {
     const { ctx } = this;
@@ -407,11 +564,14 @@ export class Globe {
       if (a < 0.035) continue;
       const rr = s.r * (0.85 + 0.35 * f); // 夜側の星は、ほんの少し大きく
       if (s.big || (s.mid && f > 0.6)) {
-        // 明るい星は、ふんわりした光の輪をつける
-        ctx.fillStyle = `rgba(200, 215, 255, ${(a * (s.big ? 0.22 : 0.12)).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, rr * 2.8, 0, Math.PI * 2);
-        ctx.fill();
+        // 明るい星は、外へ向かって淡く消える光で描く（ふちのはっきりした円に見えないように）
+        this.glows ||= new Map();
+        if (!this.glows.has(s.c)) this.glows.set(s.c, makeGlow(s.c));
+        const w = rr * (s.big ? 9 : 7);
+        ctx.globalAlpha = Math.min(1, a);
+        ctx.drawImage(this.glows.get(s.c), x - w / 2, y - w / 2, w, w);
+        ctx.globalAlpha = 1;
+        continue;
       }
       ctx.fillStyle = `rgba(${s.c || '228, 236, 255'}, ${Math.min(1, a).toFixed(3)})`;
       ctx.beginPath();
@@ -487,13 +647,18 @@ export class Globe {
     ctx.arc(cx, cy, r * 1.09, 0, Math.PI * 2);
     ctx.fill();
 
+    // 陸の形は、1回の描画で何度も使う（海岸のにじみ・塗り・切り抜き・国境）。計算は1回だけにして使い回す
+    const land = new Path2D();
+    const landPath = d3.geoPath(projection, land);
+    for (const f of this.shapes.features) landPath(f);
+
     // 宇宙へ出ていくときだけ、絵柄を写真のような色合いへ少しずつ近づける（0＝いつもの地球儀、1＝写真寄り）
     const rl = this.realism || 0;
     // 海
     const sea = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
-    sea.addColorStop(0, mixHex('#16243a', '#1d5591', rl));
-    sea.addColorStop(0.6, mixHex('#122033', '#0d3466', rl));
-    sea.addColorStop(1, mixHex('#0b1320', '#04142e', rl));
+    sea.addColorStop(0, mixHex('#2b6299', '#1d5591', rl));
+    sea.addColorStop(0.6, mixHex('#1a4270', '#0d3466', rl));
+    sea.addColorStop(1, mixHex('#0c2140', '#04142e', rl));
     ctx.fillStyle = sea;
     ctx.beginPath();
     path({ type: 'Sphere' });
@@ -550,6 +715,31 @@ export class Globe {
       ctx.fill();
     }
 
+    // 海に映る太陽の淡い光：太陽と、見る人の真ん中の向きに、ぼんやりと1つ（陸地はこの上から塗るので、光るのは海だけ）
+    if (this.sun) {
+      const [gx, gy] = this.nightDir();
+      const gl = Math.hypot(gx, gy) || 1;
+      const th = d3.geoDistance(this.sun, this.center);
+      const on = Math.max(0, Math.cos(th * 0.62));
+      if (on > 0.02) {
+        const off = r * Math.sin(th / 2);
+        const sx = cx - (gx / gl) * off;
+        const sy = cy - (gy / gl) * off;
+        const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 0.62);
+        sg.addColorStop(0, `rgba(226, 240, 255, ${(0.2 * on).toFixed(3)})`);
+        sg.addColorStop(0.22, `rgba(170, 212, 250, ${(0.12 * on).toFixed(3)})`);
+        sg.addColorStop(0.6, `rgba(120, 180, 236, ${(0.04 * on).toFixed(3)})`);
+        sg.addColorStop(1, 'rgba(120, 180, 236, 0)');
+        ctx.save();
+        ctx.beginPath();
+        path({ type: 'Sphere' });
+        ctx.clip();
+        ctx.fillStyle = sg;
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        ctx.restore();
+      }
+    }
+
     // 経緯線
     ctx.beginPath();
     path(this.graticule);
@@ -590,13 +780,23 @@ export class Globe {
     }
 
     // 陸地（写真寄りのときは、緑と土の色を、光の当たり方でゆるやかに変える）
-    let landFill = '#22344a';
-    if (rl > 0) {
-      const lg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.35, r * 0.05, cx, cy, r);
-      lg.addColorStop(0, mixHex('#22344a', '#646d42', rl));
-      lg.addColorStop(0.55, mixHex('#22344a', '#475a32', rl));
-      lg.addColorStop(1, mixHex('#22344a', '#35422b', rl));
-      landFill = lg;
+    const landFill = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.35, r * 0.05, cx, cy, r);
+    landFill.addColorStop(0, mixHex('#4a6885', '#646d42', rl));
+    landFill.addColorStop(0.55, mixHex('#365069', '#475a32', rl));
+    landFill.addColorStop(1, mixHex('#26394f', '#35422b', rl));
+    // いつもの地球儀：海岸ぞいの海を、ごく淡く明るくする（陸の形が、線だけに頼らず見えるように）
+    if (rl < 0.98) {
+      ctx.save();
+      ctx.beginPath();
+      path({ type: 'Sphere' });
+      ctx.clip();
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = `rgba(126, 186, 222, ${(0.075 * (1 - rl)).toFixed(3)})`;
+      for (const k of [0.026, 0.012]) {
+        ctx.lineWidth = Math.max(1.5, r * k);
+        ctx.stroke(land);
+      }
+      ctx.restore();
     }
     // 写真寄りのときだけ：海岸ぞいの浅い海（大陸棚）を、明るい青緑でぼかして描く（陸地はこの上から塗る）
     if (rl > 0.02) {
@@ -608,125 +808,25 @@ export class Globe {
       ctx.strokeStyle = `rgba(70, 158, 176, ${(0.34 * rl).toFixed(3)})`;
       ctx.lineWidth = Math.max(2, r * 0.024);
       ctx.lineJoin = 'round';
-      ctx.beginPath();
-      for (const f of this.shapes.features) path(f);
-      ctx.stroke();
+      ctx.stroke(land);
       ctx.restore();
     }
     ctx.fillStyle = landFill;
-    for (const f of this.shapes.features) {
-      ctx.beginPath();
-      path(f);
-      ctx.fill();
-    }
-
-    // 写真寄りのときだけ：陸の色を気候でおおまかに塗り分ける（砂漠・森・氷）。境目はぼかす
-    if (rl > 0.02) {
+    ctx.fill(land);
+    // 陸：森・草原・砂漠・雪の色を、球に写して重ねる（宇宙へ出ていくときも同じ絵を使うので、途中で見え方が変わらない）
+    const day = r > 12 ? this.#dayMap(t) : null;
+    if (day) {
       ctx.save();
-      ctx.beginPath();
-      for (const f of this.shapes.features) path(f);
-      ctx.clip();
-      // 1つの地域を、中心ほど濃く、ふちへ向かって消えていく色（放射状のグラデーション）で塗る。
-      // ぼかしの機能（ctx.filter）は使わない：対応していないスマホ（iPhone の Safari など）では、ふちのくっきりした
-      // 黄色の円がそのまま点々と見えてしまうため（2026-12 スマホの実機で確認された見え方の修正）。どの端末でも同じ見え方になる
-      // 円の形が見えないよう、1つの地域を少しずらした3つの小さな塊に分け、ふちに向かってなだらかに消える色で重ねる（2026-12）
-      const view = this.center || [0, 0];
-      for (let i = 0; i < CLIMATE.length; i++) {
-        const [lon, lat, rad, col, a] = CLIMATE[i];
-        if (d3.geoDistance([lon, lat], view) > Math.PI / 2 + (rad * Math.PI) / 180) continue; // 地球の裏側は描かない
-        for (let k = 0; k < 3; k++) {
-          // ずらし方は地域ごとに決まった値（毎回同じ形）。東西に長く、南北に短く散らす
-          const ang = (i * 2.399 + k * 2.094) % (Math.PI * 2);
-          const clon = lon + Math.cos(ang) * rad * 0.42;
-          const clat = Math.max(-85, Math.min(85, lat + Math.sin(ang) * rad * 0.22));
-          if (d3.geoDistance([clon, clat], view) > Math.PI / 2 - 0.02) continue;
-          const pc = projection([clon, clat]);
-          if (!pc) continue;
-          const reach = rad * (k === 0 ? 1.55 : 1.15); // 色が消えきるところまで広げて塗る
-          const rr = r * Math.sin((Math.min(reach, 80) * Math.PI) / 180);
-          const gr = ctx.createRadialGradient(pc[0], pc[1], 0, pc[0], pc[1], Math.max(1, rr));
-          const alpha = a * rl * (k === 0 ? 0.6 : 0.4);
-          // 中心からなだらかに消える（つり鐘のような形）。くっきりした輪が出ないよう段を細かくする
-          gr.addColorStop(0, rgba(col, alpha));
-          gr.addColorStop(0.3, rgba(col, alpha * 0.82));
-          gr.addColorStop(0.55, rgba(col, alpha * 0.48));
-          gr.addColorStop(0.78, rgba(col, alpha * 0.18));
-          gr.addColorStop(1, rgba(col, 0));
-          ctx.fillStyle = gr;
-          ctx.beginPath();
-          path(d3.geoCircle().center([clon, clat]).radius(reach).precision(8)());
-          ctx.fill();
-        }
-      }
-      // 地表の細かな凹凸のむら（山や谷の陰影の代わり。小さな模様を敷き詰めて重ねる）
-      if (!this.landGrain) this.landGrain = makeGrain(160, 7);
-      ctx.globalAlpha = 0.5 * rl;
-      ctx.globalCompositeOperation = 'soft-light';
-      const pat = ctx.createPattern(this.landGrain, 'repeat');
-      if (pat) {
-        ctx.fillStyle = pat;
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-      }
-      // もう一段細かいむら（大きさの違う模様を重ねて、同じ模様の繰り返しに見えないようにする）
-      if (!this.landGrain2) this.landGrain2 = makeGrain(96, 13);
-      const pat2 = ctx.createPattern(this.landGrain2, 'repeat');
-      if (pat2) {
-        ctx.globalAlpha = 0.35 * rl;
-        ctx.fillStyle = pat2;
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-      }
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
+      ctx.clip(land);
+      ctx.globalAlpha = 0.96 * day.on;
+      ctx.drawImage(day.land, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
-    }
-
-    // 雲：宇宙へ出ていくときだけ、写真のように少しずつ見えてくる（地球儀だけの画面には出さない）
-    // 雲の形は作りもの（実際の今の雲ではない）。赤道の近くと中緯度に多く、東西に流れる形
-    if (rl > 0.02) {
-      if (!this.clouds) this.clouds = makeClouds();
       ctx.save();
-      // 雲は球の内側だけ（大気の外へはみ出さない）
       ctx.beginPath();
       path({ type: 'Sphere' });
       ctx.clip();
-      const k = r / 57.2958; // 1度あたりの画面の長さ
-      if (!this.cloudSprite) this.cloudSprite = makeCloudSprite();
-      const drift = (performance.now() / 1000) * 0.25; // 雲は東へ、ごくゆっくり流れる（度／秒）
-      // 雲の影：太陽と反対の向きに少しずらして、濃い雲の下の海や陸をうっすら暗くする（立体感を出す）
-      const [ndx, ndy] = this.nightDir ? this.nightDir() : [0, 0];
-      const nl = Math.hypot(ndx, ndy) || 1;
-      const shx = (ndx / nl) * r * 0.012;
-      const shy = (ndy / nl) * r * 0.012;
-      if (!this.cloudShadow) this.cloudShadow = makeCloudSprite(true);
-      for (const c of this.clouds) {
-        if (c.a < 0.22) continue;
-        const lon = c.lon + drift * c.v;
-        const d = d3.geoDistance([lon, c.lat], this.center);
-        if (d > 1.3) continue;
-        const pt = this.projection([lon, c.lat]);
-        if (!pt) continue;
-        ctx.globalAlpha = Math.min(0.5, c.a * 0.55 * rl * Math.cos(d));
-        ctx.drawImage(this.cloudShadow, pt[0] + shx - c.rx * k, pt[1] + shy - c.ry * k, c.rx * k * 2, c.ry * k * 2);
-      }
-      for (const c of this.clouds) {
-        const lon = c.lon + drift * c.v;
-        const d = d3.geoDistance([lon, c.lat], this.center);
-        if (d > 1.5) continue;
-        const pt = this.projection([lon, c.lat]);
-        if (!pt) continue;
-        const fade = Math.cos(d); // ふちに近いほど薄く、つぶれて見える
-        ctx.globalAlpha = Math.min(1, c.a * 1.15 * rl * (0.35 + 0.65 * fade));
-        // ふちでは、中心へ向かう向きにつぶれる
-        const toC = Math.atan2(pt[1] - cy, pt[0] - cx);
-        ctx.save();
-        ctx.translate(pt[0], pt[1]);
-        ctx.rotate(toC);
-        ctx.scale(Math.max(0.25, fade), 1);
-        ctx.rotate(-toC + c.tilt);
-        ctx.drawImage(this.cloudSprite, -c.rx * k, -c.ry * k, c.rx * k * 2, c.ry * k * 2);
-        ctx.restore();
-      }
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = (0.62 + 0.3 * rl) * day.on; // 地球儀では、国の形と文字が読めるよう少し薄く
+      ctx.drawImage(day.cloud, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
     }
 
@@ -782,51 +882,23 @@ export class Globe {
     }
 
     // 昼夜：淡い橙＝日の出・日の入り前後、暗部＝夜（国の形が読める程度の暗さにとどめる）
-    if (this.night) {
-      // 写真寄りのときは、昼と夜の境目をぼかす（実際の写真のように、なだらかに暗くなる）
-      const soft = rl > 0.02 && typeof ctx.filter === 'string';
-      if (soft) {
-        ctx.save();
-        ctx.beginPath();
-        path({ type: 'Sphere' });
-        ctx.clip();
-        ctx.filter = `blur(${(r * 0.045 * rl).toFixed(1)}px)`;
-      }
-      ctx.fillStyle = `rgba(240, 150, 80, ${(0.1 * (1 - rl)).toFixed(3)})`;
-      ctx.beginPath();
-      path(this.night.golden);
-      ctx.fill();
-      ctx.fillStyle = `rgba(3, 7, 18, ${(0.3 + 0.55 * rl).toFixed(3)})`;
-      ctx.beginPath();
-      path(this.night.dark);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(3, 7, 18, 0.14)';
-      ctx.beginPath();
-      path(this.night.deep);
-      ctx.fill();
-      if (soft) {
-        ctx.filter = 'none';
-        ctx.restore();
-      }
-      // 夜側でも陸と海の差が分かるよう、陸地をほんのり持ち上げる
+    if (this.sun) {
       ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = `rgba(70, 95, 130, ${(0.1 * (1 - rl)).toFixed(3)})`;
       ctx.beginPath();
-      path(this.night.dark);
+      path({ type: 'Sphere' });
       ctx.clip();
-      ctx.beginPath();
-      for (const f of this.shapes.features) path(f);
-      ctx.fill();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(this.#shade(0.7 + 0.18 * rl, 0.15 * (1 - 0.4 * rl)), cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
     }
 
     // 国境は昼夜の上に描き、夜側でも形が分かるようにする（線は細く、明るさは控えめ）
-    ctx.beginPath();
-    for (const f of this.shapes.features) path(f);
     ctx.strokeStyle = `rgba(175, 200, 232, ${(0.34 * (1 - 0.95 * rl)).toFixed(3)})`;
     ctx.lineWidth = 0.65;
-    ctx.stroke();
+    ctx.stroke(land);
+    // 夜の側に、大きな都市の小さな灯をともす（飾り。情報の光の点より、ずっと小さく淡い）。動かさない・点滅しない
+    if (this.sun) this.#drawCityLights(r);
     // 選んだ国：夜側でも分かるよう、いま見ている分野の色で塗り、輪郭を太く光らせる
     if (this.selectedId) {
       const sel = this.shapes.features.find((f) => f.id === this.selectedId);
@@ -1059,8 +1131,21 @@ export class Globe {
   }
 }
 
-// 星の配置（毎回同じ並びになるよう、固定の種から作る）
-// 背景の星：大きさと色にばらつきを持たせる（ほとんどは小さな点、ときどき明るい星。青白い星と暖かい色の星）
+// 小さな光の絵：真ん中は白く明るく、まわりはごく淡くにじむ。1回だけ描いて使い回す
+function makeGlow(rgb) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 48;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  gr.addColorStop(0, 'rgba(255, 253, 246, 1)');
+  gr.addColorStop(0.14, `rgba(${rgb}, 0.95)`);
+  gr.addColorStop(0.3, `rgba(${rgb}, 0.3)`);
+  gr.addColorStop(0.6, `rgba(${rgb}, 0.07)`);
+  gr.addColorStop(1, `rgba(${rgb}, 0)`);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 48, 48);
+  return c;
+}
 function makeStars(n) {
   let seed = 20261025;
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
@@ -1082,50 +1167,6 @@ function makeStars(n) {
   });
 }
 
-// 宇宙の場面だけで使う雲の形（決まった乱数で、毎回同じ形）
-function makeClouds() {
-  let seed = 4242;
-  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const out = [];
-  const add = (lon, lat, rx, ry, tilt, a, v) => out.push({ lon, lat: Math.max(-82, Math.min(82, lat)), rx, ry, tilt, a, v });
-  // 1. 赤道付近の、もくもくした雲のかたまり（熱帯）
-  for (let i = 0; i < 130; i++) {
-    const lon = r() * 360 - 180;
-    const lat = (r() - 0.5) * 24;
-    const n = 3 + Math.floor(r() * 4);
-    for (let j = 0; j < n; j++) add(lon + (r() - 0.5) * 8, lat + (r() - 0.5) * 5, 1.2 + r() * 2.6, 1 + r() * 2, r() * Math.PI, 0.25 + r() * 0.35, 0.6);
-  }
-  // 2. 中緯度の、東西に長くのびる雲の帯
-  for (let i = 0; i < 105; i++) {
-    const lon = r() * 360 - 180;
-    const lat = (r() < 0.5 ? 1 : -1) * (30 + r() * 34);
-    const len = 4 + Math.floor(r() * 8);
-    for (let j = 0; j < len; j++) add(lon + j * 3.2 + (r() - 0.5) * 2, lat + Math.sin(j * 0.5) * 2 + (r() - 0.5) * 2, 3 + r() * 4, 0.8 + r() * 1.4, (r() - 0.5) * 0.4, 0.18 + r() * 0.3, 1);
-  }
-  // 3. 低気圧のうず（北半球は左巻き、南半球は右巻き）
-  for (let i = 0; i < 14; i++) {
-    const north = r() < 0.55;
-    const clon = r() * 360 - 180;
-    const clat = (north ? 1 : -1) * (40 + r() * 20);
-    const dir = north ? 1 : -1;
-    const turn = 1.1 + r() * 0.5;
-    for (let tt = 0.2; tt < Math.PI * turn; tt += 0.09) {
-      const rad = 0.6 + tt * tt * 0.55;
-      const ang = dir * tt + i;
-      const lon = clon + (Math.cos(ang) * rad) / Math.cos((clat * Math.PI) / 180);
-      const lat = clat + Math.sin(ang) * rad * 0.8;
-      {
-        const rr = 1.4 + r() * 1.4 + tt * 0.35;
-        add(lon + (r() - 0.5) * 1.5, lat + (r() - 0.5) * 1.2, rr, rr * (0.6 + r() * 0.3), r() * Math.PI, 0.13 + 0.2 * (1 - tt / (Math.PI * turn)), 1.2);
-      }
-    }
-  }
-  // 4. うすく広がる雲（すじ雲）
-  // 5. 南の海の、低気圧が次々に通る雲の帯（南緯50〜65度あたり）
-  for (let i = 0; i < 60; i++) add(r() * 360 - 180, -(50 + r() * 15), 3 + r() * 5, 1 + r() * 1.6, (r() - 0.5) * 0.5, 0.16 + r() * 0.22, 1.3);
-  for (let i = 0; i < 300; i++) add(r() * 360 - 180, (r() - 0.5) * 140, 2 + r() * 4, 1 + r() * 1.5, (r() - 0.5) * 0.6, 0.06 + r() * 0.08, 0.9);
-  return out;
-}
 
 // 海のきらめきの光の粒（場所・大きさ・ゆらぎの速さ。1回だけ決める）
 function makeGlints(n) {
@@ -1134,53 +1175,7 @@ function makeGlints(n) {
   return Array.from({ length: n }, () => ({ a: r() * Math.PI * 2, d: Math.sqrt(r()) * 0.9, s: 0.6 + r() * 1.2, per: 1600 + r() * 2600, ph: r() * Math.PI * 2 }));
 }
 
-// 細かなむらの模様（明るい点と暗い点が混ざった、継ぎ目の目立たない小さな絵）
-function makeGrain(S, seed0) {
-  const c = document.createElement('canvas');
-  c.width = c.height = S;
-  const g = c.getContext('2d');
-  let seed = seed0;
-  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  g.fillStyle = 'rgb(128,128,128)';
-  g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 900; i++) {
-    const x = r() * S;
-    const y = r() * S;
-    const rad = 1 + r() * 7;
-    const v = r() < 0.5 ? 60 : 200;
-    for (const [dx, dy] of [
-      [0, 0],
-      [S, 0],
-      [-S, 0],
-      [0, S],
-      [0, -S],
-    ]) {
-      const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rad);
-      gr.addColorStop(0, `rgba(${v},${v},${v},0.35)`);
-      gr.addColorStop(1, `rgba(${v},${v},${v},0)`);
-      g.fillStyle = gr;
-      g.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2);
-    }
-  }
-  return c;
-}
 
-// 雲1つぶんの、ふわっとした白いかたまりの絵（1回だけ作って、何度も使う）
-function makeCloudSprite(shadow = false) {
-  const S = 64;
-  const c = document.createElement('canvas');
-  c.width = c.height = S;
-  const g = c.getContext('2d');
-  const gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-  // shadow のときは、雲の影用の暗い色
-  const [c0, c1, c2] = shadow ? ['0,6,16', '0,6,16', '0,6,16'] : ['255,255,255', '250,252,255', '245,248,255'];
-  gr.addColorStop(0, `rgba(${c0},0.62)`);
-  gr.addColorStop(0.45, `rgba(${c1},0.34)`);
-  gr.addColorStop(1, `rgba(${c2},0)`);
-  g.fillStyle = gr;
-  g.fillRect(0, 0, S, S);
-  return c;
-}
 
 // 「#rrggbb」と濃さ（0〜1）から「rgba(…)」を作る（気候の色のグラデーション用）
 function rgba(hex, a) {
@@ -1188,94 +1183,6 @@ function rgba(hex, a) {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 }
 
-// 陸の気候のおおまかな色分け（中心の経度・緯度、半径（度）、色、濃さ）。写真寄りの絵柄のときだけ使う。
-// 実際の衛星写真の色合いを、ごく大まかにまねたもの（正確な植生図ではない）
-const DESERT = '#cdb383';
-const DRY = '#b39a6e';
-const SAVANNA = '#8f8550';
-const STEPPE = '#9c9468';
-const HIGHLAND = '#7d6f55';
-const MOUNTAIN = '#6a5c48';
-const FOREST = '#2e5329';
-const BOREAL = '#3f4f36';
-const TUNDRA = '#8c8a72';
-const ICE = '#f1f4f6';
-const CLIMATE = [
-  [-8, 23, 9, DESERT, 0.9],
-  [2, 25, 10, DESERT, 0.9],
-  [12, 24, 10, DESERT, 0.9],
-  [22, 23, 9, DESERT, 0.9],
-  [30, 24, 7, DESERT, 0.85],
-  [45, 23, 8, DESERT, 0.85],
-  [52, 20, 6, DESERT, 0.8],
-  [58, 31, 5, DRY, 0.7],
-  [71, 27, 4, DRY, 0.6],
-  [83, 39, 5, DRY, 0.75],
-  [103, 43, 6, DRY, 0.7],
-  [125, -25, 9, '#c4955f', 0.8],
-  [135, -26, 9, '#c4955f', 0.8],
-  [143, -28, 5, DRY, 0.6],
-  [20, -24, 6, DRY, 0.6],
-  [15, -23, 3, DESERT, 0.6],
-  [-112, 34, 5, DRY, 0.6],
-  [-106, 30, 4, DRY, 0.5],
-  [-69, -44, 5, DRY, 0.5],
-  [-69, -24, 3, DRY, 0.6],
-  [-62, -4, 12, FOREST, 0.6],
-  [-55, -9, 8, FOREST, 0.5],
-  [20, 0, 8, FOREST, 0.6],
-  [110, 2, 8, FOREST, 0.5],
-  [-100, 56, 12, BOREAL, 0.5],
-  [-75, 52, 8, BOREAL, 0.45],
-  [40, 60, 12, BOREAL, 0.5],
-  [90, 60, 14, BOREAL, 0.5],
-  [125, 60, 10, BOREAL, 0.5],
-  [-110, 68, 10, TUNDRA, 0.5],
-  [-80, 66, 6, TUNDRA, 0.45],
-  [70, 70, 10, TUNDRA, 0.5],
-  [110, 71, 10, TUNDRA, 0.5],
-  [150, 68, 9, TUNDRA, 0.45],
-  [20, 12, 9, SAVANNA, 0.55],
-  [-2, 12, 7, SAVANNA, 0.5],
-  [30, -12, 8, SAVANNA, 0.45],
-  [38, 5, 5, HIGHLAND, 0.4],
-  [78, 21, 7, SAVANNA, 0.4],
-  [-48, -15, 7, SAVANNA, 0.45],
-  [-63, -35, 6, STEPPE, 0.45],
-  [-100, 45, 8, STEPPE, 0.45],
-  [60, 48, 10, STEPPE, 0.55],
-  [105, 45, 6, STEPPE, 0.5],
-  [88, 33, 7, HIGHLAND, 0.6],
-  [113, 28, 7, FOREST, 0.45],
-  [102, 15, 7, FOREST, 0.5],
-  [138, 37, 4, FOREST, 0.45],
-  [-75, 5, 6, FOREST, 0.5],
-  [20, 50, 8, FOREST, 0.3],
-  [-82, 37, 7, FOREST, 0.35],
-  [135, -20, 7, DRY, 0.45],
-  [-70, -28, 3, MOUNTAIN, 0.5],
-  [-71, -36, 3, MOUNTAIN, 0.5],
-  [-72, -44, 3, MOUNTAIN, 0.5],
-  [-74, -50, 3, MOUNTAIN, 0.5],
-  [-76, -12, 3, MOUNTAIN, 0.5],
-  [-78, -2, 3, MOUNTAIN, 0.5],
-  [-75, 6, 3, MOUNTAIN, 0.5],
-  [-112, 44, 3, MOUNTAIN, 0.5],
-  [-116, 50, 3, MOUNTAIN, 0.5],
-  [-108, 38, 3, MOUNTAIN, 0.5],
-  [-122, 56, 3, MOUNTAIN, 0.5],
-  [80, 32, 3, MOUNTAIN, 0.5],
-  [86, 29, 3, MOUNTAIN, 0.5],
-  [92, 28, 3, MOUNTAIN, 0.5],
-  [72, 36, 3, MOUNTAIN, 0.5],
-  [44, 40, 3, MOUNTAIN, 0.5],
-  [10, 46, 3, MOUNTAIN, 0.5],
-  [7, 45.5, 3, MOUNTAIN, 0.5],
-  [-42, 72, 12, ICE, 0.95],
-  [-40, 64, 6, ICE, 0.9],
-  [-45, 78, 8, ICE, 0.95],
-  ...Array.from({ length: 12 }, (_, i) => [i * 30 - 180, -80, 16, ICE, 0.95]),
-];
 
 // 2つの色（#rrggbb）を t（0〜1）で混ぜる
 function mixHex(a, b, t) {

@@ -3,17 +3,17 @@
 // 文字はすべて textContent で入れ、リンクは https だけを使う（innerHTML は使わない）。
 import { natureBadge } from './nature.js';
 import { revealResults } from './reveal.js';
+import { showPaged } from './pager.js';
 import { sourceName } from './source-name.js';
 
 const isEn = document.documentElement.lang === 'en';
-const PAGE = 50;
 const NAMES = isEn
   ? { research: 'Research & Response', care: 'Mental health & Welfare', crime: 'Crime prevention', disaster: 'Disasters', prevent: 'Prevention & Preparedness', programs: 'New support programs', observances: 'International days', volunteer: 'Helping & Volunteering' }
   : { research: '研究と対策', care: 'こころと福祉', crime: '防犯', disaster: '防災', prevent: '予防と医療の備え', programs: '新しい支援の制度', observances: '国際デー・啓発の日', volunteer: '助け合い・ボランティア' };
 const SUB = isEn ? { mental: 'Mental health', welfare: 'Welfare' } : { mental: 'こころ', welfare: '福祉' };
 const T = isEn
-  ? { all: 'All', count: (n, total) => `${n} of ${total} items`, more: 'Show more', none: 'No items match.', published: 'Published', checked: 'Source checked', open: 'Open the original', error: 'The archive could not be loaded. Please reload the page later.', jaOnly: '(Japanese only)' }
-  : { all: 'すべて', count: (n, total) => `${total}件中 ${n}件`, more: 'さらに表示', none: '条件に合う記録はありません。', published: '公表', checked: '原典確認', open: '原典を開く', error: '記録を読み込めませんでした。時間をおいて再読み込みしてください。', jaOnly: '' };
+  ? { all: 'All', count: (n, total) => `${n} of ${total} items`, none: 'No items match.', published: 'Published', checked: 'Source checked', open: 'Open the original', error: 'The archive could not be loaded. Please reload the page later.', jaOnly: '(Japanese only)' }
+  : { all: 'すべて', count: (n, total) => `${total}件中 ${n}件`, none: '条件に合う記録はありません。', published: '公表', checked: '原典確認', open: '原典を開く', error: '記録を読み込めませんでした。時間をおいて再読み込みしてください。', jaOnly: '' };
 const fmt = (iso) => (iso ? new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—');
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -58,7 +58,6 @@ async function start() {
       if (v && [...sel.options].some((o) => o.value === v)) sel.value = v;
     }
 
-    let shown = PAGE;
     const filtered = () => {
       const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       return items.filter((it) => {
@@ -72,38 +71,33 @@ async function start() {
     };
     const render = () => {
       const list = filtered();
-      out.replaceChildren();
-      countEl.textContent = T.count(Math.min(shown, list.length), list.length);
-      if (!list.length) out.append(el('p', 'empty', T.none));
-      for (const it of list.slice(0, shown)) {
-        const art = el('article', 'archive-item');
-        const meta = el('p', 'archive-meta', `${NAMES[it.layer] || it.layer}${it.sub ? `（${SUB[it.sub]}）` : ''}　${T.published} ${fmt(it.publishedAt)}　${it.countries.map((c) => cname.get(c) || c).join('・')}`);
-        const title = pick(it.title);
-        art.append(meta, el('h3', null, title), el('p', 'entry-flags archive-flags').appendChild(natureBadge(it, isEn ? 'en' : 'ja')).parentNode);
-        const sum = pick(it.summary);
-        if (it.attribution) art.append(el('p', 'archive-attr', pick(it.attribution)));
-        if (sum) art.append(el('p', null, sum));
-        const foot = el('p', 'archive-foot', `${T.checked} ${fmt(it.checkedAt)}　`);
-        const url = safeUrl(it.source?.url);
-        if (url) {
-          const a = el('a', 'text-link', `${T.open}: ${sourceName(it.source.name, isEn ? 'en' : 'ja')}`);
-          a.href = url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          foot.append(a);
+      countEl.textContent = T.count(list.length, items.length);
+      const draw = (part) => {
+        const box = el('div');
+        for (const it of part) {
+          const art = el('article', 'archive-item');
+          const meta = el('p', 'archive-meta', `${NAMES[it.layer] || it.layer}${it.sub ? `（${SUB[it.sub]}）` : ''}　${T.published} ${fmt(it.publishedAt)}　${it.countries.map((c) => cname.get(c) || c).join('・')}`);
+          const title = pick(it.title);
+          art.append(meta, el('h3', null, title), el('p', 'entry-flags archive-flags').appendChild(natureBadge(it, isEn ? 'en' : 'ja')).parentNode);
+          const sum = pick(it.summary);
+          if (it.attribution) art.append(el('p', 'archive-attr', pick(it.attribution)));
+          if (sum) art.append(el('p', null, sum));
+          const foot = el('p', 'archive-foot', `${T.checked} ${fmt(it.checkedAt)}　`);
+          const url = safeUrl(it.source?.url);
+          if (url) {
+            const a = el('a', 'text-link', `${T.open}: ${sourceName(it.source.name, isEn ? 'en' : 'ja')}`);
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            foot.append(a);
+          }
+          art.append(foot);
+          box.append(art);
         }
-        art.append(foot);
-        out.append(art);
-      }
-      if (list.length > shown) {
-        const b = el('button', 'text-btn archive-more', T.more);
-        b.type = 'button';
-        b.addEventListener('click', () => {
-          shown += PAGE;
-          render();
-        });
-        out.append(b);
-      }
+        return box;
+      };
+      if (list.length) showPaged(out, list, draw);
+      else out.replaceChildren(el('p', 'empty', T.none));
       try {
         const u = new URL(location.href);
         for (const [sel, key] of [[layerSel, 'layer'], [yearSel, 'year'], [countrySel, 'country']]) (sel.value ? u.searchParams.set(key, sel.value) : u.searchParams.delete(key));
@@ -115,11 +109,10 @@ async function start() {
     // 絞り込みを変えたら、一覧の先頭が見えるようにする（文字の入力中は動かさない）
     for (const c of [layerSel, yearSel, countrySel])
       c.addEventListener('change', () => {
-        shown = PAGE;
         render();
         revealResults(out, { focus: false });
       });
-    q.addEventListener('input', () => ((shown = PAGE), render()));
+    q.addEventListener('input', render);
     render();
   } catch {
     out.replaceChildren(el('p', 'empty', T.error));

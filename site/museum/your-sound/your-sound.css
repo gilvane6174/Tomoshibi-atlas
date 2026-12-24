@@ -52,7 +52,6 @@
 #playSound { border-color: rgba(255, 210, 160, 0.8); }
 .ys-small { margin: 16px 0 0; font-size: 12px; line-height: 1.7; color: #b8adc4; }
 .ys-small a, #endBox a { color: #d9cfe4; }
-.ys-textlink { background: none; border: 0; padding: 4px; color: #d9cfe4; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---- 終わり ---- */
 #endTitle { position: fixed; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -62%); width: max-content; max-width: 94vw; padding: 0.6em 1.6em; box-sizing: border-box; isolation: isolate; text-align: center; pointer-events: none; opacity: 0; }
@@ -138,3 +137,15 @@ body.ys-text-open #lyric, body.ys-text-open #spoken { opacity: 0.25; }
   .ys-pp-br, .ys-pp-cols { margin-top: 8px; }
   .ys-big { font-size: clamp(34px, 8vh, 52px); }
 }
+
+/* スマホの横向き：終わりのボタンが作者の名前に重ならないよう、下に横並びで置く（2026-12-23） */
+@media (max-height: 480px) { #endBox { bottom: 18px; flex-direction: row; gap: 22px; } }
+/* スマホの横向き：歌詞を少し小さく上に置き、「君」の顔と重ならないようにする */
+@media (orientation: landscape) and (max-height: 500px) {
+  #lyric { top: 15% !important; bottom: auto !important; }
+  #lyric .ys-line { font-size: clamp(18px, 6vh, 26px); }
+  body.ys-started:not(.ys-paused):not(.ys-ended) :is(.st-title, .st-nav) { visibility: hidden; } /* 歌詞と重なるので、再生中だけ隠す（止めると出る） */
+}
+
+/* スマホの横向き：始める前の画面では、うしろの題字と移動の文字が重なるので隠す（始めると出る） */
+@media (orientation: landscape) and (max-height: 500px) { body:has(#start:not([hidden])) :is(.st-title, .st-nav) { visibility: hidden; } }

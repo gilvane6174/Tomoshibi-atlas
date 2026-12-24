@@ -34,6 +34,40 @@ export function planetLongitudes(date = new Date()) {
   return Object.fromEntries(PLANETS.map((p) => [p.id, (((p.L0 + (360 / p.P) * d) % 360) + 360) % 360]));
 }
 
+const GAL_FLAT = 0.42; // 天の川銀河を斜めから見たときの、縦の縮み
+// 内側ほど少し速く回るゆらぎ。足し続けると何時間かで腕が巻きすぎて形がくずれるので、行き来する動きにする
+const galDrift = (time, rad) => (0.12 * Math.sin(time * 0.02)) / (0.35 + rad);
+// 星の光の輪の色（青白・白・金・薄桃・淡い紫）
+const HALO = ['190,212,255', '232,238,255', '255,226,196', '255,170,205', '200,180,255'];
+// 光の輪のある星の絵：真ん中は小さく明るく、まわりはごく淡くにじむ。1回だけ描いて使い回す
+function makeHalo(rgb) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.09, `rgba(${rgb},0.95)`);
+  gr.addColorStop(0.2, `rgba(${rgb},0.3)`);
+  gr.addColorStop(0.5, `rgba(${rgb},0.07)`);
+  gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  return c;
+}
+// 手前の明るい星：数は少なく、大きさはまちまち（ほとんどは小さく、大きいのは数個だけ）。近くに固まらないように離して置く
+function makeNearStars(n) {
+  const r = rng(314);
+  const out = [];
+  for (let tries = 0; out.length < n && tries < n * 60; tries++) {
+    const x = r();
+    const y = r();
+    if (out.some((o) => Math.hypot(o.x - x, o.y - y) < 0.09)) continue;
+    const u = r();
+    out.push({ x, y, s: 3 + Math.pow(r(), 2.6) * 15, h: u < 0.42 ? 0 : u < 0.72 ? 1 : u < 0.9 ? 2 : u < 0.96 ? 3 : 4, a: 0.5 + r() * 0.45, ph: r() * Math.PI * 2, per: 6 + r() * 6, at: r() * 0.6 });
+  }
+  return out;
+}
+const GAL_BLEED = 1.28; // 縁のまばらな星が、置き場所からはみ出してよい割合
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const smooth = (x) => {
   const k = clamp(x);
@@ -181,21 +215,22 @@ function makeGalaxyDust(size, seed) {
   const wind = Math.tan((12 * Math.PI) / 180);
   const r0 = 0.16;
   const maxTheta = Math.log(1 / r0) / wind;
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 900; i++) {
     const off = i % 2 ? Math.PI : 0;
     const th = Math.pow(r(), 0.9) * maxTheta * 0.85;
     const base = r0 * Math.exp(wind * th) * 0.94; // 腕の少し内側
-    const ang = -th + off + 0.45 + gauss(r) * 0.12;
-    const d = base * size * 0.5;
+    const ang = -th + off + 0.45 + gauss(r) * 0.09;
+    const d = base * (1 + gauss(r) * 0.02) * size * 0.5;
     const x = C + Math.cos(ang) * d;
     const y = C + Math.sin(ang) * d;
-    const rad = size * (0.012 + r() * 0.02);
+    const rad = size * (0.005 + r() * 0.013);
     const gr = g.createRadialGradient(x, y, 0, x, y, rad);
-    gr.addColorStop(0, 'rgba(18,10,8,0.22)');
+    gr.addColorStop(0, 'rgba(18,10,8,0.2)');
     gr.addColorStop(1, 'rgba(18,10,8,0)');
     g.fillStyle = gr;
     g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
+  fadeEdge(g, size);
   return c;
 }
 
@@ -308,7 +343,38 @@ function makeGalaxyHaze(size, seed) {
     const tint = r() < 0.15 ? 'rgba(235,150,210,0.07)' : base > 0.45 ? 'rgba(150,180,255,0.085)' : 'rgba(255,215,180,0.08)';
     blob(C + Math.cos(ang) * d, C + Math.sin(ang) * d, size * (0.05 + r() * 0.07), tint);
   }
+  // 腕にそった細かな光のむら（大きな画面で引きのばしても、ぼやけて見えないように）
+  for (let i = 0; i < 700; i++) {
+    const th = Math.pow(r(), 0.85) * maxTheta;
+    const base = 0.16 * Math.exp(wind * th);
+    const arm = r() < 0.64 ? (i % 2) * Math.PI : Math.PI / 2 + (i % 2) * Math.PI;
+    const ang = -th + arm + 0.45 + gauss(r) * 0.13;
+    const d = (base + gauss(r) * 0.03) * size * 0.5;
+    const u = r();
+    const tint = u < 0.07 ? 'rgba(255,140,190,0.16)' : base > 0.4 ? 'rgba(160,190,255,0.10)' : 'rgba(255,222,190,0.10)';
+    blob(C + Math.cos(ang) * d, C + Math.sin(ang) * d, size * (0.008 + r() * 0.022), tint);
+  }
+  // 遠くの無数の星（1つずつは動かさず、絵に焼きこんで軽くする）
+  for (const st of makeGalaxyStars(size * 56, seed + 90)) {
+    if (st.rad > 0.99) continue;
+    if (st.rad < 0.26 && r() > 0.06 + (st.rad / 0.26) * 0.7) continue; // 真ん中に集まりすぎて、白くまぶしくならないように
+    const q = st.sparkle ? 1.6 : 1;
+    g.fillStyle = `rgba(${st.c},${(0.2 + st.a * 0.75).toFixed(2)})`;
+    g.fillRect(C + Math.cos(st.ang) * st.rad * C, C + Math.sin(st.ang) * st.rad * C, q, q);
+  }
+  fadeEdge(g, size);
   return c;
+}
+// 四角い絵のふちが、まっすぐな切れ目に見えないよう、外側を丸くなめらかに消す
+function fadeEdge(g, size) {
+  const C = size / 2;
+  const m = g.createRadialGradient(C, C, C * 0.8, C, C, C);
+  m.addColorStop(0, 'rgba(0,0,0,1)');
+  m.addColorStop(0.5, 'rgba(0,0,0,0.55)');
+  m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = m;
+  g.fillRect(0, 0, size, size);
 }
 
 // 月：月齢の満ち欠けで描く（太陽の向きが明るい）。欠けた側もうっすら見える（地球照）。地球儀の画面でも使う
@@ -601,19 +667,18 @@ export class Cosmos {
     this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.small = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency || 4) <= 2;
     const r = rng(20261120);
-    this.stars = Array.from({ length: this.small ? 300 : 520 }, () => ({ x: r(), y: r(), b: 0.25 + r() * 0.75, s: r() < 0.06 ? 1.5 : 0.4 + r() * 0.8, ph: r() * Math.PI * 2, per: 2 + r() * 2 }));
+    this.stars = Array.from({ length: this.small ? 300 : 520 }, () => ({ x: r(), y: r(), b: 0.25 + r() * 0.75, s: r() < 0.06 ? 1.25 + r() * 0.9 : 0.35 + Math.pow(r(), 2) * 1.1, ph: r() * Math.PI * 2, per: 4 + r() * 4, h: Math.floor(r() * 3) }));
     // 遠くの銀河：1つずつ回る速さと向きを変え、宇宙全体がゆっくり動いているように
-    this.far = Array.from({ length: this.small ? 46 : 84 }, () => ({
-      x: r() * 1.3 - 0.15,
-      y: r() * 1.3 - 0.15,
-      s: 8 + Math.pow(r(), 2) * 32,
-      rot: r() * Math.PI * 2,
-      spin: (r() < 0.5 ? -1 : 1) * (0.008 + r() * 0.05),
-      tilt: 0.35 + r() * 0.65,
-      k: Math.floor(r() * 4),
-      a: 0.45 + r() * 0.5,
-      ph: r() * Math.PI * 2,
-    }));
+    // 近くに固まらないように離して置き、大きさはまちまちにする（ほとんどは小さく、形の分かる大きめのものは少しだけ）
+    this.far = [];
+    for (let i = 0; this.far.length < (this.small ? 44 : 78) && i < 4000; i++) {
+      const x = r() * 1.3 - 0.15;
+      const y = r() * 1.02 - 0.01;
+      const s = 12 + Math.pow(r(), 1.8) * (this.small ? 24 : 38);
+      if (this.far.some((o) => Math.hypot(o.x - x, (o.y - y) * 0.8) < 0.055 + (o.s + s) * 0.0011)) continue;
+      this.far.push({ x, y, s, rot: r() * Math.PI * 2, spin: (r() < 0.5 ? -1 : 1) * (0.008 + r() * 0.05), tilt: 0.35 + r() * 0.65, k: Math.floor(r() * 4), a: 0.5 + r() * 0.45, ph: r() * Math.PI * 2 });
+    }
+
     // 天の川銀河の星や銀河の絵は重いので、初めて「宇宙へ」を押したときに作る（#ensure）
     this.ready = false;
     this.p = 0; // 0＝地球、4＝宇宙全体
@@ -676,8 +741,21 @@ export class Cosmos {
       st.cy = Math.sin(ca) * cr * 0.75;
       st.dl = r2() * 0.22 + Math.min(0.18, st.rad * 0.12);
     }
-    this.haze = makeGalaxyHaze(this.small ? 360 : 512, 13);
-    this.dust = makeGalaxyDust(this.small ? 360 : 512, 17);
+    this.gstars.forEach((st) => {
+      st.k = r2();
+      st.go = 0.38 * r2() + 0.12 * Math.min(1, st.rad); // 流れ出す順番（粒ごとにばらばら。外側へ行く粒は少しあと）
+      st.jx = gauss(r2);
+      st.jy = gauss(r2);
+      st.jr = r2() * 2 - 1;
+      st.jw = r2() * 2 - 1;
+      st.h = HALO.findIndex((c) => c === st.c);
+      if (st.h < 0) st.h = 0;
+    });
+    this.gstars.sort((a, b) => (a.c < b.c ? -1 : a.c > b.c ? 1 : 0));
+    this.halo = HALO.map(makeHalo);
+    this.near = makeNearStars(this.small ? 26 : 46);
+    this.haze = makeGalaxyHaze(this.small ? 720 : 1280, 13);
+    this.dust = makeGalaxyDust(this.small ? 512 : 900, 17);
     this.sunImg = makeSunImage(512);
     const r3 = rng(41);
     // コロナのすじとプロミネンスのかたまり（数と形は固定。動きは時間で決まる）
@@ -691,7 +769,26 @@ export class Cosmos {
       });
       return { a: r3() * Math.PI * 2, sp: 0.4 + r3() * 0.5, ph: r3() * Math.PI * 2, puffs };
     });
-    this.sprites = [makeGalaxyImage(128, 'spiral', 21, 2200), makeGalaxyImage(128, 'loose', 33, 2200), makeGalaxyImage(128, 'elliptical', 45, 1500), makeGalaxyImage(128, 'spiral', 57, 2200)];
+    this.sprites = [makeGalaxyImage(160, 'spiral', 21, 2600), makeGalaxyImage(160, 'loose', 33, 2600), makeGalaxyImage(128, 'elliptical', 45, 1500), makeGalaxyImage(160, 'spiral', 57, 2600)];
+    // 小さく描いても粒が飛び散って見えないよう、少しぼかした小さめの絵にして、淡い光を足しておく
+    this.sprites = this.sprites.map((img, i) => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 80;
+      const g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      const gr = g.createRadialGradient(40, 40, 0, 40, 40, 34);
+      const [c1, c2] = [['255,236,208', '150,180,255'], ['240,236,255', '160,190,255'], ['255,226,190', '255,206,170'], ['255,232,214', '190,170,255']][i % 4];
+      gr.addColorStop(0, `rgba(${c1},0.62)`);
+      gr.addColorStop(0.18, `rgba(${c1},0.26)`);
+      gr.addColorStop(0.5, `rgba(${c2},0.1)`);
+      gr.addColorStop(1, `rgba(${c2},0)`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 80, 80);
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 0.75;
+      g.drawImage(img, 0, 0, 80, 80);
+      return c;
+    });
     this.sky = this.#makeSky();
   }
 
@@ -739,15 +836,23 @@ export class Cosmos {
   }
 
   toggle() {
-    if (this.dir === -1) this.now();
+    // 地球へもどる途中（ボタンは「宇宙へ」）に押したら、その景色のまま宇宙へ引き返す。すぐ地球へ着くのは Esc だけ
+    if (this.dir === -1) this.go();
     else if (this.dir === 1 || (this.active && this.p > 0)) this.back();
     else this.go();
   }
 
   go() {
     this.#ensure();
-    this.#layout();
-    this.planetsAt = planetLongitudes();
+    const turning = this.active; // もどる途中からの引き返し
+    if (!turning) {
+      this.planetsAt = planetLongitudes();
+      this.vel = 0;
+      this.last = 0;
+      this.arrive = 0;
+      this.keep = 1;
+      this.slow = 0;
+    }
     this.active = true;
     this.dir = 1;
     document.body.classList.add('cosmic');
@@ -757,6 +862,8 @@ export class Cosmos {
     this.globe.dirty = true;
     this.ui.setMode('space');
     this.ui.hideWelcomeBack?.();
+    // 銀河の行き先（大きさ・場所・傾き）は、宇宙の画面の部品がそろったあと、出発の前に決める。途中では計り直さない（絵が飛ばないように）
+    this.#layout(!turning);
     if (this.reduce) {
       // 動きを減らす設定：宇宙の全体の絵を1枚だけ描いて止める（描き続けない）
       this.p = 4;
@@ -817,7 +924,7 @@ export class Cosmos {
 
   // 天の川銀河と文字の置き場所：上の帯と下の帯のあいだに、銀河をなるべく大きく置き、
   // そのすぐ下に文字を置いて、まとまりごと上下左右の真ん中にそろえる。画面の大きさ・向きが変わるたびに計り直す
-  #layout() {
+  #layout(now = false) {
     const w = this.w;
     const h = this.h;
     const t = this.ui.text;
@@ -825,13 +932,11 @@ export class Cosmos {
     const rectOf = (el) => (el && !el.hidden ? el.getBoundingClientRect() : null);
     const head = rectOf(document.querySelector('.topbar'));
     let top = (head && head.height ? head.bottom : 56) + 10;
-    const sw = rectOf(document.getElementById('cosmos-sw'));
-    if (sw && sw.height) top = Math.max(top, sw.bottom + 8);
     let bottom = h - 8;
     const sb = rectOf(document.querySelector('.statusbar'));
     if (sb && sb.height && sb.top > h * 0.5) bottom = Math.min(bottom, sb.top - 8);
-    const sp = rectOf(document.getElementById('btn-space'));
-    if (sp && sp.height && sp.top > h * 0.55 && window.matchMedia('(max-width: 860px), (max-width: 1100px) and (max-height: 500px)').matches) bottom = Math.min(bottom, sp.top - 6);
+    // 幅の狭い画面では、下の2つのボタン（地球へもどる・この画面について）と文字が並ばないので、ボタンの上までにする
+    if (w <= 700 || (w <= 860 && h > 500)) bottom = Math.min(bottom, (sb && sb.height ? sb.top : h) - 16 - 40 - 10);
     // 文字のまとまりの高さを、見えないまま計る
     const wasHidden = t.hidden;
     const vis = t.style.visibility;
@@ -850,16 +955,58 @@ export class Cosmos {
     }
     const avail = Math.max(120, bottom - top);
     const gap = clamp(avail * 0.035, 10, 28);
-    const HX = 1.0; // 銀河の横の半分（半径に対して。斜めに傾いた最後の姿）
-    const HY = 0.56; // 銀河の縦の半分
-    const mn = Math.min(w, h);
-    let gr = Math.min((w / 2 - 10) / HX, (avail - gap - textH) / (2 * HY), mn * 0.62);
-    gr = Math.max(gr, mn * 0.16);
+    // 銀河（平たい円盤を斜めから見た姿）の傾きを、画面の形に合わせる：横長の画面では横に寝かせ、縦長では斜めに立てて、
+    // いちばん大きく入る角度を選ぶ。縁の星はまばらなので、置き場所より3割ほど広くとる（真ん中と渦の腕は欠けない）
+    const roomW = (w / 2) * 1.34;
+    const roomH = Math.max(60, ((avail - gap - textH) / 2) * GAL_BLEED);
+    let gr = 0;
+    let HY = 0.5;
+    let base = -0.35;
+    for (let a = 0.12; a <= 1.12; a += 0.05) {
+      const hx = Math.hypot(Math.cos(a), GAL_FLAT * Math.sin(a));
+      const hy = Math.hypot(Math.sin(a), GAL_FLAT * Math.cos(a));
+      const r = Math.min(roomW / hx, roomH / hy);
+      if (r > gr) {
+        gr = r;
+        HY = hy / GAL_BLEED;
+        base = -a;
+      }
+    }
+    // まわりの夜空と小さな銀河も見えるように、いっぱいには広げない（広い画面ほど、少し小さめに）
+    gr *= w > 860 && h > 500 ? 0.76 : w > 700 ? 0.86 : 0.88;
+    this.galHX = Math.hypot(Math.cos(base), GAL_FLAT * Math.sin(base));
+    this.galHY = HY * GAL_BLEED;
     const groupH = 2 * HY * gr + gap + textH;
     const y0 = top + Math.max(0, (avail - groupH) / 2);
-    this.galR = gr;
-    this.galCy = y0 + HY * gr;
+    this.galTo = { r: gr, cy: y0 + HY * gr, base };
+    if (now || !this.galR || this.reduce) this.#settle(1);
     t.style.paddingTop = `${Math.round(y0 + 2 * HY * gr + gap)}px`;
+  }
+
+  // 銀河の大きさ・場所・傾きを、行き先へ近づける（画面の向きが変わっても、飛ばずにすっと移る）
+  #settle(k) {
+    const to = this.galTo;
+    if (!to) return;
+    this.galR = (this.galR ?? to.r) + (to.r - (this.galR ?? to.r)) * k;
+    this.galCy = (this.galCy ?? to.cy) + (to.cy - (this.galCy ?? to.cy)) * k;
+    this.galBase = (this.galBase ?? to.base) + (to.base - (this.galBase ?? to.base)) * k;
+    if (k >= 1) [this.galR, this.galCy, this.galBase] = [to.r, to.cy, to.base];
+  }
+
+  // 小さな銀河を重ねない場所：真ん中の文字、上の帯、下のリンクとボタン。1秒に1回だけ計り直す
+  #busy(tb) {
+    const now = performance.now();
+    if (!this.busyAt || now - this.busyAt > 1000) {
+      this.busyAt = now;
+      const c = this.canvas.getBoundingClientRect();
+      this.busyBox = ['.topbar .brand', '#btn-space', '#btn-menu', '.menu-btn', '#btn-lang', '#cosmos-info-btn', '#cosmos-info-panel', '#operator-link', '#disclaimer-link']
+        .map((q) => document.querySelector(q))
+        .filter((e) => e && e.offsetParent !== null)
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 2)
+        .map((r) => ({ x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2, w: r.width / 2, h: r.height / 2 }));
+    }
+    return tb ? [...this.busyBox, { x: tb.x + tb.w / 2, y: tb.y + tb.h / 2, w: tb.w / 2, h: tb.h / 2 }] : this.busyBox;
   }
 
   // 文字の位置（星や銀河をその場所では薄くする）
@@ -875,7 +1022,6 @@ export class Cosmos {
       return { x: x0 - c.left, y: y0 - c.top, w: x1 - x0, h: y1 - y0 };
     };
     const q = (sel) => this.ui.text?.querySelector?.(sel);
-    this.noteRect = box([q('.cosmos-note')]);
     return box([q('.cosmos-ja'), q('.cosmos-en')]);
   }
 
@@ -917,7 +1063,6 @@ export class Cosmos {
     if (this.textShown) return;
     this.textShown = true;
     this.ui.text.hidden = false;
-    this.#layout();
     requestAnimationFrame(() => {
       this.ui.text.classList.add('on');
       this.textRect = this.#textBox();
@@ -940,18 +1085,19 @@ export class Cosmos {
     const dt = this.last ? Math.min(0.5, (t - this.last) / 1000) : 0;
     this.last = t;
     this.time = (this.time || 0) + dt;
-    if (this.dir === 1) {
-      // 宇宙へ：約26秒。ゆっくり動き出し、速くなりすぎず、ゆっくり止まる
-      this.q = clamp((this.q ?? 0) + dt / 26);
+    this.#settle(Math.min(1, dt * 3));
+    if (this.dir !== 0) {
+      // 宇宙へ：約26秒。地球へもどる：約10秒。途中で引き返しても急に向きが変わらないよう、速さを少しずつ変える
+      const want = this.dir === 1 ? 1 / 26 : -1 / 10;
+      this.vel = (this.vel || 0) + (want - (this.vel || 0)) * Math.min(1, dt * 1.8);
+      this.q = clamp((this.q ?? 0) + this.vel * dt);
       this.p = 4 * ease(this.q);
-      // 文字は、銀河の形ができたころから出しはじめる（最後まで待たない）
-      if (this.q >= 0.72) this.#showText();
-      if (this.q >= 1) this.dir = 0;
-    } else if (this.dir === -1) {
-      // 地球へもどる：約10秒
-      this.q = clamp((this.q ?? 1) - dt / 10);
-      this.p = 4 * ease(this.q);
-      if (this.q <= 0) {
+      // 文字は、銀河が落ち着いてから浮かべる
+      if (this.dir === 1 && this.q >= 0.88) this.#showText();
+      if (this.dir === 1 && this.q >= 1) {
+        this.dir = 0;
+        this.vel = 0;
+      } else if (this.dir === -1 && this.q <= 0) {
         this.q = 0;
         this.p = 0;
         this.#draw();
@@ -959,6 +1105,13 @@ export class Cosmos {
         return;
       }
     }
+    // 着いてから、まわりの星が静かに増えていく（約7秒）。もどるときは、すっと引く
+    const nearTo = this.dir !== -1 && this.q >= 0.84 ? 1 : 0;
+    this.arrive = clamp((this.arrive || 0) + (nearTo ? dt / 7 : -dt / 1.5));
+    // 描くのが追いつかない端末では、1つずつ動かす星を減らす（減った分は、銀河の絵に焼きこんだ星が受け持つ）
+    if (this.dir !== 0 && dt > 0) this.slow = clamp((this.slow || 0) + (dt > 0.03 ? 0.03 : -0.02));
+    const keepTo = this.dir === 0 ? 0.22 : 1 - 0.6 * (this.slow || 0) * band(this.p, 3.4, 3.8);
+    this.keep = (this.keep ?? 1) + (keepTo - (this.keep ?? 1)) * Math.min(1, dt * 0.9);
     // 着いて止まっている間（ゆっくり回るだけ）は、1秒に30コマまでにして、端末の負担と電池の減りを抑える
     if (this.dir === 0 && this.lastDraw && t - this.lastDraw < 32) {
       this.raf = requestAnimationFrame((n) => this.#loop(n));
@@ -984,7 +1137,8 @@ export class Cosmos {
     const R = (g.baseRadius || Math.min(w, h) * 0.4) * (g.zoom || 1);
 
     // 背景の空（天の川の帯）：宇宙へ出るほどはっきり。ゆっくり回り続ける
-    const skyA = 0.25 + 0.75 * band(p, 0.8, 2.6);
+    // 銀河の外へ出るころ（星が集まり、渦がほどけていく間）には、内側から見た天の川の帯をそっと消す。帯と渦巻きが同時に見えると、銀河が2つあるように見えるため
+    const skyA = (0.25 + 0.75 * band(p, 0.8, 1.9)) * (1 - 0.84 * band(p, 1.95, 2.75));
     ctx.save();
     ctx.globalAlpha = skyA;
     ctx.translate(w / 2, h / 2);
@@ -999,7 +1153,7 @@ export class Cosmos {
     if (g.nightDir) [nx, ny] = g.nightDir();
     const dirW = 1 - band(p, 1.6, 3.2);
     const span = Math.max(w, h) * 0.75;
-    const starFade = 1 - 0.5 * band(p, 3.0, 4.0);
+    const starFade = 1 - 0.5 * band(p, 3.0, 4.0) * (1 - 0.7 * (this.reduce ? 1 : this.arrive || 0));
     const drift = time * 1.5; // ごくゆっくり流れる（px/秒）
     for (const s of this.stars) {
       const x = (((s.x * w + drift * (0.3 + s.b * 0.4)) % w) + w) % w;
@@ -1007,19 +1161,45 @@ export class Cosmos {
       const toward = clamp(((x - cx) / span) * nx + ((y - cy) / span) * ny, -1, 1);
       const f = Math.pow((toward + 1) / 2, 1.3);
       const dirA = 0.2 + 0.8 * f;
-      const tw = this.reduce ? 1 : 0.85 + 0.15 * Math.sin((time * 2 * Math.PI) / s.per + s.ph); // 2〜4秒で、ほのかに
+      const tw = this.reduce ? 1 : 0.85 + 0.15 * Math.sin((time * 2 * Math.PI) / s.per + s.ph); // 4〜8秒かけて、ほのかに
       const a = s.b * (dirA * dirW + 0.75 * (1 - dirW)) * tw * starFade;
       if (a < 0.03) continue;
       if (s.s > 1.2) {
-        ctx.fillStyle = `rgba(210,222,255,${(a * 0.18).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, s.s * 3, 0, Math.PI * 2);
-        ctx.fill();
+        // 大きめの星は、ふちのはっきりした円ではなく、外へ向かって淡く消える光で描く
+        ctx.globalAlpha = Math.min(1, a * 1.1);
+        ctx.drawImage(this.halo[s.h], x - s.s * 4, y - s.s * 4, s.s * 8, s.s * 8);
+        ctx.globalAlpha = 1;
+        continue;
       }
       ctx.fillStyle = `rgba(232,238,255,${a.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(x, y, s.s, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // 手前の明るい星：宇宙に着いてから、1つずつ静かに灯る。銀河の真ん中と文字の上には置かない。奥の星より少しだけ速く流れて、奥行きが出る
+    const arr = this.reduce ? 1 : this.arrive || 0;
+    if (arr > 0.01 && this.near) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const tb0 = this.textShown ? this.textRect : null;
+      const gR = this.galR || Math.min(w, h) * 0.3;
+      const gB = this.galBase ?? -0.35;
+      for (const s of this.near) {
+        const x = (((s.x * (w + 60) + time * (0.8 + s.s * 0.12)) % (w + 60)) + (w + 60)) % (w + 60) - 30;
+        const y = s.y * h;
+        const ox = x - w / 2;
+        const oy = y - (this.galCy || h * 0.34);
+        const u = (ox * Math.cos(gB) + oy * Math.sin(gB)) / gR;
+        const v = (-ox * Math.sin(gB) + oy * Math.cos(gB)) / (gR * GAL_FLAT);
+        const clear = clamp((Math.hypot(u, v) - 0.42) / 0.3); // 銀河の明るいところでは見えなくする
+        let on = clamp((arr - s.at) / 0.4) * clear;
+        if (tb0) on *= clamp((Math.max(Math.abs(x - tb0.x - tb0.w / 2) - tb0.w / 2, Math.abs(y - tb0.y - tb0.h / 2) - tb0.h / 2) - 4) / 26);
+        if (on < 0.02) continue;
+        ctx.globalAlpha = s.a * on * (this.reduce ? 1 : 0.88 + 0.12 * Math.sin((time * 2 * Math.PI) / s.per + s.ph));
+        ctx.drawImage(this.halo[s.h], x - s.s * 1.5, y - s.s * 1.5, s.s * 3, s.s * 3);
+      }
+      ctx.restore();
     }
 
     // 太陽の向き：地球儀の昼側（実際に太陽が照らしている側）。太陽はそちらから現れ、地球を照らす
@@ -1265,7 +1445,7 @@ export class Cosmos {
     // 天の川銀河：別に作った銀河の絵を重ねるのではなく、星そのものが集まって銀河になる
     //  1. 画面に散らばっていた星が、点のように小さくなった太陽系のまわりへ、ゆっくり群がってくる（星の塊）
     //  2. 塊が回りながらほどけて、棒のある渦巻きの形に広がっていく。太陽系は、その腕の中の一点になる
-    //  3. 形ができてから、ぼんやりした光のもやと暗い塵の帯を、うっすら足す
+    //  3. 粒がほとんど着いて形が見えてきてから、ぼんやりした光のもやと暗い塵の帯を、ゆっくり足す（先に出すと、銀河が2つ重なって見えるため）
     // もどるときは、同じ道をさかのぼる（渦がほどけて塊になり、星が散って太陽系が大きくなる）
     const galA = band(p, 1.9, 2.3) * (1 - (this.small ? 0.3 : 0.22) * band(p, 3.3, 4.0));
     const gTop = this.small ? 0.29 : 0.34;
@@ -1273,14 +1453,19 @@ export class Cosmos {
     if (galA > 0.01) {
       const mn = Math.min(w, h);
       // 渦巻きの大きさ：塊からほどけるときは小さめから、最後の大きさへ
-      const gk = ease(band(p, 2.45, 3.7));
+      // 大きさ・傾き・場所は、同じ1つの進み具合で動かす（ばらばらに動くと、ぎくしゃくして見えるため）
+      const m1 = band(p, 2.4, 3.95);
       // スマホの縦向き（幅が狭い）では、最後の大きさを広めにとる（小さく見えすぎないように）
       const gEnd = this.small ? (w < h ? 0.52 : 0.4) : 0.28;
       const gStart = this.small ? 0.62 : 0.5;
       const grEnd = this.galR || mn * gEnd; // 最後の大きさ（#layout で画面に合わせて決める）
-      const gr = mn * gStart + (grEnd - mn * gStart) * gk;
-      const tiltY = 1 - 0.58 * band(p, 2.6, 3.6); // 真上から見下ろす形から、斜めに傾いた姿へ
-      const base = -0.35;
+      const clumpR = mn * 0.16; // 星の塊の大きさ
+      // 塊がほどけて、星の粒が1つずつばらばらに流れ出し、それぞれの場所へたどり着いて銀河になる。
+      // 銀河の形をした絵を大きくするのではない（形は、粒が集まった結果として見えてくる）
+      const form = band(p, 2.28, 3.82);
+      const gr = mn * gStart + (grEnd - mn * gStart) * m1;
+      const tiltY = 1 - (1 - GAL_FLAT) * m1; // 真上から見下ろす形から、斜めに傾いた姿へ
+      const base = -0.35 + ((this.galBase ?? -0.35) + 0.35) * m1; // 最後の傾き（#layout が画面の形に合わせて決める）
       const spin = time * 0.03 + p * 0.8; // 遠ざかる間も、回り続ける
       const cosB = Math.cos(base);
       const sinB = Math.sin(base);
@@ -1290,31 +1475,31 @@ export class Cosmos {
         return [lx * cosB - ly * sinB, lx * sinB + ly * cosB];
       };
       // 渦巻きの中心：はじめは「太陽系の場所が今の太陽に重なる」位置、最後は画面の上寄りの真ん中
-      const sunAngNow = SUN_IN_GALAXY.ang + spin + (time * 0.012) / (0.35 + SUN_IN_GALAXY.rad);
+      const sunAngNow = SUN_IN_GALAXY.ang + spin + galDrift(time, SUN_IN_GALAXY.rad);
       const [spx, spy] = proj(SUN_IN_GALAXY.rad, sunAngNow);
-      const k2 = ease(band(p, 2.5, 3.7));
-      const gcx = sx - spx + (w / 2 - (sx - spx)) * k2;
-      const gcy = sy - spy + (galCy - (sy - spy)) * k2;
+      const gcx = sx - spx + (w / 2 - (sx - spx)) * m1;
+      const gcy = sy - spy + (galCy - (sy - spy)) * m1;
       // 塊の中心は太陽系。塊は、ゆっくり渦を巻く
-      const clumpR = mn * 0.16;
       const cRot = time * 0.05 + p * 0.6;
       const cc = Math.cos(cRot);
       const cs = Math.sin(cRot);
       const far = Math.max(w, h);
       const gather = band(p, 1.95, 2.6); // 群がる（星ごとに遅れをつける。惑星が吸い込まれるのと同じ時間）
-      const form = band(p, 2.5, 3.45); // 太陽系が光の点になってから、ほどけて渦巻きへ
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const zs = clamp(gr / 320, 0.6, 1.1);
+      const zs = clamp(gr / 320, 0.6, 1.5);
+      const keep = this.reduce ? 1 : (this.keep ?? 1);
+      let color = '';
       for (const st of this.gstars) {
+        if (st.k > keep) continue;
         const gi = ease(clamp((gather - st.dl) / (1 - 0.4)));
-        const fi = ease(clamp((form - st.dl * 0.8) / (1 - 0.3)));
+        const fi = ease(clamp((form - st.go) / 0.5));
         if (gi <= 0) continue;
         let x;
         let y;
         if (fi >= 1) {
           // 銀河の形ができたあと（いちばん長く見る場面）は、渦巻きの中の場所だけを計算して軽くする
-          const [qx, qy] = proj(st.rad, st.ang + spin + (time * 0.012) / (0.35 + st.rad));
+          const [qx, qy] = proj(st.rad, st.ang + spin + galDrift(time, st.rad));
           x = gcx + qx;
           y = gcy + qy;
         } else {
@@ -1328,31 +1513,33 @@ export class Cosmos {
           x = x0 + (x1 - x0) * gi;
           y = y0 + (y1 - y0) * gi;
           if (fi > 0) {
-            // 渦巻きの中の場所（内側ほど少し速く回る）
-            const [qx, qy] = proj(st.rad, st.ang + spin + (time * 0.012) / (0.35 + st.rad));
-            x += (gcx + qx - x) * fi;
-            y += (gcy + qy - y) * fi;
+            // 渦巻きの中の場所。着くまでは少し遅れた角度にいて、回りこみながら近づく。途中は粒ごとに横へふくらみ、風に乗るように散らばる
+            const late = 1 - fi;
+            const [qx, qy] = proj(st.rad * (1 + 0.35 * st.jr * late), st.ang + spin + galDrift(time, st.rad) - late * (0.9 + 0.7 * st.jw));
+            const drift = Math.sin(Math.PI * fi) * mn * 0.13;
+            x += (gcx + qx - x) * fi + st.jx * drift;
+            y += (gcy + qy - y) * fi + st.jy * drift;
           }
         }
         if (x < -4 || y < -4 || x > w + 4 || y > h + 4) continue;
         const tw = st.sparkle && !this.reduce ? 0.7 + 0.3 * Math.sin((time * 2 * Math.PI) / st.per + st.ph) : 1;
         // 塊になっている間は、星が重なって明るくなりすぎないよう少し控えめ
-        const dens = 0.55 + 0.45 * Math.max(1 - gi, fi);
+        const dens = Math.max(1 - gi, 0.42 + 0.58 * fi);
         const a = st.a * galA * tw * (0.25 + 0.75 * gi) * dens;
-        if (a < 0.02) continue;
+        const kf = keep >= 1 ? 1 : clamp((keep - st.k) * 8);
+        if (a * kf < 0.02) continue;
         const sz = st.s * zs;
         if (st.sparkle) {
-          const sg = ctx.createRadialGradient(x, y, 0, x, y, sz * 2.6);
-          sg.addColorStop(0, `rgba(${st.c},${(a * 0.35).toFixed(3)})`);
-          sg.addColorStop(1, `rgba(${st.c},0)`);
-          ctx.fillStyle = sg;
-          ctx.fillRect(x - sz * 2.6, y - sz * 2.6, sz * 5.2, sz * 5.2);
+          ctx.globalAlpha = a * kf * 0.6;
+          ctx.drawImage(this.halo[st.h], x - sz * 3, y - sz * 3, sz * 6, sz * 6);
         }
-        ctx.fillStyle = `rgba(${st.c},${a.toFixed(3)})`;
+        if (st.c !== color) ctx.fillStyle = `rgb(${(color = st.c)})`; // 色ごとに並べてあるので、色の切り替えは数回だけ
+        ctx.globalAlpha = a * kf;
         ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
       }
+      ctx.globalAlpha = 1;
       // 塊のあいだだけ、太陽系のまわりにほのかな光のまとまり（星が集まり、太陽系を吸い込んだ感じ）
-      const glowA = galA * band(p, 2.2, 2.55) * (1 - band(p, 2.75, 3.2));
+      const glowA = galA * band(p, 2.15, 2.55) * (1 - band(p, 2.7, 3.3));
       if (glowA > 0.01) {
         const cg = ctx.createRadialGradient(sx, sy, 0, sx, sy, clumpR * 1.6);
         cg.addColorStop(0, `rgba(255,232,200,${(0.16 * glowA).toFixed(3)})`);
@@ -1362,7 +1549,7 @@ export class Cosmos {
         ctx.fillRect(sx - clumpR * 1.6, sy - clumpR * 1.6, clumpR * 3.2, clumpR * 3.2);
       }
       // 形ができてから、もやと塵の帯を足す
-      const hazeA = galA * 0.9 * band(p, 3.0, 3.6);
+      const hazeA = galA * 0.9 * band(p, 3.2, 3.97);
       if (hazeA > 0.01) {
         const drawImg = (img, alpha) => {
           ctx.save();
@@ -1388,21 +1575,30 @@ export class Cosmos {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const pan = time * 0.0025;
+      // 文字・ボタン・上下の帯の場所（中心と、半分の幅・高さ）
+      const avoid = this.#busy(tb);
+      const gR = this.galR || Math.min(w, h) * 0.3;
+      const gB = this.galBase ?? -0.35;
+      const soft = (v) => v * v * (3 - 2 * v);
       for (const f of this.far) {
         let x = ((f.x + pan * (0.4 + f.s / 60)) % 1.3) - 0.15;
         x = x * w;
         const y = f.y * h;
-        if (Math.abs(x - w / 2) < (this.galR || Math.min(w, h) * 0.17) * 1.05 && Math.abs(y - galCy) < (this.galR || Math.min(w, h) * 0.17) * 0.62) continue; // 天の川銀河のまわりはあける
-        if (tb && x > tb.x - 30 && x < tb.x + tb.w + 30 && y > tb.y - 24 && y < tb.y + tb.h + 24) continue; // 文字の上には置かない
-        const nb = this.noteRect;
-        if (nb && y > nb.y - 20 && y < nb.y + nb.h + 20) continue;
+        // 天の川銀河（斜めのだ円）と文字のまわりはあける。流れて近づいたら、ぱっと消さずにすっと薄くする
+        const ox = x - w / 2;
+        const oy = y - galCy;
+        const eu = (ox * Math.cos(gB) + oy * Math.sin(gB)) / (gR + f.s * 0.6);
+        const ev = (-ox * Math.sin(gB) + oy * Math.cos(gB)) / (gR * GAL_FLAT + f.s * 0.6);
+        let on = soft(clamp((Math.hypot(eu, ev) - 0.86) / 0.16));
+        for (const b of avoid) on *= soft(clamp((Math.max(Math.abs(x - b.x) - b.w, Math.abs(y - b.y) - b.h) - f.s * 0.55) / 22));
+        if (on < 0.02) continue;
         const zoom = 1 + 0.12 * Math.sin(time * 0.05 + f.ph);
         const sz = f.s * zoom;
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(f.rot + time * f.spin);
         ctx.scale(1, f.tilt);
-        ctx.globalAlpha = farA * f.a;
+        ctx.globalAlpha = farA * f.a * on;
         ctx.drawImage(this.sprites[f.k], -sz, -sz, sz * 2, sz * 2);
         ctx.restore();
       }
@@ -1436,6 +1632,19 @@ export function setupCosmos(globe, t) {
   const canvas = document.getElementById('cosmos');
   const text = document.getElementById('cosmos-text');
   if (!btn || !canvas || !text || !globe) return null;
+  const info = document.getElementById('cosmos-info');
+  const infoBtn = document.getElementById('cosmos-info-btn');
+  const infoPanel = document.getElementById('cosmos-info-panel');
+  const setInfo = (open) => {
+    if (!infoBtn || !infoPanel) return;
+    infoPanel.hidden = !open;
+    infoBtn.setAttribute('aria-expanded', String(open));
+  };
+  infoBtn?.addEventListener('click', () => setInfo(infoPanel.hidden));
+  // 説明の外を押したら閉じる
+  document.addEventListener('pointerdown', (e) => {
+    if (infoPanel && !infoPanel.hidden && !info.contains(e.target)) setInfo(false);
+  });
   const wb = document.getElementById('welcome-back');
   let wbTimer = null;
   const ui = {
@@ -1479,6 +1688,8 @@ export function setupCosmos(globe, t) {
     setMode(m) {
       btn.textContent = t(m === 'space' ? 'cosmos.back' : 'cosmos.go');
       btn.setAttribute('aria-pressed', String(m === 'space'));
+      setInfo(false);
+      if (info) info.hidden = m !== 'space';
     },
   };
   const cosmos = new Cosmos(globe, canvas, ui);
@@ -1493,7 +1704,12 @@ export function setupCosmos(globe, t) {
   });
   // Esc で、いつでも地球へもどる
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !cosmos.active) return;
+    if (e.key !== 'Escape' || !cosmos.active || document.querySelector('dialog[open]')) return;
+    if (infoPanel && !infoPanel.hidden) {
+      setInfo(false);
+      infoBtn.focus();
+      return;
+    }
     if (cosmos.dir === -1)
       cosmos.now(); // もどる途中なら、すぐ地球へ
     else cosmos.back();

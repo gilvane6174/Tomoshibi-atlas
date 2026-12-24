@@ -821,5 +821,11 @@
     if (!ctx || !on) return;
     if (D.hidden) ctx.suspend(); else ctx.resume();
   });
-  window.addEventListener('pagehide', () => { if (ctx) { try { ctx.close(); } catch (e) { } } });
+  // ほかのページから「戻る」で帰ってきたときに、また音を出せるようにする。
+  // ブラウザが画面をそのまま取っておくとき（persisted）は、閉じずに止めるだけにし、帰ってきたら「音なし」から始める（自動では鳴らさない）
+  window.addEventListener('pagehide', (e) => {
+    if (!ctx) return;
+    try { if (e.persisted) ctx.suspend(); else ctx.close(); } catch (er) { }
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted && on) btn.click(); });
 })();

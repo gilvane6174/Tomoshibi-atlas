@@ -25,6 +25,23 @@
   <script src="js/site-dialog.js" defer></script>
   <script src="vendor/d3-array.min.js" defer></script>
   <script src="vendor/d3-geo.min.js" defer></script>
+  <!-- main.js が使う部品を先に読み始める（順番待ちをなくして、最初の表示を早くする） -->
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/data.js">
+  <link rel="modulepreload" href="js/globe.js">
+  <link rel="modulepreload" href="js/labels.js">
+  <link rel="modulepreload" href="js/panel.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/search.js">
+  <link rel="modulepreload" href="js/status.js">
+  <link rel="modulepreload" href="js/quake-live.js">
+  <link rel="modulepreload" href="js/city-lights.js">
+  <link rel="modulepreload" href="js/source-name.js">
+  <link rel="modulepreload" href="js/nature.js">
+  <link rel="modulepreload" href="js/not-listed.js">
+  <link rel="modulepreload" href="js/quake-core.js">
+  <link rel="modulepreload" href="js/country-aliases.js">
+  <link rel="modulepreload" href="js/earth-map.js">
   <script src="js/main.js" type="module"></script>
 </head>
 <body>
@@ -82,7 +99,7 @@
     <!-- 最後にサイトを組み立てた時刻（data/meta.json の builtAt）。トップが動物の分野でも、いつの情報か分かるように上に出す -->
     <p class="site-updated" id="site-updated-m"></p>
     <!-- 災害のときに、地球儀を使わずすぐ開ける入口（スマホの最初の画面） -->
-    <p class="mobile-quick"><span data-i18n="mq.label">災害のとき：</span><a href="start.html" id="mq-safety" data-i18n="mq.safety">いま必要なものから探す</a><span aria-hidden="true">・</span><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer" data-i18n="mq.jma">気象庁の防災情報</a></p>
+    <p class="mobile-quick"><span data-i18n="mq.label">災害のとき：</span><a href="bousai-pocket.html" id="mq-safety" data-i18n="mq.safety">防災・携帯版</a><span aria-hidden="true">・</span><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer" data-i18n="mq.jma">気象庁の防災情報</a></p>
   </div>
 
   <div id="menu-backdrop" class="menu-backdrop" hidden></div>
@@ -93,32 +110,36 @@
     </div>
     <div class="drawer-body">
       <p class="drawer-tagline" data-i18n="site.tagline"></p>
-      <button type="button" class="drawer-action drawer-main" id="drawer-guide" data-i18n="purpose.open">目的と使い方</button>
-      <a class="drawer-action drawer-main drawer-weekly" id="drawer-weekly" href="weekly.html" data-i18n="quick.weekly">今週のともしび（新着まとめ）</a>
+      <!-- 並び順は site-dialog.js の MENU（説明ページのメニュー）と同じ。困ったときの細かなページは「いま必要なものから探す」（start.html）から開ける -->
+      <a class="drawer-action drawer-main" id="drawer-start" href="start.html" data-i18n="menu.start">いま必要なものから探す（全ページ）</a>
+      <a class="drawer-action drawer-main drawer-weekly" id="drawer-today" href="today.html" data-i18n="quick.today">今日の世界（できごと・天気・時刻）</a>
+      <a class="drawer-action drawer-main" id="drawer-weekly" href="weekly.html" data-i18n="quick.weekly">今週のともしび（新着まとめ）</a>
       <p class="drawer-group light" data-i18n="entry.trouble">困ったとき</p>
       <div class="drawer-pages">
-        <p class="qe-hubs"><span class="qe-hubs-label" data-i18n="hub.label">まず全体を見る：</span><a href="life-support.html" data-i18n="hub.life">暮らしの困りごとの案内</a><a href="safety.html" data-i18n="hub.safety">安全・防犯・災害の案内</a></p>
-        <a class="drawer-action drawer-main" id="drawer-welfare" href="welfare-guide.html" data-i18n="quick.welfare">公的な相談窓口をさがす（福祉）</a>
-        <a class="drawer-action drawer-main" id="drawer-emergency-care" href="emergency-care.html" data-i18n="quick.emergencyCare">急な病気・けがのとき（応急手当）</a>
-        <a class="drawer-action drawer-main" id="drawer-crime-prevention" href="crime-prevention.html" data-i18n="quick.crimePrevention">防犯対策（詐欺・闇バイト）</a>
-        <a class="drawer-action" id="drawer-security" href="security-basics.html" data-i18n="quick.security">個人でできるセキュリティ対策</a>
+        <a class="drawer-action" id="drawer-life" href="life-support.html" data-i18n="hub.life">暮らしの困りごとの案内</a>
+        <a class="drawer-action" id="drawer-safety" href="safety.html" data-i18n="hub.safety">安全・防犯・災害の案内</a>
+        <a class="drawer-action" id="drawer-pocket" href="bousai-pocket.html" data-i18n="drawer.pocket">防災・携帯版（文字だけ・すぐ見る）</a>
       </div>
       <p class="drawer-group light" data-i18n="entry.world">世界を知る</p>
       <div class="drawer-pages">
         <a class="drawer-action" id="drawer-compare" href="compare.html" data-i18n="quick.compare">世界をくらべる（表・3D）</a>
         <a class="drawer-action" id="drawer-connections" href="connections.html" data-i18n="quick.connections">テーマで読む</a>
+      </div>
+      <p class="drawer-group light" data-i18n="menu.learn">学ぶ・はたらく</p>
+      <div class="drawer-pages">
         <a class="drawer-action" id="drawer-learning" href="learning.html" data-i18n="quick.learning">学び直し・仕事の準備</a>
       </div>
       <p class="drawer-group calm" data-i18n="entry.calm">ほっとする</p>
       <div class="drawer-pages">
         <button type="button" class="drawer-action" id="drawer-animals" data-i18n="entry.calmSub">今日の動物たち</button>
         <a class="drawer-action" id="drawer-heritage" href="world-heritage.html" data-i18n="quick.heritage">世界遺産を旅する</a>
-        <p class="space-caution" data-i18n="cosmos.caution">宇宙へは、星や光がゆっくり動く演出です。光の明るさが変わる表示が苦手な方は、ご注意ください。</p>
         <button type="button" class="drawer-action" id="drawer-space" data-i18n="cosmos.go" translate="no">宇宙へ</button>
-        <p class="space-caution" data-i18n="museum.caution">吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。</p>
         <a class="drawer-action" id="drawer-museum" href="museum/index.html" data-i18n="quick.museum">吉岡美術館</a>
+        <p class="space-caution" data-i18n="museum.caution">吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。</p>
       </div>
+      <p class="drawer-group plain" data-i18n="menu.site">サイトについて</p>
       <div class="drawer-actions">
+        <button type="button" class="drawer-action" id="drawer-guide" data-i18n="purpose.open">目的と使い方</button>
         <a class="drawer-action" id="drawer-about" href="about.html" data-i18n="purpose.title">このサイトについて</a>
         <button type="button" class="drawer-action" id="drawer-locate" data-i18n="control.locate">現在地</button>
         <a class="drawer-action lang" id="drawer-lang" href="?lang=en" hreflang="en" lang="en">English</a>
@@ -158,9 +179,9 @@
     <div id="loading" class="loading" role="status" aria-live="polite">
       <div class="loading-globe" aria-hidden="true"><span></span></div>
       <p class="loading-text">地球儀を準備しています…<br><span lang="en">Preparing the globe…</span></p>
-      <p class="loading-quick"><a href="emergency-care.html">急な病気・けが（119・＃7119）</a>・<a href="start.html">文字だけのページの案内</a><br><span lang="en"><a href="emergency-care.en.html">Sudden illness / injury</a> · <a href="start.en.html">Text-only guide</a></span></p>
-      <p class="loading-slow" id="loading-slow">時間がかかっています。通信の状態をご確認のうえ、しばらくお待ちください。地球儀を使わずに読めるページ：<a href="start.html">あなたは今、何を必要としていますか</a>・<a href="safety.html">安全に暮らす（防災・防犯）</a>・<a href="life-support.html">暮らしの相談</a>・<a href="emergency-care.html">急な病気・けが</a><br><span lang="en">This is taking a while. Please check your connection and wait a moment. Text-only guides: <a href="start.en.html">what do you need right now?</a> · <a href="safety.en.html">staying safe</a> · <a href="life-support.en.html">help with daily life</a> · <a href="emergency-care.en.html">sudden illness or injury</a></span></p>
-      <p class="loading-stuck">40秒たっても変わらないときは、読み込みに失敗しているかもしれません。ページを開き直すか、上の文字だけのページをお使いください。<br><span lang="en">If nothing changes after 40 seconds, loading may have failed. Please reload the page or use the text-only guides above.</span></p>
+      <p class="loading-quick"><a href="emergency-care.html">急な病気・けが（119・＃7119）</a>・<a href="bousai-pocket.html">災害のとき（防災・携帯版）</a>・<a href="start.html">文字だけのページの案内</a><br><span lang="en"><a href="emergency-care.en.html">Sudden illness / injury</a> · <a href="bousai-pocket.en.html">Disaster quick guide</a> · <a href="start.en.html">Text-only guide</a></span></p>
+      <p class="loading-slow" id="loading-slow">時間がかかっています。通信の状態をご確認のうえ、しばらくお待ちください。地球儀を使わずに読めるページ：<a href="start.html">あなたは今、何を必要としていますか</a>・<a href="safety.html">安全に暮らす（防災・防犯）</a>・<a href="life-support.html">暮らしの相談</a><br><span lang="en">This is taking a while. Please check your connection and wait a moment. Text-only guides: <a href="start.en.html">what do you need right now?</a> · <a href="safety.en.html">staying safe</a> · <a href="life-support.en.html">help with daily life</a></span></p>
+      <p class="loading-stuck">時間がかかりすぎています。読み込みに失敗しているかもしれません。ページを開き直すか、上の文字だけのページをお使いください。<br><span lang="en">This is taking too long. Loading may have failed. Please reload the page or use the text-only guides above.</span></p>
     </div>
     <!-- 読み込めなかったときの表示（言語ファイルが読めなくても出せるよう、文はここに書いておく） -->
     <div id="load-error" class="load-error" role="alert" hidden>
@@ -171,6 +192,7 @@
         <li><a href="start.html">目的から探す（すべてのページの案内）</a>（<a href="start.en.html" lang="en">English</a>）</li>
         <li><a href="safety.html">安全に暮らす（防災・防犯の案内）</a>（<a href="safety.en.html" lang="en">English</a>）</li>
         <li><a href="emergency-care.html">急な病気・けがのとき</a>（<a href="emergency-care.en.html" lang="en">English</a>）</li>
+        <li><a href="bousai-pocket.html">防災・携帯版（災害のときにすぐ見る）</a>（<a href="bousai-pocket.en.html" lang="en">English</a>）</li>
         <li><a href="welfare-guide.html">福祉の相談先の探し方</a>（<a href="welfare-guide.en.html" lang="en">English</a>）</li>
         <li><a href="security-basics.html">個人でできるセキュリティ対策</a>（<a href="security-basics.en.html" lang="en">English</a>）</li>
         <li><a href="about.html">このサイトについて</a>（<a href="about.en.html" lang="en">About</a>）</li>
@@ -186,7 +208,7 @@
     </section>
 
     <nav class="quick-panel desktop-only" id="quick-panel" aria-label="ページの案内">
-      <a href="weekly.html" id="quick-weekly" class="quick-chip q-weekly" data-i18n="quick.weekly">今週のともしび（新着まとめ）</a>
+      <a href="today.html" id="quick-today" class="today-btn"><b data-i18n="today.name">今日の世界</b><span data-i18n="today.sub">できごと・天気・時刻・何の日</span></a>
       <details class="qe qe-trouble">
         <summary><span class="qe-title" data-i18n="entry.trouble">困ったとき</span><span class="qe-sub" data-i18n="entry.troubleSub">暮らしの相談・急な体調不良やけが・防犯</span></summary>
         <div class="qe-links">
@@ -211,7 +233,6 @@
         <div class="qe-links">
           <button type="button" class="quick-chip q-calm" id="quick-animals" data-i18n="entry.calmSub">今日の動物たち</button>
           <a class="quick-chip q-calm" id="quick-heritage" href="world-heritage.html" data-i18n="quick.heritage">世界遺産を旅する</a>
-          <p class="space-caution" data-i18n="cosmos.caution">宇宙へは、星や光がゆっくり動く演出です。光の明るさが変わる表示が苦手な方は、ご注意ください。</p>
           <button type="button" class="quick-chip q-calm" id="quick-space" data-i18n="cosmos.go" translate="no">宇宙へ</button>
           <p class="space-caution" data-i18n="museum.caution">吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。</p>
           <a class="quick-chip q-calm q-museum" id="quick-museum" href="museum/index.html" data-i18n="quick.museum">吉岡美術館</a>
@@ -260,14 +281,21 @@
   <div id="cosmos-text" class="cosmos-text" aria-live="polite" translate="no" hidden>
     <p class="cosmos-ja" lang="ja" data-i18n="cosmos.ja">世界は広い。 今ここにいる奇跡。</p>
     <p class="cosmos-en" lang="en" translate="no" data-i18n="cosmos.en">The world is vast. And here we are — a small miracle.</p>
-    <p class="cosmos-note" data-i18n="cosmos.note">大きさや距離は実際とは違うイメージです（惑星の軌道は縮めています）。惑星の並びと今の位置は、いまの時刻から計算しています。月は満月の姿で描いています。天の川銀河の形（棒のある渦巻き）と太陽系の位置は、研究で分かっているおおよその姿です。</p>
   </div>
 
-  <!-- 宇宙へ画面だけに出す、宇宙天気の一行（公開時に取得できたときだけ） -->
-  <p id="cosmos-sw" class="cosmos-sw" translate="no" hidden></p>
+  <!-- 宇宙へ画面の説明（縮尺・宇宙天気）。ふだんはたたんでおき、ボタンを押したときだけ出す（銀河を大きく見せるため） -->
+  <div id="cosmos-info" class="cosmos-info" hidden>
+    <div id="cosmos-info-panel" class="cosmos-info-panel" hidden>
+      <p data-i18n="cosmos.note">大きさや距離は実際とは違うイメージです（惑星の軌道は縮めています）。</p>
+      <p id="cosmos-sw" translate="no" hidden></p>
+    </div>
+    <button type="button" id="cosmos-info-btn" aria-expanded="false" aria-controls="cosmos-info-panel" data-i18n="cosmos.info">この画面について</button>
+  </div>
   <p id="welcome-back" class="welcome-back" aria-live="polite" translate="no" hidden><span data-i18n="cosmos.welcomeBack">おかえりなさい。</span><span class="wb-en" lang="en" translate="no">Welcome home.</span></p>
 
   <footer class="statusbar">
+    <!-- スマートフォンだけ：下の日付のすぐ上に「今日の世界」への入口（パソコンは右の案内のいちばん上） -->
+    <a href="today.html" id="status-today" class="today-btn mobile-only"><b data-i18n="today.name">今日の世界</b><span data-i18n="today.sub">できごと・天気・時刻・何の日</span></a>
     <span class="status-right"><span id="status-text">…</span><button type="button" id="usgs-toggle" class="status-toggle" aria-pressed="true" hidden>USGSから最新を読み込む：オン</button><span class="clock" id="clock" aria-hidden="true" translate="no"></span></span>
     <!-- 地球儀を通らずに、文字だけの案内へ（重い端末・災害のときにも。パソコンの画面だけ。スマホはメニューから） -->
     <a href="start.html" id="text-guide-link" class="desktop-only" data-i18n="footer.textGuide">文字だけの案内（いま必要なものから探す）</a>
@@ -276,13 +304,15 @@
   </footer>
 
   <!-- 最初に開いたときのお知らせ（毎回表示。閉じるボタン・Esc・外側を押すと閉じる。記録は残さない） -->
-  <dialog id="welcome" class="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-body">
+  <dialog id="welcome" class="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-lead">
     <button type="button" class="welcome-x" id="welcome-x" aria-label="このお知らせを閉じる">×</button>
-    <div class="dlg-body">
+    <div class="dlg-head">
     <h2 id="welcome-title" tabindex="-1" data-i18n="welcome.title">ようこそ、Tomoshibi Atlas へ</h2>
     <div class="dlg-tools"><button type="button" class="kana-toggle dlg-kana" id="welcome-kana" aria-pressed="false" lang="ja">ひらがなで よむ</button><button type="button" class="kana-toggle dlg-kana dlg-lang" id="welcome-lang" aria-pressed="false" lang="en">English</button></div>
-    <p class="welcome-lead" data-i18n="welcome.lead">ともしびアトラスは、世界と日本の暮らしに役立つ情報への入口を、地球儀からさがせる無料のサイトです。リンク先は、できるだけ公的な機関など、確かなところを選ぶようにしています。</p>
-    <p id="welcome-body" data-i18n="welcome.body">癒しを求めている方のために、最初のページは動物の豆知識にしています。回る地球儀と一緒に、ゆっくり見て癒されてください。</p>
+    </div>
+    <div class="dlg-body">
+    <p class="welcome-lead" id="welcome-lead" data-i18n="welcome.lead">ともしびアトラスは、世界と日本の暮らしに役立つ情報への入口を、地球儀からさがせる無料のサイトです。リンク先は、できるだけ公的な機関など、確かなところを選ぶようにしています。</p>
+    <a href="today.html" id="welcome-today" class="today-btn"><b data-i18n="welcome.today">今日の世界を見る</b><span data-i18n="welcome.todaySub">できごと・天気・時刻・何の日</span></a>
     <p class="welcome-sub" data-i18n="welcome.sub">感染症・防災・防犯などの情報は、上の分野のボタンから切り替えられます。</p>
     <div class="welcome-quick">
       <p class="welcome-quick-label" data-i18n="welcome.textLabel">地球儀を使わずに読めるページ</p>
@@ -296,6 +326,6 @@
     </div>
   </dialog>
 
-  <noscript><div class="noscript"><p>Tomoshibi Atlas（ともしびアトラス／灯の地図）は、Yutaka Yoshioka（吉岡有隆）が運営する非営利のサイトです。このサイトの地球儀表示にはJavaScriptが必要です。地球儀を使わなくても、次のページは読めます。</p><ul><li><a href="start.html">目的から探す（すべてのページの案内）</a>（<a href="start.en.html">English</a>）</li><li><a href="safety.html">安全に暮らす（防災・防犯・情報漏えいの案内）</a>（<a href="safety.en.html">English</a>）</li><li><a href="life-support.html">暮らしの相談（困りごとから相談先を探す）</a></li><li><a href="welfare-guide.html">福祉・暮らしの相談先と災害情報をさがす</a>（<a href="welfare-guide.en.html">English</a>。相談先の一覧の表示にはJavaScriptが必要ですが、探し方と緊急時の窓口は読めます）</li><li><a href="troubles.html">困りごとの逆引き（住まい・仕事・差別・外国の人の相談先）</a>（<a href="troubles.en.html">English</a>）</li><li><a href="security-basics.html">個人でできるセキュリティ対策</a>（<a href="security-basics.en.html">English</a>）</li><li><a href="archive.html">過去の記録の一覧</a>（JavaScriptが必要です）</li><li><a href="weekly.html">今週のともしび（新着まとめ）</a></li><li><a href="welfare-pref.html">都道府県別の福祉・暮らしの相談先と災害情報</a></li><li><a href="compare.html">世界をくらべる（公的な統計を国ごとに比較）</a>（<a href="compare.en.html">English</a>。表示にはJavaScriptが必要です）</li><li><a href="connections.html">テーマで読む（公的な情報をテーマ別に）</a>（<a href="connections.en.html">English</a>。表示にはJavaScriptが必要です）</li><li><a href="disability-services.html">障がいのある人の福祉サービス・施設の探し方</a></li><li><a href="family-support.html">ひとり親家庭の支援の探し方</a></li><li><a href="crime-prevention.html">防犯対策（詐欺・闇バイト）</a></li><li><a href="emergency-care.html">急な病気・けがのとき（相談先と公式の案内）</a>（<a href="emergency-care.en.html">English</a>）</li><li><a href="offline-survival.html">電気もネットもない日の知識（オフライン・サバイバル）</a>（<a href="offline-survival.en.html">English</a>）</li><li><a href="data-leak.html">情報漏えいに巻き込まれたかもしれないとき</a></li><li><a href="world-heritage.html">世界遺産を旅する（日本の世界遺産と、各国の公式ページ）</a>（<a href="world-heritage.en.html">English</a>）</li><li><a href="learning.html">学び直し・仕事の準備（無料の学び・資格の公式サイト・通信制大学）</a>（<a href="learning.en.html">English</a>）。用語カードの<a href="it-words.html">情報・セキュリティのことば</a>・<a href="psychology-words.html">心理学のことば</a>と、<a href="english-words.html">ことばの深呼吸（英単語）</a>（表示にはJavaScriptが必要です）</li><li><a href="museum/index.html">吉岡美術館</a>（展示の表示にはJavaScriptが必要です）</li><li><a href="about.html">このサイトについて・免責事項</a>（<a href="about.en.html">About (English)</a>）</li></ul><p>心や体がつらいときは、厚生労働省「<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer">まもろうよ こころ</a>」の相談窓口もご覧ください。</p><p lang="en">The globe needs JavaScript. Without it, you can still read the English pages linked above and <a href="about.en.html">About this site</a>.</p></div></noscript>
+  <noscript><div class="noscript"><p>Tomoshibi Atlas（ともしびアトラス／灯の地図）は、Yutaka Yoshioka（吉岡有隆）が運営する非営利のサイトです。このサイトの地球儀表示にはJavaScriptが必要です。地球儀を使わなくても、次のページは読めます。</p><ul><li><a href="start.html">目的から探す（すべてのページの案内）</a>（<a href="start.en.html">English</a>）</li><li><a href="bousai-pocket.html">防災・携帯版（災害のときにすぐ見る）</a>（<a href="bousai-pocket.en.html">English</a>）</li><li><a href="safety.html">安全に暮らす（防災・防犯・情報漏えいの案内）</a>（<a href="safety.en.html">English</a>）</li><li><a href="life-support.html">暮らしの相談（困りごとから相談先を探す）</a></li><li><a href="welfare-guide.html">福祉・暮らしの相談先と災害情報をさがす</a>（<a href="welfare-guide.en.html">English</a>。相談先の一覧の表示にはJavaScriptが必要ですが、探し方と緊急時の窓口は読めます）</li><li><a href="troubles.html">困りごとの逆引き（住まい・仕事・差別・外国の人の相談先）</a>（<a href="troubles.en.html">English</a>）</li><li><a href="security-basics.html">個人でできるセキュリティ対策</a>（<a href="security-basics.en.html">English</a>）</li><li><a href="archive.html">過去の記録の一覧</a>（JavaScriptが必要です）</li><li><a href="weekly.html">今週のともしび（新着まとめ）</a></li><li><a href="welfare-pref.html">都道府県別の福祉・暮らしの相談先と災害情報</a></li><li><a href="compare.html">世界をくらべる（公的な統計を国ごとに比較）</a>（<a href="compare.en.html">English</a>。表示にはJavaScriptが必要です）</li><li><a href="connections.html">テーマで読む（公的な情報をテーマ別に）</a>（<a href="connections.en.html">English</a>。表示にはJavaScriptが必要です）</li><li><a href="disability-services.html">障がいのある人の福祉サービス・施設の探し方</a></li><li><a href="family-support.html">ひとり親家庭の支援の探し方</a></li><li><a href="crime-prevention.html">防犯対策（詐欺・闇バイト）</a></li><li><a href="emergency-care.html">急な病気・けがのとき（相談先と公式の案内）</a>（<a href="emergency-care.en.html">English</a>）</li><li><a href="offline-survival.html">電気もネットもない日の知識（オフライン・サバイバル）</a>（<a href="offline-survival.en.html">English</a>）</li><li><a href="data-leak.html">情報漏えいに巻き込まれたかもしれないとき</a></li><li><a href="world-heritage.html">世界遺産を旅する（日本の世界遺産と、各国の公式ページ）</a>（<a href="world-heritage.en.html">English</a>）</li><li><a href="learning.html">学び直し・仕事の準備（無料の学び・資格の公式サイト・通信制大学）</a>（<a href="learning.en.html">English</a>）。用語カードの<a href="it-words.html">情報・セキュリティのことば</a>・<a href="psychology-words.html">心理学のことば</a>と、<a href="english-words.html">ことばの深呼吸（英単語）</a>（表示にはJavaScriptが必要です）</li><li><a href="museum/index.html">吉岡美術館</a>（展示の表示にはJavaScriptが必要です）</li><li><a href="about.html">このサイトについて・免責事項</a>（<a href="about.en.html">About (English)</a>）</li></ul><p>心や体がつらいときは、厚生労働省「<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer">まもろうよ こころ</a>」の相談窓口もご覧ください。</p><p lang="en">The globe needs JavaScript. Without it, you can still read the English pages linked above and <a href="about.en.html">About this site</a>.</p></div></noscript>
 </body>
 </html>

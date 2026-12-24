@@ -10,6 +10,20 @@
 (function () {
   'use strict';
   const D = document, B = D.body;
+  // ほかのサイトの枠の中に埋め込まれたときは、中身を隠す
+  try { if (window.top !== window.self) D.documentElement.classList.add('framed'); } catch (e) { D.documentElement.classList.add('framed'); }
+  // 絵（WebGL）を出せない端末では、「文字で見る」の先頭に理由を書く
+  const textBox = D.getElementById('text');
+  const tellNoGl = () => {
+    if (!B.classList.contains('no-gl') || !textBox || D.querySelector('.mu-nogl')) return;
+    const p = D.createElement('p');
+    p.className = 'mu-nogl';
+    p.textContent = D.documentElement.lang === 'en' ? 'The moving picture (WebGL) cannot be shown, or it stopped. You can read the scene in the text below. Reload the page to try again.' : '動く絵（WebGL）を表示できない、または途中で止まりました。下の文章で、景色を読めます。再読み込みで、もう一度試せます。';
+    const h = textBox.querySelector('h2');
+    if (h) h.after(p); else textBox.prepend(p);
+  };
+  tellNoGl();
+  new MutationObserver(tellNoGl).observe(B, { attributes: true, attributeFilter: ['class'] });
   if (!B) return;
   const EN = (D.documentElement.lang || '').toLowerCase().startsWith('en');
   const $ = (id) => D.getElementById(id);

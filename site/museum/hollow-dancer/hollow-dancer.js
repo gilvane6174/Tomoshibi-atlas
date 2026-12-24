@@ -759,7 +759,7 @@ void main(){
   }
   // 動く絵が出せない端末でも真っ暗にしない。止まった絵（hollow-dancer.css の下地）を出して、そう知らせる
   const NOGL_MSG = L('この端末では動く絵を出せなかったので、止まった絵を表示しています。「文字で見る」で景色を読めます。', 'This device could not show the moving picture, so a still picture is shown. You can read the scene with “Read as text”.');
-  const noGL = (msg) => { B.classList.remove('hd-live'); B.classList.add('no-gl'); showNotice(msg || NOGL_MSG, 12000); };
+  const noGL = (msg) => { B.classList.remove('hd-live'); B.classList.add('no-gl'); D.getElementById('notice')?.classList.add('err'); showNotice(msg || NOGL_MSG, 12000); setTimeout(() => D.getElementById('notice')?.classList.remove('err'), 12000); };
   const gl = cv && cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'default' });
   if (!gl) { noGL(); return; }
   // 描けた1こまを確かめる：紙の白っぽい絵なので、真っ黒なら描けていない（端末によっては、黙って黒を返す）
@@ -1326,7 +1326,7 @@ void main(){
     const bc = T / 8.3, bu = (bc - Math.floor(bc)) * 8.3, bsg = Math.floor(bc) % 2 ? 1 : -1;
     const bend = reduce ? 0 : bsg * 1.35 * (bu < 0.3 ? sstep(0, 0.3, bu) : sstep(2.7, 1.7, bu)) * (1 + 0.04 * Math.sin(T * 40));
     gl.uniform4f(U.uHd, P.yawH, P.pitchH, P.roll + bend, S.smile);
-    const KA = S.fz ? poseAlt(S.fz.mode, S.fz.mt) : S.fl ? poseAlt('run', S.fl.mt || 0) : P.J;
+    const KA = S.fz ? poseAlt(S.fz.mode || 'dig', S.fz.mt || 0) : S.fl ? poseAlt('run', S.fl.mt || 0) : P.J;
     for (let i = 0; i < 24; i++) { KBUF[i * 4] = KA[i][0]; KBUF[i * 4 + 1] = KA[i][1]; KBUF[i * 4 + 2] = KA[i][2]; KBUF[i * 4 + 3] = 0; }
     gl.uniform4fv(U.uK, KBUF);
     PBUF.fill(0); QBUF.fill(0);
@@ -1548,7 +1548,7 @@ void main(){
   const setPaused = (v) => { paused = v; pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.textContent = v ? L('動きを再開する', 'Resume') : L('動きを止める', 'Pause'); last = 0; };
   pauseBtn.addEventListener('click', () => setPaused(!paused));
   const speedBtn = $('speed');
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const lookBtn = $('look');
   if (lookBtn) lookBtn.addEventListener('click', () => { input(); toggleLook(); if (paused) render(); });
   const doorBtn = $('door');

@@ -1,16 +1,16 @@
 /* 学び直しのことば（情報・セキュリティ／心理学）。英単語のページと同じ骨組みで、色と背景の動きを変えている
    body.sw-it：夜の青に点の格子。body.sw-ps：夜の紫に光の粒の塊と鼓動の輪（英単語のページの色違い）。明るい表示（html.light）は白地 */
-body.sw { margin: 0; min-height: 100vh; overflow-x: hidden; }
+body.sw { margin: 0; height: auto; min-height: 100vh; overflow-x: hidden; }
 body.sw-it { background: #060b18; color: #e6eefb; --sw-acc: #8fd0ff; --sw-acc2: #ffd79a; --sw-panel: rgba(8, 16, 34, .72); --sw-line: rgba(140, 190, 255, .22); --sw-font: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
 body.sw-ps { background: #120c22; color: #f3ecf6; --sw-acc: #e7c8ff; --sw-acc2: #ffd9b0; --sw-panel: rgba(26, 16, 40, .7); --sw-line: rgba(230, 200, 255, .2); --sw-font: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
 .sw-sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
-body.sw .doc-top { position: relative; z-index: 3; }
+body.sw .doc-top { position: sticky; z-index: 5; }
 .sw-main { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 8px 20px 64px; }
 .sw-head { text-align: center; padding: 18px 0 4px; }
 .sw-eyebrow { margin: 0; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--sw-acc); opacity: .8; }
 .sw-head h1 { margin: 10px 0 6px; font-family: var(--sw-font); font-weight: 500; font-size: clamp(26px, 4.6vw, 40px); letter-spacing: .1em; }
 .sw-h1sub { display: block; margin-top: 6px; font-size: .42em; letter-spacing: .32em; opacity: .82; }
-.sw-lead { max-width: 40em; margin: 8px auto 0; font-size: 14.5px; line-height: 1.9; opacity: .9; }
+.sw-lead { max-width: 46em; text-wrap: balance; margin: 8px auto 0; font-size: 14.5px; line-height: 1.9; opacity: .9; }
 .sw-note { position: relative; text-align: left; max-width: 40em; margin: 12px auto 0; padding: 10px 40px 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.8; background: var(--sw-panel); border: 1px solid var(--sw-line); }
 .sw-note a { color: var(--sw-acc); }
 
@@ -92,7 +92,7 @@ html.light .sw-note-x:hover, html.light .sw-note-x:focus-visible { background: r
 .sw-ctrl input[type="number"] { width: 6.5em; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--sw-line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; font-size: 14px; }
 html.light .sw-ctrl input[type="number"] { background: #fff; }
 
-/* スマホの操作パネル：中央寄せで折り返して不ぞろいになるのを、行ごとにそろえた並びにする（2026-12-19 U-008）
+/* スマホの操作パネル：中央寄せで折り返して不ぞろいになるのを、行ごとにそろえた並びにする（2026-12-19）
    1行目 分野／2行目 順番／3行目 前へ・一時停止・次へ（3等分）／4行目 速さ／5行目 番号とこの番号へ／6行目 背景の動き */
 @media (max-width: 640px) {
   .sw-ctrl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: center; }

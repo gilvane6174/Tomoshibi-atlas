@@ -7,6 +7,7 @@
     "https://hsp.ncnp.go.jp/column/epilepsy_detail.php?@id=53": "2026-11-24",
     "https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html": "2026-11-24",
     "https://kennet.mhlw.go.jp/information/information/metabolic/m-05-006": "2026-11-24",
+    "https://www.city.sendai.jp/kyukyukanri/kurashi/anzen/tobani/joho/yakedo.html": "2026-12-23",
     "https://www.fdma.go.jp/mission/enrichment/appropriate/": "2026-11-24",
     "https://www.fdma.go.jp/mission/enrichment/appropriate/appropriate007.html": "2026-11-24",
     "https://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/": "2026-12-18",
@@ -30,6 +31,7 @@
     "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/index.html": "2026-11-24",
     "https://www.gov-online.go.jp/article/201609/entry-7888.html": "2026-11-24",
     "https://www.iryou.teikyouseido.mhlw.go.jp/": "2026-11-24",
+    "https://www.j-poison-ic.jp/": "2026-12-23",
     "https://www.jnto.go.jp/emergency/eng/mi_guide.html": "2026-12-12",
     "https://www.mhlw.go.jp/mamorouyokokoro/": "2026-11-24",
     "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/ninchi/index.html": "2026-12-10",
@@ -37,6 +39,7 @@
     "https://www.wbgt.env.go.jp/": "2026-11-24"
   },
   "by": {
+    "https://www.city.sendai.jp/kyukyukanri/kurashi/anzen/tobani/joho/yakedo.html": "ai",
     "https://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/": "ai",
     "https://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/items/torikumi_shiryou1.pdf": "ai",
     "https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/net119.html": "ai",
@@ -54,6 +57,7 @@
     "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_07.html": "ai",
     "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_10.html": "ai",
     "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/05/05_05_11.html": "ai",
+    "https://www.j-poison-ic.jp/": "ai",
     "https://www.jnto.go.jp/emergency/eng/mi_guide.html": "ai2",
     "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/ninchi/index.html": "ai",
     "https://www.soumu.go.jp/menu_seisaku/ictseisaku/net_anzen/hijyo/roaming.html": "ai"

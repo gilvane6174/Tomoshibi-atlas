@@ -133,7 +133,7 @@
   // =====================================================================
   // 状態
   // =====================================================================
-  let T = 0, last = 0, paused = false, dirty = true;
+  let T = 0, last = 0, paused = false, speed = 1, dirty = true;
   const FIRE = { fuel: 2.6, lv: 0.9, ember: 0, flare: 0, out: false, logs: 6, sparks: [], wisps: [], wispT: 0, logAnim: null, crackT: 0, emitT: 0, toldOut: false, toldLogs: false };
   const CH = { on: false, lv: 0, motes: [] };
   const SHK = { dx: 0, v: 0, grab: null };
@@ -1532,6 +1532,8 @@
   const pauseBtn = $('pause');
   const setPaused = (v) => { paused = v; if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.textContent = v ? L('動きを再開する', 'Resume') : L('動きを止める', 'Pause'); } last = 0; dirty = true; };
   if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
+  const speedBtn = $('speed');
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const addBtn = $('add');
   if (addBtn) addBtn.addEventListener('click', () => {
     if (FIRE.logAnim) return;
@@ -1607,7 +1609,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     if (D.hidden) { last = 0; return; }
-    let dt = last ? (now - last) / 1000 : 0; last = now; dt = Math.min(dt, 0.05);
+    let dt = last ? (now - last) / 1000 : 0; last = now; dt = Math.min(dt, 0.05) * speed;
     if (paused) { if (dirty) render(); return; }
     T += dt; update(dt); render();
   }

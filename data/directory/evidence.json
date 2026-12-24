@@ -68,7 +68,7 @@
       "url": "https://www.houterasu.or.jp/site/soudanmadoguchi-houseido/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式サイトのトップから関係するページをたどり、そのページも開いて題名と内容を確認。トップページへのリンクから置き換え（N-076）",
+      "how": "AIが公式サイトのトップから関係するページをたどり、そのページも開いて題名と内容を確認。トップページへのリンクから置き換え",
       "evidence": "ページの題名「相談窓口・法制度 | 法テラス」"
     },
     "jp-w-188": {
@@ -89,7 +89,7 @@
       "url": "https://www.nenkin.go.jp/section/soudan/index.html",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式サイトのトップから関係するページをたどり、そのページも開いて題名と内容を確認。トップページへのリンクから置き換え（N-076）",
+      "how": "AIが公式サイトのトップから関係するページをたどり、そのページも開いて題名と内容を確認。トップページへのリンクから置き換え",
       "evidence": "ページの題名「全国の相談・手続き窓口｜日本年金機構」"
     },
     "jp-m-mamorou": {
@@ -243,7 +243,7 @@
       "url": "https://www.forth.go.jp/destinations/index.html",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式サイトのトップから関係するページをたどり、そのページも開いて題名と内容を確認。トップページへのリンクから置き換え（N-076）",
+      "how": "AIが公式サイトのトップから関係するページをたどり、そのページも開いて題名と内容を確認。トップページへのリンクから置き換え",
       "evidence": "ページの題名「FORTH｜国・地域別情報」"
     },
     "us-w-benefits": {
@@ -264,7 +264,7 @@
       "url": "https://988lifeline.org/get-help/",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（2026-12-09取得）。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（2026-12-09取得）。トップから該当ページへ置き換え）",
       "evidence": "Get Help - 988 Lifeline（電話・ショートメッセージ・チャット、スペイン語の案内あり）"
     },
     "us-s-cisa-ind": {
@@ -523,7 +523,7 @@
       "url": "https://solidarites.gouv.fr/aides-financieres",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Aides financières | solidarites.gouv.fr | Ministère du Travail et des Solidarités（更新日 2026-12-09 の項目あり）"
     },
     "fra-cert-security": {
@@ -544,7 +544,7 @@
       "url": "https://www.bundesgesundheitsministerium.de/themen/praevention/gesundheitsgefahren/infektionskrankheiten",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Infektionskrankheiten | BMG（Stand: 8. Dezember 2025。RKI・Infektionsradar・予防接種へのリンク）"
     },
     "deu-public-health-institute-outbreak": {
@@ -978,14 +978,14 @@
       "url": "https://aile.gov.tr/sygm/programlarimiz/sosyal-yardim-programlarimiz",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Sosyal Yardımlar Genel Müdürlüğü | Sosyal Yardım Programlarımız（家族・住まいと食料・障がいと高齢・健康・教育の分類。ページの日付 2026-12-10）"
     },
     "ukr-health-ministry-outbreak": {
       "url": "https://moz.gov.ua/uk/categories/gromadske-zdorovya",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Громадське здоров'я（保健省の公衆衛生の記事の一覧。最新は2026-11-26）"
     },
     "ukr-public-health-institute-outbreak": {
@@ -999,7 +999,7 @@
       "url": "https://moz.gov.ua/uk/categories/psihichne-zdorovja",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Психічне здоров'я（保健省のこころの健康の記事の一覧。最新は2026-11-30）"
     },
     "ukr-welfare-ministry-welfare": {
@@ -1160,7 +1160,7 @@
       "url": "https://socialprotection.go.ke/frequently-asked-questions",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（取得日は不明）。検索結果にも同じページがあることを確認。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（取得日は不明）。検索結果にも同じページがあることを確認。トップから該当ページへ置き換え）",
       "evidence": "Frequently Asked Questions（Inua Jamii の現金給付、無料の電話1533 など）"
     },
     "ken-cert-security": {
@@ -1307,7 +1307,7 @@
       "url": "https://www.uvri.go.ug/publications",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Publications | Uganda Virus Research Institute（研究者の論文の一覧。掲載は2024年まで）"
     },
     "can-health-ministry-outbreak": {
@@ -1538,7 +1538,7 @@
       "url": "https://www.cdc.gov.tw/Category/List/bSitwTwKJeLOwBg1J5FCOg",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "研究 - 衛生福利部疾病管制署（科技研究計畫・學術典藏系統などへの入口）"
     },
     "chl-health-ministry-outbreak": {
@@ -1811,7 +1811,7 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/help/",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（2026-11-04取得）。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（2026-11-04取得）。トップから該当ページへ置き換え）",
       "evidence": "Help - PubMed（PubMed User Guide、2026-09-30更新）"
     },
     "isl-welfare-ministry-welfare": {
@@ -1937,7 +1937,7 @@
       "url": "https://govcert.rks-gov.net/services.php",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Services — GovCERT Kosovo（5. Services。2026-08-06公開の RFC 2350 の説明）"
     },
     "vct-health-ministry-outbreak": {
@@ -2217,7 +2217,7 @@
       "url": "https://www.msf.gov.sg/what-we-do",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。トップから該当ページへ置き換え）",
       "evidence": "Ministry of Social and Family Development（What We Do：Help Those in Need・Support Families & Parents など）"
     },
     "sgp-cert-security": {
@@ -2536,11 +2536,11 @@
       "evidence": "生活に困りごとを抱える方の相談窓口について / 佐賀県"
     },
     "jp-pref-42-main": {
-      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/shakaihukushi/hogo-jiritsu/495589.html",
-      "checkedAt": "2026-10-26",
-      "method": "unverified",
-      "how": "2026-11-04 のリンクの安全確認（GitHub Actions）でページが開けなかった（404）。再確認できるまで表示しない",
-      "evidence": "heading: くらしの困りごとをご相談ください!(生活困窮者自立支援制度)"
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/fukushi/shakaifukushi/hogo-jiritsu/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認（前のURLは404になっていたため、県の新しいURLに変更）",
+      "evidence": "生活困窮者自立支援制度 - 長崎県ホームページ"
     },
     "jp-pref-43-main": {
       "url": "https://www.pref.kumamoto.jp/soshiki/34/50796.html",
@@ -2623,7 +2623,7 @@
       "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（2026-12-09取得）。トップから該当ページへ置き換え。R-011）",
+      "how": "AIが公式ページの本文を取得して確認（取得ツールの保存版（2026-12-09取得）。トップから該当ページへ置き換え）",
       "evidence": "Understanding scam types | ScamShield Website（手口12種の一覧）"
     },
     "esp-safety-crime": {
@@ -2795,11 +2795,11 @@
       "evidence": "埼玉県の公式サイトの精神保健福祉センターのページ（業務・所在地・連絡先）"
     },
     "jp-pref-13-mind": {
-      "url": "https://www.fukushi.metro.tokyo.lg.jp/chusou/index.html",
-      "checkedAt": "2026-11-02",
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/shougai/shisetsu/c_tantou",
+      "checkedAt": "2026-12-23",
       "method": "fetched",
       "how": "AIが公式ページを開いて確認",
-      "evidence": "東京都立中部総合精神保健福祉センター（担当：港・新宿・品川・目黒・大田・世田谷・渋谷・中野・杉並・練馬の10区）"
+      "evidence": "東京都立（総合）精神保健福祉センター（3センターの担当地域・電話番号）"
     },
     "jp-pref-14-mind": {
       "url": "https://www.pref.kanagawa.jp/docs/nx3/cnt/f531065/p829756.html",
@@ -2889,7 +2889,7 @@
       "url": "https://aosyakyo.or.jp/category/citizens/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "青森県社会福祉協議会"
     },
     "jp-local-03-morioka": {
@@ -2903,7 +2903,7 @@
       "url": "https://www.iwate-shakyo.or.jp/kenmin/shikin.html",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "岩手県社会福祉協議会"
     },
     "jp-local-04-sendai": {
@@ -2917,7 +2917,7 @@
       "url": "https://www.miyagi-sfk.net/consultation/283/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "宮城県社会福祉協議会"
     },
     "jp-local-05-akita": {
@@ -2931,7 +2931,7 @@
       "url": "https://www.akitakenshakyo.or.jp/sodan/kashitsuke/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "社会福祉法人 秋田県社会福祉協議会"
     },
     "jp-local-06-yamagata": {
@@ -2952,7 +2952,7 @@
       "url": "https://www.fukushimakenshakyo.or.jp/pages/195/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "社会福祉法人 福島県社会福祉協議会（公式ホームページ）"
     },
     "jp-local-08-mito": {
@@ -2966,7 +2966,7 @@
       "url": "https://www.ibaraki-welfare.or.jp/%e5%9c%b0%e5%9f%9f%e7%a6%8f%e7%a5%89%e9%96%a2%e9%80%a3%e6%b4%bb%e5%8b%95/%e7%94%9f%e6%b4%bb%e7%a6%8f%e7%a5%89%e8%b3%87%e9%87%91%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "茨城県社会福祉協議会 | 茨城県社会福祉協議会（通称「県社協」）では、…（以下略）"
     },
     "jp-local-09-utsunomiya": {
@@ -2980,7 +2980,7 @@
       "url": "https://tochigikenshakyo.jp/pages/42/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "社会福祉法人 栃木県社会福祉協議会（公式ホームページ）"
     },
     "jp-local-10-maebashi": {
@@ -2994,7 +2994,7 @@
       "url": "https://www.g-shakyo.or.jp/department/shikin/51974.html",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 群馬県社会福祉協議会"
     },
     "jp-local-11-saitama": {
@@ -3022,7 +3022,7 @@
       "url": "https://www.chibakenshakyo.com/0105shikin_page001.php",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "社会福祉法人 千葉県社会福祉協議会 【ホームページ】"
     },
     "jp-local-13-shinjuku": {
@@ -3036,7 +3036,7 @@
       "url": "https://www.tcsw.tvac.or.jp/shikin/index.html",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 東京都社会福祉協議会"
     },
     "jp-local-14-kawasaki": {
@@ -3064,7 +3064,7 @@
       "url": "https://knsyk.jp/service/fukushi-shikin",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "神奈川県社会福祉協議会"
     },
     "jp-local-15-niigata": {
@@ -3078,7 +3078,7 @@
       "url": "https://www.fukushiniigata.or.jp/seikatsu/msystem/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "共に生き共につくる福祉社会を目指して"
     },
     "jp-local-16-toyama": {
@@ -3092,7 +3092,7 @@
       "url": "https://www.toyama-shakyo.or.jp/shikin/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 富山県社会福祉協議会"
     },
     "jp-local-17-kanazawa": {
@@ -3113,7 +3113,7 @@
       "url": "https://www.f-shakyo.or.jp/by_purpose/purpose02/sub01/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "福井県社会福祉協議会"
     },
     "jp-local-19-kofu": {
@@ -3134,7 +3134,7 @@
       "url": "https://www.nsyakyo.or.jp/soudan/loan",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人長野県社会福祉協議会 ふれあいネット信州 – …（以下略）"
     },
     "jp-local-21-gifu": {
@@ -3148,7 +3148,7 @@
       "url": "https://www.winc.or.jp/service/livelihood_and_loan/loan_of_funds/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 岐阜県社会福祉協議会"
     },
     "jp-local-22-hamamatsu": {
@@ -3169,7 +3169,7 @@
       "url": "https://www.shizuoka-wel.jp/money/lend/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 静岡県社会福祉協議会 – …（以下略）"
     },
     "jp-local-23-nagoya": {
@@ -3183,7 +3183,7 @@
       "url": "https://www.aichi-fukushi.or.jp/purpose/loan.html",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "愛知県社会福祉協議会"
     },
     "jp-local-24-tsu": {
@@ -3197,7 +3197,7 @@
       "url": "https://www.miewel-1.com/introduction/funding",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 三重県社会福祉協議会"
     },
     "jp-local-25-otsu": {
@@ -3225,7 +3225,7 @@
       "url": "https://www.kyoshakyo.or.jp/minsei/itijikashitsuke/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "京都府社会福祉協議会 ｜ 京都府社会福祉協議会のホームページ、助成金情報、イベント情報、講座、福祉サービス等を掲載"
     },
     "jp-local-27-sakai": {
@@ -3260,7 +3260,7 @@
       "url": "https://nara-shakyo.jp/pages/61/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "奈良県社会福祉協議会"
     },
     "jp-local-30-wakayama": {
@@ -3288,7 +3288,7 @@
       "url": "https://www.tottori-wel.or.jp/chiiki/kashi_top/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "鳥取県社会福祉協議会"
     },
     "jp-local-32-matsue": {
@@ -3302,7 +3302,7 @@
       "url": "https://www.fukushi-shimane.or.jp/works/welfare_funds",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "【公式サイト】社会福祉法人 島根県社会福祉協議会"
     },
     "jp-local-33-okayama": {
@@ -3316,7 +3316,7 @@
       "url": "https://www.fukushiokayama.or.jp/cmuwelfare/lending_facility/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "岡山県社会福祉協議会"
     },
     "jp-local-34-hiroshima": {
@@ -3330,7 +3330,7 @@
       "url": "https://www.hiroshima-fukushi.net/hks02/prefectural5/welfarefunds/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "広島県社会福祉協議会"
     },
     "jp-local-35-yamaguchi": {
@@ -3344,7 +3344,7 @@
       "url": "https://www.yamaguchikensyakyo.jp/consul/kashitsuke/seikatsu/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 山口県社会福祉協議会"
     },
     "jp-local-36-tokushima": {
@@ -3358,7 +3358,7 @@
       "url": "https://fukushi-tokushima.or.jp/hukushishikin",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "社会福祉法人 徳島県社会福祉協議会"
     },
     "jp-local-37-takamatsu": {
@@ -3386,7 +3386,7 @@
       "url": "https://ehime-shakyo.or.jp/support/%E7%94%9F%E6%B4%BB%E7%A6%8F%E7%A5%89%E8%B3%87%E9%87%91%E8%B2%B8%E4%BB%98%E4%BA%8B%E6%A5%AD/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "愛媛県社会福祉協議会「やさしさ」を抱きしめよう"
     },
     "jp-local-39-kochi": {
@@ -3400,7 +3400,7 @@
       "url": "https://www.kochiken-shakyo.or.jp/function-support/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "高知県社会福祉協議会 – 高知県社会福祉協議会は、地域住民、ボランティア…（以下略）"
     },
     "jp-local-40-kitakyushu": {
@@ -3442,7 +3442,7 @@
       "url": "https://nagasaki-pref-shakyo.jp/work/living-welfare-funds/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。公式サイトのトップのリンクからたどった",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。公式サイトのトップのリンクからたどった",
       "evidence": "ながさきのふくし 長崎県社会福祉協議会"
     },
     "jp-local-43-kumamoto": {
@@ -3456,7 +3456,7 @@
       "url": "https://www.fukushi-kumamoto.or.jp/pages/151/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "社会福祉法人熊本県社会福祉協議会（公式ホームページ）"
     },
     "jp-local-44-oita": {
@@ -3470,7 +3470,7 @@
       "url": "https://www.oitakensyakyo.jp/kashitsuke",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "大分県社会福祉協議会"
     },
     "jp-local-45-miyazaki": {
@@ -3491,7 +3491,7 @@
       "url": "https://www.kaken-shakyo.jp/pages/349/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "社会福祉法人鹿児島県社会福祉協議会（公式ホームページ）"
     },
     "jp-local-47-naha": {
@@ -3505,7 +3505,7 @@
       "url": "https://www.okishakyo.or.jp/hukusisikin/",
       "checkedAt": "2026-12-13",
       "method": "fetched",
-      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え（N-076）。置き換え先のページも開いて確認",
+      "how": "AIが公式ページを開いて題名と内容（生活福祉資金などの貸付の案内）を確認。トップページへのリンクから関係するページへ置き換え。置き換え先のページも開いて確認",
       "evidence": "沖縄県社会福祉協議会 | 沖縄県社会福祉協議会"
     },
     "jp-pref-01-bousai": {
@@ -3771,7 +3771,7 @@
       "url": "https://notice.go.jp/",
       "checkedAt": "2026-12-10",
       "method": "fetched",
-      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。運用者は自分ではリンクを開かない決まり（R-010）のため、AIの照合（R-012）で表示に戻した）",
+      "how": "AIが公式ページの本文を取得して確認（2026-12-10取得。運用者は自分ではリンクを開かない決まりのため、AIの照合で表示に戻した）",
       "evidence": "NOTICE | みんなで守る、IoT。（総務省・NICT などが連携する IoT 機器のセキュリティの取り組み。2026-03-05 の意識調査の掲載あり）"
     },
     "jp-pref-03-bousai": {
@@ -7425,28 +7425,28 @@
       "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/07_3.htm",
       "checkedAt": "2026-12-18",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18 117回）",
+      "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "事業を始めたときや法人を設立したときに必要な手続｜国税庁"
     },
     "jp-w-aoiro": {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
       "checkedAt": "2026-12-18",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18 117回）",
+      "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "No.2070 青色申告制度｜国税庁"
     },
     "jp-w-izokunenkin": {
       "url": "https://www.nenkin.go.jp/service/jukyu/izokunenkin/jukyu-yoken/20150401-03.html",
       "checkedAt": "2026-12-18",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18 117回）",
+      "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "遺族年金｜日本年金機構"
     },
     "jp-w-menjo": {
       "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html",
       "checkedAt": "2026-12-18",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18 117回）",
+      "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "国民年金保険料の免除・納付猶予（既存の掲載ページで確認済みのURL）"
     },
     "jp-local-02-towada-bousai": {
@@ -8652,6 +8652,237 @@
       "method": "fetched",
       "how": "公式ページを開いて確認（2026-12-22）",
       "evidence": "山口県防災Web"
+    },
+    "jp-pref-06-mind": {
+      "url": "https://www.pref.yamagata.jp/091013/kenfuku/shogai/iryo/hokenfukushicenter/seishinhokencenter.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "心の健康相談ダイヤル・インターネット相談の案内"
+    },
+    "jp-pref-16-mind": {
+      "url": "https://www.pref.toyama.jp/kurashi/kenkou/kenkou/kokoro/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "来所相談・電話相談の案内"
+    },
+    "jp-pref-21-mind": {
+      "url": "https://www.pref.gifu.lg.jp/soshiki/22606/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "電話相談・来所相談・ひきこもり・依存症の相談の案内"
+    },
+    "jp-pref-22-mind": {
+      "url": "https://www.pref.shizuoka.jp/kenkofukushi/shogaifukushi/seishinhoken/1004161/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉センターのページ（相談の項目あり）"
+    },
+    "jp-pref-30-mind": {
+      "url": "https://www.pref.wakayama.lg.jp/prefg/050301/050301/index1.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "電話・来所・LINEの相談の案内"
+    },
+    "jp-pref-35-mind": {
+      "url": "https://www.pref.yamaguchi.lg.jp/soshiki/47/178400.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "電話相談・来所相談の案内（2026年9月9日更新）"
+    },
+    "jp-pref-40-mind": {
+      "url": "https://www.pref.fukuoka.lg.jp/soshiki/4404407/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "こころの健康相談・依存症・自死遺族の相談の案内"
+    },
+    "jp-pref-42-mind": {
+      "url": "https://www.pref.nagasaki.jp/section/na-shien-c/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "こころの健康・依存症・ひきこもりの相談の案内"
+    },
+    "jp-pref-43-mind": {
+      "url": "https://www.pref.kumamoto.jp/soshiki/40/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉相談・こころの健康相談電話の案内"
+    },
+    "jp-pref-47-mind": {
+      "url": "https://www.pref.okinawa.lg.jp/iryokenko/kenko/1018573/1017869/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "総合精神保健福祉センターのページ"
+    },
+    "jp-pref-03-mind": {
+      "url": "https://www.pref.iwate.jp/seishinhoken/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "岩手県精神保健福祉センター（県内の相談窓口などへの案内）"
+    },
+    "jp-pref-04-mind": {
+      "url": "https://www.pref.miyagi.jp/soshiki/seihocnt/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉センター - 宮城県公式ウェブサイト（相談支援班の案内あり）"
+    },
+    "jp-pref-05-mind": {
+      "url": "https://www.pref.akita.lg.jp/pages/genre/seiho",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉部（精神保健福祉センター）（ひきこもり・依存症・こころの健康の相談事業）"
+    },
+    "jp-pref-07-mind": {
+      "url": "https://www.pref.fukushima.lg.jp/sec/21840a/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉センター - 福島県ホームページ（電話・来所相談の案内あり）"
+    },
+    "jp-pref-09-mind": {
+      "url": "https://www.pref.tochigi.lg.jp/e67/welfare/hoken-eisei/seishin/1282106649278.html",
+      "checkedAt": "2026-10-12",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "栃木県精神保健福祉センター（電話相談・来所相談の案内あり）"
+    },
+    "jp-pref-10-mind": {
+      "url": "https://www.pref.gunma.jp/07/p11700016.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "こころの健康センター - 群馬県ホームページ（相談のご案内・県内の相談機関一覧）"
+    },
+    "jp-pref-12-mind": {
+      "url": "https://www.pref.chiba.lg.jp/shoufuku/soudan/index.html",
+      "checkedAt": "2026-10-20",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "相談窓口のページに、精神保健福祉センター（千葉県こころセンター）のこころの電話相談の案内あり"
+    },
+    "jp-pref-17-mind": {
+      "url": "https://www.pref.ishikawa.lg.jp/fukusi/kokoro-home/kokoro/top.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "石川県こころの健康センター（精神保健福祉相談の案内あり）"
+    },
+    "jp-pref-18-mind": {
+      "url": "https://www.pref.fukui.lg.jp/doc/soudansyo/seisin1.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "ふくいの精神保健福祉（ホッとサポートふくい）（精神保健福祉センターの電話・来所相談。2026年5月25日更新）"
+    },
+    "jp-pref-19-mind": {
+      "url": "https://www.pref.yamanashi.jp/seishin-hk/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "山梨県立精神保健福祉センター（電話相談・予約制の来所相談の案内あり）"
+    },
+    "jp-pref-23-mind": {
+      "url": "https://www.pref.aichi.jp/soshiki/seishin-c/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉センター - 愛知県（こころの健康に関する相談などの案内あり）"
+    },
+    "jp-pref-24-mind": {
+      "url": "https://www.pref.mie.lg.jp/KOKOROC/HP/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "三重県｜こころの健康センター（精神保健福祉センター）（相談のご案内あり）"
+    },
+    "jp-pref-26-mind": {
+      "url": "https://www.pref.kyoto.jp/health/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "京都府精神保健福祉総合センター 心の健康のためのサービスガイド（こころの健康相談の案内あり）"
+    },
+    "jp-pref-27-mind": {
+      "url": "https://www.pref.osaka.lg.jp/o100220/kokoronokenko/soudan2/telsoudan.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "電話相談（こころの電話相談など。こころの健康総合センター。大阪市・堺市に住む人は市の窓口の案内あり）"
+    },
+    "jp-pref-28-mind": {
+      "url": "https://web.pref.hyogo.lg.jp/kf21/hw35_000000005.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉センターとは | 兵庫県（来所相談・電話相談の案内。神戸市民は市の窓口の案内あり）"
+    },
+    "jp-pref-29-mind": {
+      "url": "https://www.pref.nara.lg.jp/n087/38622.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "相談窓口 / 奈良県（奈良県精神保健福祉センターの相談窓口）"
+    },
+    "jp-pref-33-mind": {
+      "url": "https://www.pref.okayama.lg.jp/page/detail-29616.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "精神保健福祉相談について（岡山県精神保健福祉センターのこころの健康相談の案内）"
+    },
+    "jp-pref-36-mind": {
+      "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/shogaifukushi/2013061800050",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "徳島県精神保健福祉センター（トップ）（心の相談の案内あり）"
+    },
+    "jp-pref-38-mind": {
+      "url": "https://www.pref.ehime.jp/h25118/index.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "愛媛県心と体の健康センター（一般精神保健福祉相談・こころのダイヤルなどの案内あり）"
+    },
+    "jp-pref-39-mind": {
+      "url": "https://www.pref.kochi.lg.jp/doc/kokorono/",
+      "checkedAt": "2026-11-25",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "心の健康相談について（高知県の精神保健福祉センターの電話相談・面接相談の案内）"
+    },
+    "jp-pref-41-mind": {
+      "url": "https://www.pref.saga.lg.jp/list02684.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "佐賀県精神保健福祉センター（こころの悩みの相談の案内あり）"
+    },
+    "jp-pref-44-mind": {
+      "url": "https://www.pref.oita.jp/site/kokorotokarada/",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "大分県こころとからだの相談支援センター（電話相談・来所相談・こころの電話の案内あり）"
+    },
+    "jp-pref-45-mind": {
+      "url": "https://www.pref.miyazaki.lg.jp/fukushihoken/kurashi/shakaifukushi/20191203100441.html",
+      "checkedAt": "2026-12-23",
+      "method": "fetched",
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "宮崎県の自殺対策のページに、こころの電話帳・電話相談・精神保健福祉センターの相談の案内あり（2026年12月15日更新）"
     }
   }
 }

@@ -12,6 +12,10 @@ export class Labels {
     this.onSelect = onSelect;
     this.groups = [];
     this.els = new Map();
+    // 画面の幅が変わると札の文字の大きさも変わるので、大きさを測り直す
+    window.addEventListener('resize', () => {
+      for (const el of this.els.values()) el._w = el._h = 0;
+    });
   }
 
   // 現在の分野の項目を国ごとにまとめる

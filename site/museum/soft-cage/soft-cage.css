@@ -73,3 +73,4 @@ body[data-paint="ink"] .st-nav a{color:#1d1410;text-shadow:0 0 6px rgba(246,240,
 /* 英語のページ：歌詞の英訳（2026-12-18）。原文の連のすぐ下に、少し小さく */
 #text .sc-lyrics-tr p[lang="ja"]{margin-bottom:4px}
 #text .sc-lyrics-tr p.sc-tr{font-family:inherit;font-style:italic;font-size:13px;line-height:1.7;opacity:.85;margin:0 0 14px}
+.gl-lost { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 50; margin: 0; padding: 14px 18px; max-width: 86vw; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; background: rgba(8, 8, 14, 0.9); color: #f3ecf7; font-size: 14px; line-height: 1.8; }

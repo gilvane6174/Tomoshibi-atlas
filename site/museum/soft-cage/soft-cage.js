@@ -769,6 +769,12 @@
       prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
     } catch (e) { gl = null; prog = null; g2 = view.getContext('2d'); return false; }
+    view.addEventListener('webglcontextlost', function (e) { // 途中で絵が出せなくなったら、止めて知らせる
+      e.preventDefault(); pause();
+      var p = document.createElement('p'); p.setAttribute('role', 'status'); p.className = 'gl-lost';
+      p.textContent = TX('映像が途中で止まりました。再読み込みで、もう一度試せます。', 'The video stopped. Reload the page to try again.');
+      document.body.appendChild(p);
+    });
     gl.useProgram(prog);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -954,7 +960,7 @@
   var playing = false, started = false, anchorSong = 0, anchorClock = 0, nextStep = 0, loops = 0, wallT = 0;
   var tap = { x: 0, y: 0, t0: -9 };
   function clock() { return AC ? AC.currentTime : performance.now() / 1000; }
-  var rate = 1; // 倍速（ほかの展示と同じ：ふつう → ×1.25 → ×1.5）
+  var rate = 1; // 倍速（ほかの展示と同じ：ふつう → ×1.25 → ×1.5 → ×2）
   function songPos() { return playing ? anchorSong + (clock() - anchorClock) * rate : anchorSong; }
   function reanchor(pos) { anchorSong = pos; anchorClock = clock(); nextStep = Math.ceil(pos / STEP - 1e-6); }
   function pump() {
@@ -1082,7 +1088,7 @@
   var spBtn = document.getElementById('speed');
   if (spBtn) spBtn.addEventListener('click', function (e) {
     e.stopPropagation();
-    var SP = [1, 1.25, 1.5], p = songPos();
+    var SP = [1, 1.25, 1.5, 2], p = songPos();
     rate = SP[(SP.indexOf(rate) + 1) % SP.length];
     if (playing) reanchor(p); else anchorSong = p;
     spBtn.textContent = rate === 1 ? TX('速さ：ふつう', 'Speed: normal') : TX('速さ：×', 'Speed: ×') + rate;
@@ -1127,8 +1133,5 @@
   window.addEventListener('resize', resize);
   resize();
   initGL();
-  // 検証用：URLの #t=秒 で、その場面の静止画を出す（再生はしない）
-  var mm = /[#&]t=([0-9.]+)/.exec(location.hash);
-  if (mm) { anchorSong = parseFloat(mm[1]); window.__mvCost = function (tt, wt) { if (wt !== undefined) wallT = wt; var a = performance.now(); render(tt, 0); return performance.now() - a; }; window.__mvArt = art; window.__mvPresent = present; }
   requestAnimationFrame(frame);
 })();

@@ -16,6 +16,8 @@
 (function () {
   'use strict';
   if (window.TomoshibiDialog) return;
+  // このサイトのフォルダ（このファイルは js/ の中にあるので、その1つ上）
+  const HOME = new URL('../', document.currentScript ? document.currentScript.src : location.href).pathname;
   const isEn = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const isKana = () => !isEn() && !!document.querySelector('.kana-on');
 
@@ -27,7 +29,7 @@
   };
 
   // 窓を1つ作る。閉じたら、開く前にフォーカスがあった場所へ戻す
-  function openDialog(build) {
+  function openDialog(build, opt = {}) {
     if (typeof HTMLDialogElement === 'undefined') return false;
     const d = make('dialog', 'welcome site-dialog');
     d.setAttribute('aria-modal', 'true');
@@ -51,7 +53,9 @@
     x.addEventListener('click', close);
     // ×は窓の右上に固定し、中身（body）だけをスクロールさせる（長い文でも×が見えなくならないように）
     const body = make('div', 'dlg-body');
-    d.append(x, body);
+    // 題名と切り替えのボタンは head に置いて動かさず、その下の中身だけを動かす（動いた中身が×の下にもぐって重ならないように）
+    const head = make('div', 'dlg-head');
+    d.append(x, head, body);
     build(body, close, say);
     {
       const tools = make('div', 'dlg-tools');
@@ -68,8 +72,9 @@
         const toEn = mode !== 'en';
         lb.textContent = toEn ? 'English' : '日本語';
         lb.lang = toEn ? 'en' : 'ja';
+        lb.hidden = !!opt.oneLang; // 2つの言葉がそろっていない窓では出さない
         lb.setAttribute('aria-pressed', String(isEn() ? mode !== 'en' : mode === 'en'));
-        body.lang = mode === 'en' ? 'en' : 'ja';
+        head.lang = body.lang = mode === 'en' ? 'en' : 'ja';
       };
       const redo = () => {
         for (const [el, ja, kn, en, attr] of texts) {
@@ -90,8 +95,8 @@
       label();
       tools.append(kb, lb);
       const h = body.querySelector('h2');
-      if (h) h.after(tools);
-      else body.prepend(tools);
+      if (h) head.append(h);
+      head.append(tools);
     }
     // 外側（背景）を押したら閉じる。押した場所と離した場所の両方が外側のときだけ（文字を選ぶ操作で閉じないように）
     let downOutside = false;
@@ -291,7 +296,8 @@
       return null;
     }
     if (!/^https?:$/.test(u.protocol)) return null; // tel: mailto: などは対象にしない
-    if (location.protocol !== 'file:' && u.origin === location.origin) return null; // 同じサイトの中
+    // 同じサイトの中。同じドメインでも、このサイトのフォルダの外（運営者の個人サイトなど）は、外のサイトとして確認を出す
+    if (location.protocol !== 'file:' && u.origin === location.origin && u.pathname.startsWith(HOME)) return null;
     return u.href;
   };
   const onClick = (e) => {
@@ -312,25 +318,25 @@
   // 4. スマホの画面では、どのページでも上の帯の右上に「メニュー」（≡）を出し、トップの地球儀と同じ並びの案内を開く（2026-12-19 運用者の依頼）。
   //    広い画面では CSS で隠す。吉岡美術館の展示のように上の帯がないページには付けない。リンクはこのサイトの中だけ。
   const MENU = [
-    { ja: '目的と使い方', kn: 'もくてきと つかいかた', en: 'Purpose & how to use', href: './?open=guide#return', main: true },
+    { ja: 'いま必要なものから探す（全ページ）', kn: 'いま ひつような ものから さがす（ぜん ページ）', en: 'What do you need now? (all pages)', page: 'start', main: true },
+    { ja: '今日の世界（できごと・天気・時刻）', kn: 'きょうの せかい（できごと・てんき・じこく）', en: 'Today in the world (events, weather, time)', page: 'today', main: true, gold: true },
     { ja: '今週のともしび（新着まとめ）', kn: 'こんしゅうの ともしび（しんちゃく まとめ）', en: "This week's lights (new items)", page: 'weekly', main: true },
     { group: ['困ったとき', 'こまった とき', 'When you need help'] },
     { ja: '暮らしの困りごとの案内', kn: 'くらしの こまりごとの あんない', en: 'Daily-life troubles guide', page: 'life-support' },
     { ja: '安全・防犯・災害の案内', kn: 'あんぜん・ぼうはん・さいがいの あんない', en: 'Safety & disasters guide', page: 'safety' },
-    { ja: '公的な相談窓口をさがす（福祉）', kn: 'こうてきな そうだん まどぐちを さがす（ふくし）', en: 'Find public support offices (welfare)', page: 'welfare-guide', main: true },
-    { ja: '急な病気・けがのとき（応急手当）', kn: 'きゅうな びょうき・けがの とき（おうきゅう てあて）', en: 'Sudden illness or injury (Japan)', page: 'emergency-care', main: true },
-    { ja: '防犯対策（詐欺・闇バイト）', kn: 'ぼうはん たいさく（さぎ・やみバイト）', en: 'Crime prevention (Japan)', page: 'crime-prevention', main: true },
-    { ja: '個人でできるセキュリティ対策', kn: 'こじんで できる セキュリティ たいさく', en: 'Security basics for individuals', page: 'security-basics' },
-    { ja: '目的から探す（すべてのページ）', kn: 'もくてきから さがす（すべての ページ）', en: 'Find by purpose (all pages)', page: 'start' },
+    { ja: '防災・携帯版（文字だけ・すぐ見る）', kn: 'ぼうさい・けいたいばん（もじだけ・すぐ みる）', en: 'Disaster quick guide (text only)', page: 'bousai-pocket' },
     { group: ['世界を知る', 'せかいを しる', 'Learn about the world'] },
     { ja: '地球儀へ戻る', kn: 'ちきゅうぎへ もどる', en: 'Back to the globe', href: './#return' },
     { ja: '世界をくらべる（表・3D）', kn: 'せかいを くらべる（ひょう・3D）', en: 'Compare the world (table / 3D)', page: 'compare' },
     { ja: 'テーマで読む', kn: 'テーマで よむ', en: 'Read by theme', page: 'connections' },
+    { group: ['学ぶ・はたらく', 'まなぶ・はたらく', 'Learning & work'] },
     { ja: '学び直し・仕事の準備', kn: 'まなびなおし・しごとの じゅんび', en: 'Learning & getting ready for work', page: 'learning' },
     { group: ['ほっとする', 'ほっと する', 'Take a breather'] },
     { ja: '世界遺産を旅する', kn: 'せかい いさんを たびする', en: 'World Heritage', page: 'world-heritage' },
-    { note: ['吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。', 'よしおか びじゅつかんには、こころが やすまる てんじの ほかに、すこし どくの ある てんじも あります。おきを つけて どうぞ。', 'The Yoshioka Museum has calming works, and also some with a little poison in them. Please take care.'] },
     { ja: '吉岡美術館', kn: 'よしおか びじゅつかん', en: 'Yoshioka Museum', href: 'museum/index' },
+    { note: ['吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。', 'よしおか びじゅつかんには、こころが やすまる てんじの ほかに、すこし どくの ある てんじも あります。おきを つけて どうぞ。', 'The Yoshioka Museum has calming works, and also some with a little poison in them. Please take care.'] },
+    { group: ['サイトについて', 'サイトに ついて', 'About & settings'] },
+    { ja: '目的と使い方', kn: 'もくてきと つかいかた', en: 'Purpose & how to use', href: './?open=guide#return' },
     { ja: 'このサイトについて', kn: 'この サイトに ついて', en: 'About this site', page: 'about' },
   ];
   function openMenu(base) {
@@ -365,9 +371,10 @@
         } catch {
           continue;
         }
-        const a = say(make('a', 'site-menu-item' + (m.main ? ' main' : '')), m.ja, m.kn, m.en);
+        const a = say(make('a', 'site-menu-item' + (m.main ? ' main' : '') + (m.gold ? ' gold' : '')), m.ja, m.kn, m.en);
         a.href = url.href;
         if (url.pathname === location.pathname && !url.search) a.setAttribute('aria-current', 'page');
+        a.addEventListener('click', () => setTimeout(close, 0)); // 「戻る」で帰ってきたとき、メニューが開いたままにならないように
         nav.append(a);
       }
       d.append(nav);
@@ -400,6 +407,35 @@
     const last = () => top.append(b);
     if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', () => setTimeout(last, 0));
   }
+  // 窓が開いているあいだ、後ろのページを動かさない。ページの overflow は変えない
+  // （変えると、巻き棒が消えて横へずれたり、読んでいた場所が先頭へ飛んだりするため。2026-12-23）
+  const hold = (e) => {
+    const d = document.querySelector('dialog[open]');
+    if (!d || (e.touches && e.touches.length > 1)) return; // 2本指の拡大はじゃましない
+    const b = e.target && e.target.closest ? e.target.closest('.dlg-body') : null;
+    if (!b || !d.contains(b) || b.scrollHeight <= b.clientHeight + 1) e.preventDefault();
+  };
+  window.addEventListener('wheel', hold, { passive: false });
+  window.addEventListener('touchmove', hold, { passive: false });
+
+  // 5. 本文のことば（下に点線のある語）を押したとき：その場で小さな窓に短い説明を出す（2026-12-23）。
+  //    説明の文は、同じページの「このページのことばの説明」から読む。JavaScript が動かないときは、その一覧へ移るだけのリンクになる
+  document.addEventListener('click', (e) => {
+    const a = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.target.closest ? e.target.closest('a.term-link') : null;
+    const dt = a && document.getElementById(a.getAttribute('href').slice(1));
+    const dd = dt && dt.nextElementSibling;
+    if (!dd) return;
+    const text = (el, cls) => (el.querySelector('.' + cls) || el).textContent;
+    const opened = openDialog((d, close, say) => {
+      d.append(say(make('h2'), text(dt, 'kana-std'), text(dt, 'kana-alt'), dt.textContent), say(make('p'), text(dd, 'kana-std'), text(dd, 'kana-alt'), dd.textContent));
+      const b = make('button', 'welcome-close');
+      b.type = 'button';
+      say(b, '閉じる', 'とじる', 'Close');
+      b.addEventListener('click', close);
+      d.append(b);
+    }, { oneLang: true });
+    if (opened !== false) e.preventDefault();
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMenuButton);
   else addMenuButton();
 
