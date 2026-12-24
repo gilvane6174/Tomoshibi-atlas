@@ -59,6 +59,7 @@ import { pickOfDay } from './lib/daily-order.mjs';
 import { cleanOpenNews, inspectOpenNews, OPEN_SOURCES } from './fetch-open-news.mjs';
 import { ZONES, ALIASES } from '../site/js/places.js';
 import { cleanValidators } from './lib/http.mjs';
+import { stampHtml, stampJs } from './lib/stamp.mjs';
 import { sceneFor, seasonFor } from '../site/js/season-days.js';
 
 const NOW = Date.parse('2026-10-25T00:00:00Z');
@@ -960,7 +961,7 @@ test('確認・改装中の表示（ops/MAINTENANCE）と、見つからない�
     assert.equal(r.status, 0, r.stderr);
     assert.ok(!readFileSync(join(tmp, '_site/index.html'), 'utf8').includes('ただいま確認・改装中です'));
     const nf = readFileSync(join(tmp, '_site/404.html'), 'utf8');
-    assert.ok(nf.includes('href="/Tomoshibi-atlas/css/style.css"') && nf.includes('href="/Tomoshibi-atlas/welfare-guide.html"'), '404.html の相対リンクを直していない');
+    assert.ok(/href="\/Tomoshibi-atlas\/css\/style\.css\?v=[0-9a-f]{10}"/.test(nf) && nf.includes('href="/Tomoshibi-atlas/welfare-guide.html"'), '404.html の相対リンクを直していない');
     assert.ok(nf.includes('noindex'));
     writeFileSync(join(tmp, 'ops/MAINTENANCE'), '');
     // 公開と同じ組み立て（--offline なし）でも、確認・改装中のときは公的機関からの取得をせず（取得の障害で止まらず）切り替わる
@@ -2058,6 +2059,29 @@ test('都道府県別のページ：英語版は日本語版と同じリンク�
 test('今日の英単語：同じ日なら同じ語を選び、つらい話題の語は選ばない', () => {
   assert.deepEqual(dailyWord('2026-12-23'), dailyWord('2026-12-23'));
   assert.equal(dailyWord('2026-12-23', [[1, 'victim', '被害者、犠牲者'], [2, 'gentle', '優しい']]).en, 'gentle');
+});
+
+test('前回の項目を使い回すとき：表示用の印を外すので、項目名の検査で公開が止まらない', () => {
+  const item = { id: 'who-1', layer: 'outbreak', importance: 'minor' };
+  const got = carriedItems({ items: [{ ...item, older: true }, { ...item, id: 'who-2', superseded: true, supersededBy: 'who-1' }] }, 'whoDon');
+  assert.deepEqual(got, [item, { ...item, id: 'who-2' }]);
+});
+
+test('部品の版の印：同じサイトの JS・CSS・言語ファイルにだけ付け、全部に同じ印を付ける', () => {
+  assert.equal(stampHtml('<link rel="stylesheet" href="css/a.css"><script src="../js/b.js" defer></script>', 'x1'), '<link rel="stylesheet" href="css/a.css?v=x1"><script src="../js/b.js?v=x1" defer></script>');
+  const keep = '<link rel="icon" href="favicon.svg"><a href="js/b.js">b</a><script src="https://example.com/c.js"></script>';
+  assert.equal(stampHtml(keep, 'x1'), keep);
+  assert.equal(stampJs("import { t } from './i18n.js'; import('./season.js'); fetch(`i18n/${next}.json`)", 'x1'), "import { t } from './i18n.js?v=x1'; import('./season.js?v=x1'); fetch(`i18n/${next}.json?v=x1`)");
+  // サイトの JS に、印の付かない import が残っていない
+  for (const f of readdirSync('site/js').filter((n) => n.endsWith('.js'))) {
+    const js = stampJs(readFileSync(`site/js/${f}`, 'utf8'), 'x1');
+    assert.doesNotMatch(js, /(?:\bfrom\s*|\bimport\s*\(?\s*)['"]\.[^'"]*\.js['"]/, f);
+  }
+});
+
+test('天気の種類：雷の書き方（弱い・強い・近く・ほかの現象つき）を読む', () => {
+  for (const w of ['TS', '-TSRA', '+TSRAGR', 'VCTS', 'TSSN']) assert.equal(weatherKind(`METAR RJTT 241430Z ${w} FEW030`), 'thunder', w);
+  assert.equal(weatherKind('METAR RJTT 241430Z 34005KT FEW030'), 'clear');
 });
 
 for (const [name, fn] of queue) {

@@ -12,7 +12,7 @@ const MIN_STATIONS = 8; // これより少ないときは、応答の異常と�
 
 // 観測の電文（METAR）の語から、天気のおおまかな種類を1つ決める。強いもの・見通しに関わるものを先に見る
 const WX = [
-  [/^\+?(?:VC)?TS|TS(?:RA|GR|SN)?$/, 'thunder'],
+  [/^[-+]?(?:VC)?TS(?:RA|DZ|SN|GR|GS|PL|UP)*$/, 'thunder'],
   [/^[-+]?(?:VC|SH|FZ|BL|DR)?(?:SN|SG|PL|RASN|SNRA)/, 'snow'],
   [/^\+(?:SH)?(?:RA|DZ)/, 'heavyRain'],
   [/^-(?:SH|FZ)?(?:RA|DZ)/, 'lightRain'],

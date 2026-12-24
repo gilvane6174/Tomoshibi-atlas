@@ -63,13 +63,18 @@ async function start() {
   const syncStatus = () => document.documentElement.style.setProperty('--status-h', `${document.querySelector('.statusbar').getBoundingClientRect().height}px`);
   new ResizeObserver(syncStatus).observe(document.querySelector('.statusbar'));
   const syncHeader = () => document.documentElement.style.setProperty('--header-h', `${document.querySelector('.topbar').getBoundingClientRect().height}px`);
+  // 宇宙の画面では検索欄や下の帯をしまうので、そのまま計ると地球の大きさが変わり、行くときと帰ったときに急に飛ぶ。
+  // 画面の大きさが同じあいだは、宇宙へ行く前の置き場所を使う
+  let earthInsets = null;
   const getInsets = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const cosmic = document.body.classList.contains('cosmic');
+    if (cosmic && earthInsets?.w === w && earthInsets.h === h) return earthInsets.ins;
     const ins = {
       top: Math.max(document.querySelector('.topbar').getBoundingClientRect().bottom, $('mobile-bar').getBoundingClientRect().bottom),
       // 下のボタン（回転を止める・宇宙へ）の分の余白。横向きのスマホ（背が低い）は、ボタンが左右の端にあるので少しだけ
-      bottom: h - document.querySelector('.statusbar').getBoundingClientRect().top + (isNarrow() ? (h <= 500 && w > h ? 8 : 56) : 40),
+      bottom: isNarrow() && h <= 500 && w > h ? 14 : h - document.querySelector('.statusbar').getBoundingClientRect().top + (isNarrow() ? 56 : 40),
       left: 0,
       right: 0,
     };
@@ -81,6 +86,7 @@ async function start() {
       else if (id === 'list-panel') ins.left = r.right + 8;
       else ins.right = Math.max(ins.right, w - r.left + 8);
     }
+    if (!cosmic) earthInsets = { w, h, ins };
     return ins;
   };
   const globe = new Globe($('globe'), data.shapes, {
@@ -914,18 +920,23 @@ async function start() {
     // 最初のお知らせは「新しく開いたとき」だけ出す（ブラウザに何も保存しない方式。2026-11-03 運用者の決定）
     //   出さない：再読み込み・戻る/進む・サイト内のページから地球儀へ戻ったとき（#return）・言語の切り替え・共有された分野や国の URL
     const topOnly = !pl && !pc && !pt && !openGuide && !openSpace && params.get('list') !== '1' && !fromSite;
-    if (topOnly && !['reload', 'back_forward'].includes(navType())) showWelcome();
+    if (topOnly && !['reload', 'back_forward'].includes(navType())) showWelcome(globe);
     // 季節の演出は、その日のあいだ、トップを開くたびに出す。再読み込みではお知らせを出さないので、ここで直接出す。
     // サイト内のページから戻ったとき（#return・戻る）は、邪魔になるので出さない
-    else if (topOnly && navType() === 'reload') playSeasonOfDay(lang);
+    else if (topOnly && navType() === 'reload') {
+      globe.settle(0); // すぐ演出が始まるので、地球は最初から元の大きさで出す
+      playSeasonOfDay(globe, lang);
+    }
   }));
 }
 
 // 季節の演出（クリスマス・正月など。ふだんの日は鯨）：端末の日付でその日の絵を選び、本体を読み込んで出す。
 // 「もう見た」の記録は残さないので、トップを開くたびに毎回日付を見て決まる。読めないときは何も出さない
-function playSeasonOfDay(mode) {
+function playSeasonOfDay(globe, mode) {
   const asked = performance.now();
   import('./season.js')
+    // お知らせをすぐ閉じたときは、地球が元の大きさになってから始める（演出のあいだ地球は休むので、小さいまま止まらないように）
+    .then((m) => globe.settle(900).then(() => m))
     .then((m) => {
       // 読み込みが遅れたときや、もう別のこと（メニュー・国の欄・宇宙・窓）を始めているときは、邪魔をしない
       const busy = document.hidden || document.body.classList.contains('cosmic') || document.querySelector('dialog[open]') || !$('menu-drawer').hidden || !$('layer-sheet').hidden || PANELS.some((id) => !$(id).hidden);
@@ -996,7 +1007,7 @@ async function toggleWelcomeLang() {
 
 // 最初のお知らせ：閉じやすさを優先（大きな「閉じる」ボタン・右上の×・Esc・外側を押す、のどれでも閉じる）。
 // <dialog> の showModal を使い、開いているあいだは後ろを操作できないようにし、閉じたら元の場所へフォーカスを戻す
-function showWelcome() {
+function showWelcome(globe) {
   const d = document.getElementById('welcome');
   if (!d || typeof d.showModal !== 'function' || d.open) return;
   const close = () => d.open && d.close();
@@ -1006,7 +1017,7 @@ function showWelcome() {
     () => {
       const target = [document.getElementById('current-layer'), document.querySelector('.layers [aria-selected="true"]')].find((e) => e && e.offsetParent !== null);
       target?.focus({ preventScroll: true });
-      playSeasonOfDay(d.dataset.mode || lang);
+      playSeasonOfDay(globe, d.dataset.mode || lang);
     },
     { once: true },
   );

@@ -103,8 +103,11 @@ export async function readPublished(rel, siteUrl = process.env.SITE_URL) {
 
 // 項目の id の頭（情報源ごと）。見出しの情報源は「キーの小文字-」
 const ID_PREFIX = { cisaKev: 'kev-', whoDon: 'who-', jpcertRss: 'jpcert-' };
+// 公開するときに表示用に付ける印。前回の項目を使い回すときは外し、今回の組み立てで付け直す（残っていると、項目名の検査で止まる）
+const DISPLAY_KEYS = ['older', 'superseded', 'supersededBy'];
+const withoutDisplayKeys = (it) => Object.fromEntries(Object.entries(it).filter(([k]) => !DISPLAY_KEYS.includes(k)));
 // 前回公開した分野のデータから、その情報源の項目だけを取り出す
 export function carriedItems(layerDoc, key) {
   const prefix = ID_PREFIX[key] || key.toLowerCase() + '-';
-  return Array.isArray(layerDoc?.items) ? layerDoc.items.filter((it) => typeof it?.id === 'string' && it.id.startsWith(prefix)) : [];
+  return Array.isArray(layerDoc?.items) ? layerDoc.items.filter((it) => typeof it?.id === 'string' && it.id.startsWith(prefix)).map(withoutDisplayKeys) : [];
 }

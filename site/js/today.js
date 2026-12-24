@@ -399,3 +399,7 @@ function spy() {
 let queued = false;
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; spy(); }); } }, { passive: true });
 spy();
+
+// 目次は、上の帯のすぐ下に固定する。帯の高さは端末・文字の大きさ・画面の向きで変わるので、実際の高さに合わせる（1px 重ねて、すき間を作らない）
+const head = D.querySelector('.doc-top');
+if (head) new ResizeObserver(() => D.body.style.setProperty('--td-tabs-top', `${Math.floor(head.getBoundingClientRect().height) - 1}px`)).observe(head, { box: 'border-box' });

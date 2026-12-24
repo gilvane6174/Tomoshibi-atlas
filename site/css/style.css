@@ -177,7 +177,7 @@ body.list-open .purpose-card { display: none; }
 }
 .panel-list { left: 16px; right: auto; }
 .panel[hidden] { display: none; }
-.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 10px; border-bottom: 1px solid var(--line); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
 .panel-head h2 { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5; }
 .close { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text-dim); cursor: pointer; font-size: 16px; line-height: 1; }
 .close:hover { color: var(--text); }
@@ -1044,12 +1044,11 @@ html:not(.care-root) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .labels { transition: opacity 1.2s ease; }
 body.wb-on .labels { opacity: 0.25; }
 @media (min-width: 861px) {
-  /* 暗さとぼかしは、文字の外側まで広く取り、ふちに向かってゆるやかに消す（境目が見えないように） */
+  /* 暗さは、文字の外側まで広く取り、ふちに向かってゆるやかに消す（境目が見えないように）。
+     背景のぼかし（backdrop-filter）は使わない：ふわっと出し入れする途中で、四角い境目が出たり急に切り替わったりする */
   .welcome-back {
     padding: 46px 150px;
-    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.58), rgba(6, 10, 18, 0.42) 35%, rgba(6, 10, 18, 0.18) 68%, rgba(6, 10, 18, 0));
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    -webkit-mask: radial-gradient(closest-side, #000 30%, rgba(0, 0, 0, 0.6) 62%, transparent); mask: radial-gradient(closest-side, #000 30%, rgba(0, 0, 0, 0.6) 62%, transparent);
+    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.66), rgba(6, 10, 18, 0.6) 20%, rgba(6, 10, 18, 0.46) 40%, rgba(6, 10, 18, 0.26) 60%, rgba(6, 10, 18, 0.09) 80%, rgba(6, 10, 18, 0));
   }
 }
 /* 選んだあとに変わった部分：細い枠がほんのり光って、ゆっくり消える（1回だけ。点滅はしない）
@@ -1080,6 +1079,7 @@ body.wb-on .labels { opacity: 0.25; }
 
 /* ===== 明るい表示（ライト）：説明ページだけ。地球儀のトップと宇宙は暗いまま（theme.js が html に .light を付ける） ===== */
 .doc-tools { display: flex; align-items: center; gap: 8px; }
+.doc-top .icon-btn.lang { display: inline-flex; align-items: center; justify-content: center; } /* 高さを広げたときも、文字を真ん中に */
 .theme-btn { font-size: 12.5px; white-space: nowrap; }
 .theme-btn .tb-short { display: none; }
 /* 上の帯：ボタンの並びは縮めず、ロゴ側を縮める（ボタンが画面の外で切れないように） */
@@ -1196,9 +1196,7 @@ html.framed body::before { content: "このページは、ほかのサイトの�
   .welcome-back { z-index: 26; padding: 26px 40px; border-radius: 0; background: none; }
   .welcome-back::before {
     content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -90px -38vw;
-    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.72), rgba(6, 10, 18, 0.56) 34%, rgba(6, 10, 18, 0.3) 62%, rgba(6, 10, 18, 0.1) 84%, rgba(6, 10, 18, 0));
-    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-    -webkit-mask: radial-gradient(closest-side, #000 36%, rgba(0, 0, 0, 0.55) 66%, transparent); mask: radial-gradient(closest-side, #000 36%, rgba(0, 0, 0, 0.55) 66%, transparent);
+    background: radial-gradient(closest-side, rgba(6, 10, 18, 0.72), rgba(6, 10, 18, 0.65) 20%, rgba(6, 10, 18, 0.5) 40%, rgba(6, 10, 18, 0.28) 60%, rgba(6, 10, 18, 0.1) 80%, rgba(6, 10, 18, 0));
   }
   body.wb-on .labels { opacity: 0.12; }
 }
@@ -1484,7 +1482,10 @@ html.light .site-menu-item.gold, body.heritage .site-menu-item.gold { border-col
 body.cosmic .statusbar .today-btn { display: none !important; }
 
 /* 文末の1〜2文字だけが次の行に残る改行を防ぐ（2026-12-23）。対応していないブラウザでは今までどおり */
-:where(body.doc, .welcome, .panel, .site-dialog, .purpose-card) :where(p, li, dt, dd, td, summary, figcaption, blockquote, a) { text-wrap: pretty; }
+/* iPhone・iPad・Mac の Safari の pretty は、段落のどの行も短めに折って行の長さをそろえるため、日本語では右側が大きく余る。
+   Safari だけ、ふつうの折り返しにする（ほかのブラウザの pretty は、最後の行の1文字残りを防ぐだけ） */
+@supports (font: -apple-system-body) { :root { --wrap-text: wrap; } }
+:where(body.doc, .welcome, .panel, .site-dialog, .purpose-card) :where(p, li, dt, dd, td, summary, figcaption, blockquote, a) { text-wrap: var(--wrap-text, pretty); }
 :where(body.doc, .welcome, .panel, .site-dialog) :where(h1, h2, h3, h4) { text-wrap: balance; }
 :where(body.doc, .panel, .site-dialog) :where(h1, h2, h3, h4, button, th, td:first-child, .cmp-table td, .td-city td, .hub-cards li > a, .lp-name, .archive-attr, .archive-meta, .mu-plaque):lang(ja) { word-break: auto-phrase; }
 .nb { white-space: nowrap; } /* ＃7119 などの番号を、行の終わりで分けない */
@@ -1625,3 +1626,22 @@ a.term-link:hover, a.term-link:focus-visible { text-decoration-color: currentCol
 }
 /* 印刷：紙では使えない言語の切り替えなどを出さない */
 @media print { body.doc .doc-top :is(button, .lang), .sib-nav, .kana-toggle { display: none !important; } }
+/* 横向きのスマホ：下の案内は左下に1列でまとめ、回転などのボタンは右下に置く（まん中は地球儀だけにして、下まで広く使う。main.js の getInsets と対） */
+@media (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) {
+  body:not(.cosmic) { --status-h: 0px; }
+  body:not(.cosmic) .statusbar { right: auto; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 3px; width: max-content; white-space: nowrap; font-size: 10.5px; padding: 0 0 max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: none; border: 0; line-height: 1.5; }
+  @media (max-width: 700px) { body:not(.cosmic) .statusbar { font-size: 9.5px; } }
+  body:not(.cosmic) .statusbar .today-btn.mobile-only { flex: none; align-self: flex-start; margin: 0 0 4px; }
+  .globe-controls { flex-direction: column; align-items: stretch; right: max(14px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); }
+  .globe-controls .ctrl { min-height: 36px; background: #0d141d; }
+  body:has(.panel:not([hidden])) :is(.statusbar, .globe-controls) { visibility: hidden; } /* 国の欄・一覧を開いているあいだは、下からのぞかないように */
+}
+/* 一覧の最後の相談先リンク：ブラウザの初期の字下げ（40px）は、スマホでは広すぎる */
+.support-links { padding-left: 20px; }
+/* 宇宙の画面では、上の帯（ロゴ・メニュー）を出さない：帯の暗さが星空を途中で切って見えるため。もどるのは「地球へもどる」のボタンか Esc */
+/* 「地球へもどる」のボタンは上の帯の中にあるので、帯そのものではなく、帯の色とほかの部品だけを消す */
+.topbar { transition: background-color 0.8s ease, border-color 0.8s ease; }
+body.cosmic .topbar { background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+body.cosmic .topbar :is(.brand, #btn-menu) { visibility: hidden; }
+body.cosmic #btn-lang { display: none !important; }
+body.cosmic .topbar .space-btn { pointer-events: auto; }

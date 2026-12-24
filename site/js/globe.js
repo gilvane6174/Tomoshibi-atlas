@@ -93,10 +93,39 @@ export class Globe {
     this.insets = i;
     const aw = Math.max(160, this.w - i.left - i.right);
     const ah = Math.max(160, this.h - i.top - i.bottom);
-    this.cx = i.left + aw / 2;
-    this.cy = i.top + ah / 2;
-    this.baseRadius = Math.max(90, Math.min(aw, ah) * (this.w < 700 ? 0.47 : 0.45));
+    const to = [i.left + aw / 2, i.top + ah / 2, Math.max(90, Math.min(aw, ah) * (this.w < 700 ? 0.47 : 0.45))];
+    // 宇宙からもどった直後に置き場所が変わるときは、飛ばずにすっと移る（宇宙にいるあいだに画面の向きを変えたときなど）
+    if (this.glideUntil && performance.now() < this.glideUntil && !reduceMotion) {
+      this.glide = { from: [this.cx, this.cy, this.baseRadius], to, start: performance.now() };
+      this.dirty = true;
+      return;
+    }
+    this.glide = null;
+    this.#place(to);
+  }
+
+  #place([cx, cy, r]) {
+    this.cx = cx;
+    this.cy = cy;
+    this.baseRadius = r;
     this.#applyProjection();
+  }
+
+  // 開いたときの寄り（intro）を、ms ミリ秒で終わりまで進める（0 ならすぐ）。季節の演出の前に、地球を元の大きさにしておくため。
+  // 途中で地球儀を動かしたときは終わりを知らせない（演出も出さない）
+  settle(ms) {
+    const it = this.intro;
+    if (!it) return Promise.resolve();
+    if (!ms) {
+      this.intro = null;
+      this.zoom = 1;
+      this.rotation = [...it.to];
+      this.#applyProjection();
+      return Promise.resolve();
+    }
+    return new Promise((done) => {
+      this.intro = { start: null, dur: ms, from: [...this.rotation], to: it.to, z0: this.zoom, done };
+    });
   }
 
   #updateSun() {
@@ -357,6 +386,13 @@ export class Globe {
     }
     const dt = this.lastT ? Math.min(0.1, (t - this.lastT) / 1000) : 0;
     this.lastT = t;
+    if (this.glide) {
+      const { from, to, start } = this.glide;
+      const k = Math.min(1, Math.max(0, (t - start) / 700));
+      const e = k * k * (3 - 2 * k);
+      if (k >= 1) this.glide = null;
+      this.#place(to.map((v, i) => from[i] + (v - from[i]) * e));
+    }
     if (this.intro) {
       // 開いたときの寄り：最初はゆっくり、最後はそっと止まる（4秒弱）
       const it = this.intro;
@@ -366,7 +402,10 @@ export class Globe {
       this.zoom = it.z0 + (1 - it.z0) * e;
       this.rotation = [it.from[0] + (it.to[0] - it.from[0]) * e, it.from[1] + (it.to[1] - it.from[1]) * e];
       this.#applyProjection();
-      if (k >= 1) this.intro = null;
+      if (k >= 1) {
+        this.intro = null;
+        it.done?.();
+      }
     } else if (this.anim) this.anim(t);
     else if (this.autoRotate) {
       // 止まっていた後は、2〜3秒かけてじわっと元の速さに戻す
@@ -653,12 +692,13 @@ export class Globe {
     for (const f of this.shapes.features) landPath(f);
 
     // 宇宙へ出ていくときだけ、絵柄を写真のような色合いへ少しずつ近づける（0＝いつもの地球儀、1＝写真寄り）
+    // いつもの地球儀は、昼の側の明るさと色を落とし、雲も薄くして、国境の線と灯が静かに浮かぶようにする（2026-12-25 運用者の決定）
     const rl = this.realism || 0;
     // 海
     const sea = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
-    sea.addColorStop(0, mixHex('#2b6299', '#1d5591', rl));
-    sea.addColorStop(0.6, mixHex('#1a4270', '#0d3466', rl));
-    sea.addColorStop(1, mixHex('#0c2140', '#04142e', rl));
+    sea.addColorStop(0, mixHex('#21496b', '#1d5591', rl));
+    sea.addColorStop(0.6, mixHex('#153351', '#0d3466', rl));
+    sea.addColorStop(1, mixHex('#0a1b32', '#04142e', rl));
     ctx.fillStyle = sea;
     ctx.beginPath();
     path({ type: 'Sphere' });
@@ -671,7 +711,7 @@ export class Globe {
       const face = Math.cos(th / 2) ** 3; // 正面からの光ほど強く光る
       const sp = face > 0.15 ? projection(d3.geoInterpolate(this.center, this.sun)(0.5)) : null;
       if (sp) {
-        const k = (0.9 + 0.3 * rl) * face;
+        const k = (0.5 + 0.7 * rl) * face;
         const wave = reduceMotion ? 1 : 1 + 0.08 * Math.sin(t / 5200);
         const gl = ctx.createRadialGradient(sp[0], sp[1], 0, sp[0], sp[1], r * 0.42 * wave);
         gl.addColorStop(0, `rgba(242, 249, 255, ${(0.5 * k).toFixed(3)})`);
@@ -818,16 +858,24 @@ export class Globe {
     if (day) {
       ctx.save();
       ctx.clip(land);
-      ctx.globalAlpha = 0.96 * day.on;
+      ctx.globalAlpha = (0.56 + 0.4 * rl) * day.on; // 下の青みがかった陸の色を透かして、色の濃さを抑える
       ctx.drawImage(day.land, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
       ctx.save();
       ctx.beginPath();
       path({ type: 'Sphere' });
       ctx.clip();
-      ctx.globalAlpha = (0.62 + 0.3 * rl) * day.on; // 地球儀では、国の形と文字が読めるよう少し薄く
+      ctx.globalAlpha = (0.26 + 0.66 * rl) * day.on; // 地球儀では、国の形と文字が読めるよう少し薄く
       ctx.drawImage(day.cloud, cx - r, cy - r, r * 2, r * 2);
       ctx.restore();
+    }
+
+    // いつもの地球儀：全体をうすい夜の色でおおい、昼の側も落ち着いた明るさにする（宇宙へ出ていくと、少しずつ晴れる）
+    if (rl < 0.98) {
+      ctx.fillStyle = `rgba(7, 13, 25, ${(0.24 * (1 - rl)).toFixed(3)})`;
+      ctx.beginPath();
+      path({ type: 'Sphere' });
+      ctx.fill();
     }
 
     // 写真寄りのときだけ：太陽の向きからの光と影。太陽に近い側をわずかに明るく、遠い側とふちを暗くする（球の立体感）
@@ -894,7 +942,7 @@ export class Globe {
     }
 
     // 国境は昼夜の上に描き、夜側でも形が分かるようにする（線は細く、明るさは控えめ）
-    ctx.strokeStyle = `rgba(175, 200, 232, ${(0.34 * (1 - 0.95 * rl)).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(182, 204, 232, ${(0.42 - 0.403 * rl).toFixed(3)})`;
     ctx.lineWidth = 0.65;
     ctx.stroke(land);
     // 夜の側に、大きな都市の小さな灯をともす（飾り。情報の光の点より、ずっと小さく淡い）。動かさない・点滅しない

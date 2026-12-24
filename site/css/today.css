@@ -79,14 +79,15 @@ body.today .kana-toggle { min-height: 40px; background: transparent; border: 1px
 .td-place { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 16px 0 0; font-size: 14px; color: var(--td-dim); }
 .td-place select { min-height: 42px; max-width: 100%; padding: 6px 12px; border: 1px solid var(--td-chipline); border-radius: 10px; background: var(--td-bg); color: var(--td-text); font: inherit; font-size: 16px; }
 body.today select:focus-visible { outline: 2px solid var(--td-gold); outline-offset: 2px; }
-.td-placenote { margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--td-faint); word-break: auto-phrase; text-wrap: pretty; }
+.td-placenote { margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--td-faint); word-break: auto-phrase; text-wrap: var(--wrap-text, pretty); }
 
 /* もっと見る */
 .td-more { display: block; min-height: 44px; margin: 12px 0 0; padding: 8px 20px; border: 1px solid var(--td-chipline); border-radius: 999px; background: transparent; color: var(--td-gold); font: inherit; font-size: 14px; cursor: pointer; }
 .td-more:hover { border-color: var(--td-gold); }
 
 /* 目次：上に固定。どの幅でも全部のボタンが見える（スマホは2段） */
-.td-tabs { position: sticky; top: var(--td-top); z-index: 10; background: var(--td-bg); border-block: 1px solid var(--td-line); }
+/* 上の帯の高さは端末や文字の大きさで変わるので、today.js が実際の高さを --td-tabs-top に入れる。帯の線と重ねて、すき間から本文が見えないようにする */
+.td-tabs { position: sticky; top: var(--td-tabs-top, calc(var(--td-top) - 4px)); z-index: 10; background: var(--td-bg); border-bottom: 1px solid var(--td-line); }
 .td-tabs ul { display: flex; gap: 8px; max-width: 1040px; margin: 0 auto; padding: 9px 28px; list-style: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .td-tabs ul::-webkit-scrollbar { display: none; }
 .td-tabs li { flex: none; }
@@ -100,13 +101,13 @@ body.today h2 { margin: 0; font: 400 clamp(23px, 3vw, 30px)/1.4 var(--td-serif);
 body.today h3 { margin: 24px 0 2px; font-size: 16px; font-weight: 600; letter-spacing: .04em; color: var(--td-gold); }
 body.today h3.w { color: var(--td-warn); } body.today h3.l { color: var(--td-light); }
 body.today :is(.td-list, .td-src) a { color: var(--td-blue); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.td-lead, .td-note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--td-dim); text-wrap: pretty; }
+.td-lead, .td-note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--td-dim); text-wrap: var(--wrap-text, pretty); }
 .td-note { font-size: 13px; color: var(--td-faint); }
 .td-note a { color: var(--td-blue); }
 .td-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
 .td-list { list-style: none; margin: 0; padding: 0; }
 .td-list li { padding: 13px 0; border-bottom: 1px solid var(--td-line); font-size: 15px; line-height: 1.7; }
-.td-list a { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; text-wrap: pretty; }
+.td-list a { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; text-wrap: var(--wrap-text, pretty); }
 .td-list p { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--td-dim); }
 .td-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 
