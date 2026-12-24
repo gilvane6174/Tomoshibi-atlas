@@ -2086,7 +2086,7 @@ test('天気の種類：雷の書き方（弱い・強い・近く・ほかの�
 });
 
 test('見出しは文節の切れ目だけで折り返し、段落・一覧の項目・リンクは文の終わりのひとまとまりを分けない（文字は変えない）', () => {
-  const plain = (s) => s.replace(/<[^>]*>/g, '');
+  const plain = (s) => s.split(/<[^>]*>/).join('');
   assert.equal(keepTail('<h1>個人でできるセキュリティ対策</h1>'), '<h1><span class="ph">個人でできる<wbr>セキュリティ<wbr>対策</span></h1>');
   assert.equal(keepTail('<p>知っておくと、実際に役立つ知識です。</p>'), '<p>知っておくと、実際に役立つ<span class="nb">知識です。</span></p>');
   assert.equal(keepTail('<li><a href="x">報告書</a>（年ごとのまとめ）</li>'), '<li><a href="x">報告書</a>（年ごとの<span class="nb">まとめ）</span></li>');
