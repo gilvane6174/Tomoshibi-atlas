@@ -3,8 +3,8 @@
   --bg: #0a0f16;
   --surface: rgba(17, 25, 36, 0.86);
   --surface-solid: #111924;
-  --line: rgba(160, 180, 205, 0.14);
-  --line-strong: rgba(160, 180, 205, 0.26);
+  --line: rgba(160, 180, 205, 0.32);
+  --line-strong: rgba(160, 180, 205, 0.44);
   --text: #d6dce4;
   --text-dim: #93a0b0;
   --text-faint: #7a8696; /* 小さな補助の文字でも読める濃さ（暗い背景に対して 4.5:1 以上） */
@@ -465,9 +465,10 @@ body.doc { overflow: auto; }
 .kana-on .kana-alt { word-break: keep-all; overflow-wrap: anywhere; } /* ひらがな表示は分かち書きなので、語の途中で改行しない（長い語だけは折り返す） */
 
 /* 過去の記録の一覧（archive.html） */
-.archive-filter { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 12px; }
+.archive-filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; margin: 0 0 12px; }
+@media (max-width: 640px) { .archive-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .archive-filter label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-dim); }
-.archive-filter select, .archive-filter input { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-width: 150px; color: var(--text); }
+.archive-filter select, .archive-filter input { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; min-height: 40px; padding: 6px 10px; width: 100%; min-width: 0; box-sizing: border-box; color: var(--text); }
 .archive-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .archive-item h3 { margin: 4px 0 6px; }
 .archive-meta, .archive-foot, .archive-attr { font-size: 12.5px; color: var(--text-dim); margin: 0; }
@@ -1100,8 +1101,8 @@ html.light {
   --bg: #f8f7f3;
   --surface: rgba(255, 255, 255, 0.96);
   --surface-solid: #ffffff;
-  --line: rgba(40, 52, 72, 0.2);
-  --line-strong: rgba(40, 52, 72, 0.38);
+  --line: rgba(40, 52, 72, 0.32);
+  --line-strong: rgba(40, 52, 72, 0.46);
   --text: #18202b;
   --text-dim: #3d4858;
   --text-faint: #4f5a6b;
@@ -1649,3 +1650,5 @@ body.cosmic .topbar { background: none; border-color: transparent; box-shadow: n
 body.cosmic .topbar :is(.brand, #btn-menu) { visibility: hidden; }
 body.cosmic #btn-lang { display: none !important; }
 body.cosmic .topbar .space-btn { pointer-events: auto; }
+/* 狭い画面では、サイト名が途中で切れないように「地球儀へ戻る」を出さない（ロゴを押すと戻れる） */
+@media (max-width: 640px) { body.doc .doc-top .brand-sub { display: none; } }

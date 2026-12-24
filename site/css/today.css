@@ -1,11 +1,11 @@
 /* 今日の世界（today.html）だけの見た目。学び直しのページと同じ、暗い表示は満月と星、明るい表示は太陽。
    軽くするため、canvas・画像ファイルは使わない（星は背景の指定だけ、またたきは4つだけ）。枠は使わず、細い線と余白で分ける */
 body.today {
-  --td-bg: #0a1020; --td-text: #e8ecf4; --td-dim: #b0bacb; --td-faint: #8e99af; --td-line: rgba(200, 215, 255, .15); --td-chip: rgba(200, 215, 255, .07); --td-chipline: rgba(200, 215, 255, .3);
+  --td-bg: #0a1020; --td-text: #e8ecf4; --td-dim: #b0bacb; --td-faint: #8e99af; --td-line: rgba(200, 215, 255, .28); --td-chip: rgba(200, 215, 255, .07); --td-chipline: rgba(200, 215, 255, .3);
   --td-gold: #f0d9a2; --td-warn: #f2a493; --td-light: #a9d8c4; --td-blue: #a9c4ff; --td-serif: var(--font-serif, "Hiragino Mincho ProN", "Yu Mincho", serif); --td-top: 64px;
   margin: 0; background: var(--td-bg); color: var(--td-text);
 }
-html.light body.today { --td-bg: #faf7ef; --td-text: #1f2a24; --td-dim: #47534c; --td-faint: #5f6a63; --td-line: rgba(40, 62, 50, .24); --td-chip: #ffffff; --td-chipline: rgba(40, 62, 50, .38); --td-gold: #7a5410; --td-warn: #a03a28; --td-light: #1f6b50; --td-blue: #1f4f9a; }
+html.light body.today { --td-bg: #faf7ef; --td-text: #1f2a24; --td-dim: #47534c; --td-faint: #5f6a63; --td-line: rgba(40, 62, 50, .32); --td-chip: #ffffff; --td-chipline: rgba(40, 62, 50, .38); --td-gold: #7a5410; --td-warn: #a03a28; --td-light: #1f6b50; --td-blue: #1f4f9a; }
 body.today .doc-top { background: var(--td-bg); border-bottom-color: var(--td-line); z-index: 20; }
 body.today .doc-top a.brand { color: inherit; }
 html:has(body.today) { scroll-padding-top: 112px; }
@@ -66,6 +66,7 @@ body.today h1 { margin: 0; font: 400 clamp(20px, 2.6vw, 26px)/1.5 var(--td-serif
 .td-facts b { display: block; font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--td-text); overflow-wrap: anywhere; }
 .td-facts b::first-letter { text-transform: uppercase; }
 @media (min-width: 640px) { .td-facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .td-facts { grid-template-columns: 1fr 1fr; column-gap: 14px; } .td-facts li:nth-child(n+3) { grid-column: 1 / -1; } }
 .td-kana { margin: 16px 0 0; }
 /* 上の「今週のともしび」：日付のすぐ下に、灯の色の細い札で置く */
 .td-week { margin: 16px 0 0; }
@@ -84,6 +85,18 @@ body.today select:focus-visible { outline: 2px solid var(--td-gold); outline-off
 /* もっと見る */
 .td-more { display: block; min-height: 44px; margin: 12px 0 0; padding: 8px 20px; border: 1px solid var(--td-chipline); border-radius: 999px; background: transparent; color: var(--td-gold); font: inherit; font-size: 14px; cursor: pointer; }
 .td-more:hover { border-color: var(--td-gold); }
+
+/* パソコンなど広い画面：左に寄りすぎないように、月を本文の右端にそろえ、4つの情報を横1列、下の操作も1列に並べる */
+@media (min-width: 900px) {
+  .td-orb { right: max(28px, calc(50% - 492px)); }
+  .td-hero .td-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 28px; align-items: center; }
+  .td-hero .td-in > * { grid-column: 1 / -1; }
+  .td-facts { grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: none; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--td-line); }
+  .td-hero .td-in > :is(.td-week, .td-place, .td-kana) { grid-row: 5; margin-top: 26px; }
+  .td-hero .td-in > .td-week { grid-column: 1; } .td-hero .td-in > .td-place { grid-column: 2; } .td-hero .td-in > .td-kana { grid-column: 3; justify-self: end; }
+  .td-hero .td-in > .td-placenote { grid-row: 6; margin-top: 12px; }
+  .td-place { flex-wrap: nowrap; } .td-place label, body.today .td-kana .kana-toggle { white-space: nowrap; } .td-place select { flex: 0 1 260px; min-width: 0; }
+}
 
 /* 目次：上に固定。どの幅でも全部のボタンが見える（スマホは2段） */
 /* 上の帯の高さは端末や文字の大きさで変わるので、today.js が実際の高さを --td-tabs-top に入れる。帯の線と重ねて、すき間から本文が見えないようにする */

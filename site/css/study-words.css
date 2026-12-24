@@ -1,8 +1,8 @@
 /* 学び直しのことば（情報・セキュリティ／心理学）。英単語のページと同じ骨組みで、色と背景の動きを変えている
    body.sw-it：夜の青に点の格子。body.sw-ps：夜の紫に光の粒の塊と鼓動の輪（英単語のページの色違い）。明るい表示（html.light）は白地 */
 body.sw { margin: 0; height: auto; min-height: 100vh; overflow-x: hidden; }
-body.sw-it { background: #060b18; color: #e6eefb; --sw-acc: #8fd0ff; --sw-acc2: #ffd79a; --sw-panel: rgba(8, 16, 34, .72); --sw-line: rgba(140, 190, 255, .22); --sw-font: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
-body.sw-ps { background: #120c22; color: #f3ecf6; --sw-acc: #e7c8ff; --sw-acc2: #ffd9b0; --sw-panel: rgba(26, 16, 40, .7); --sw-line: rgba(230, 200, 255, .2); --sw-font: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+body.sw-it { background: #060b18; color: #e6eefb; --sw-acc: #8fd0ff; --sw-acc2: #ffd79a; --sw-panel: rgba(8, 16, 34, .72); --sw-line: rgba(140, 190, 255, .32); --sw-font: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
+body.sw-ps { background: #120c22; color: #f3ecf6; --sw-acc: #e7c8ff; --sw-acc2: #ffd9b0; --sw-panel: rgba(26, 16, 40, .7); --sw-line: rgba(230, 200, 255, .3); --sw-font: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
 .sw-sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
 body.sw .doc-top { position: sticky; z-index: 5; }
 .sw-main { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 8px 20px 64px; }

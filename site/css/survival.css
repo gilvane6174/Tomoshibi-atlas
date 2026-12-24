@@ -5,8 +5,8 @@ body.survival {
   --text: #e4e0d2;
   --text-dim: #b3b09f;
   --text-faint: #9b9888;
-  --line: rgba(196, 204, 170, 0.16);
-  --line-strong: rgba(196, 204, 170, 0.3);
+  --line: rgba(196, 204, 170, 0.32);
+  --line-strong: rgba(196, 204, 170, 0.44);
   --accent: #d9a548;      /* 非常灯の琥珀 */
   --sv-moss: #a3b77f;     /* 苔の緑 */
   --sv-paper: rgba(228, 224, 210, 0.035);
@@ -22,8 +22,8 @@ html.light body.survival {
   --text: #1b1e18;
   --text-dim: #3b3f35;
   --text-faint: #4f5347;
-  --line: rgba(60, 66, 44, 0.22);
-  --line-strong: rgba(60, 66, 44, 0.4);
+  --line: rgba(60, 66, 44, 0.32);
+  --line-strong: rgba(60, 66, 44, 0.46);
   --accent: #94580c;
   --sv-moss: #4d5e2c;
   --sv-paper: rgba(255, 255, 255, 0.5);

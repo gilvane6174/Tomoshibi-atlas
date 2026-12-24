@@ -60,7 +60,7 @@ html.light body.survival.doors { --accent: #7d5206; }
 .survival .door-grid { list-style: none; margin: 18px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 14px; }
 .survival .door { position: relative; padding: 16px 16px 14px 18px; background: var(--sv-paper); border-radius: 8px; }
 .survival .door::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--door, var(--accent)); opacity: .85; }
-.survival .door h2 { font-size: 1.08rem; margin: 0 0 2px; letter-spacing: .04em; }
+.survival .door h2 { border: 0; padding-top: 0; font-size: 1.08rem; margin: 0 0 2px; letter-spacing: .04em; }
 .survival .door .door-sub { margin: 0 0 8px; font-size: 13px; color: var(--text-dim); }
 .survival .door ul { margin: 0; padding-left: 1.05em; }
 .survival .door li { margin: 3px 0; line-height: 1.6; }
