@@ -25,6 +25,7 @@ import { pickWeekly, renderWeekly, renderRss, renderPrefIndex, renderPrefPage, r
 import { validateSecurityLog, validateHealthGuide, validateCountryProfiles, validateNotListed, validateDays } from './validate-data.mjs';
 import { readHealthChecks, isEverChecked as isHumanChecked, emergencyUrls, strictPublish, HUMAN_CHECK_DAYS, EMERGENCY_PAGE_EN } from './lib/health-checks.mjs';
 import { stampAssets } from './lib/stamp.mjs';
+import { keepTails } from './lib/tail.mjs';
 import { isDue, nextLog, readPublished, carriedItems, cleanLog } from './lib/fetch-plan.mjs';
 import { withinDays } from './importance-rules.mjs';
 import { dailyWord } from './lib/daily-word.mjs';
@@ -783,6 +784,7 @@ async function main() {
     if (kept !== page) writeFileSync(resolve(OUT, f), kept);
   }
   writeSeo(OUT, { siteUrl: process.env.SITE_URL, repo: process.env.GITHUB_REPOSITORY, google: process.env.GOOGLE_SITE_VERIFICATION, bing: process.env.BING_SITE_VERIFICATION, now, extraPaths });
+  keepTails(OUT);
   stampAssets(OUT); // 部品の読み込み先に版の印を付ける（更新の直後に、古い部品と混ざらないように）
   // 見つからないページ（404.html）：GitHub Pages は、どの深さの存在しない URL にもこのページを返すため、
   // 公開 URL が分かるときは、相対のリンク（css/… など）をサイトの先頭からの絶対パスに直す

@@ -5,6 +5,7 @@ import { natureBadge } from './nature.js';
 import { revealResults } from './reveal.js';
 import { showPaged } from './pager.js';
 import { sourceName } from './source-name.js';
+import { keepTail } from './tail.js';
 
 const isEn = document.documentElement.lang === 'en';
 const NAMES = isEn
@@ -78,10 +79,10 @@ async function start() {
           const art = el('article', 'archive-item');
           const meta = el('p', 'archive-meta', `${NAMES[it.layer] || it.layer}${it.sub ? `（${SUB[it.sub]}）` : ''}　${T.published} ${fmt(it.publishedAt)}　${it.countries.map((c) => cname.get(c) || c).join('・')}`);
           const title = pick(it.title);
-          art.append(meta, el('h3', null, title), el('p', 'entry-flags archive-flags').appendChild(natureBadge(it, isEn ? 'en' : 'ja')).parentNode);
+          art.append(meta, keepTail(el('h3', null, title)), el('p', 'entry-flags archive-flags').appendChild(natureBadge(it, isEn ? 'en' : 'ja')).parentNode);
           const sum = pick(it.summary);
           if (it.attribution) art.append(el('p', 'archive-attr', pick(it.attribution)));
-          if (sum) art.append(el('p', null, sum));
+          if (sum) art.append(keepTail(el('p', null, sum)));
           const foot = el('p', 'archive-foot', `${T.checked} ${fmt(it.checkedAt)}　`);
           const url = safeUrl(it.source?.url);
           if (url) {

@@ -78,6 +78,12 @@ async function start() {
       left: 0,
       right: 0,
     };
+    // テーマの線の説明は、上の帯のすぐ下に置き、地球儀をその下へずらす（重ならないように）。横向きのスマホは左の空いた所に置く
+    const note = $('theme-note');
+    if (note && !note.hidden && !cosmic) {
+      note.style.setProperty('--note-top', `${Math.round(ins.top) + 8}px`);
+      if (h > 500) ins.top = note.getBoundingClientRect().bottom + 6;
+    }
     for (const id of PANELS) {
       const p = $(id);
       if (p.hidden) continue;
@@ -86,6 +92,8 @@ async function start() {
       else if (id === 'list-panel') ins.left = r.right + 8;
       else ins.right = Math.max(ins.right, w - r.left + 8);
     }
+    // 国名の札が、下のボタン（回転を止める・初期表示）の裏に入らないように、ボタンの場所を渡す
+    ins.avoid = [...document.querySelectorAll('.globe-controls button')].map((b) => b.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]);
     if (!cosmic) earthInsets = { w, h, ins };
     return ins;
   };
@@ -865,7 +873,9 @@ async function start() {
       const note = $('theme-note');
       if (note) {
         note.hidden = false;
-        $('theme-note-text').textContent = lang === 'en' ? `Theme: ${theme.title.en} — lines only mean "same theme", not cause and effect.` : `テーマ：${theme.title.ja}（線は「同じテーマ」という意味だけで、原因と結果を示すものではありません）`;
+        $('theme-note-text').textContent = lang === 'en' ? `Theme: ${theme.title.en}` : `テーマ：${theme.title.ja}`;
+        $('theme-note-sub').textContent = lang === 'en' ? 'Lines only mean “same theme”, not cause and effect.' : '線は「同じテーマ」のしるし。原因と結果ではありません。';
+        relayout();
       }
     } catch {
       /* 読み込めないときは線を出さない */
@@ -876,6 +886,7 @@ async function start() {
     e?.preventDefault();
     globe.setArcs([]);
     $('theme-note').hidden = true;
+    relayout();
     arcTheme = null;
     if (state.country && !$('detail-panel').hidden) renderDetail();
     try {

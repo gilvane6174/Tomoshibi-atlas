@@ -2063,6 +2063,15 @@
         "en": "Calmed the globe's daylight colours, cleared the top bar from the space view, and fixed early line breaks on iPhone, the landscape layout, the return from space and brief glitches after updates"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "iPhoneなどで、見出しが行の途中で早く折り返すことがあるのと、文の最後の1〜2文字だけが次の行に残ることがあるのを直した。テーマの線の説明が地球儀に重ならないようにした",
+        "en": "Fixed headings that wrapped too early on iPhone and other Apple devices, and lines that left only one or two characters at the end in Japanese; the note about theme lines no longer covers the globe"
+      },
+      "ids": []
     }
   ]
 }
