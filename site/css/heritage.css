@@ -25,8 +25,8 @@ body.heritage .icon-btn:hover, body.heritage .icon-btn:focus-visible { color: #1
 body.heritage .skip { background: #fffdf7; color: #5a3610; border: 1px solid var(--line-strong); }
 body.heritage .skip:focus { z-index: 10; }
 .wh-wrap { position: relative; z-index: 1; max-width: 820px; padding-bottom: 46vh; }
-body.heritage .sib-nav a { color: var(--text-dim); border-color: var(--line-strong); background: rgba(255, 255, 255, 0.7); }
-body.heritage .sib-nav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+body.heritage .sib-nav a { color: var(--text-dim); text-decoration-color: var(--line-strong); }
+body.heritage .sib-nav a[aria-current="page"] { color: var(--accent); text-decoration-color: var(--accent); }
 body.heritage .sib-nav .sib-label { color: var(--text-faint); }
 body.heritage main a { color: #6b420f; }
 body.heritage a:focus-visible, body.heritage input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }

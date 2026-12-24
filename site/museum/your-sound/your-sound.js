@@ -163,7 +163,8 @@
       // 下の操作ボタンに隠れないようにする（2026-12-19 運用者の依頼。縦長・ふつうの画面の見え方は変えない）
       if (!portrait) {
         u = Math.min(u, H / 760);
-        hy = Math.max(H * 0.5, Math.min(hy, H * 0.72 - 116 * u));
+        const lift = Math.min(1, Math.max(0, (860 - H) / 260)) * 0.07; // 縦の短い画面だけ、部屋と「君」を少し上へ
+        hy = Math.max(H * (0.46 - lift), Math.min(hy, H * (0.67 - lift) - 116 * u));
       }
       return { W, H, u, cx: W / 2, hy, portrait };
     }
@@ -1513,8 +1514,8 @@
   const speedBtn = $('speed');
   function say(msg, ms) {
     if (!notice) return;
-    notice.textContent = msg; notice.classList.add('on');
-    clearTimeout(say.t); say.t = setTimeout(() => notice.classList.remove('on'), ms || 8000);
+    notice.textContent = msg; notice.classList.add('on', 'err'); // 音を出せないときの知らせなので、目でも読めるように出す（museum-ui.css）
+    clearTimeout(say.t); say.t = setTimeout(() => { notice.classList.remove('on', 'err'); }, ms || 8000);
   }
   function setPausedUI() {
     if (!pauseBtn) return;
@@ -1595,11 +1596,11 @@
       speedBtn.setAttribute('aria-pressed', String(speed !== 1));
     }
   }
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SPD = [1, 1.25, 1.5]; setSpeed(SPD[(SPD.indexOf(speed) + 1) % SPD.length]); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SPD = [1, 1.25, 1.5, 2]; setSpeed(SPD[(SPD.indexOf(speed) + 1) % SPD.length]); });
   if (btnSound) btnSound.addEventListener('click', startSound);
   if (btnSilent) btnSilent.addEventListener('click', () => startSilent());
   if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
-  // 画面（絵）を軽く触っても、一時停止・再開できる（スマホで、ボタンを探さなくても遊べるように。2026-12-19 U-011。見た目と仕掛けは同じ）
+  // 画面（絵）を軽く触っても、一時停止・再開できる（スマホで、ボタンを探さなくても遊べるように。2026-12-19 。見た目と仕掛けは同じ）
   if (cv) {
     let tapAt = -1, tapX = 0, tapY = 0;
     cv.addEventListener('pointerdown', (e) => { if (e.button && e.button !== 0) return; tapAt = perf(); tapX = e.clientX; tapY = e.clientY; }, { passive: true });

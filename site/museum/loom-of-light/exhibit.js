@@ -435,7 +435,7 @@
   });
   if (btnHuman) btnHuman.addEventListener('click', () => { S.idle = 0; SC.human(S, U); dirty = true; });
   const speedBtn = $('speed');
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const restart = $('restart'); if (restart) restart.addEventListener('click', () => { setLock(false); S.T = 0; S.idle = 0; SC.init(S, U); emit('loop'); dirty = true; });
   const textBtn = $('textBtn'), textSec = $('text');
   if (textBtn && textSec) textBtn.addEventListener('click', () => { const open = !textSec.classList.contains('on'); textSec.classList.toggle('on', open); textBtn.setAttribute('aria-expanded', String(open)); });

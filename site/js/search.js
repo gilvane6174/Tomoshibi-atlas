@@ -80,7 +80,10 @@ export function setupSearch(input, list, countries, onChoose) {
     if (e.key === 'ArrowDown') active = Math.min(results.length - 1, active + 1);
     else if (e.key === 'ArrowUp') active = Math.max(0, active - 1);
     else if (e.key === 'Enter' && results[active]) return choose(results[active]);
-    else if (e.key === 'Escape') return close();
+    else if (e.key === 'Escape') {
+      e.stopPropagation(); // 候補だけを閉じ、開いている国の欄は残す
+      return close();
+    }
     else return;
     e.preventDefault();
     render();

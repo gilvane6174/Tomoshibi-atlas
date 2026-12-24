@@ -1,4 +1,5 @@
 'use strict';
+try { if (window.top !== window.self) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); }
 (function () {
   // ============================================================
   //  あかるいみらいの脱皮 ― A Bright Future Sheds Its Skin
@@ -1364,6 +1365,12 @@
       ' gl_FragColor=vec4(clamp(col,0.,1.),1.);}'
     ].join('\n');
     try { prog = mkProg(vs, fs); } catch (e) { gl = null; return false; }
+    view.addEventListener('webglcontextlost', function (e) { // 途中で絵が出せなくなったら、止めて知らせる
+      e.preventDefault(); pause();
+      var p = document.createElement('p'); p.setAttribute('role', 'status'); p.className = 'gl-lost';
+      p.textContent = TX('映像が途中で止まりました。再読み込みで、もう一度試せます。', 'The video stopped. Reload the page to try again.');
+      document.body.appendChild(p);
+    });
     qbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qbuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     tex = mkTex(); stex = mkTex(); btex = mkTex();
@@ -1616,7 +1623,7 @@
   // ============================================================
   var playing = false, started = false, anchorSong = 0, anchorClock = 0, nextStep = 0, rewinding = false, loops = 0, lastPos = 0;
   function clock() { return AC ? AC.currentTime : performance.now() / 1000; }
-  var rate = 1; // 倍速（ほかの展示と同じ：ふつう → ×1.25 → ×1.5）
+  var rate = 1; // 倍速（ほかの展示と同じ：ふつう → ×1.25 → ×1.5 → ×2）
   function songPos() { return playing ? anchorSong + (clock() - anchorClock) * rate : anchorSong; }
   function reanchor(pos) { anchorSong = pos; anchorClock = clock(); nextStep = Math.ceil(pos / STEP - 1e-6); }
   function pump() {
@@ -1694,7 +1701,7 @@
   ui.re.addEventListener('click', function (e) { e.stopPropagation(); loops = 0; reanchor(0); if (!playing) anchorSong = 0; });
   if (ui.speed) ui.speed.addEventListener('click', function (e) {
     e.stopPropagation();
-    var SP = [1, 1.25, 1.5], p = songPos();
+    var SP = [1, 1.25, 1.5, 2], p = songPos();
     rate = SP[(SP.indexOf(rate) + 1) % SP.length];
     if (playing) reanchor(p); else anchorSong = p;
     ui.speed.textContent = rate === 1 ? TX('速さ：ふつう', 'Speed: normal') : TX('速さ：×', 'Speed: ×') + rate;
@@ -1774,15 +1781,12 @@
     if (slow > 40 && qual > 0.45) { qual *= 0.8; slow = 0; resize(); }
     if (fast > 400 && qual < 1) { qual = Math.min(1, qual * 1.15); fast = 0; resize(); }
     // 粒の数：コマの間隔が長いときは減らし、余裕があれば戻す
-    if (!m) { pdt = pdt * 0.95 + dt * 0.05; if (pdt > 0.036 && pq > 0.35) { pq *= 0.985; } else if (pdt < 0.02 && pq < 1) { pq = Math.min(1, pq * 1.004); } }
+    pdt = pdt * 0.95 + dt * 0.05; if (pdt > 0.036 && pq > 0.35) { pq *= 0.985; } else if (pdt < 0.02 && pq < 1) { pq = Math.min(1, pq * 1.004); }
     requestAnimationFrame(frame);
   }
   setInterval(pump, 40);
   window.addEventListener('resize', resize);
   resize();
   initGL();
-  // 検証用：URLの #t=秒 で、その場面の静止画を出す（再生はしない）
-  var m = /[#&]t=([0-9.]+)/.exec(location.hash);
-  if (m) { window.__mvCost = function (tt) { var a = performance.now(); renderAll(tt, 0); return performance.now() - a; }; anchorSong = parseFloat(m[1]); var tp = /[#&]tap=(-?[0-9.]+),(-?[0-9.]+)/.exec(location.hash); if (tp) { tap.x = +tp[1]; tap.y = +tp[2]; tap.t0 = -5; tap.until = 1e9; } }
   requestAnimationFrame(frame);
 })();

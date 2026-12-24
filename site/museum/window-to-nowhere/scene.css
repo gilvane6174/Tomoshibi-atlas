@@ -73,7 +73,7 @@ body.fx-in-gl #fx { visibility: hidden; }
 #boats { z-index: 1; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* 窓辺：防犯カメラの画面のような時刻と「録画中」 */
-#hud { top: 116px; left: 20px; pointer-events: none; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono", monospace; text-shadow: 0 0 8px #000; }
+#hud { top: 126px; left: 20px; pointer-events: none; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono", monospace; text-shadow: 0 0 8px #000; }
 #hud p { margin: 0 0 4px; }
 #clock { font-size: 15px; letter-spacing: 0.08em; color: #f3ede6; }
 #rec { display: flex; align-items: center; gap: 7px; font-size: 12.5px; letter-spacing: 0.12em; color: #ffd9d9; }
@@ -217,3 +217,4 @@ body[data-work="window"] .st-hint { display: none !important; }
 body[data-work="window"] .st-nav { z-index: 70; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; display: flex !important;
   padding: 5px 12px; border-radius: 999px; background: rgba(6, 4, 8, 0.62); box-shadow: 0 0 14px rgba(0, 0, 0, 0.5); }
 body[data-work="window"] .st-nav a { color: #d9d0c4; }
+html:lang(en) #hud { top: 142px; } /* 英語版は題字の下に日本語の題が1行多い */

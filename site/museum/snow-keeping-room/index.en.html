@@ -24,7 +24,7 @@
 </head>
 <body data-work="snowroom2" data-wing="quiet">
 <canvas id="scene" role="img" aria-label="A moving picture of a log-cabin room on a snowy night, with heavy beams overhead. The room sinks into night-time dark; the only light comes from the stone fireplace, the candles on the mantel and two lanterns, and only the places near them glow a warm orange. On the right wall a large frosted window looks out on a pale, bright snowy forest where snow falls softly. In front of the window stands a deep-red armchair draped with a sheepskin, turned towards the fire. The fire is reflected in the floorboards; a book lies open on the floor in front of the fireplace, with colourful books scattered around it. A bookcase stands against the wall. No one is in the room."></canvas>
-<div class="ui st-title"><h1>A Room That Keeps the Snow</h1><span>Wing of Stillness S-02 · 雪の保管部屋</span></div>
+<div class="ui st-title"><h1>A Room That Keeps the Snow</h1><span>Wing of Stillness S-02 · <span lang="ja">雪の保管部屋</span></span></div>
 <nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
 <button id="bookBtn" class="hot-btn" type="button"><span>Read the book open on the floor</span></button><div id="book" hidden role="dialog" aria-modal="true" aria-label="The book open on the floor"><div class="book-sheet"><div class="book-page l"><div class="book-orn" aria-hidden="true"></div></div><div class="book-page r"><p id="bookText" aria-live="polite"></p></div><div class="book-turn" aria-hidden="true"></div><button id="bookClose" type="button" aria-label="Close the book">×</button><p class="book-link"><a href="../../safety.en.html">Places to talk when things are hard (Tomoshibi Atlas)</a></p></div></div>
@@ -35,6 +35,7 @@
   <button id="add" type="button">Add a log</button>
   <button id="shelve" type="button">Shelve a book</button>
   <button id="shake" type="button">Shake the bookcase</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
   <button id="lightBtn" type="button" aria-pressed="false">Light switch</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
   <button id="restart" type="button">Restart</button>

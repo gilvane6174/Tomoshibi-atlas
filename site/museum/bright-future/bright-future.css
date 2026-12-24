@@ -54,3 +54,7 @@ body.idle #top,body.idle #nv,body.idle #ctrl{opacity:.18}
 /* 2026-12-19：高さの低い横向き画面で入口の確認が切れないように */
 #gate{overflow-y:auto}
 @media (max-height:500px){#gate{place-items:start center;padding:10px 16px}#gate>*{margin:auto 0}}
+/* ほかのサイトの枠の中では、中身を出さない（ほかの展示と同じ） */
+html.framed body > * { display: none !important; }
+html.framed body::before { content: "このページは、ほかのサイトの中では表示しません。ともしびアトラスを直接開いてください。 / Please open Tomoshibi Atlas directly."; display: block; padding: 32px 24px; color: #f1e7d4; font-size: 15px; line-height: 1.8; }
+.gl-lost { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 50; margin: 0; padding: 14px 18px; max-width: 86vw; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; background: rgba(8, 8, 14, 0.9); color: #f3ecf7; font-size: 14px; line-height: 1.8; }

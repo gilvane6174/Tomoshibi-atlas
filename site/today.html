@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a1020">
+  <title>今日の世界：できごと・ニュース・天気・時刻・何の日｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="公的な機関がここ数日に公表したできごと、日本と世界のニュース、世界の都市の日付・時刻・天気・気圧、日本は何の日か、公式サイトへの入口を1ページにまとめています。運営：Yutaka Yoshioka（吉岡有隆）。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:title" content="今日の世界：できごと・ニュース・天気・時刻・何の日｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="公的な機関がここ数日に公表したできごと、日本と世界のニュース、世界の都市の日付・時刻・天気・気圧、日本は何の日か、公式サイトへの入口を1ページにまとめています。運営：Yutaka Yoshioka（吉岡有隆）。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:abs（公開URLが分かるときだけ、組み立て時に canonical などを入れる） -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="today.en.html">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/today.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site-dialog.js" defer></script>
+</head>
+<body class="doc today">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="doc-top">
+    <a class="brand" href="./#return"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="brand-name">Tomoshibi Atlas</span><span class="brand-sub">地球儀へ戻る</span></a>
+    <a class="icon-btn lang" href="today.en.html" hreflang="en" lang="en">English</a>
+  </div>
+  <main id="main" data-kana-box>
+    <header class="td-hero">
+      <div class="td-sky" aria-hidden="true"><span class="td-orb"></span><i></i><i></i><i></i><i></i></div>
+      <div class="td-in">
+        <h1><span class="kana-std">今日の世界</span><span class="kana-alt">きょうの せかい</span></h1>
+        <p class="td-date" id="tdDate"></p>
+        <p class="td-clock"><time id="tdClock"></time><span><span data-jp><span class="kana-std">日本時間</span><span class="kana-alt">にほん じかん</span></span><span data-ab="clock" hidden></span></span></p>
+        <ul class="td-facts" id="tdFacts"></ul>
+        <p class="td-week"><a href="weekly.html"><span class="kana-std">今週のともしび</span><span class="kana-alt">こんしゅうの ともしび</span> <small><span class="kana-std">1週間の新着まとめ</span><span class="kana-alt">1しゅうかんの しんちゃく まとめ</span></small></a></p>
+        <p class="td-place"><label for="tdPlace"><span class="kana-std">表示する国・地域</span><span class="kana-alt">みる くに・ちいき</span></label><select id="tdPlace"><option value="JPN">日本</option></select></p>
+        <p class="td-placenote"><span class="kana-std">最初は、端末の時刻の設定に合わせて選びます。位置情報は使わず、どこにも送りません。</span><span class="kana-alt">はじめは、たんまつの じこくの せっていに あわせて えらびます。ばしょの じょうほう（いち じょうほう）は つかわず、どこにも おくりません。</span></p>
+        <p class="td-kana"><button class="kana-toggle" data-kana-switch aria-pressed="false" hidden>ひらがなで よむ</button></p>
+        <noscript><p>日付と時刻、できごとの表示には JavaScript を使います。使えないときは、下の公式リンクをご利用ください。</p></noscript>
+      </div>
+    </header>
+    <nav class="td-tabs" aria-label="このページの目次">
+      <ul>
+        <li><a href="#news">できごと</a></li>
+        <li><a href="#headlines">ニュース</a></li>
+        <li><a href="#world"><span class="kana-std">世界の時刻</span><span class="kana-alt">せかいの じこく</span></a></li>
+        <li><a href="#japan"><span class="kana-std">日本の天気</span><span class="kana-alt">にほんの てんき</span></a></li>
+        <li><a href="#days"><span class="kana-std">何の日</span><span class="kana-alt">なんの ひ</span></a></li>
+        <li><a href="#more"><span class="kana-std">あわせて読む</span><span class="kana-alt">あわせて よむ</span></a></li>
+        <li><a href="#official"><span class="kana-std">公式・X</span><span class="kana-alt">こうしき・X</span></a></li>
+      </ul>
+    </nav>
+    <div class="td-in">
+      <section class="td-sec" id="news">
+        <h2>できごと</h2>
+        <p class="td-lead"><span class="kana-std">国や国際機関などの公表です。新しい順に並べ、2週間前までを載せます。見出しを押すと、公式の原典が開きます。</span><span class="kana-alt">くにや こくさい きかん などの はっぴょう です。あたらしい じゅんに ならべて、2しゅうかん まえまで のせます。みだしを おすと、こうしきの ページが ひらきます。</span><span id="tdAsOf"></span></p>
+        <p class="td-note" id="tdPartial" role="status" hidden></p>
+        <div class="td-two">
+          <div><h3 class="w"><span class="kana-std">気をつけたいこと</span><span class="kana-alt">きを つけたい こと</span></h3><ul class="td-list" id="tdCaution"><li><span class="kana-std">読み込んでいます…</span><span class="kana-alt">よみこんで います…</span></li></ul></div>
+          <div><h3 class="l"><span class="kana-std">支えになること</span><span class="kana-alt">ささえに なる こと</span></h3><ul class="td-list" id="tdLight"><li><span class="kana-std">読み込んでいます…</span><span class="kana-alt">よみこんで います…</span></li></ul></div>
+        </div>
+        <p class="td-note"><span data-ab="safe" hidden></span><span data-jp><span class="kana-std">緊急のときの情報源ではありません。避難などの判断は、気象庁・自治体の発表や、テレビ・ラジオで確かめてください。</span><span class="kana-alt">きんきゅうの ときの じょうほうげんでは ありません。ひなん などの はんだんは、きしょうちょう・じちたいの はっぴょうや、テレビ・ラジオで たしかめて ください。</span></span></p>
+      </section>
+
+      <section class="td-sec" id="headlines">
+        <h2><span data-jp><span class="kana-std">日本と世界のニュース</span><span class="kana-alt">にほんと せかいの ニュース</span></span><span data-ab="newsH" hidden></span></h2>
+        <p class="td-lead"><span class="kana-std">公的な機関の1か月以内の発表（上の「できごと」に最初から出ている分は除きます）と、自由に使える条件で公開している非営利の2つのサイトの見出しです。新聞社や放送局の記事は、著作権を守るため載せていません。</span><span class="kana-alt">1かげつ いないの こうてきな はっぴょう（うえの「できごと」に はじめから でて いる ぶんは のぞきます）と、じゆうに つかって よい ひえいりの 2つの サイトの みだし です。ニュース がいしゃの きじは、ちょさくけんを まもる ため のせて いません。</span></p>
+        <div class="td-two">
+          <div><h3><span data-jp><span class="kana-std">日本</span><span class="kana-alt">にほん</span></span><span data-ab="name" hidden></span></h3><ul class="td-list" id="tdJp"></ul>
+      <ul class="td-btns" id="tdOff" hidden></ul>
+      <div data-jp>
+      <ul class="td-btns">
+        <li><a class="td-btn" href="https://www.gov-online.go.jp/" target="_blank" rel="noopener noreferrer"><span class="kana-std">政府広報オンライン</span><span class="kana-alt">せいふ こうほう オンライン</span></a></li>
+        <li><a class="td-btn" href="https://www.kantei.go.jp/" target="_blank" rel="noopener noreferrer"><span class="kana-std">首相官邸</span><span class="kana-alt">しゅしょう かんてい</span></a></li>
+      </ul>
+      </div></div>
+          <div><h3><span class="kana-std">世界</span><span class="kana-alt">せかい</span></h3><ul class="td-list" id="tdWd"></ul>
+      <ul class="td-btns">
+        <li data-jp><a class="td-btn" href="https://www.unic.or.jp/news_press/info/" target="_blank" rel="noopener noreferrer"><span class="kana-std">国連広報センター</span><span class="kana-alt">こくれん こうほう センター</span></a></li>
+        <li data-jp><a class="td-btn" href="https://www.anzen.mofa.go.jp/" target="_blank" rel="noopener noreferrer"><span class="kana-std">海外安全情報（外務省）</span><span class="kana-alt">かいがい あんぜん じょうほう（がいむしょう）</span></a></li>
+        <li><a class="td-btn" href="https://www.gdacs.org/" target="_blank" rel="noopener noreferrer"><span class="kana-std">世界の災害（GDACS・英語）</span><span class="kana-alt">せかいの さいがい（GDACS・えいご）</span></a></li>
+      </ul></div>
+        </div>
+      </section>
+
+      <section class="td-sec" id="world">
+        <h2><span class="kana-std">世界の時刻と天気</span><span class="kana-alt">せかいの じこくと てんき</span></h2>
+        <p class="td-lead"><span data-jp><span class="kana-std">日付の色が違う都市は、日本と日付が違います。</span><span class="kana-alt">ひづけの いろが ちがう まちは、にほんと ひづけが ちがいます。</span></span><span data-ab="worldLead" hidden></span><span data-obs></span></p>
+        <table class="td-city"><thead><tr><th scope="col"><span class="kana-std">都市</span><span class="kana-alt">まち</span></th><th scope="col"><span class="kana-std">日付</span><span class="kana-alt">ひづけ</span></th><th scope="col"><span class="kana-std">時刻</span><span class="kana-alt">じこく</span></th><th scope="col"><span class="kana-std">時差</span><span class="kana-alt">じさ</span></th><th scope="col"><span class="kana-std">天気</span><span class="kana-alt">てんき</span></th><th scope="col" class="n"><span class="kana-std">気温</span><span class="kana-alt">きおん</span></th><th scope="col" class="n"><span class="kana-std">気圧</span><span class="kana-alt">きあつ</span></th></tr></thead><tbody id="tdWorld"></tbody></table>
+      <ul class="td-btns">
+        <li data-jp><a class="td-btn" href="https://www.data.jma.go.jp/cpd/monitor/index.html" target="_blank" rel="noopener noreferrer"><span class="kana-std">世界の天候（気象庁）</span><span class="kana-alt">せかいの てんこう（きしょうちょう）</span></a></li>
+      </ul>
+        <p class="td-note"><span class="kana-std">天気の下の小さな時刻は、その場所で観測した時刻です（その土地の時間）。気圧は、飛行機の高度計に合わせるための値（海面の高さに直したもの）で、天気図の気圧と少し違うことがあります。1気圧は約1013hPa（ヘクトパスカル）です。</span><span class="kana-alt">てんきの したの ちいさな じこくは、そこで かんそくした じこく です（その とちの じかん）。きあつは、ひこうきの けいきに あわせる ための あたい（うみの たかさに なおした もの）で、てんきずの きあつと すこし ちがう ことが あります。1きあつは やく 1013hPa（ヘクトパスカル）です。</span></p>
+      </section>
+
+      <section class="td-sec" id="japan">
+        <h2><span data-jp><span class="kana-std">日本の天気と気圧</span><span class="kana-alt">にほんの てんきと きあつ</span></span><span data-ab="wxH" hidden></span></h2>
+        <p class="td-lead"><span data-obs></span><span class="kana-std">予報ではなく、観測された値です。</span><span class="kana-alt">よほうでは なく、かんそく された あたい です。</span></p>
+        <table class="td-city jp"><thead><tr><th scope="col"><span class="kana-std">場所</span><span class="kana-alt">ばしょ</span></th><th scope="col"><span class="kana-std">天気</span><span class="kana-alt">てんき</span></th><th scope="col" class="n"><span class="kana-std">気温</span><span class="kana-alt">きおん</span></th><th scope="col" class="n"><span class="kana-std">気圧</span><span class="kana-alt">きあつ</span></th></tr></thead><tbody id="tdJapan"></tbody></table>
+        <p class="td-note" id="tdNoWx" hidden><span class="kana-std">この国の観測は、まだ載せていません。</span><span class="kana-alt">この くにの かんそくは、まだ のせて いません。</span></p>
+        <div data-ab hidden>
+        <h3><span class="kana-std">警報は、公式のページで</span><span class="kana-alt">けいほうは、こうしきの ページで</span></h3>
+        <ul class="td-btns" id="tdMet"></ul>
+        </div>
+        <div data-jp>
+        <h3><span class="kana-std">予報と警報は、気象庁で</span><span class="kana-alt">よほうと けいほうは、きしょうちょうで</span></h3>
+      <ul class="td-btns">
+        <li><a class="td-btn" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer"><span class="kana-std">天気予報</span><span class="kana-alt">てんき よほう</span></a></li>
+        <li><a class="td-btn" href="https://www.jma.go.jp/bosai/weather_map/" target="_blank" rel="noopener noreferrer"><span class="kana-std">天気図</span><span class="kana-alt">てんきず</span></a></li>
+        <li><a class="td-btn" href="https://www.jma.go.jp/bosai/nowc/" target="_blank" rel="noopener noreferrer"><span class="kana-std">雨雲の動き</span><span class="kana-alt">あまぐもの うごき</span></a></li>
+        <li><a class="td-btn" href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener noreferrer"><span class="kana-std">警報・注意報</span><span class="kana-alt">けいほう・ちゅういほう</span></a></li>
+        <li><a class="td-btn" href="https://www.jma.go.jp/bosai/map.html" target="_blank" rel="noopener noreferrer"><span class="kana-std">地震・津波</span><span class="kana-alt">じしん・つなみ</span></a></li>
+      </ul>
+        </div>
+      </section>
+
+      <section class="td-sec" id="days">
+        <h2><span data-jp><span class="kana-std">日本は何の日</span><span class="kana-alt">にほんは なんの ひ</span></span><span data-ab="daysH" hidden></span></h2>
+        <p class="td-lead"><span data-ab="daysLead" hidden></span><span data-jp><span class="kana-std">今日と、これから3週間の祝日・記念日です。</span><span class="kana-alt">きょうと、これから 3しゅうかんの しゅくじつ・きねんび です。</span></span></p>
+        <ul class="td-days" id="tdDays"></ul>
+      </section>
+
+      <section class="td-sec" id="more">
+        <h2><span class="kana-std">あわせて読む</span><span class="kana-alt">あわせて よむ</span></h2>
+        <div class="td-two td-rest" id="tdRest" hidden>
+          <div><h3 class="l"><span class="kana-std">今日の動物</span><span class="kana-alt">きょうの どうぶつ</span></h3><p id="tdAnimal"></p></div>
+          <div><h3 class="l"><span class="kana-std">今日の英単語</span><span class="kana-alt">きょうの えいたんご</span></h3><p id="tdWord"></p></div>
+        </div>
+        <ul class="td-cards">
+        <li><a href="weekly.html"><b><span class="kana-std">今週のともしび</span><span class="kana-alt">こんしゅうの ともしび</span></b><span><span class="kana-std">1週間の新着を、要約つきで。</span><span class="kana-alt">1しゅうかんの しんちゃくを、ようやく つきで。</span></span></a></li>
+        <li><a href="english-words.html"><b><span class="kana-std">ことばの深呼吸（英単語）</span><span class="kana-alt">ことばの しんこきゅう（えいたんご）</span></b><span><span class="kana-std">約1万2千語が、ゆっくり浮かびます。</span><span class="kana-alt">やく 1まん2せんごが、ゆっくり うかびます。</span></span></a></li>
+        <li><a href="learning.html"><b><span class="kana-std">学び直し・仕事の準備</span><span class="kana-alt">まなびなおし・しごとの じゅんび</span></b><span><span class="kana-std">無料の学習サイトと資格の公式サイト。</span><span class="kana-alt">むりょうの がくしゅう サイトと しかくの こうしき サイト。</span></span></a></li>
+        <li><a href="it-words.html"><b><span class="kana-std">情報・セキュリティのことば</span><span class="kana-alt">じょうほう・セキュリティの ことば</span></b><span><span class="kana-std">IT用語を、カードと一覧で。</span><span class="kana-alt">ITの ことばを、カードと いちらんで。</span></span></a></li>
+        <li><a href="psychology-words.html"><b><span class="kana-std">心理学のことば</span><span class="kana-alt">しんりがくの ことば</span></b><span><span class="kana-std">心理学の用語720語。</span><span class="kana-alt">しんりがくの ことば 720ご。</span></span></a></li>
+        <li><a href="world-heritage.html"><b><span class="kana-std">世界遺産を旅する</span><span class="kana-alt">せかい いさんを たびする</span></b><span><span class="kana-std">ニュースに疲れたときに。</span><span class="kana-alt">ニュースに つかれた ときに。</span></span></a></li>
+        <li><a href="./?open=space#return"><b><span class="kana-std">宇宙へ</span><span class="kana-alt">うちゅうへ</span></b><span><span class="kana-std">地球からゆっくり遠ざかります。星や光が動きます。</span><span class="kana-alt">ちきゅうから ゆっくり とおざかります。ほしや ひかりが うごきます。</span></span></a></li>
+        <li><a href="museum/index.html"><b><span class="kana-std">吉岡美術館</span><span class="kana-alt">よしおか びじゅつかん</span></b><span><span class="kana-std">動く絵の展示室。少し毒のある作品もあります。</span><span class="kana-alt">うごく えの てんじしつ。すこし どくの ある さくひんも あります。</span></span></a></li>
+        </ul>
+      </section>
+
+      <section class="td-sec" id="official">
+        <h2><span class="kana-std">公式リンク・X</span><span class="kana-alt">こうしき リンク・X</span></h2>
+        <p class="td-lead"><span class="kana-std">公的な機関が自分で運営している、X（旧Twitter）の公式アカウントです。Xを開くと、ほかの人の投稿や広告も表示されます。</span><span class="kana-alt">こうてきな きかんが じぶんで うんえい して いる、X（もと Twitter）の こうしき アカウント です。Xを ひらくと、ほかの ひとの とうこうや こうこくも でます。</span></p>
+        <h3><span class="kana-std">災害・天気</span><span class="kana-alt">さいがい・てんき</span></h3>
+      <ul class="td-btns">
+        <li><a class="td-btn" href="https://x.com/JMA_bousai" target="_blank" rel="noopener noreferrer"><span class="kana-std">気象庁防災情報</span><span class="kana-alt">きしょうちょう ぼうさい じょうほう</span></a></li>
+        <li><a class="td-btn" href="https://x.com/FDMA_JAPAN" target="_blank" rel="noopener noreferrer"><span class="kana-std">総務省消防庁</span><span class="kana-alt">そうむしょう しょうぼうちょう</span></a></li>
+      </ul>
+        <h3><span class="kana-std">日本の機関</span><span class="kana-alt">にほんの きかん</span></h3>
+      <ul class="td-btns">
+        <li><a class="td-btn" href="https://x.com/MHLWitter" target="_blank" rel="noopener noreferrer"><span class="kana-std">厚生労働省</span><span class="kana-alt">こうせい ろうどうしょう</span></a></li>
+        <li><a class="td-btn" href="https://x.com/KodomoKatei" target="_blank" rel="noopener noreferrer"><span class="kana-std">こども家庭庁</span><span class="kana-alt">こども かていちょう</span></a></li>
+        <li><a class="td-btn" href="https://x.com/caa_shohishacho" target="_blank" rel="noopener noreferrer"><span class="kana-std">消費者庁</span><span class="kana-alt">しょうひしゃちょう</span></a></li>
+        <li><a class="td-btn" href="https://x.com/JIHS2025" target="_blank" rel="noopener noreferrer"><span class="kana-std">健康危機管理研究機構</span><span class="kana-alt">けんこう きき かんり けんきゅう きこう</span></a></li>
+        <li><a class="td-btn" href="https://x.com/JapanCyberGov" target="_blank" rel="noopener noreferrer"><span class="kana-std">国家サイバー統括室</span><span class="kana-alt">こっか サイバー とうかつしつ</span></a></li>
+        <li><a class="td-btn" href="https://x.com/IPAjp" target="_blank" rel="noopener noreferrer">IPA</a></li>
+        <li><a class="td-btn" href="https://x.com/jpcert" target="_blank" rel="noopener noreferrer">JPCERT/CC</a></li>
+      </ul>
+        <h3><span class="kana-std">世界の機関</span><span class="kana-alt">せかいの きかん</span></h3>
+      <ul class="td-btns">
+        <li><a class="td-btn" href="https://x.com/WHO" target="_blank" rel="noopener noreferrer"><span class="kana-std">世界保健機関（WHO）</span><span class="kana-alt">せかい ほけん きかん（WHO）</span></a></li>
+        <li><a class="td-btn" href="https://x.com/CDCgov" target="_blank" rel="noopener noreferrer"><span class="kana-std">米国CDC（感染症）</span><span class="kana-alt">アメリカ CDC（かんせんしょう）</span></a></li>
+        <li><a class="td-btn" href="https://x.com/NIH" target="_blank" rel="noopener noreferrer"><span class="kana-std">米国NIH（医学研究）</span><span class="kana-alt">アメリカ NIH（いがくの けんきゅう）</span></a></li>
+        <li><a class="td-btn" href="https://x.com/ncsc" target="_blank" rel="noopener noreferrer"><span class="kana-std">英国NCSC（サイバー）</span><span class="kana-alt">イギリス NCSC（サイバー）</span></a></li>
+        <li><a class="td-btn" href="https://x.com/enisa_eu" target="_blank" rel="noopener noreferrer"><span class="kana-std">EUのENISA（サイバー）</span><span class="kana-alt">EUの ENISA（サイバー）</span></a></li>
+      </ul>
+      </section>
+
+      <section class="td-sec td-src" id="sources">
+        <h2><span class="kana-std">出典とこのページについて</span><span class="kana-alt">しゅってんと この ページに ついて</span></h2>
+        <dl>
+        <dt>できごと・ニュース</dt><dd><span class="kana-std">各見出しの下に書いた機関の発表。自動の取得元は、WHO、米国CISA、JPCERTコーディネーションセンター、情報処理推進機構（IPA）、米国地質調査所（USGS）、気象庁、GDACS、総務省消防庁、金融庁、米国FTC、英国NCSC、米国NASA・NIHです。ほかに、自由に使える条件で公開している非営利のサイト、<a href="https://ourworldindata.org/faqs" target="_blank" rel="noopener noreferrer">Our World in Data</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）と<a href="https://www.scidev.net/global/content/media.html" target="_blank" rel="noopener noreferrer">SciDev.Net</a>（<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>）の英語の見出しを、変えずに載せています。くわしい一覧は<a href="about.html#sources">このサイトについて</a>にあります。</span><span class="kana-alt">それぞれの みだしの したに かいた きかんの はっぴょう です。じゆうに つかって よい <a href="https://ourworldindata.org/faqs" target="_blank" rel="noopener noreferrer">Our World in Data</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）と <a href="https://www.scidev.net/global/content/media.html" target="_blank" rel="noopener noreferrer">SciDev.Net</a>（<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>）の えいごの みだしも、そのまま のせて います。くわしい いちらんは <a href="about.html#sources">この サイトに ついて</a>に あります。</span></dd>
+        <dt><span class="kana-std">天気・気温・気圧</span><span class="kana-alt">てんき・きおん・きあつ</span></dt><dd><span class="kana-std"><a href="https://aviationweather.gov/data/metar/" target="_blank" rel="noopener noreferrer">米国 国立気象局 航空気象センター</a>が公開する空港の観測（METAR）。<a href="https://www.weather.gov/disclaimer" target="_blank" rel="noopener noreferrer">自由に使えるデータ</a>をもとに、このサイトが天気の言葉に直しました。米国の機関がこのサイトを推薦しているものではありません。</span><span class="kana-alt"><a href="https://aviationweather.gov/data/metar/" target="_blank" rel="noopener noreferrer">アメリカの こくりつ きしょうきょく</a>が こうかい して いる、くうこうの かんそく です。この サイトが てんきの ことばに なおしました。アメリカの きかんが この サイトを すすめて いる わけでは ありません。</span></dd>
+        <dt><span class="kana-std">時刻・月・日の出</span><span class="kana-alt">じこく・つき・ひので</span></dt><dd><span class="kana-std">あなたの端末の時計をもとに、この画面の中で計算した目安です。正しい値は<a href="https://eco.mtk.nao.ac.jp/koyomi/" target="_blank" rel="noopener noreferrer">国立天文台 暦計算室</a>で確かめてください。</span><span class="kana-alt">あなたの たんまつの とけいを もとに、この がめんの なかで けいさん した めやす です。ただしい あたいは <a href="https://eco.mtk.nao.ac.jp/koyomi/" target="_blank" rel="noopener noreferrer">こくりつ てんもんだい</a>で たしかめて ください。</span></dd>
+        <dt><span class="kana-std">何の日</span><span class="kana-alt">なんの ひ</span></dt><dd><span class="kana-std">祝日は<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">内閣府「国民の祝日について」</a>の決まりから計算。国際デーは<a href="https://www.unic.or.jp/activities/international_observances/days/" target="_blank" rel="noopener noreferrer">国連</a>の一覧で、国が定めた日は各省庁などの公表で確かめました（2026年12月23日）。米国・英国・カナダ・オーストラリア・フランス・ドイツの祝日は、各国政府の公表に合わせた決まりから計算しています（振替の日と、州や地方だけの祝日は入れていません）。</span><span class="kana-alt">しゅくじつは <a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">ないかくふ</a>の きまりから けいさん しました。こくさい デーは <a href="https://www.unic.or.jp/activities/international_observances/days/" target="_blank" rel="noopener noreferrer">こくれん</a>の いちらんで たしかめました（2026ねん 12がつ 23にち）。アメリカ・イギリス・カナダ・オーストラリア・フランス・ドイツの しゅくじつは、それぞれの せいふの はっぴょうに あわせて けいさん しています。</span></dd>
+        </dl>
+        <p class="td-note"><span class="kana-std">見出しは、各機関の発表のままか、発表をもとにこのサイトがまとめたものです。違いがあるときは、原典が正しい情報です。このページは、閲覧した人の情報を集めていません。まちがいに気づいたら、<a href="about.html#feedback">ご意見・修正依頼フォーム</a>からお知らせください。</span><span class="kana-alt">みだしは、それぞれの きかんの はっぴょうの ままか、この サイトが まとめた もの です。ちがいが ある ときは、もとの ページが ただしい じょうほう です。この ページは、みた ひとの じょうほうを あつめて いません。まちがいに きづいたら、<a href="about.html#feedback">ごいけん・しゅうせい いらい フォーム</a>から おしらせ ください。</span></p>
+      </section>
+    </div>
+  </main>
+  <script src="js/today.js" type="module"></script>
+</body>
+</html>

@@ -592,6 +592,15 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
   add.append(el('p', null, t('add.research')), el('p', 'note', t('add.sources')));
   body.append(add);
 
+  // 今日の世界：できごと・天気・時刻などを1ページにまとめたページ
+  {
+    const td = el('section', 'addendum');
+    td.append(el('h3', null, t('guide.today')), el('p', null, t('guide.todayBody')));
+    const a = el('a', 'text-link', t('guide.todayBtn'));
+    a.href = lang === 'en' ? 'today.en.html' : 'today.html';
+    td.append(el('p', null).appendChild(a).parentNode);
+    body.append(td);
+  }
   // 宇宙へ：なぜあるのかを短く添えて、ここからも行けるようにする
   if (onSpace) {
     const sp = el('section', 'addendum');

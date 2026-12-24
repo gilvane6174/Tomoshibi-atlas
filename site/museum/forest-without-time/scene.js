@@ -3721,6 +3721,8 @@ vec3 scene(vec2 p){
   const pg = gl.createProgram();
   gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg);
   if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) { B.classList.add('no-gl'); return; }
+  let lost = false; // WebGL が途中で失われたら、「文字で見る」に切りかえて止める
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; B.classList.add('no-gl'); });
   gl.useProgram(pg);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -4434,7 +4436,7 @@ void main(){
     const lookOn = sn.mode === 'watch' || sn.mode === 'strike';
     sn.lift += ((lookOn ? 1 : 0) - sn.lift) * (1 - Math.exp(-dt / 0.35));
     let tgtLook = 0;
-    if (lookOn) { const ax = sn.mode === 'strike' ? sn.sx : FO.mx, ay = sn.mode === 'strike' ? sn.sy : FO.my; tgtLook = clamp(angW(Math.atan2(ay - sn.y, ax - sn.x) - sn.base), -1.1, 1.1); }
+    if (lookOn) { const ax = sn.mode === 'strike' ? sn.sx : FO.mx, ay = sn.mode === 'strike' ? sn.sy : FO.my; tgtLook = clamp(angW(Math.atan2(ay - sn.y, ax - sn.x) - (sn.base == null ? sn.th : sn.base)), -1.1, 1.1); }
     sn.look += (tgtLook - sn.look) * (1 - Math.exp(-dt / 0.3));
     if (sn.mode === 'strike') {
       const s = T - sn.strike, hl = snR(sn) * 3.3;
@@ -8000,6 +8002,7 @@ void main(){
     r3Update(dt); // 星座・海・町の新しいしかけ
   }
   function frame(now) {
+    if (lost) return;
     const gap = last ? (now - last) / 1000 : 0.016; // 実際にかかった時間（重さの判定に使う）
     const dt0 = Math.min(gap, 0.05);
     last = now;
@@ -8081,7 +8084,7 @@ void main(){
   const setPaused = (v) => { paused = v; pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.textContent = v ? L('動きを再開する', 'Resume') : L('動きを止める', 'Pause'); last = 0; };
   pauseBtn.addEventListener('click', () => setPaused(!paused));
   const speedBtn = $('speed');
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   $('restart').addEventListener('click', () => { if (SEA.ending) return; seed(); if (paused) { T = 40; warm(); render(); } });
   const textBtn = $('textBtn'), textSec = $('text');
   textBtn.addEventListener('click', () => { const open = !textSec.classList.contains('on'); textSec.classList.toggle('on', open); textBtn.setAttribute('aria-expanded', String(open)); });

@@ -124,7 +124,7 @@ function areaFinder(dir) {
   return wrap;
 }
 
-// 都道府県をえらんで、その都道府県だけを表示する（2026-12 追加 N-037）。
+// 都道府県をえらんで、その都道府県だけを表示する（2026-12 追加）。
 // えらんだ都道府県はブラウザに保存しない（ページを開き直すと「すべて」に戻る。Cookie・保存領域・URL にも残さない）
 let selectedPref = '';
 function prefPicker(dir, onChange) {

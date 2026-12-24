@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-12-22",
+  "reviewedAt": "2026-12-24",
   "items": [
     {
       "id": "research-2025-ai-who-tb-cad",
@@ -26,7 +26,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-06-11",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/11-06-2025-who-approves-six-software-products-for-computer-aided-detection-of-tb-on-chest-x-ray"
@@ -56,7 +56,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-10-13",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/13-10-2025-who-upgrades-its-public-health-intelligence-system-to-boost-global-health-security"
@@ -87,7 +87,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-10-12",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/12-10-2026-who-pandemic-hub-sets-ambitious-goal-to-detect-new-outbreaks-within-24-hours"
@@ -123,7 +123,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-07-14",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/14-07-2025-who-recommends-injectable-lenacapavir-for-hiv-prevention"
@@ -153,7 +153,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-12-04",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/04-12-2025-new-tools-saved-a-million-lives-from-malaria-last-year-but-progress-under-threat-as-drug-resistance-rises"
@@ -190,7 +190,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-11-12",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/12-11-2025-global-gains-in-tuberculosis-response-endangered-by-funding-challenges"
@@ -233,7 +233,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-22",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news-room/feature-stories/detail/making-the-invisible-visible--ethiopia-steps-up-action-to-prevent-lead-exposure"
@@ -263,7 +263,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-09-02",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/publications/i/item/9789240113817"
@@ -299,7 +299,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-12-16",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/16-12-2025-world-leaders-adopt-a-historic-global-declaration-on-noncommunicable-diseases-and-mental-health"
@@ -330,7 +330,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-10-09",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/09-10-2026-who-urges-shift-from-institutional-to-community-based-mental-health-care"
@@ -368,7 +368,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-01",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)",
         "url": "https://www.mhlw.go.jp/stf/r8_jisatsuyoboushukan.html"
@@ -406,7 +406,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-09",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)",
         "url": "https://www.mhlw.go.jp/stf/newpage_76612.html"
@@ -438,7 +438,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-15",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)",
         "url": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/index.html"
@@ -477,7 +477,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-03-04",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)",
         "url": "https://www.mhlw.go.jp/toukei/saikin/hw/hihogosya/m2025/kakutei.html"
@@ -515,7 +515,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-12-06",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds"
@@ -545,7 +545,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-11-03",
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/03-11-2025-who-issues-guidance-to-address-drastic-global-health-financing-cuts"
@@ -575,7 +575,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-10-08",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/08-10-2026-new-global-roadmap-launched-to-tackle-hypertension-in-pregnancy-a-leading-cause-of-maternal-and-newborn-deaths"
@@ -605,7 +605,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-10-07",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/07-10-2026-who-issues-first-global-guidelines-on-child-and-adolescent-obesity"
@@ -635,7 +635,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-10-21",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "WHO（世界保健機関） / World Health Organization",
         "url": "https://www.who.int/news/item/21-10-2026-new-global-framework-launched-to-track-increasing-health-risks-of-extreme-heat-for-pregnant-women--newborns-and-children"
@@ -668,7 +668,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-01",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)",
         "url": "https://www.mhlw.go.jp/stf/newpage_76263.html"
@@ -701,7 +701,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-29",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)",
         "url": "https://www.mhlw.go.jp/stf/newpage_75936.html"
@@ -731,7 +731,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-10-16",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国際刑事警察機構（INTERPOL）・WHO / INTERPOL and WHO",
         "url": "https://www.interpol.int/News-and-Events/News/2026/INTERPOL-and-WHO-sign-agreement-to-strengthen-global-health-and-security-protection"
@@ -746,8 +746,8 @@
         "en": "UK government accepts all 44 recommendations on regulating AI in healthcare"
       },
       "summary": {
-        "ja": "AI医療機器を使用期間を通じて評価・監視する方針で、MHRAは2026年12月までに変更管理の指針案を公表予定。",
-        "en": "AI-enabled medical devices are to be assessed and monitored throughout their working life; the MHRA plans draft guidance on managing device changes by December 2026."
+        "ja": "AI医療機器を使用期間を通じて評価・監視する方針。勧告が求めた変更管理の指針案は、医薬品・医療製品規制庁（MHRA）が2026年12月11日に公表し、意見を募集している。",
+        "en": "AI-enabled medical devices are to be assessed and monitored throughout their working life. The MHRA published the draft guidance on managing device changes on 11 December 2026 for comment."
       },
       "attribution": {
         "ja": "英国政府の発表（2026年10月）によれば",
@@ -764,7 +764,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-06",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英国政府 / UK Government (GOV.UK)",
         "url": "https://www.gov.uk/government/news/government-backs-recommendations-of-nhs-doctors-led-ai-commission"
@@ -794,7 +794,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-09-25",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://extranet.who.int/prequal/news/who-announces-expansion-prequalification-programme-medical-devices"
@@ -824,7 +824,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-08-27",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://extranet.who.int/prequal/news/prequalification-vitro-diagnostics-scope-expansion"
@@ -857,7 +857,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-29",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "カナダ公衆衛生庁 / Public Health Agency of Canada",
         "url": "https://www.canada.ca/en/public-health/services/vaccine-research-development-priorities.html"
@@ -889,7 +889,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-21",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国連児童基金（UNICEF）インド / UNICEF India",
         "url": "https://www.unicef.org/india/press-releases/global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy"
@@ -921,7 +921,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-20",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国連児童基金（UNICEF）インドネシア / UNICEF Indonesia",
         "url": "https://www.unicef.org/indonesia/health/press-releases/more-children-receive-lifesaving-vaccines-indonesia-advances-immunization-coverage"
@@ -952,7 +952,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2026-07-16",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国連児童基金（UNICEF）・WHO / UNICEF and WHO",
         "url": "https://www.unicef.org/turkiye/en/press-releases/global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy"
@@ -985,7 +985,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-15",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
         "url": "https://www.mhlw.go.jp/content/10906000/001723746.pdf"
@@ -1018,7 +1018,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-05-17",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "欧州疾病予防管理センター / European Centre for Disease Prevention and Control",
         "url": "https://www.ecdc.europa.eu/en/news-events/who-declares-ebola-outbreak-democratic-republic-congo-public-health-emergency"
@@ -1050,7 +1050,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-05-13",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英国健康安全保障庁 / UK Health Security Agency",
         "url": "https://www.gov.uk/government/publications/english-surveillance-programme-for-antimicrobial-utilisation-and-resistance-espaur-2024-to-2025-report/espaur-report-2024-to-2025-extended-summary"
@@ -1081,7 +1081,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-04-24",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://www.who.int/news/item/24-04-2026-who-prequalifies-first-ever-malaria-treatment-for-newborns-and-infants-adds-new-diagnostic-tests"
@@ -1111,7 +1111,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2025-10-13",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://www.who.int/publications/i/item/9789240116337"
@@ -1145,7 +1145,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-15",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "米国疾病予防管理センター / US Centers for Disease Control and Prevention",
         "url": "https://www.cdc.gov/mmwr/volumes/75/su/su7501a4.htm"
@@ -1179,7 +1179,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-07",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare, Japan",
         "url": "https://www.mhlw.go.jp/toukei/list/dl/r07-46-50_houdou.pdf"
@@ -1212,7 +1212,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-07-15",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare, Japan",
         "url": "https://www.mhlw.go.jp/stf/newpage_74476.html"
@@ -1224,16 +1224,16 @@
       "id": "mental-2026-jpn-loneliness-plan-revision",
       "layer": "mental",
       "title": {
-        "ja": "孤独・孤立対策の重点計画、改定案を議論",
-        "en": "Japan discusses revised priority plan on loneliness and isolation"
+        "ja": "孤独・孤立対策の重点計画を一部改定（2026年7月）",
+        "en": "Japan partly revises its priority plan on loneliness and isolation (July 2026)"
       },
       "summary": {
-        "ja": "推進本部で重点計画の改定案を議論。こども・若者の孤立予防、身近な人を支える「つながりサポーター」の普及、電話・SNS相談の24時間対応推進などを盛り込みました。",
-        "en": "Japan's headquarters discussed a revised loneliness plan, adding youth isolation prevention, wider 'connection supporters' who help people nearby, and 24-hour phone and social media counselling."
+        "ja": "政府の推進本部が、2026年7月10日に重点計画を一部改定した。会議の資料では、こども・若者の孤立予防、身近な人を支える「つながりサポーター」の普及、電話・SNS相談の24時間対応の推進などを挙げている。",
+        "en": "Japan partly revised its plan on July 10, 2026. Meeting papers list preventing youth isolation, more 'connection supporters' who help people nearby, and 24-hour phone and online counselling."
       },
       "attribution": {
-        "ja": "内閣府の資料（2026年7月）によれば",
-        "en": "According to Japan's Cabinet Office (July 2026)"
+        "ja": "内閣府の案内（2026年7月改定）によれば",
+        "en": "According to Japan's Cabinet Office (July 2026 revision)"
       },
       "tags": [
         "policy",
@@ -1246,10 +1246,10 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-07-10",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "内閣府 / Cabinet Office, Japan",
-        "url": "https://www.cao.go.jp/kodoku_koritsu/torikumi/suishinhonbu/dai4/pdf/siryou1.pdf"
+        "url": "https://www.cao.go.jp/kodoku_koritsu/torikumi/jutenkeikaku.html"
       },
       "sourceType": "public_agency"
     },
@@ -1277,7 +1277,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2026-04-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "国際労働機関 / International Labour Organization",
         "url": "https://www.ilo.org/resource/news/840000-deaths-year-linked-psychosocial-risks-work"
@@ -1310,7 +1310,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-04-14",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "内閣府 / Cabinet Office, Japan",
         "url": "https://www.cao.go.jp/kodoku_koritsu/torikumi/zenkokuchousa/r7/pdf/tyosakekka_point.pdf"
@@ -1344,7 +1344,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-03-30",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "こども家庭庁 / Children and Families Agency, Japan",
         "url": "https://www.mext.go.jp/content/20260406-mxt_jidou02-000048778_003.pdf"
@@ -1377,7 +1377,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-02-27",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare, Japan",
         "url": "https://www.mhlw.go.jp/stf/r7_jisatsutaisakugekkan.html"
@@ -1410,7 +1410,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-01-16",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "カナダ公衆衛生庁 / Public Health Agency of Canada",
         "url": "https://www.canada.ca/en/public-health/news/2026/01/government-of-canada-announces-renewed-support-for-the-9-8-8-suicide-crisis-helpline.html"
@@ -1440,7 +1440,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2025-11-24",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://www.who.int/news/item/24-11-2025-who-launches-new-guidance-to-promote-mental-health-across-all-government-sectors"
@@ -1470,7 +1470,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2025-09-02",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://www.who.int/publications/i/item/9789240114487"
@@ -1503,7 +1503,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2025-08-20",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare, Japan",
         "url": "https://www.mhlw.go.jp/content/11303000/001543077.pdf"
@@ -1534,7 +1534,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2025-06-30",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://www.who.int/groups/commission-on-social-connection/report"
@@ -1545,16 +1545,16 @@
       "id": "mental-2025-gbr-school-mhst",
       "layer": "mental",
       "title": {
-        "ja": "イングランドの学校向けメンタルヘルス支援チーム、生徒の52%をカバー",
-        "en": "England's school mental health support teams cover 52% of pupils"
+        "ja": "イングランドの学校向けメンタルヘルス支援チーム、生徒の60%をカバー",
+        "en": "England's school mental health support teams cover 60% of pupils"
       },
       "summary": {
-        "ja": "イングランドでは学校の心の支援チームが生徒・学習者の52%（約500万人）、学校・カレッジの41%をカバー。2026年3月には生徒の62%に広がる見込みです。",
-        "en": "In England, school Mental Health Support Teams cover 52% of pupils and learners (about 5.0 million) and 41% of schools and colleges, with coverage projected at 62% of pupils by March 2026."
+        "ja": "イングランドでは、学校の心の支援チームが生徒・学習者の60%（約580万人）、学校・カレッジの48%をカバー（2025〜2026年度）。前の年の52%から広がり、2027年3月末には66%になる見込みとしている。",
+        "en": "School support teams cover 60% of pupils and learners (about 5.8 million) and 48% of schools and colleges (2025-26), up from 52% a year earlier. Coverage could reach 66% by March 2027."
       },
       "attribution": {
-        "ja": "英国教育省などの発表（2025年5月）によれば",
-        "en": "According to the UK Department for Education et al. (May 2025)"
+        "ja": "英国政府の発表（2026年6月）によれば",
+        "en": "According to the UK Government (June 2026)"
       },
       "tags": [
         "support",
@@ -1566,8 +1566,8 @@
       ],
       "placeBasis": "reported_country",
       "importance": "minor",
-      "publishedAt": "2025-05-16",
-      "checkedAt": "2026-10-26",
+      "publishedAt": "2026-06-10",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "英国政府（教育省・保健社会福祉省・NHSイングランド） / UK Government (DfE, DHSC, NHS England)",
         "url": "https://www.gov.uk/government/publications/transforming-children-and-young-peoples-mental-health-provision"
@@ -1599,7 +1599,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-14",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "メキシコ国立統計地理情報院 / INEGI (Mexico)",
         "url": "https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2026/EAP_ERRADICAC_POBREZA_26.pdf"
@@ -1632,7 +1632,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-15",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "米国勢調査局 / U.S. Census Bureau",
         "url": "https://www.census.gov/library/publications/2026/demo/p60-290.html"
@@ -1666,7 +1666,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-06-12",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内閣府 / Cabinet Office, Japan",
         "url": "https://www8.cao.go.jp/kourei/whitepaper/w-2026/html/zenbun/s1_1_1.html"
@@ -1700,7 +1700,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-06-12",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内閣府 / Cabinet Office, Japan",
         "url": "https://www8.cao.go.jp/shougai/whitepaper/r08hakusho/gaiyou/index.html"
@@ -1765,7 +1765,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2026-05-11",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "ユニセフ・イノチェンティ / UNICEF Innocenti",
         "url": "https://www.unicef.org/innocenti/reports/report-card-20"
@@ -1797,7 +1797,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-04-29",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "カナダ統計局 / Statistics Canada",
         "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260429/dq260429a-eng.htm"
@@ -1830,7 +1830,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-03-26",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英国雇用年金省 / UK Department for Work and Pensions",
         "url": "https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-an-analysis-of-the-uk-income-distribution-fye-1995-to-fye-2025"
@@ -1863,7 +1863,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-03-11",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "アイルランド中央統計局 / Central Statistics Office Ireland",
         "url": "https://www-cloud.cso.ie/en/releasesandpublications/ep/p-silc/surveyonincomeandlivingconditionssilc2025/keyfindings/"
@@ -1896,7 +1896,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-02-03",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "ドイツ連邦統計局 / Destatis",
         "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_039_63.html"
@@ -1930,7 +1930,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2025-12-04",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "フランス保健・連帯省統計局 / DREES",
         "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/Infographie%20Minima%20Sociaux%202025.pdf"
@@ -1945,8 +1945,8 @@
         "en": "OECD Pensions at a Glance 2025: the gender pension gap"
       },
       "summary": {
-        "ja": "OECD平均の男女の年金格差は2007年の28%から2024年に23%へ縮小した。主因は生涯賃金の差で、育児・介護に伴う年金加算などを提言している。",
-        "en": "The average gender pension gap across OECD countries fell from 28% in 2007 to 23% in 2024. The OECD names lifetime earnings gaps as the main driver and recommends care-related pension credits."
+        "ja": "OECD平均の男女の年金格差は2007年の28%から2024年に23%へ縮小した。主因は生涯賃金の差で、育児に伴う年金加算などを有効な手段に挙げている。",
+        "en": "The average gender pension gap across OECD countries fell from 28% in 2007 to 23% in 2024. Lifetime earnings gaps are the main driver; childcare-related pension credits are among the remedies."
       },
       "attribution": {
         "ja": "OECDの報告（2025年11月）によれば",
@@ -1961,7 +1961,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-11-27",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "経済協力開発機構 / OECD",
         "url": "https://www.oecd.org/en/publications/2025/11/pensions-at-a-glance-2025_76510fe4/full-report/gender-pension-gap_90ed13b5.html"
@@ -1992,7 +1992,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-04-07",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界銀行 / World Bank",
         "url": "https://www.worldbank.org/en/topic/socialprotectionandjobs/publication/state-of-social-protection-2025-2-billion-person-challenge"
@@ -2025,7 +2025,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-26",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "JPCERTコーディネーションセンター / JPCERT/CC",
         "url": "https://www.jpcert.or.jp/at/2026/at260034.html"
@@ -2040,12 +2040,12 @@
         "en": "JPCERT/CC recommends prompt PHP updates for multiple flaws"
       },
       "summary": {
-        "ja": "PHP 8.5.12・8.4.27・8.3.36・8.2.35以降への更新を推奨し、修正版のない8.1以前はサポート中の版への移行を求めた。侵害の有無の調査も呼びかけた。",
-        "en": "It recommended updating to PHP 8.5.12, 8.4.27, 8.3.36 or 8.2.35 or later, and moving from 8.1 and older, which get no fix, to supported versions. It also urged checks for compromise."
+        "ja": "10月22日の注意喚起が11月20日に更新され、PHP 8.5.13・8.4.28・8.3.37・8.2.36以降への更新を推奨している。修正版のない8.1以前は、サポート中の版へ移るよう求め、侵害の有無の調査も呼びかけた。",
+        "en": "Updated on 20 Nov: it advises PHP 8.5.13, 8.4.28, 8.3.37, 8.2.36 or later. Versions 8.1 and older get no fix and should be replaced with supported ones. It also urges checks for compromise."
       },
       "attribution": {
-        "ja": "JPCERT/CCの注意喚起（2026年10月）によれば",
-        "en": "According to JPCERT/CC (October 2026)"
+        "ja": "JPCERT/CCの注意喚起（2026年10月、11月更新）によれば",
+        "en": "According to JPCERT/CC (October 2026, updated in November)"
       },
       "tags": [
         "security",
@@ -2058,7 +2058,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "JPCERTコーディネーションセンター / JPCERT/CC",
         "url": "https://www.jpcert.or.jp/at/2026/at260033.html"
@@ -2090,7 +2090,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-14",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "JPCERTコーディネーションセンター / JPCERT/CC",
         "url": "https://www.jpcert.or.jp/at/2026/at260031.html"
@@ -2124,7 +2124,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-06-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英国家サイバーセキュリティセンター（NCSC） / UK National Cyber Security Centre",
         "url": "https://www.ncsc.gov.uk/news/the-ai-shift-in-cyber-risk-why-leaders-must-act-now"
@@ -2162,7 +2162,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-05-01",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "ニュージーランド国家サイバーセキュリティセンター（NCSC-NZ） / New Zealand National Cyber Security Centre",
         "url": "https://www.ncsc.govt.nz/protect-your-organisation/careful-adoption-of-agentic-ai-services/"
@@ -2177,8 +2177,8 @@
         "en": "UK launches Flood Action Online, a one-stop site for flood preparedness"
       },
       "summary": {
-        "ja": "自宅の洪水リスク確認、洪水警報の登録、気象警報、住宅の浸水対策をまとめた。2026年4月〜2029年3月に洪水防御へ42億ポンドを投じるとしている。",
-        "en": "It brings together home flood-risk checks, flood warning sign-up, weather alerts and property resilience. £4.2 billion will go to flood defences from April 2026 to March 2029."
+        "ja": "イングランドの住民向けに、自宅の洪水リスク確認、洪水警報の登録、気象警報、住宅の浸水対策をまとめた。2026年4月〜2029年3月に洪水防御へ42億ポンドを投じるとしている。",
+        "en": "For people in England, it brings together home flood-risk checks, flood warnings, weather alerts and property resilience. £4.2 billion will go to flood defences from April 2026 to March 2029."
       },
       "attribution": {
         "ja": "英環境・食料・農村地域省の発表（2026年10月）によれば",
@@ -2195,7 +2195,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-12",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英環境・食料・農村地域省（Defra） / UK Department for Environment, Food & Rural Affairs",
         "url": "https://www.gov.uk/government/news/new-one-stop-shop-for-flood-preparedness-launched-as-we-approach-more-weather-whiplash"
@@ -2226,7 +2226,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-09-07",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界気象機関（WMO） / World Meteorological Organization",
         "url": "https://wmo.int/media/news/addis-ababa-call-action-early-warnings-africa"
@@ -2257,7 +2257,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-06-21",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国連防災機関（UNDRR） / UN Office for Disaster Risk Reduction",
         "url": "https://www.undrr.org/news/undrr-announces-resilience-starts-home-theme-2026-international-day-disaster-risk-reduction"
@@ -2323,7 +2323,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-24",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "米連邦取引委員会（FTC） / US Federal Trade Commission",
         "url": "https://www.ftc.gov/news-events/news/press-releases/2026/09/ftc-seeks-public-comment-whether-update-rule-impersonation-government-businesses-address-platforms"
@@ -2356,7 +2356,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-07",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "消費者庁 / Consumer Affairs Agency, Japan",
         "url": "https://www.caa.go.jp/notice/entry/047141"
@@ -2367,16 +2367,16 @@
       "id": "research-2026-sgp-scams-countermeasures-bill",
       "layer": "research",
       "title": {
-        "ja": "シンガポール、詐欺対策強化の法案を議会に提出",
-        "en": "Singapore introduces Scams (Countermeasures) and Other Matters Bill"
+        "ja": "シンガポール、詐欺対策を強化する法律が成立",
+        "en": "Singapore passes the Scams (Countermeasures) and Other Matters Bill"
       },
       "summary": {
-        "ja": "警察が事業者に詐欺関連アカウントの情報提供や無効化を命じられる仕組みや、犯罪目的のアカウント提供などへの新たな罰則を盛り込んだ。",
-        "en": "It would let police order service providers to share information on, or disable, scam-linked accounts, and creates new offences such as supplying accounts for criminal use."
+        "ja": "警察が事業者に詐欺関連アカウントの情報提供や無効化を命じられる仕組みや、犯罪目的のアカウント提供などへの新たな罰則を盛り込んだ。法案は8月4日に提出され、9月9日に可決、29日に公布された。",
+        "en": "Police can order providers to share information on, or disable, scam-linked accounts; supplying accounts for crime becomes an offence. The Bill was passed on 9 September and published on 29 September."
       },
       "attribution": {
-        "ja": "シンガポール内務省の発表（2026年8月）によれば",
-        "en": "According to Singapore's Ministry of Home Affairs (August 2026)"
+        "ja": "シンガポール内務省の発表（2026年8月）と同国の法令公報（9月）によれば",
+        "en": "According to Singapore's MHA (August 2026) and Acts Supplement (September)"
       },
       "tags": [
         "crime",
@@ -2389,7 +2389,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-04",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "シンガポール内務省（MHA） / Ministry of Home Affairs, Singapore",
         "url": "https://www.mha.gov.sg/media-room/newsroom/first-reading-of-the-scams-countermeasures-and-other-matters-bill/"
@@ -2422,7 +2422,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-03-09",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英内務省 / UK Home Office",
         "url": "https://www.gov.uk/government/news/new-disruption-unit-launched-in-crackdown-on-fraud"
@@ -2448,14 +2448,14 @@
         "crime",
         "statistics"
       ],
-      "topic": "jpn-special-fraud-2026-august",
+      "topic": "jpn-special-fraud-2026",
       "countries": [
         "JPN"
       ],
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-02",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "警察庁 / National Police Agency",
         "url": "https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/261002/01.html"
@@ -2489,7 +2489,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-25",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "消防庁 / Fire and Disaster Management Agency",
         "url": "https://www.fdma.go.jp/pressrelease/houdou/items/kyuuki_20260925.pdf"
@@ -2522,7 +2522,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-05",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内閣府（防災担当） / Cabinet Office (Disaster Management)",
         "url": "https://www.bousai.go.jp/updates/r8typhoon25/pdf/261005_0900.pdf"
@@ -2534,7 +2534,7 @@
       "id": "disaster-2026-jpn-kumamoto-earthquake-damage",
       "layer": "disaster",
       "title": {
-        "ja": "令和8年熊本地震の被害状況、死者38人・住家被害約7万棟",
+        "ja": "令和8年熊本地震の被害状況、死者38人・住家被害約7万棟（10月5日時点）",
         "en": "2026 Kumamoto earthquake: 38 deaths and about 70,000 homes damaged"
       },
       "summary": {
@@ -2556,7 +2556,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-05",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内閣府（防災担当） / Cabinet Office (Disaster Management)",
         "url": "https://www.bousai.go.jp/updates/r8kumamoto_jishin/status/pdf/r8kumamoto_jishin_20261005.pdf"
@@ -2572,8 +2572,8 @@
         "en": "Damage report on Hokuriku heavy rain and Typhoon No. 24 rains"
       },
       "summary": {
-        "ja": "8月27日からの大雨では北陸で線状降水帯が発生し、石川・富山・福井で24時間300mmを超える記録的な雨となり、大雨特別警報が出された。台風第24号と前線でも各地で記録的大雨となった。",
-        "en": "From 27 Aug, rainbands formed over Hokuriku and Ishikawa, Toyama and Fukui saw record 24-hour rain above 300 mm and heavy-rain special warnings. Typhoon No. 24 and a front also brought record rain."
+        "ja": "8月27日からの大雨では北陸で線状降水帯が発生し、24時間300mmを超える記録的な雨となった所があり、石川・富山・福井に大雨特別警報が出された。台風第24号と前線でも各地で記録的大雨となった。",
+        "en": "From 27 Aug, rainbands formed over Hokuriku; some areas had record 24-hour rain above 300 mm, and Ishikawa, Toyama and Fukui got special warnings. Typhoon No. 24 and a front also brought record rain."
       },
       "attribution": {
         "ja": "内閣府の発表（2026年9月）によれば",
@@ -2589,7 +2589,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-11",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内閣府（防災担当） / Cabinet Office (Disaster Management)",
         "url": "https://www.bousai.go.jp/updates/r8hokuriku_ooame/pdf/260911_0800.pdf"
@@ -2622,7 +2622,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-09",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内閣府（防災担当） / Cabinet Office (Disaster Management)",
         "url": "https://www.bousai.go.jp/updates/r8chiba_ooame/pdf/260909_1200.pdf"
@@ -2656,7 +2656,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-01",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "気象庁 / Japan Meteorological Agency",
         "url": "https://www.data.jma.go.jp/cpd/longfcst/seasonal/202608/202608s.html"
@@ -2688,7 +2688,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-01",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "金融庁 / Financial Services Agency",
         "url": "https://www.fsa.go.jp/ordinary/chuui/20260901.html"
@@ -2719,7 +2719,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2026-07-09",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国際刑事警察機構（INTERPOL） / INTERPOL",
         "url": "https://www.interpol.int/News-and-Events/News/2026/Over-5-800-arrests-USD-293-million-intercepted-in-global-fraud-bust"
@@ -2751,7 +2751,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "米連邦取引委員会（FTC） / Federal Trade Commission",
         "url": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-sues-perpetrators-government-impersonation-scheme-over-deceptive-ads-misleading-promises-fake"
@@ -2784,7 +2784,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-26",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "シンガポール警察 / Singapore Police Force",
         "url": "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
@@ -2824,7 +2824,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-09-02",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "EU宇宙プログラム（Copernicus緊急管理サービス） / EU Space (Copernicus Emergency Management Service)",
         "url": "https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/severe-fires-affected-europe-and-north-africa-july-and-august-2026"
@@ -2857,7 +2857,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-05",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "フィリピン国家防災評議会（NDRRMC） / National Disaster Risk Reduction and Management Council",
         "url": "https://adinet.ahacentre.org/assets/uploads/supported_doc/20260805-Situational_Report_No._2_for_the_Combined_Effects_of_Enhanced_Southwest_Monsoon_and_TCs_LUIS_and_MAYMAY_2026_Whole-Report.pdf"
@@ -2890,7 +2890,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-12",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "世界気象機関（WMO） / World Meteorological Organization",
         "url": "https://wmo.int/media/news/nepal-floods-are-call-action-compound-risks"
@@ -2923,7 +2923,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-25",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "カナダ詐欺対策センター / Canadian Anti-Fraud Centre",
         "url": "https://antifraudcentre-centreantifraude.ca/features-vedette/2026/08/fraud-trends-tendances-matiere-fraude-eng.htm"
@@ -2957,7 +2957,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "英国家統計局（ONS） / Office for National Statistics",
         "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingjune2026"
@@ -2991,7 +2991,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-24",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "名古屋市 / City of Nagoya",
         "url": "https://www.city.nagoya.jp/houdou/3003942/3003947/3005356.html"
@@ -3025,7 +3025,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-20",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国民生活センター / National Consumer Affairs Center of Japan",
         "url": "https://www.kokusen.go.jp/news/data/n-20261020_1.html"
@@ -3058,7 +3058,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-16",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国民生活センター / National Consumer Affairs Center of Japan",
         "url": "https://www.kokusen.go.jp/news/data/n-20260916_2.html"
@@ -3091,7 +3091,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-06",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国民生活センター / National Consumer Affairs Center of Japan",
         "url": "https://www.kokusen.go.jp/news/data/n-20261006_1.html"
@@ -3124,7 +3124,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-05-27",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国民生活センター / National Consumer Affairs Center of Japan",
         "url": "https://www.kokusen.go.jp/news/data/n-20260527_1.html"
@@ -3158,7 +3158,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "情報処理推進機構（IPA）/ Information-technology Promotion Agency, Japan",
         "url": "https://www.ipa.go.jp/security/anshin/reports/2026q2outline.html"
@@ -3192,7 +3192,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-11",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "金融庁 / Financial Services Agency",
         "url": "https://www.fsa.go.jp/soudan/2026soudan04-06/2026_04-06.html"
@@ -3226,7 +3226,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-06-15",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "Federal Trade Commission (FTC)",
         "url": "https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
@@ -3260,7 +3260,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-06-05",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "National Anti-Scam Centre (ACCC)",
         "url": "https://www.nasc.gov.au/news/thousands-of-scam-websites-taken-down-as-online-scams-continue-to-cost-australians"
@@ -3294,7 +3294,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-14",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "Singapore Police Force",
         "url": "https://www.police.gov.sg/media-hub/news/2026/08/20260814_police_advisory_on_government_officials_impersonation_scams_involving_impersonation"
@@ -3328,7 +3328,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-20",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "Singapore Police Force",
         "url": "https://www.police.gov.sg/Media-Hub/News/2026/10/20261020_police_advisory_on_malware_from_social_media_advertisements"
@@ -3361,7 +3361,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-20",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "FBI Internet Crime Complaint Center (IC3)",
         "url": "https://www.ic3.gov/PSA/2026/PSA260720"
@@ -3394,7 +3394,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-28",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "Report Fraud (City of London Police)",
         "url": "https://www.reportfraud.police.uk/news/criminals-steal-101-million-through-payment-diversion-fraud/"
@@ -3427,7 +3427,7 @@
       "placeBasis": "global",
       "importance": "major",
       "publishedAt": "2026-10-22",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "INTERPOL",
         "url": "https://www.interpol.int/News-and-Events/News/2026/Cybercrime-crackdown-in-Africa-nets-1-462-arrests-recovers-over-USD-105-million"
@@ -3443,7 +3443,7 @@
       },
       "summary": {
         "ja": "国土交通省の令和8年台風第18号の被害状況（8月27日9時現在）によると、鹿児島県で最大約3,500戸が断水（現在約3,000戸）。8月26日は301便が欠航し、徳之島空港では最大瞬間風速54.5メートルを観測した。",
-        "en": "MLIT (27 Aug 2026, 09:00): Typhoon No. 18 cut water to up to about 3,500 Kagoshima households (about 3,000 still out); 301 flights cancelled on 26 Aug; 54.5 m/s gust at Tokunoshima Airport."
+        "en": "MLIT (27 Aug 2026, 9 AM): Typhoon No. 18 cut water to up to about 3,500 Kagoshima households (about 3,000 still out); 301 flights cancelled on 26 Aug; 54.5 m/s gust at Tokunoshima Airport."
       },
       "attribution": {
         "ja": "国土交通省の発表（2026年8月）によれば",
@@ -3460,7 +3460,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-27",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism",
         "url": "https://www.mlit.go.jp/common/002018653.pdf"
@@ -3477,7 +3477,7 @@
       },
       "summary": {
         "ja": "国土交通省の令和8年台風第13号の被害状況（8月9日10時現在）によると、8月8日は550便が欠航し、42事業者44航路が運休。鹿児島県大和村で約236戸が断水中で、3県5区間が被災により通行止め。土砂災害は0件。",
-        "en": "MLIT (9 Aug 2026, 10:00): Typhoon No. 13 led to 550 flight cancellations on 8 Aug and 44 suspended ferry routes; about 236 households in Yamato, Kagoshima without water; no landslides."
+        "en": "MLIT (9 Aug 2026, 10 AM): Typhoon No. 13 led to 550 flight cancellations on 8 Aug and 44 suspended ferry routes; about 236 households in Yamato, Kagoshima without water; no landslides."
       },
       "attribution": {
         "ja": "国土交通省の発表（2026年8月）によれば",
@@ -3494,7 +3494,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-09",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism",
         "url": "https://www.mlit.go.jp/common/002016081.pdf"
@@ -3527,7 +3527,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-09",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "気象庁 / Japan Meteorological Agency",
         "url": "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261009160000_108.html"
@@ -3560,7 +3560,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-16",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "農林水産省 / Ministry of Agriculture, Forestry and Fisheries",
         "url": "https://www.maff.go.jp/j/saigai/attach/pdf/r80624_ooame-3.pdf"
@@ -3592,7 +3592,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-08-12",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "World Meteorological Organization (WMO)",
         "url": "https://public.wmo.int/media/news/record-breaking-heat-and-extreme-weather-continue"
@@ -3625,7 +3625,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-08-11",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "UN Geneva press briefing (OCHA)",
         "url": "https://www.unognewsroom.org/story/en/3222/un-geneva-press-briefing-11-august-2026-1"
@@ -3659,7 +3659,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-07-05",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "AHA Centre (ASEAN)",
         "url": "https://ahacentre.org/wp-content/uploads/2026/07/FlashUpdate_01_5July2026-TC-VN.pdf"
@@ -3692,7 +3692,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-06-01",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "AHA Centre (ASEAN)",
         "url": "https://ahacentre.org/weekly-disaster-update/weekly-disaster-update-25-31-may-2026/"
@@ -3725,7 +3725,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-05-18",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "AHA Centre (ASEAN)",
         "url": "https://ahacentre.org/weekly-disaster-update/weekly-disaster-update-11-17-may-2026/"
@@ -3740,8 +3740,8 @@
         "en": "Severe weather in Chile damages 26 homes, cuts power to 15,035 customers"
       },
       "summary": {
-        "ja": "汎米保健機構（PAHO）がチリ国家防災庁（SENAPRED）の公式情報として伝えたところでは、チリの荒天で住宅26戸が損壊、15,035件の顧客が停電し、116校が休校した。死者は報告されていない。",
-        "en": "PAHO, citing official SENAPRED data, reports severe weather in Chile damaged 26 homes, left 15,035 customers without electricity and suspended classes at 116 schools. No deaths were reported."
+        "ja": "汎米保健機構（PAHO）がチリ国家防災庁（SENAPRED）の公式情報として伝えたところでは、チリの荒天で住宅26戸が損壊、15,035件の顧客が停電し、116校が休校した。",
+        "en": "PAHO, citing official SENAPRED data, reports severe weather in Chile damaged 26 homes, left 15,035 customers without electricity and suspended classes at 116 schools."
       },
       "attribution": {
         "ja": "汎米保健機構の発表（2026年10月）によれば",
@@ -3758,7 +3758,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-10-14",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "Pan American Health Organization (PAHO/WHO)",
         "url": "https://www.paho.org/en/natural-hazards-monitoring/natural-hazards-monitoring-14-october-2026"
@@ -4022,6 +4022,7 @@
         "statistics",
         "support"
       ],
+      "topic": "jpn-public-assistance-monthly",
       "countries": [
         "JPN"
       ],
@@ -4034,8 +4035,7 @@
         "url": "https://www.mhlw.go.jp/toukei/saikin/hw/hihogosya/m2026/dl/07-01.pdf"
       },
       "sourceType": "public_agency",
-      "nature": "preliminary",
-      "topic": "jpn-public-assistance-monthly"
+      "nature": "preliminary"
     },
     {
       "id": "welfare-2026-uk-opinions-cost-of-living-aug",
@@ -4139,7 +4139,7 @@
       },
       "summary": {
         "ja": "国土交通省の発表（10月27日8時時点）によれば、竹富町大原で24日12時40分までの24時間に観測史上1位の402.0ミリを観測した。河川の氾濫による被害情報はなく、沖縄県の1自治体で約250戸が断水中（最大約980戸）だった。",
-        "en": "MLIT (as of 27 Oct, 08:00): Ohara, Taketomi, had a record 402.0 mm in 24 hours to 12:40 on 24 Oct. No river-flood damage; about 250 homes in one Okinawa municipality without water (peak ~980)."
+        "en": "MLIT (as of 27 Oct, 8 AM): Ohara, Taketomi, had a record 402.0 mm in 24 hours to 12:40 PM on 24 Oct. No river-flood damage; about 250 homes in one Okinawa municipality without water (peak ~980)."
       },
       "tags": [
         "disaster",
@@ -4168,7 +4168,7 @@
       },
       "summary": {
         "ja": "国土交通省の発表（10月22日9時時点）によれば、21日の日降水量が10月の観測史上最大となる120ミリ前後を観測した所があり、秋田県由利本荘市で河川の氾濫を確認した。土砂災害の被害情報はなかった。",
-        "en": "MLIT (as of 22 Oct, 09:00): some places had about 120 mm on 21 Oct, an October daily record, and a river overflow was confirmed in Yurihonjo, Akita. No sediment-disaster damage was reported."
+        "en": "MLIT (as of 22 Oct, 9 AM): some places had about 120 mm on 21 Oct, an October daily record, and a river overflow was confirmed in Yurihonjo, Akita. No sediment-disaster damage was reported."
       },
       "tags": [
         "disaster",
@@ -4378,6 +4378,7 @@
         "crime",
         "statistics"
       ],
+      "topic": "jpn-special-fraud-2026",
       "countries": [
         "JPN"
       ],
@@ -4410,6 +4411,7 @@
         "crime",
         "statistics"
       ],
+      "topic": "jpn-special-fraud-2026",
       "countries": [
         "JPN"
       ],
@@ -4788,7 +4790,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2025-12-05",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "国際連合 / United Nations",
         "url": "https://www.un.org/en/observances/volunteer-day"
@@ -4821,7 +4823,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-28",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "全国社会福祉協議会 / Japan National Council of Social Welfare",
         "url": "https://www.saigaivc.com/2026092802/"
@@ -5041,7 +5043,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-09-02",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "国際協力機構 / JICA",
         "url": "https://www.jica.go.jp/volunteer/s/"
@@ -5068,6 +5070,7 @@
         "ai",
         "policy"
       ],
+      "topic": "ai-rules-and-use",
       "countries": [],
       "placeBasis": "global",
       "importance": "minor",
@@ -5078,7 +5081,6 @@
         "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
       },
       "sourceType": "intl_org",
-      "topic": "ai-rules-and-use",
       "nature": "official"
     },
     {
@@ -5100,6 +5102,7 @@
         "ai",
         "policy"
       ],
+      "topic": "ai-rules-and-use",
       "countries": [
         "JPN"
       ],
@@ -5112,7 +5115,6 @@
         "url": "https://www8.cao.go.jp/cstp/ai/ai_plan/ai_plan.html"
       },
       "sourceType": "public_agency",
-      "topic": "ai-rules-and-use",
       "nature": "official"
     },
     {
@@ -5134,6 +5136,7 @@
         "ai",
         "policy"
       ],
+      "topic": "ai-rules-and-use",
       "countries": [
         "USA"
       ],
@@ -5146,7 +5149,6 @@
         "url": "https://www.whitehouse.gov/presidential-actions/2025/01/removing-barriers-to-american-leadership-in-artificial-intelligence/"
       },
       "sourceType": "public_agency",
-      "topic": "ai-rules-and-use",
       "nature": "official"
     },
     {
@@ -5168,6 +5170,7 @@
         "ai",
         "policy"
       ],
+      "topic": "ai-rules-and-use",
       "countries": [
         "GBR"
       ],
@@ -5180,7 +5183,6 @@
         "url": "https://www.gov.uk/government/publications/ai-opportunities-action-plan-one-year-on/ai-opportunities-action-plan-one-year-on"
       },
       "sourceType": "public_agency",
-      "topic": "ai-rules-and-use",
       "nature": "official"
     },
     {
@@ -5285,8 +5287,8 @@
         "en": "Japan: child sexual violence prevention law, in force from 25 Dec 2026"
       },
       "summary": {
-        "ja": "こども家庭庁によれば、学校や認可保育所などは、こどもと接する仕事をする人の性犯罪の前科の確認などが義務になる。確認に使う国のシステムは当面運用せず、代替の方法で始めるとしている。",
-        "en": "Per the Children and Families Agency, schools and licensed nurseries must check staff for certain past sex offences. The national checking system will not be used for now; interim measures apply."
+        "ja": "2026年12月25日から、学校や認可保育所などは、こどもと接する仕事をする人の性犯罪の前科の確認などが義務となる。確認に使う国のシステムは当面運用しない。12月22日に決まったガイドラインでは、新しく働く人は働き始めてから6か月以内に、今働いている人は基本的にシステムが動き始めてから順に確認する。",
+        "en": "From 25 Dec 2026, schools and licensed nurseries must check staff for certain past sex offences. Guidelines of 22 Dec: new staff within 6 months, current staff mostly after the system starts."
       },
       "attribution": {
         "ja": "こども家庭庁の案内によれば",
@@ -5301,11 +5303,11 @@
       ],
       "placeBasis": "reported_country",
       "importance": "minor",
-      "publishedAt": "2026-12-10",
-      "checkedAt": "2026-12-15",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "こども家庭庁 / Children and Families Agency",
-        "url": "https://www.cfa.go.jp/policies/child-safety/efforts/koseibouhou"
+        "url": "https://www.cfa.go.jp/policies/child-safety/efforts/koseibouhou/system"
       },
       "sourceType": "public_agency",
       "nature": "official"
@@ -5523,7 +5525,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-12-10",
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "厚生労働省 / MHLW",
         "url": "https://www.mhlw.go.jp/stf/newpage_77405.html"
@@ -5549,6 +5551,7 @@
       "tags": [
         "statistics"
       ],
+      "topic": "jpn-influenza-weekly-2026",
       "countries": [
         "JPN"
       ],
@@ -5567,7 +5570,7 @@
       "id": "observances-2026-human-solidarity-day",
       "layer": "observances",
       "title": {
-        "ja": "12月20日 国際人間連帯デー",
+        "ja": "12月20日 人間の連帯国際デー",
         "en": "20 December: International Human Solidarity Day"
       },
       "summary": {
@@ -5766,7 +5769,7 @@
       "placeBasis": "global",
       "importance": "minor",
       "publishedAt": "2026-06-14",
-      "checkedAt": "2026-12-17",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "世界保健機関 / World Health Organization",
         "url": "https://www.who.int/campaigns/world-blood-donor-day/2026"
@@ -5799,10 +5802,42 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2009-11-01",
-      "checkedAt": "2026-12-17",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "内閣府（防災担当） / Cabinet Office",
         "url": "https://www.bousai.go.jp/kohou/kouhoubousai/h21/11/question.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "volunteer-2025-jpn-minsei-iin",
+      "layer": "volunteer",
+      "title": {
+        "ja": "日本：地域の相談役「民生委員・児童委員」、約22万人が活動（2025年12月）",
+        "en": "Japan: about 220,000 local welfare volunteers at work (Dec 2025)"
+      },
+      "summary": {
+        "ja": "厚生労働省によれば、2025年12月1日に3年ごとの一斉改選があり、全国で220,880人が委嘱された（定数240,971人の91.7%）。給料なしで地域の人の相談にのり、役所や窓口につなぐ。担当の人は市区町村に聞くと分かる。",
+        "en": "The Health Ministry reports 220,880 were appointed on 1 Dec 2025, 91.7% of the 240,971 planned. Unpaid, they listen to local people and link them to services. Your city can say who covers your area."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表によれば",
+        "en": "According to the Ministry of Health, Labour and Welfare"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-01-16",
+      "checkedAt": "2026-12-24",
+      "source": {
+        "name": "厚生労働省 / MHLW",
+        "url": "https://www.mhlw.go.jp/stf/newpage_68263.html"
       },
       "sourceType": "public_agency",
       "nature": "official"
@@ -6021,6 +6056,7 @@
       "tags": [
         "statistics"
       ],
+      "topic": "jpn-influenza-weekly-2026",
       "countries": [
         "JPN"
       ],
@@ -6040,11 +6076,11 @@
       "layer": "disaster",
       "title": {
         "ja": "気象庁、「北海道・三陸沖後発地震注意情報」を発表（2026年12月19日0時15分）",
-        "en": "JMA issues Hokkaido/Sanriku subsequent-quake advisory (19 Dec 2026, 00:15)"
+        "en": "JMA issues Hokkaido/Sanriku subsequent-quake advisory (12:15 AM, 19 Dec 2026)"
       },
       "summary": {
         "ja": "12月18日21時54分ごろの北海道東方沖の地震（最大震度5強）が発表の基準を満たした。大きな地震が必ず起きるという知らせではないが、北海道から千葉県の対象地域では、しばらくの間、すぐに逃げられる備えなどを確かめる。呼びかけの期間や最新の状況は気象庁・防災庁の発表で確かめてください。",
-        "en": "The quake off eastern Hokkaido at about 21:54 on 18 Dec (max intensity 5+) met the criteria. It is not a forecast; areas from Hokkaido to Chiba should check they can flee fast. See JMA for updates."
+        "en": "The quake off eastern Hokkaido at about 9:54 PM on 18 Dec (max intensity 5+) met the criteria. It is not a forecast; areas from Hokkaido to Chiba should check they can flee fast. See JMA for updates."
       },
       "attribution": {
         "ja": "気象庁の発表（2026年12月19日）によれば",
@@ -6053,6 +6089,7 @@
       "tags": [
         "disaster"
       ],
+      "topic": "hokkaido-sanriku-subsequent-quake",
       "countries": [
         "JPN"
       ],
@@ -6065,8 +6102,7 @@
         "url": "https://www.jma.go.jp/jma/press/2612/19b/202612190045.html"
       },
       "sourceType": "public_agency",
-      "nature": "official",
-      "topic": "hokkaido-sanriku-subsequent-quake"
+      "nature": "official"
     },
     {
       "id": "research-2026-jma-new-disaster-weather-info-survey",
@@ -6106,12 +6142,12 @@
       "id": "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221",
       "layer": "disaster",
       "title": {
-        "ja": "北海道・三陸沖後発地震注意情報：地震から1週間程度は「特別な備え」を（12月21日時点）",
-        "en": "Hokkaido/Sanriku advisory: extra readiness for about a week (as of 21 Dec 2026)"
+        "ja": "北海道・三陸沖後発地震注意情報：「特別な備え」の呼びかけは12月25日22時まで",
+        "en": "Hokkaido/Sanriku advisory: extra readiness call runs to 10 PM JST, 25 Dec 2026"
       },
       "summary": {
-        "ja": "政府は、12月18日の北海道東方沖の地震（M7.4・暫定値）から1週間程度、北海道から千葉県の太平洋側を中心とする対象地域で、すぐ逃げられる備えと日頃の備えの確認を呼びかけている。大きな地震が必ず起きるという知らせではない。期間が終わっても、日頃の備えは続ける。最新の状況は気象庁・防災庁の発表で確かめてください。",
-        "en": "After the M7.4 (preliminary) quake of 18 Dec, designated areas from Hokkaido to Chiba are asked to be ready to flee at once for about a week. It is not a forecast. See JMA for updates."
+        "ja": "政府は、12月18日の北海道東方沖の地震（M7.4・暫定値）から1週間、北海道から千葉県の太平洋側を中心とする対象地域に、すぐ逃げられる備えを呼びかけた。期間は12月25日22時までの予定。大きな地震が必ず起きるという知らせではなく、期間が終わったあとも日頃の備えは続ける。最新の状況は気象庁・防災庁の発表で確かめてください。",
+        "en": "After the M7.4 (preliminary) quake of 18 Dec, areas from Hokkaido to Chiba were asked to be ready to flee at once, until 10 PM JST on 25 Dec. Everyday preparedness should continue after that. See JMA."
       },
       "attribution": {
         "ja": "気象庁の資料（2026年12月21日）によれば",
@@ -6127,7 +6163,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-12-21",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "気象庁 / Japan Meteorological Agency",
         "url": "https://www.jma.go.jp/jma/press/2612/21a/kaisetsu202612211600.pdf"
@@ -6357,6 +6393,38 @@
       "sourceType": "vendor"
     },
     {
+      "id": "research-2026-ipa-iis-aspnet-reminder",
+      "layer": "research",
+      "title": {
+        "ja": "IPA、Windowsサーバーの重大な弱点（NemesIIS）に再び注意喚起（2026年12月17日）",
+        "en": "Japan's IPA repeats an urgent Windows server warning (17 Dec 2026)"
+      },
+      "summary": {
+        "ja": "IISとASP.NETで動くサーバーに影響する弱点「CVE-2026-142748」について、IPAは国内の企業・組織から、悪用の可能性がある被害の報告を複数受けている。会社などで使っている場合は、12月の更新を入れて再起動し、更新済みでも不審な記録がないか調べるよう求めている。",
+        "en": "IPA has several reports from Japan of suspected abuse of CVE-2026-142748, which affects IIS and ASP.NET servers. Organisations should install December updates, restart, and check logs even if patched."
+      },
+      "attribution": {
+        "ja": "情報処理推進機構（IPA）の注意喚起によれば",
+        "en": "According to IPA (Information-technology Promotion Agency, Japan)"
+      },
+      "tags": [
+        "security"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-24",
+      "source": {
+        "name": "情報処理推進機構（IPA） / IPA",
+        "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
       "id": "research-2026-ipa-ai-security-tips",
       "layer": "research",
       "title": {
@@ -6387,6 +6455,296 @@
       },
       "sourceType": "public_agency",
       "nature": "official"
+    },
+    {
+      "id": "programs-2026-jpn-care-fee-revision-report",
+      "layer": "programs",
+      "title": {
+        "ja": "日本：介護報酬の改定（2027年度）に向けた審議会の報告を公表",
+        "en": "Japan: council report on the FY2027 long-term care fee revision published"
+      },
+      "summary": {
+        "ja": "厚生労働省が、2027年度の介護報酬改定に向けた審議会の報告を公表した。物価や賃金の上昇への対応、介護で働く人の処遇改善、人口が減る地域でのサービスの続け方などが柱。今の自己負担や利用条件が変わったという知らせではない。",
+        "en": "MHLW published a council report on the FY2027 care fee revision: rising prices and wages, better pay for care workers, and services in shrinking areas. Current costs and eligibility do not change."
+      },
+      "attribution": {
+        "ja": "厚生労働省の案内によれば",
+        "en": "According to the MHLW"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78273.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-care-info-system-offline",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：介護事業所を探す国の公表システムが停止中（12月12日から）",
+        "en": "Japan: national care-provider search site offline since Dec 12"
+      },
+      "summary": {
+        "ja": "厚生労働省によれば、介護サービス情報公表システムなどを、不正アクセスへの対応のため12月12日から止めている。再開の日は示されていない。事業所を探すときは、市区町村の介護保険の窓口や地域包括支援センターへ。",
+        "en": "MHLW took the care service information system offline on December 12 after unauthorized access. No restart date is given. Ask your municipal care insurance desk or a community support center."
+      },
+      "attribution": {
+        "ja": "厚生労働省の案内によれば",
+        "en": "According to the MHLW"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-18",
+      "checkedAt": "2026-12-23",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78152.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "programs-2026-jpn-zaikei-proposal",
+      "layer": "programs",
+      "title": {
+        "ja": "日本：財形制度の見直しについて、審議会が厚生労働大臣に建議",
+        "en": "Japan: council proposes changes to the workers’ savings (Zaikei) system"
+      },
+      "summary": {
+        "ja": "働く人の貯蓄や住まいを支える「財形」制度の見直しについて、労働政策審議会が12月22日に建議した。厚生労働省は今後、法律案の要綱を作り審議会に諮る予定。まだ決まった変更ではない。",
+        "en": "A council submitted proposals on December 22 for revising the Zaikei savings system for workers. MHLW plans to draft a bill outline next. Nothing has been decided yet."
+      },
+      "attribution": {
+        "ja": "厚生労働省の案内によれば",
+        "en": "According to the MHLW"
+      },
+      "tags": [
+        "policy"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78235.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-cashew-allergen-label",
+      "layer": "prevent",
+      "title": {
+        "ja": "日本：カシューナッツのアレルギー表示が義務に（2026年4月から）",
+        "en": "Japan: cashew nut allergen labelling now mandatory (from April 2026)"
+      },
+      "summary": {
+        "ja": "消費者庁によれば、包装された加工食品で表示が義務の原材料にカシューナッツが加わり、9品目になった。2028年3月31日までは切り替えの期間で、表示がない商品もありうる。ピスタチオは表示がすすめられる品目に加わった。",
+        "en": "Japan’s Consumer Affairs Agency added cashew nuts to mandatory allergen labels on packaged foods (now nine items). During the transition to March 31, 2028, some products may not show it yet."
+      },
+      "attribution": {
+        "ja": "消費者庁の案内によれば",
+        "en": "According to the Consumer Affairs Agency"
+      },
+      "tags": [
+        "policy"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-04-01",
+      "checkedAt": "2026-12-23",
+      "source": {
+        "name": "消費者庁 / Consumer Affairs Agency",
+        "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "mental-2026-jpn-stress-check-small-2028",
+      "layer": "mental",
+      "title": {
+        "ja": "日本：50人未満の職場のストレスチェック、2028年4月から義務に",
+        "en": "Japan: stress checks mandatory for workplaces under 50 staff from April 2028"
+      },
+      "summary": {
+        "ja": "働く人が自分のストレスの状態を知るための検査を、労働者が50人未満の職場でも2028年4月1日から行うことになった。厚生労働省は、少人数の職場でもプライバシーを守って行うための手引きを公表している。",
+        "en": "From April 1, 2028, workplaces with fewer than 50 staff must also offer yearly stress checks. MHLW has published a manual on doing this while protecting privacy in small workplaces."
+      },
+      "attribution": {
+        "ja": "厚生労働省の案内によれば",
+        "en": "According to the MHLW"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-06-10",
+      "checkedAt": "2026-12-23",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei12/index.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "disaster-2026-jpn-tokachidake-level2",
+      "layer": "disaster",
+      "title": {
+        "ja": "十勝岳の噴火警戒レベル、3から2へ引き下げ（2026年10月16日）",
+        "en": "Mt. Tokachidake: volcanic alert level lowered from 3 to 2 (16 Oct 2026)"
+      },
+      "summary": {
+        "ja": "気象庁は10月16日、十勝岳の噴火警戒レベルを3（入山規制）から2（火口周辺規制）に下げた。12月18日の発表でもレベル2が続いている。62-2火口からおおむね1.5kmの範囲では、大きな噴石に警戒が必要。登る前に、最新の発表を確かめてください。",
+        "en": "JMA lowered the alert from Level 3 to 2 on 16 Oct 2026; Level 2 continued on 18 Dec. Beware of large rocks within about 1.5 km of the 62-2 crater. Check JMA before climbing."
+      },
+      "attribution": {
+        "ja": "気象庁の発表（2026年10月・12月）によれば",
+        "en": "According to the Japan Meteorological Agency (October and December 2026)"
+      },
+      "tags": [
+        "disaster"
+      ],
+      "topic": "jpn-tokachidake-volcano-2026",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-10-16",
+      "checkedAt": "2026-12-24",
+      "source": {
+        "name": "気象庁 / Japan Meteorological Agency",
+        "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/108.html"
+      },
+      "sourceType": "public_agency"
+    },
+    {
+      "id": "disaster-2026-jpn-new-year-heavy-snow",
+      "layer": "disaster",
+      "title": {
+        "ja": "年末年始は大雪のおそれ、12月26〜27日が中心（国土交通省・気象庁）",
+        "en": "Japan: heavy snow possible over New Year, mainly 26-27 Dec 2026"
+      },
+      "summary": {
+        "ja": "12月24日の発表によれば、26日から27日を中心に、北日本から西日本の日本海側で大雪のおそれがあり、年明けにかけて寒気が続く見込み。九州や太平洋側でも雪が降る所がある。不要不急の外出を控え、車は冬用タイヤとチェーンを。最新の予想は気象庁で確かめてください。",
+        "en": "Japan’s government warned on 24 Dec of heavy snow, mainly on the Sea of Japan side on 26-27 Dec, with cold air into the New Year. Avoid non-essential trips; carry winter tyres and chains. Check JMA."
+      },
+      "attribution": {
+        "ja": "気象庁・国土交通省の発表（2026年12月24日）によれば",
+        "en": "According to JMA and MLIT (24 December 2026)"
+      },
+      "tags": [
+        "disaster"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-24",
+      "source": {
+        "name": "気象庁 / Japan Meteorological Agency",
+        "url": "https://www.jma.go.jp/jma/press/2612/24a/20261224.html"
+      },
+      "sourceType": "public_agency"
+    },
+    {
+      "id": "crime-2026-jpn-npa-fraud-november",
+      "layer": "crime",
+      "title": {
+        "ja": "特殊詐欺の被害額、11月末で3,118億円　ニセ警察詐欺が最多（警察庁・暫定値）",
+        "en": "Japan fraud losses reach 311.8 billion yen by end of November (NPA, preliminary)"
+      },
+      "summary": {
+        "ja": "警察庁によれば、2026年11月末の特殊詐欺の認知件数は40,530件、被害額は3,118.0億円（暫定値）で、前年同期より件数・額とも増えた。被害額はニセ警察詐欺が1,096.5億円で最も多い。警察を名乗る電話でお金の話が出たら、いったん切る。不安なときは #9110 へ。",
+        "en": "40,530 cases and 311.8 billion yen by end of November 2026 (preliminary), both up. Fake police scams cost the most: 109.65 billion yen. Hang up if “police” ask for money. Advice in Japan: #9110."
+      },
+      "attribution": {
+        "ja": "警察庁の発表（2026年12月24日）によれば",
+        "en": "According to the National Police Agency (24 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "statistics"
+      ],
+      "topic": "jpn-special-fraud-2026",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-24",
+      "source": {
+        "name": "警察庁 / National Police Agency",
+        "url": "https://www.npa.go.jp/publications/statistics/sousa/sagi.html"
+      },
+      "sourceType": "public_agency"
+    },
+    {
+      "id": "prevent-2026-jpn-covid-week50",
+      "layer": "prevent",
+      "title": {
+        "ja": "新型コロナ、全国の定点当たり1.07人（2026年第50週）",
+        "en": "Japan: COVID-19 at 1.07 per sentinel site in week 50 of 2026"
+      },
+      "summary": {
+        "ja": "厚生労働省によれば、12月7日〜13日の全国の報告は4,002人、1定点当たり1.07人で、前の週（1.02人）とほぼ同じだった。都道府県別では、北海道（5.45人）と青森県（4.55人）が多い。最新の数字は、厚生労働省のページで確かめてください。",
+        "en": "4,002 cases were reported for 7-13 December, 1.07 per sentinel site (1.02 the week before). Hokkaido (5.45) and Aomori (4.55) were highest. Check MHLW for the latest figures."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表（2026年12月）によれば",
+        "en": "According to the Ministry of Health, Labour and Welfare (December 2026)"
+      },
+      "tags": [
+        "statistics"
+      ],
+      "topic": "jpn-covid-weekly-2026",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-18",
+      "checkedAt": "2026-12-24",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/content/001781849.pdf"
+      },
+      "sourceType": "public_agency"
     }
   ]
 }

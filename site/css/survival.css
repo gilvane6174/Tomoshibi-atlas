@@ -2,7 +2,6 @@
    いつもは暗い表示（夜の森と方眼の手帳）。明るい表示は、紙の手帳。外部の読み込み・画像なし */
 body.survival {
   --bg: #0d110e;
-  --bg-2: #141a15;
   --text: #e4e0d2;
   --text-dim: #b3b09f;
   --text-faint: #9b9888;
@@ -20,7 +19,6 @@ body.survival {
 }
 html.light body.survival {
   --bg: #f3efe2;
-  --bg-2: #e9e3d2;
   --text: #1b1e18;
   --text-dim: #3b3f35;
   --text-faint: #4f5347;

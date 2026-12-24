@@ -212,7 +212,7 @@ body.in-room .st-hint { visibility: hidden; }
 #trap.on { display: flex; }
 #trap p { margin: 0; max-width: min(34em, 88vw); font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif; font-weight: 400;
   color: #e6e0ee; letter-spacing: 0.14em; line-height: 2; opacity: 0; text-shadow: 0 0 14px rgba(190, 170, 230, 0.35), 0 0 2px rgba(0, 0, 0, 0.9); }
-#trap .trap-intro { font-size: clamp(15px, 2.1vw, 21px); }
+#trap .trap-intro { font-size: clamp(15px, 2.1vw, 21px); text-wrap: balance; }
 #trap .trap-say { font-size: clamp(18px, 2.8vw, 27px); letter-spacing: 0.2em; }
 #trap .trap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 6vw, 64px); }
 #trap button { opacity: 0; pointer-events: none; background: transparent; border: 0; border-bottom: 1px solid rgba(230, 220, 245, 0.25); border-radius: 0;

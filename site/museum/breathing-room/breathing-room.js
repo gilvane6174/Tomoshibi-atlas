@@ -229,7 +229,7 @@ vec3 boltL(vec2 uv, float seed, float asp, float bx0, float grow){
 const VS_QUAD = `attribute vec2 aQ; varying vec2 vUv; void main(){ vUv=aQ*.5+.5; gl_Position=vec4(aQ,0.,1.); }`;
 
 /* 背景：暗い深海・白い呼吸する壁・水中・青空（太陽は左上） */
-const FS_BG = `precision highp float; varying vec2 vUv;
+const FS_BG = `precision highp float; float sq(float x){return x*x;}  varying vec2 vUv;
 uniform vec3 uTop, uBot; uniform float uLand, uWall, uCaus, uTime, uBreath, uAspect, uGreyWall, uNightWall, uRip, uPulse;
 uniform vec4 uDrop[16];
 uniform vec2 uSolarUV; uniform float uSolar;
@@ -246,16 +246,16 @@ void main(){
     uv+=n*amp; shade+=(n.x+n.y)*.5*amp*2.4;
     // 鼓動のたびに、背景の壁全体がゆっくり波打つ（輪や線は描かない。大きなうねりが画面の下から上へ通り抜ける）
     { float sw=sin(sp.y*3.1-uTime*1.7+1.6*sin(sp.x*1.3+uTime*.21))*.5+.5; float sw2=sin(sp.x*2.3+sp.y*1.7+uTime*.9)*.5+.5;
-      float pk=uPulse*uPulse; uv+=vec2(sw2-.5,sw-.5)*.0075*pk*uRip; shade+=((sw-.5)*.095+(sw2-.5)*.055-.018)*pk*uRip+.012*uBreath*uRip; }
+      float pk=uPulse*uPulse; uv+=vec2(sw2-.5,sw-.5)*.0075*pk*uRip; shade+=((sw-.5)*.095+(sw2-.5)*.055+.012)*pk*uRip+.012*uBreath*uRip; }
     for(int i=0;i<16;i++){
       vec4 d=uDrop[i]; float age=uTime-d.z;
       if(d.w>0. && age>0. && age<5.){
         vec2 p=(vUv-d.xy)*vec2(uAspect,1.); float r=length(p)+1e-5; float Rr=age*(.1+.08*d.w);
-        float env=exp(-pow((r-Rr)*16.,2.))*exp(-age*.85)*d.w;
+        float env=exp(-sq((r-Rr)*16.))*exp(-age*.85)*d.w;
         float rip=sin((r-Rr)*55.)*env;
         uv+=p/r*rip*.005*uRip; shade+=rip*.05*uRip;
         float bead=exp(-r*r*1800.)*exp(-age*1.6)*d.w;
-        shade-=smoothstep(.0,.03,r)*bead*.06*uRip; spec+=exp(-pow(length(p+vec2(.006,-.008))*160.,2.))*exp(-age*1.6)*d.w*.5*uRip;
+        shade-=smoothstep(.0,.03,r)*bead*.06*uRip; spec+=exp(-sq(length(p+vec2(.006,-.008))*160.))*exp(-age*1.6)*d.w*.5*uRip;
       }
     }
   }
@@ -276,7 +276,7 @@ void main(){
     // 夜：深い藍色の空に、星と天の川（立方体の外の画面全体）
     vec2 qa=uv*vec2(uAspect,1.);
     vec3 night=mix(vec3(.012,.02,.055),vec3(.06,.085,.17),pow(max(uv.y,0.),1.4))+.012*w;
-    float band=exp(-pow((qa.y-.62-.32*(qa.x/uAspect-.5))*3.1,2.));
+    float band=exp(-sq((qa.y-.62-.32*(qa.x/uAspect-.5))*3.1));
     float neb=fbm(qa*3.+vec2(uTime*.004,0.));
     night+=band*(vec3(.10,.09,.16)*neb+vec3(.05,.07,.12)*fbm(qa*9.))*.9;
     night+=starsL(qa,uTime)*(.55+.45*band);
@@ -295,7 +295,7 @@ void main(){
     // 晴れ：左上からのあたたかい光
     wc+=uWxClear*(1.-uNightWall)*vec3(.035,.025,.0)*exp(-dot((uv-vec2(.12,1.05))*vec2(uAspect,1.),(uv-vec2(.12,1.05))*vec2(uAspect,1.))*1.6);
     float vg=length((uv-.5)*vec2(uAspect,1.)); wc-=.05*vg*vg;
-    wc-=.05*exp(-pow((uv.x-.5)*uAspect*3.2,2.)-pow((uv.y-.2)*14.,2.));
+    wc-=.05*exp(-sq((uv.x-.5)*uAspect*3.2)-sq((uv.y-.2)*14.));
     // 画面全体に薄く降る雨・雪（立方体の外にも）
     float rn=0.; for(int L=0;L<3;L++) rn+=rainL(qa,uTime,uWxSlant,float(L))*(1.-float(L)*.25);
     vec3 rainCol=mix(vec3(.42,.5,.6),vec3(.75,.82,.9),uNightWall);
@@ -314,7 +314,7 @@ void main(){
   // Layered underwater light, with a soft falloff instead of a hard flare.
   float water=(1.-uWall)*(1.-uLand)*(.45+.55*uCaus);
   vec2 lp=(uv-vec2(.30,1.13))*vec2(uAspect,1.);
-  float beam=exp(-pow((lp.x+.28*lp.y)*3.8,2.));
+  float beam=exp(-sq((lp.x+.28*lp.y)*3.8));
   float rays=.65+.20*sin(lp.x*19.+lp.y*4.+uTime*.12)+.15*sin(lp.x*37.-lp.y*8.-uTime*.09);
   c+=water*vec3(.035,.10,.12)*beam*rays*smoothstep(.0,1.,uv.y);
   c+=water*vec3(.018,.045,.05)*exp(-dot(lp,lp)*2.0);
@@ -332,7 +332,7 @@ void main(){
       if(r>.62){ vec2 o=(vec2(h21(id+2.3),h21(id+7.9))-.5)*.5+.05*vec2(sin(uTime*.1+r*20.),cos(uTime*.08+r*30.)); float d=length(f-o);
         float rad=.08+.14*fract(r*7.3);
         // 気泡のように。ふちはやわらかくぼかし、中は透けて、ふちだけほんのり明るい。左上に小さな映り込み
-        float body=smoothstep(rad,rad*.45,d), rim=exp(-pow((d-rad*.8)/(rad*.22),2.)), hl=exp(-pow(length(f-o+vec2(rad*.32,-rad*.34))/(rad*.16),2.));
+        float body=smoothstep(rad,rad*.45,d), rim=exp(-sq((d-rad*.8)/(rad*.22))), hl=exp(-sq(length(f-o+vec2(rad*.32,-rad*.34))/(rad*.16)));
         float disc=body*.28+rim*.55+hl*.5;
         c=mix(c,uBokehCol,disc*uBokeh*(.18+.2*fract(r*3.1))*(.6+.4*sin(uTime*.17+r*40.))*(1.-fl*.25)); } }
   }
@@ -340,7 +340,7 @@ void main(){
 }`;
 
 /* 光の粒（形から形へ流れて変わる） */
-const VS_P = `precision highp float;
+const VS_P = `precision highp float; float sq(float x){return x*x;} 
 attribute vec4 aFrom, aTo, aCF, aCT, aRnd;
 uniform mat4 uProj, uView, uMF, uMT;
 uniform float uMix, uTime, uBreath, uPx, uSize, uMaxPt, uSF, uST, uCloudOff;
@@ -498,8 +498,8 @@ void main(){
   float song=0.;
   for(int i=0;i<3;i++){ vec4 sg=uSong[i]; float age=uTime-sg.w;
     if(age>0.&&age<7.){ vec3 d=w-sg.xyz; float r=length(d)+1e-4; float Rr=age*.45*uSongS;
-      float env=exp(-pow((r-Rr)/(.075*uSongS),2.))*(1.-age/7.)*smoothstep(0.,.4,age);
-      env+=.55*exp(-pow((r-Rr*.62)/(.05*uSongS),2.))*(1.-age/7.)*smoothstep(.3,1.,age);
+      float env=exp(-sq((r-Rr)/(.075*uSongS)))*(1.-age/7.)*smoothstep(0.,.4,age);
+      env+=.55*exp(-sq((r-Rr*.62)/(.05*uSongS)))*(1.-age/7.)*smoothstep(.3,1.,age);
       w+=d/r*env*.028*uSongS+vec3(0.,env*.02*uSongS,0.); song+=env; } }
   vec4 v=uView*vec4(w,1.);
   gl_Position=uProj*v;
@@ -523,7 +523,7 @@ void main(){
   vCol=c; vMisc=vec2(0.,isSun);
 }`;
 
-const FS_P = `precision mediump float; varying vec4 vCol; varying vec2 vMisc; uniform float uAdd;
+const FS_P = `precision mediump float; float sq(float x){return x*x;}  varying vec4 vCol; varying vec2 vMisc; uniform float uAdd;
 void main(){
   vec2 q=gl_PointCoord-.5; float a;
   if(vMisc.x>.5){ a=exp(-q.x*q.x*140.)*(1.-smoothstep(.15,.5,abs(q.y))); }
@@ -533,7 +533,7 @@ void main(){
 }`;
 
 /* 光の粒の形：ピントの合った粒はやわらかな光の点、ぼけた粒は縁の少し明るいぼけ玉 */
-const FS_PB = `precision mediump float; varying vec4 vCol; varying vec2 vMisc; varying float vBlur; uniform float uAdd, uCut;
+const FS_PB = `precision mediump float; float sq(float x){return x*x;}  varying vec4 vCol; varying vec2 vMisc; varying float vBlur; uniform float uAdd, uCut;
 void main(){
   vec2 q=gl_PointCoord-.5; float r2=dot(q,q)*4.; if(r2>1.) discard;
   float g=exp(-r2*3.)*(1.-r2*.5), disc=smoothstep(1.,.62,r2)*(.62+.38*r2);
@@ -543,7 +543,7 @@ void main(){
 }`;
 
 /* 魚（立方体のまわり → 鯨の体の中） */
-const VS_FISH = `precision highp float;
+const VS_FISH = `precision highp float; float sq(float x){return x*x;} 
 attribute vec4 aLoc, aF;
 uniform mat4 uProj, uView, uM; uniform float uTime, uMode, uGhost, uAlpha, uPx, uSize, uMaxPt, uInvS;
 uniform vec3 uBack[8], uBelly[8];
@@ -581,7 +581,7 @@ void main(){
   vec3 col=mix(uBelly[ci],uBack[ci],smoothstep(-.1,.14,aLoc.y));
   float ir=aLoc.x*7.+uTime*1.4+ph*3.;
   col+=.16*vec3(sin(ir),sin(ir+2.1),sin(ir+4.2))*smoothstep(-.05,.1,aLoc.y)*(1.-smoothstep(.1,.2,aLoc.y));
-  col+=vec3(.25,.27,.3)*exp(-pow(aLoc.y*18.,2.))*step(-.5,aLoc.x);
+  col+=vec3(.25,.27,.3)*exp(-sq(aLoc.y*18.))*step(-.5,aLoc.x);
   col*=.85+.3*pow(max(0.,sin(uTime*1.7+aLoc.x*5.+ph)),4.);
   if(aLoc.w>.5&&aLoc.w<1.5) col=vec3(.04);
   vec3 g=vec3(.72,.9,1.)*(aLoc.w>1.5?1.5:.55);
@@ -593,7 +593,7 @@ void main(){
 }`;
 
 /* 立方体の中の天気（雨・雪・葉・水・星） */
-const VS_WX = `precision highp float;
+const VS_WX = `precision highp float; float sq(float x){return x*x;} 
 attribute vec4 aP, aR;
 uniform mat4 uProj, uView, uM; uniform float uTime, uRain, uSnow, uLeaves, uFlood, uStars, uWind, uSlant, uA, uPx, uSize, uLight, uMaxPt, uLeafPh, uOver, uBeat, uBeatN, uDrip, uStream, uTor, uTorX, uLevelW;
 varying vec4 vCol; varying vec2 vMisc;
@@ -601,7 +601,7 @@ void main(){
   float ty=aP.w, t=uTime; vec3 p=aP.xyz; vec4 c=vec4(0.); float sh=0., sz=1.;
   if(ty<.5){ float y=.95-fract(aR.y+t*(.9+aR.z*.4))*1.55; float x=p.x+uSlant*(.95-y)*.45; x=mod(x+1.,2.)-1.; p=vec3(x,y,p.z); c=vec4(vec3(.62,.72,.84)*uLight,.55*step(aR.x,uRain)); sh=1.; sz=2.8; }
   else if(ty<1.5){ float y=.95-fract(aR.y+t*.07*(.6+aR.z))*(1.55+uOver*3.4); float x=p.x+.05*sin(t*.8+aR.w*20.)+uWind*.3*(.95-y); x=mod(x+1.,2.)-1.; p=vec3(x,y,p.z+.04*cos(t*.7+aR.w*13.)); if(y<-.62){ float o=(-.62-y)*uOver; p.x*=1.+o*1.1; p.z*=1.+o*1.1; } c=vec4(mix(vec3(.68,.83,1.),vec3(1.,.98,.95),aR.w),(.32+.62*aR.z)*step(aR.x,uSnow)*(1.+uOver*.6)); sz=(.65+2.1*pow(aR.z,3.))*(1.+uOver*.8);
-    if(uLevelW>-1.5){ float ys=.95-fract(aR.y+t*.16*(.6+aR.z))*1.95; p.y=max(ys,uLevelW+.01*sin(p.x*20.+p.z*17.)); float landed=step(ys,uLevelW); c=vec4(mix(vec3(.8,.88,1.),vec3(1.),aR.w),(.55+.4*aR.z)*step(aR.x,.92)*(1.-landed*.35)); sz=(1.+1.8*pow(aR.z,2.))*(1.-landed*.3); } }
+    if(uLevelW>-1.5){ float ys=.95-fract(aR.y+t*.16*(.6+aR.z))*1.95; p.y=max(ys,uLevelW+.01*sin(p.x*20.+p.z*17.)); float landed=step(ys,uLevelW); c=vec4(mix(vec3(.8,.88,1.),vec3(1.),aR.w),(.55+.4*aR.z)*step(aR.x,.92)*(1.-landed*.35)); sz=(1.+1.8*sq(aR.z))*(1.-landed*.3); } }
   else if(ty<2.5){ float a=aR.y*6.283+uLeafPh*(.5+aR.z); float r=.25+.6*aR.z; float y=-.45+fract(aR.w+t*.12)*1.3; p=vec3(cos(a)*r,y,sin(a)*r*.9); vec3 lc=mix(vec3(.3,.55,.2),vec3(.75,.6,.2),aR.w); c=vec4(lc*uLight,.85*step(aR.x,uLeaves)); sz=mix(1.8,1.05,smoothstep(.55,1.,uWind));
     // 竜巻：嵐のときにときどき。葉や土ぼこりを巻き上げる細長いろうと
     if(uTor>0.){ float hh=aR.w, yy=-.58+hh*2.4, rr=.03+.34*hh*hh, aa=aR.y*6.283+t*(6.-3.*hh); vec3 tp=vec3(uTorX+cos(aa)*rr+.06*sin(t*1.3+hh*4.),yy,.05+sin(aa)*rr*.8); p=mix(p,tp,uTor); c=mix(c,vec4(mix(vec3(.42,.45,.5),vec3(.6,.55,.45),aR.z)*uLight,.7),uTor); sz=mix(sz,.9+1.1*hh,uTor); } }
@@ -619,7 +619,7 @@ void main(){
   }
   else if(ty<3.5){ p.y=-.62+uFlood*.24+.015*sin(p.x*9.+t*2.)+.012*sin(p.z*7.-t*1.7); c=vec4(vec3(.4,.5,.55)*uLight,.5*uFlood); sz=1.7; }
   else {
-    float band=exp(-pow((p.z-.48*p.x)*3.4,2.));
+    float band=exp(-sq((p.z-.48*p.x)*3.4));
     float bright=.28+.72*pow(aR.z,3.);
     vec3 sc=mix(vec3(.53,.73,1.),vec3(1.,.88,.69),aR.w);
     // 立方体の中に星の塊を残さず、夜が来るにつれて外の夜空へゆっくり散っていく（ほどけて、またたきながら広がる）
@@ -637,7 +637,7 @@ void main(){
 }`;
 
 /* 仕上げ：画面そのものが水の膜のように鼓動し、水滴が落ちる */
-const FS_POST = `precision highp float; varying vec2 vUv;
+const FS_POST = `precision highp float; float sq(float x){return x*x;}  varying vec2 vUv;
 uniform sampler2D uTex; uniform vec2 uTexel, uSunUV, uBoltUV; uniform vec4 uRing[3], uRingE[3]; uniform float uPile, uBoltFill; uniform float uTime, uAspect, uGlow, uFgRain, uFgSnow, uFgSlant, uFgWind, uSunA, uWhite, uWhiteWarm, uSunC, uSunCR;
 ${GLSL_SKY}
 vec3 sunAt(vec3 c, vec2 uv, vec2 sp0, float a, float rs){
@@ -688,10 +688,10 @@ void main(){
   // 広がるあいだに吸って、縮むあいだに吐く。鼓動のたびに、細い光の波が輪から外へ一つずつ順にこぼれる。白い壁では琥珀色の線、暗い空では金色の光
   for(int i=0;i<3;i++){ vec4 rg=uRing[i]; if(rg.w>0.){ vec4 re=uRingE[i];
     vec2 hp=(uv-rg.xy)*vec2(uAspect,1.); float r=length(hp); float Rr=rg.z*(.86+.2*re.x);
-    float ring=exp(-pow((r-Rr)/(.003+.0025*re.x),2.)), aura=exp(-pow((r-Rr*.97)/(.022+.012*re.x),2.));
+    float ring=exp(-sq((r-Rr)/(.003+.0025*re.x))), aura=exp(-sq((r-Rr*.97)/(.022+.012*re.x)));
     float echo=0.;
-    if(re.y>0.&&re.y<1.8) echo+=exp(-pow((r-Rr-re.y*.075)/(.0026+.005*re.y),2.))*smoothstep(0.,.25,re.y)*(1.-re.y/1.8);
-    if(re.z>0.&&re.z<1.8) echo+=.62*exp(-pow((r-Rr-re.z*.075)/(.0026+.005*re.z),2.))*smoothstep(0.,.25,re.z)*(1.-re.z/1.8);
+    if(re.y>0.&&re.y<1.8) echo+=exp(-sq((r-Rr-re.y*.075)/(.0026+.005*re.y)))*smoothstep(0.,.25,re.y)*(1.-re.y/1.8);
+    if(re.z>0.&&re.z<1.8) echo+=.62*exp(-sq((r-Rr-re.z*.075)/(.0026+.005*re.z)))*smoothstep(0.,.25,re.z)*(1.-re.z/1.8);
     echo*=re.w;
     float k=rg.w*(.55+.45*re.x), lu0=dot(c,vec3(.2126,.7152,.0722));
     c=mix(c,c*vec3(1.,.8,.52),clamp((ring*.46+aura*.08+echo*.4)*k,0.,.55)*smoothstep(.25,.8,lu0));
@@ -708,7 +708,7 @@ void main(){
 }`;
 
 /* 鯨から泳ぎ出ていく透明な小魚 */
-const VS_BABY = `precision highp float;
+const VS_BABY = `precision highp float; float sq(float x){return x*x;} 
 attribute vec4 aLoc, aF;
 uniform mat4 uProj, uView, uM; uniform float uTime, uT0, uSpan, uAlpha, uPx, uSize, uMaxPt, uCZ, uRad, uInvS;
 varying vec4 vCol; varying vec2 vMisc;
@@ -1474,10 +1474,12 @@ function stepBolt(dt) {
 
 /* ---------- 鼓動の水滴 ---------- */
 const drops = new Float32Array(64);
-let dropIdx = 0, lastPh = 0, lastBeat = -99, beatN = 0, lubT = -99, dubT = -99, beatS = 1; // lubT・dubT：鼓動の一つめ・二つめの時刻。beatS：いまの鼓動の強さ
+let dropIdx = 0, lastPh = 0, lastBeat = -99, beatN = 0, lubT = -99, dubT = -99, beatS = 1, lubS = 1, dubS = 1; // lubT・dubT：鼓動の一つめ・二つめの時刻。beatS：いまの鼓動の強さ
 // 鼓動は呼吸の区切りごとに「ドクン、ドクン」と一組。吸い始め（ふつう）・止め始め（いちばん強い）・吐き始め（やわらかい）。
 // [位相, 一つめ(lub)か, 強さ]
 const BEATS = [[0.15 / 12, 1, 0.85], [0.85 / 12, 0, 0.85], [4.05 / 12, 1, 1.15], [4.75 / 12, 0, 1.15], [6.15 / 12, 1, 0.7], [6.9 / 12, 0, 0.7]];
+// 鼓動の波の強さ：0.2秒ほどかけて立ち上がり、ゆっくり引く（1コマで最大にすると、画面が一瞬暗く見えるため）
+const thump = (age) => (age <= 0 ? 0 : 1.75 * (1 - Math.exp(-age * 9)) * Math.exp(-age * 1.9));
 function stepDrops(t, strength) {
   const ph = (((t % BP) + BP) % BP) / BP;
   for (const [c, isLub, k0] of BEATS) {
@@ -1487,7 +1489,7 @@ function stepDrops(t, strength) {
         const o = (dropIdx++ % 16) * 4;
         drops[o] = R(0.06, 0.94); drops[o + 1] = R(0.1, 0.9); drops[o + 2] = t + k * R(0.03, 0.12); drops[o + 3] = strength * k0 * (isLub ? 1 : 0.65) * R(0.45, 1);
       }
-      lastBeat = t; beatN++; beatS = k0 * (isLub ? 1 : 0.8); if (isLub) lubT = t; else dubT = t;
+      lastBeat = t; beatN++; beatS = k0 * (isLub ? 1 : 0.8); if (isLub) { lubT = t; lubS = beatS; } else { dubT = t; dubS = beatS; }
       // 音楽（museum-bgm.js）が鼓動にあわせて鳴るように知らせる（ページの中だけ。外へは何も送らない）
       try { window.dispatchEvent(new CustomEvent('mu-beat', { detail: { lub: !!isLub } })); } catch (e) { }
     }
@@ -1662,7 +1664,7 @@ function render(t, b) {
   u3(P_BG, 'uTop', bg.top); u3(P_BG, 'uBot', bg.bot);
   u1(P_BG, 'uNightWall', bOn ? cur.stars * s.wxA : 0);
   if (P_BG.u.uDrop) gl.uniform4fv(P_BG.u.uDrop, drops);
-  u1(P_BG, 'uRip', s.rip); u1(P_BG, 'uPulse', Math.min(1.2, beatS * Math.exp(-Math.max(0, t - lastBeat) * 2.2))); u1(P_BG, 'uLand', bg.land); u1(P_BG, 'uWall', bg.wall); u1(P_BG, 'uCaus', bg.caus);
+  u1(P_BG, 'uRip', s.rip); u1(P_BG, 'uPulse', Math.min(1.2, Math.max(lubS * thump(t - lubT), dubS * thump(t - dubT)))); u1(P_BG, 'uLand', bg.land); u1(P_BG, 'uWall', bg.wall); u1(P_BG, 'uCaus', bg.caus);
   const solarUV = projUV(proj, view, SUN_W);
   if(P_BG.u.uSolarUV) gl.uniform2fv(P_BG.u.uSolarUV, solarUV);
   u1(P_BG, 'uSolar', bg.land*(1-bg.wall));
@@ -1679,7 +1681,7 @@ function render(t, b) {
   if (P_BG.u.uPar) gl.uniform2f(P_BG.u.uPar, parX, parY);
   { // 漂う光の玉：海と水の場面では青白く、白い部屋ではあたたかく淡く。星空・雪の物語では出さない
     const dk = s.dark && bg.wall < 0.5 ? 1 : 0, night = bOn ? cur.stars * s.wxA : 0;
-    u1(P_BG, 'uBokeh', (dk ? 0 : bg.wall * 0.35 * (1 - night)) * (1 - (z.white || 0))); // 水中の場面では出さない
+    u1(P_BG, 'uBokeh', (dk ? 0 : bg.wall * 0.35 * clamp((bg.wall - 0.5) / 0.3, 0, 1) * (1 - night)) * (1 - (z.white || 0))); // 水中の場面では出さない
     u3(P_BG, 'uBokehCol', dk ? (bg.caus > 0.5 ? [0.75, 0.95, 1] : [0.35, 0.65, 0.8]) : [1, 0.93, 0.8]);
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -1707,14 +1709,15 @@ function render(t, b) {
   u1(P_P, 'uAdd', s.add); u1(P_P, 'uEdgeTint', bOn ? s.wxA * (1 - cur.stars) : 0); u1(P_P, 'uLevel', z.level); u1(P_P, 'uScatter', z.scatter); u1(P_P, 'uHide', bOn ? clamp((cur.stars - 0.35) / 0.5, 0, 1) : 0);
   { // 被写界深度・かすみ・鯨の歌・息
     const ppuDev = lastFit.ppu * cv.height / H, closeUp = clamp((t - PH.whiteEnd) / 2, 0, 1) * (1 - clamp((t - PH.jungleEnd) / 3, 0, 1));
+    const addM = clamp((s.add - 0.2) / 0.45, 0, 1); // 光を足し合わせる場面の度合い。場面の変わり目で一瞬に切り替えず、なだらかに移す（明るさが跳ばないように）
     const focusFar = camD, focusNear = t < PH.riseEnd ? 3.2 : lerp(6.2, 3.2, clamp((t - PH.landIn) / (PH.jungleEnd - PH.landIn), 0, 1)); // 森は木々にピント
     u1(P_P, 'uFocus', lerp(focusFar, focusNear, closeUp));
-    u1(P_P, 'uDof', lerp(ppuDev * (t < PH.whaleHold ? 0.008 : s.add > 0.5 ? 0.011 : 0.0055), cv.height * (t < PH.riseEnd ? 0.0035 : 0.0009), closeUp)); // 森の木々はくっきり
-    u1(P_P, 'uBlurFloor', s.add > 0.5 ? 0.14 : lerp(0.6, 0.3, closeUp));
+    u1(P_P, 'uDof', lerp(ppuDev * (t < PH.whaleHold ? 0.008 : lerp(0.0055, 0.011, addM)), cv.height * (t < PH.riseEnd ? 0.0035 : 0.0009), closeUp)); // 森の木々はくっきり
+    u1(P_P, 'uBlurFloor', lerp(lerp(0.6, 0.3, closeUp), 0.14, addM));
     u1(P_P, 'uMaxCoc', 7 * cv.height / H);
     const night = bOn ? cur.stars * s.wxA : 0;
-    const hzCol = s.add > 0.5 ? (bg.caus > 0.5 ? [0.05, 0.2, 0.28] : [0.01, 0.05, 0.08]) : bg.land > 0.5 ? [0.8, 0.88, 0.95] : mix3([0.94, 0.95, 0.95], [0.05, 0.07, 0.15], night);
-    u3(P_P, 'uHazeCol', hzCol); u1(P_P, 'uHaze', lerp(s.add > 0.5 ? 0.2 / Math.max(0.6, lastFit.S) : 0.075, 0.024, closeUp));
+    const hzCol = mix3(mix3(mix3([0.94, 0.95, 0.95], [0.05, 0.07, 0.15], night), [0.8, 0.88, 0.95], clamp(bg.land, 0, 1)), mix3([0.01, 0.05, 0.08], [0.05, 0.2, 0.28], clamp(bg.caus, 0, 1)), addM);
+    u3(P_P, 'uHazeCol', hzCol); u1(P_P, 'uHaze', lerp(lerp(0.075, 0.2 / Math.max(0.6, lastFit.S), addM), 0.024, closeUp));
     u1(P_P, 'uHold', holdK); u1(P_P, 'uTurn', turnYaw * 1.8);
     if (P_P.u.uSong) gl.uniform4fv(P_P.u.uSong, songs);
     u1(P_P, 'uSongS', songS);
@@ -1906,7 +1909,7 @@ function stepTouch(dt) {
 function skipIntro() { T = Math.max(T, T_MAIN); lastPh = ((T % BP) + BP) % BP / BP; skipBtn.classList.add('hide'); dirty = true; }
 skipBtn.addEventListener('click', skipIntro);
 
-{ const sp = $('speed'), SP = [1, 1.25, 1.5];
+{ const sp = $('speed'), SP = [1, 1.25, 1.5, 2];
   sp.addEventListener('click', () => { speed = SP[(SP.indexOf(speed) + 1) % SP.length]; sp.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); sp.setAttribute('aria-pressed', String(speed !== 1)); }); }
 $('quality').addEventListener('change',()=>{qualityMode=$('quality').value;adaptiveScale=1;if(!contextFailed)resize();});
 $('restart').addEventListener('click',()=>{songs.fill(-99);holdK=0;turnT0=-99;turnYaw=0;T=0;ep=null;toNight=-1;rotA=0;tor=0;torT=-1;lastPh=0;lastBeat=-99;lubT=-99;dubT=-99;beatS=1;drops.fill(0);flash=0;boltAge=99;boltLine=0;cloudOff=0;leafPh=0;dirty=true;last=performance.now();skipBtn.classList.remove('hide');wxBtn.classList.remove('show');wxLabel.classList.remove('show');chips.classList.remove('show');wxBtn.setAttribute('aria-expanded','false');updateText();});
@@ -1935,8 +1938,9 @@ function frame(now) {
   requestAnimationFrame(frame);
   const elapsed=(now-last)/1000;
   if(document.hidden||contextFailed){last=now;return;}
-  if(!paused && qualityMode==='eco' && elapsed<.031)return;
-  if(!paused && qualityMode==='auto' && elapsed<.014)return;
+  // 絵の大きさを変えた直後は、必ず描く（描かずに1コマ飛ばすと、一瞬だけ黒く見えるため）
+  if(!paused && !dirty && qualityMode==='eco' && elapsed<.031)return;
+  if(!paused && !dirty && qualityMode==='auto' && elapsed<.014)return;
   let dt=Math.min(.05,Math.max(0,elapsed));last=now;
   if(!paused&&qualityMode==='auto'&&elapsed<.25){sampleFrames++;if(elapsed>.042)slowFrames++;if(sampleFrames>=120){if(slowFrames>65&&adaptiveScale>.65){adaptiveScale=Math.max(.65,adaptiveScale*.85);resize();}sampleFrames=slowFrames=0;}}
   if (paused) { if (!dirty) return; dt = 0; }

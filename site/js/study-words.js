@@ -276,10 +276,15 @@ function draw(t) {
   const light = D.documentElement.classList.contains('light');
   (SET === 'ps' ? drawPS : drawIT)(t, light);
 }
+let drawnLight = null;
 function frame(n) {
   requestAnimationFrame(frame);
-  if (D.hidden || still()) return; // 隠れているとき・動きを減らす設定や「背景の動き：なし」のときは描かない（止めた絵のまま）
-  now = (n - t0) / 1000; draw(now);
+  if (D.hidden) return;
+  const light = D.documentElement.classList.contains('light');
+  if (still() && light === drawnLight) return; // 動きを減らす設定や「背景の動き：なし」のときは、明るさを変えたときだけ描き直す
+  drawnLight = light;
+  if (!still()) now = (n - t0) / 1000;
+  draw(now);
 }
 resize();
 requestAnimationFrame(frame);

@@ -24,6 +24,7 @@ SOFTWARE.
 
 This license applies to the source code in this repository only.
 The MIT License above applies to the source code. The learning word data in site/js/ew-*.js and site/js/sw-*.js is content edited by the site operator and is not licensed under the MIT License; see docs/SOURCES.md for its references.
+The lyrics, melodies, texts and artworks in site/museum/ are creative works by Yutaka Yoshioka and are not licensed under the MIT License.
 
 Third-party components and data are subject to their own terms:
 - site/vendor/d3-geo.min.js, site/vendor/d3-array.min.js: ISC License (see site/vendor/LICENSE-*.txt)

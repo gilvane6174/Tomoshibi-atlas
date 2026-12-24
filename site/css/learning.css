@@ -219,7 +219,7 @@ html.light .lp-stars { display: none; }
 .lp-sec-head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; align-items: start; margin-bottom: 28px; }
 .lp-num { margin: -10px 0 0; font-family: var(--lp-serif); font-weight: 300; font-size: 64px; line-height: 1; color: var(--lp-accent); opacity: .55; letter-spacing: 0; }
 body.learn .lp-sec h2 { margin: 0; font-family: var(--lp-serif); font-weight: 400; font-size: clamp(24px, 3vw, 32px); letter-spacing: .08em; line-height: 1.4; color: var(--lp-text); }
-.lp-lead { margin: 14px 0 0; max-width: 680px; font-size: 15px; line-height: 1.95; color: var(--lp-dim); }
+.lp-lead { margin: 14px 0 0; font-size: 15px; line-height: 1.95; color: var(--lp-dim); }
 body.learn .lp-sec h3 { display: flex; align-items: center; gap: 16px; margin: 44px 0 4px 120px; font-size: 12.5px; font-weight: 500; letter-spacing: .24em; color: var(--lp-faint); }
 body.learn .lp-sec h3::after { content: ""; flex: 1; height: 1px; background: var(--lp-line); }
 
@@ -232,7 +232,7 @@ body.learn .lp-sec h3::after { content: ""; flex: 1; height: 1px; background: va
 
 .lp-about { margin-top: 120px; padding-top: 40px; border-top: 1px solid var(--lp-line); }
 body.learn .lp-about-h { font-family: inherit; font-size: 12px; letter-spacing: .28em; color: var(--lp-faint); margin: 0 0 16px; font-weight: 500; }
-.lp-about ul { margin: 0; padding-left: 1.2em; max-width: 760px; }
+.lp-about ul { margin: 0; padding-left: 1.2em; }
 .lp-about li { margin: 6px 0; font-size: 13.5px; line-height: 1.9; color: var(--lp-dim); }
 .lp-about a { color: var(--lp-accent); }
 

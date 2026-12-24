@@ -309,7 +309,7 @@ async function main() {
       fetch('data/geo/country-index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('load')))),
     ]);
     if (!Array.isArray(data?.indicators) || !Array.isArray(countries)) throw new Error('shape');
-    // 「働く人の暮らしとAI」の指標（group: 'work'）は3Dには出さない（その画面の散布図と表だけ。N-026）
+    // 「働く人の暮らしとAI」の指標（group: 'work'）は3Dには出さない（その画面の散布図と表だけ。）
     data.indicators = data.indicators.filter((x) => x.group !== 'work');
     start(data, countries);
   } catch {

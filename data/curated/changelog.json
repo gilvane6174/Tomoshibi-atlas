@@ -1723,6 +1723,337 @@
         "en": "In a final check, updated the README and operating guides to match how the site works now, removed unused styles and text, and added a warning about fake AI add-ons to the security basics page"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「今日の世界」のページを加えた。できごと、ニュース、世界の時刻・天気・気圧、何の日、公式Xへの入口を1ページにまとめた。日本の外から見たときは、その国の時刻・天気・公式サイトを先に出す",
+        "en": "Added Today in the World: events, news, time, weather and pressure around the world, what day it is, and official X accounts. Outside Japan, it shows local time, weather and official sites first"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "文の終わりの1〜2文字だけが次の行に残る改行を減らした。横向きのスマートフォンやタブレットでも、説明ページの上にメニューを出すようにした",
+        "en": "Reduced line breaks that left only one or two characters on the last line, and made the menu appear on guide pages on phones held sideways and tablets"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "2027年度の介護報酬改定に向けた審議会の報告を載せた",
+        "en": "Added the council report on the FY2027 long-term care fee revision"
+      },
+      "ids": [
+        "programs-2026-jpn-care-fee-revision-report"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「このサイトの更新」と「過去の記録の一覧」を100件ずつ表示し、「前の100件」でさかのぼれるようにした。安全対策の記録は、件数を減らさずに、細かい作りの説明を短くした",
+        "en": "The site updates page and the archive now show 100 items at a time, with a button for the older 100. Security records were kept in full, with technical details shortened"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "介護の公表システムの停止、カシューナッツのアレルギー表示、財形制度の見直しの建議、50人未満の職場のストレスチェックを載せた。こども性暴力防止法の文を、12月25日の前後どちらで読んでも分かる形にした",
+        "en": "Added the care information system outage, cashew nut allergen labels, the Zaikei savings proposal and stress checks for small workplaces; updated the child protection law item"
+      },
+      "ids": [
+        "welfare-2026-jpn-care-info-system-offline",
+        "prevent-2026-jpn-cashew-allergen-label",
+        "programs-2026-jpn-zaikei-proposal",
+        "mental-2026-jpn-stress-check-small-2028",
+        "programs-2026-jpn-child-sexual-violence-prevention"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「宇宙へ」の銀河を、どの画面でも大きく見えるように描き直した。説明の文は「この画面について」を押すと読める",
+        "en": "The galaxy in the space view is now drawn large on every screen size. Tap “About this view” to read the notes"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "メニューを、いま必要なもの・困ったとき・世界を知る・学ぶ・ほっとする・サイトについて、の順に整理した。スマホの「災害のとき」から防災・携帯版をすぐ開けるようにした",
+        "en": "The menu is now grouped by purpose, and the phone home screen links straight to the pocket safety guide"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "福祉の説明を見直した。介護保険の対象と自己負担、出生後休業支援給付金の割合、合理的配慮の求め方、外国籍の人の生活保護、被災したあとのお金、24時間の電話相談を書き足した",
+        "en": "Reviewed the welfare pages: care insurance costs, post-birth leave benefits, requesting accommodation, public assistance for foreign residents, money after a disaster, and 24-hour phone lines"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「今日の世界」で、一部の情報を読み込めなかったときに知らせ、観測した時刻を場所ごとに出すようにした。吉岡美術館で、ほかのページから戻ると音が出なくなる不具合を直した",
+        "en": "Today in the World now tells you when some information could not be loaded and shows each observation time. Fixed museum sound that stopped working after going back"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「宇宙へ」で、地球へもどる途中に「宇宙へ」を押すと急に地球へ着いてしまう不具合と、スマホで銀河が近づくときの動きのがたつきを直し、大きさや色のちがう星が静かに灯るようにした",
+        "en": "Space view: fixed the sudden jump to Earth when turning back mid-way and the jerky galaxy motion on phones, and added stars of different sizes and colours that light up quietly"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "相談先の電話を、控えめな発信ボタンにした（番号は公式のページで確かめ、パソコンと印刷では小さく添えた）。自動更新が抜けたときに補う予備の回を足した",
+        "en": "Help-line numbers are now modest call buttons (numbers checked on official pages; shown small on computers and in print). Added a backup run for missed automatic updates"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "地球儀の昼と夜の境目をなだらかにし、海と陸の色を整え、夜の側に大きな都市の小さな灯をともした。「宇宙へ」で、銀河が1つの光から広がるようにした。説明ページのメニューをパソコンでも右上に置き、上に並ぶボタンを文字だけのリンクにした",
+        "en": "The globe has a softer day-night edge, clearer colours and tiny night lights near large cities. The galaxy now grows from one light. Guides have a menu at the top right on computers too"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「アクセス解析なし」という説明を、実際に合わせて書き直した。見た人の動きを調べる計測のプログラムは入れていないが、Google 検索での表示回数などの集計は Search Console で見ている、と明記した",
+        "en": "Corrected the note on analytics: no visitor-tracking program is used, but the operator checks Google Search totals (such as how often pages appear) in Search Console"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「宇宙へ」で、星の粒が1つずつばらばらに広がって銀河になるようにした。地球儀の昼の側に、陸のおおまかな色とうすい雲を入れた。説明ページのメニューの窓を、広い画面では右上に出すようにした",
+        "en": "In the space view, stars now drift out one by one to form the galaxy. The globe's day side has soft land colours and faint clouds. On wide screens the menu opens at the top right"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "山形・富山・岐阜・静岡・和歌山・山口・福岡・長崎・熊本・沖縄の、こころの健康の相談先を足した。こころと助け合いの記事を原典で確かめ直し、2件を新しい発表に合わせた。むずかしいことばを押すと、短い説明が出るようにした",
+        "en": "Added mental health centres for 10 prefectures, rechecked mental health and volunteering items (two updated to newer releases), and made difficult words open short explanations"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "岩手・宮城・千葉・大阪・兵庫・宮崎など残り23府県の、こころの健康の相談先を足した。これで47都道府県すべてにそろった。防災・携帯版に、災害用伝言ダイヤル171の押し方を載せた",
+        "en": "Added mental health support pages for the remaining 23 prefectures, so all 47 are now covered. The disaster pocket guide now shows which keys to press for the 171 message dial"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「各分野の情報源と更新方法」を、いまの仕組みに合わせて直した。自動取得を止めている米国CDCの記載を外し、「今日の世界」のニュースと「世界をくらべる」の情報源、取りに行く間隔の説明を足した",
+        "en": "Updated the list of sources: removed the US CDC feed, which is not retrieved, and added the sources for the Today news and Compare pages and how retrieval intervals work"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "地球儀の陸の色と雲を、より自然な見た目に描き直した。「宇宙へ」に小さな銀河たちを戻し、広い画面では銀河を少し小さくした。メニューを動かすと×に文字が重なる、開くと背景がずれる不具合を直し、共有用の画像のアイコンと文字の色をそろえた",
+        "en": "Redrew the globe's land and clouds, brought back small distant galaxies in the space view, fixed menu text sliding under the close button and the page shifting, and matched the share image to the logo"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館の「言葉を救う海」で、自由に文字を入れられる欄をやめ、決まった言葉から選んで流す形にした（個人のことを書いてしまわないように）。「深呼吸の間」に、苦しくなったときの一言を足した",
+        "en": "In the museum's Sea of Rescued Words, visitors now choose words from a set list instead of typing, so no one enters personal details. The breathing room now says to stop if it feels uncomfortable"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「今日の世界」の上の日付・時刻・日の出などを、見出しと中身の2行にそろえた。どの国を選んでも、行の数がばらつかない",
+        "en": "In Today in the World, the time, sunrise and other facts at the top now always use a heading line and a value line, so the layout stays the same for every country"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「今日の世界」の上に「今週のともしび」への入口を置き、トップの同じボタンはここにまとめた。文の折り返しと余白を全ページで整え、美術館の入口では上の帯が動かしても消えないようにした",
+        "en": "Moved the This week's lights link to the top of Today in the World, tidied line breaks and spacing across the site, and kept the museum entrance header visible while scrolling"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "年金の免除と猶予、国民健康保険料の軽減、介護休業給付、災害時のJAPANローミング、伝言ダイヤル171、情報処理技術者試験の説明を、公式の資料に合わせてくわしく直した",
+        "en": "Made details match official sources: pension exemptions and deferrals, health insurance reductions, family care leave benefits, JAPAN Roaming, the 171 message dial and national IT exams"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "年末年始の相談窓口の案内を足した。都道府県のページに、政令指定都市のこころの相談先の案内を足し、東京都は3か所のセンターが分かるページに替えた",
+        "en": "Added notes on year-end support lines and on mental health centers run by designated cities, and linked Tokyo to a page covering all three of its centers"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "「今日の世界」で、情報を読み込めないときや、祝日を載せていない国で、そのことが分かるように直した。取得に失敗が続く情報源は、決めた間隔を必ず空けるようにした",
+        "en": "Today in the World now says when data could not be loaded or when a country's holidays are not listed, and sources that keep failing are always retried at the set intervals"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-23",
+      "by": "operator",
+      "summary": {
+        "ja": "印刷でチェック欄が黒くなるのを直し、相談先の一覧は開いた地方だけを印刷するようにした。メニューと読み込み画面に、防災・携帯版への入口を足した。地球の陸に細かな陰影、海に淡い光を足した",
+        "en": "Fixed black checkboxes in print, limited printed support lists to open regions, added the disaster quick guide to the menu and loading screen, and gave the globe finer land shading"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "トップの画面を開くたびに、光の粒の絵が静かに横切る「季節の演出」を足した。ふだんの日は鯨、クリスマスや正月などはその日の絵。日付は端末の時計だけで決め、記録はしない。画面をさわるとすぐ消え、ほかのページでは出ない",
+        "en": "Added pictures made of small lights when the top page opens: a whale on most days, special scenes on others. It uses only the device clock, records nothing and fades when touched"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "全ページを点検し、英語版に残っていた24時間表記の時刻と、使っていない見た目の指定を直した",
+        "en": "Checked every page, fixed a time still shown in 24-hour style in English, and removed unused styles"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "はじめのころに載せた記事93件を公式の原典と照合し、PHPの修正版の番号、英国の医療AIの指針案、シンガポールの詐欺対策の法律の成立など、7件を新しい内容や正確な言い方に直した",
+        "en": "Rechecked 93 early entries against official sources and corrected seven, including newer PHP fix versions, UK draft guidance on medical AI and the passage of a Singapore anti-scam law"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "都道府県別の相談先と災害情報の47ページに、英語版を足した。ことばの説明に、被災者生活再建支援金・災害弔慰金・民生委員を足した",
+        "en": "Added English versions of the 47 prefecture pages for local help and disaster information, and explained three more terms: rebuilding support money, condolence money and local welfare volunteers"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "年末年始の相談窓口の案内を、毎年12月20日から1月3日までだけ出すようにした。＃7119の受付時間を消防庁と県の公式ページで照合し直した",
+        "en": "The year-end help notice now appears only from 20 December to 3 January each year. Rechecked #7119 hours against official sources"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "助け合いに、地域の相談役「民生委員・児童委員」を、研究と対策に、IPAが再び出したWindowsサーバーの注意喚起を足した",
+        "en": "Added Japan’s local welfare volunteers, and IPA’s repeated warning about Windows servers"
+      },
+      "ids": [
+        "volunteer-2025-jpn-minsei-iin",
+        "research-2026-ipa-iis-aspnet-reminder"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "こころの相談先の年末年始の案内を、厚生労働省と運営元の12月の発表に合わせ、受付時間が短くなっている窓口を直した。福祉と防災の説明と、英単語の訳約110語も見直した",
+        "en": "Updated the year-end help notice to match December announcements, including shorter hours at one hotline. Also corrected welfare and disaster notes and about 110 word meanings"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "十勝岳の噴火警戒レベル、年末年始の大雪への備え、特殊詐欺の11月末までの被害、新型コロナの第50週の数を足した。こども性暴力防止法は12月22日の指針に合わせた",
+        "en": "Added the Mt. Tokachidake alert, year-end snow advice, fraud figures to November and COVID-19 week 50. Updated the child sexual violence prevention act entry"
+      },
+      "ids": [
+        "disaster-2026-jpn-tokachidake-level2",
+        "disaster-2026-jpn-new-year-heavy-snow",
+        "crime-2026-jpn-npa-fraud-november",
+        "prevent-2026-jpn-covid-week50"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "冬の暖房の換気、もちの事故、ノロウイルスの片づけ、国民年金の育児期間の免除、生活保護の追加給付の案内を足し、ひらがな版と英語版で抜けていた説明をそろえた",
+        "en": "Added notes on heater ventilation, mochi, norovirus clean-up, the pension exemption for new parents and welfare back payments, and matched the kana and English pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-24",
+      "by": "operator",
+      "summary": {
+        "ja": "トップの鯨と季節の絵を、細かい光の粒で描き直してなめらかにし、美術館の速さをどの部屋も2倍まで選べるようにした。深呼吸の間が一瞬暗く見えることがあるのを直した",
+        "en": "Redrew the whale and seasonal scenes in finer light, let every museum room run at up to double speed, and fixed a brief dimming in the Breathing Room"
+      },
+      "ids": []
     }
   ]
 }

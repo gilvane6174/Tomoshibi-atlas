@@ -70,7 +70,7 @@ export function normalizeQuakeWith(f, now, { keepDays, majorWithinDays, matchCou
 
 // 日本の地震は、気象庁（最大震度５弱以上。id が jmaquakes-）と USGS（マグニチュード5.5以上）の両方に出ることがある。
 // 発生時刻の差が3分以内で、USGS の場所が日本（国が JPN・表記に Japan・北方領土などの地名）なら、同じ地震として USGS の方を外す
-// （日本の地震は気象庁の方を出す。2026-12-10 運用者の決定 N-027）。比べるのは時刻と場所の大まかな表記だけ
+// （日本の地震は気象庁の方を出す。2026-12-10 運用者の決定）。比べるのは時刻と場所の大まかな表記だけ
 export const SAME_QUAKE_MS = 3 * 60000;
 const JAPAN_PLACE = /\bjapan\b|kuril|shikotan|etorofu|iturup|kunashir|habomai/i;
 export function dropJapanDuplicates(items) {

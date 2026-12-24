@@ -10,3 +10,6 @@ body[data-work="hollow"] #fallback {
 body[data-work="hollow"]:not(.hd-live) #fallback { display: block; }
 body[data-work="hollow"]:not(.hd-live) #scene { opacity: 0; }
 body[data-work="hollow"].no-gl #scene { display: none; }
+
+/* 箱を指で動かす仕掛けがあるので、絵の上では画面の送りにしない */
+#scene { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

@@ -3,7 +3,7 @@
 > 吉岡有隆（よしおか ゆたか／Yutaka Yoshioka）が企画・デザイン・制作・運営する、非営利の地球儀のデータベースサイト。世界と日本の公的な情報（感染症・こころと福祉・医療研究・防災・地震・防犯・ITセキュリティ）を、原典を確認したうえで一つの地球儀の上に並べ、各国・各都道府県の公式の相談窓口へのリンクをまとめている。地球から月・太陽系・天の川銀河へ遠ざかる「宇宙へ」の演出もある。運営者は小説も書いている。
 
 - 掲載するのは公的機関・国際機関・査読付き学術誌などの公表情報への見出しとリンクだけ。医療・法律上の判断には使えない。緊急のときは各国の緊急通報（日本では119・110）へ。
-- 日本語と英語に対応（英語は URL に `?lang=en`）。
+- 日本語と英語に対応（英語は、トップは URL に `?lang=en`、ほかのページは `○○.en.html`）。
 
 ## 主なページ
 
@@ -13,6 +13,7 @@
 - [暮らしの困りごとの案内](life-support.html): お金・仕事・家族・障がいなどの相談先への入口
 - [公的な相談窓口をさがす（福祉）](welfare-guide.html): 国・都道府県・市区町村・社会福祉協議会の公式の相談先
 - [都道府県別の福祉の相談先と災害情報](welfare-pref.html)
+- [Local help and disaster information by prefecture (English)](welfare-pref.en.html)
 - [急な病気・けがのとき](emergency-care.html): 救急相談（＃7119・＃8000）と応急手当の公式情報
 - [安全・防犯・災害の案内](safety.html)
 - [目的から探す](start.html): 地球儀を使わずに、目的からすべてのページへ進む軽い入口
@@ -25,6 +26,7 @@
 - [文明の裏側](behind-civilization.html)・[人類の知識保管庫](knowledge-archive.html): 社会の仕組みと、無料で使える知識の入口
 - [もしも世界が止まったら](if-world-stopped.html)・[地球46億年の記録](earth-history.html)・[人はなぜ間違えるのか](why-mistakes.html)・[AIと人間の暮らし](ai-and-life.html)・[加害と被害の連鎖を考える](cycles-of-harm.html)
 - [世界の見えない格差](invisible-inequalities.html)・[人権の歴史](human-rights-history.html)・[人類が残した課題](unfinished-problems.html)・[世界の普通の暮らし](everyday-life-world.html)
+- [今日の世界](today.html): 公的な機関が公表したできごと、世界の都市の時刻・天気・気圧（空港の観測）、日本の祝日と記念日（[English](today.en.html)）
 - [今週のともしび（新着まとめ）](weekly.html) と [過去の記録](archive.html)
 - [世界をくらべる](compare.html) と [テーマで読む](connections.html)
 - [世界遺産を旅する](world-heritage.html): 日本の世界遺産27件（文化庁の一覧による）と、世界遺産条約の196の締約国それぞれのユネスコ公式ページへの案内（[English](world-heritage.en.html)）

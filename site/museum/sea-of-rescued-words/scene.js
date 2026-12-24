@@ -2508,6 +2508,8 @@ vec3 scene(vec2 p){
   const pg = gl.createProgram();
   gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg);
   if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) { B.classList.add('no-gl'); return; }
+  let lost = false; // WebGL が途中で失われたら、「文字で見る」に切りかえて止める
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; B.classList.add('no-gl'); });
   gl.useProgram(pg);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -6311,6 +6313,7 @@ void main(){
     r3Update(dt); // 星座・海・町の新しいしかけ
   }
   function frame(now) {
+    if (lost) return;
     const gap = last ? (now - last) / 1000 : 0.016; // 実際にかかった時間（重さの判定に使う）
     const dt0 = Math.min(gap, 0.05);
     last = now;
@@ -6376,23 +6379,33 @@ void main(){
     if (paused) render();
   });
   const word = $('word'), send = $('send');
+  // 流す言葉は、この決まった一覧からだけ選ぶ（文字は入力できない。欄の中身は読まない）
+  const SAY_WORDS = EN
+    ? ['I’m sorry', 'Thank you', 'I was lonely, really', 'I’m glad you were there', 'I was listening', 'Sorry I’m so late to reply', 'I hope you’re well', 'I want to see you again', 'I loved those days', 'I couldn’t say it well', 'Good night', 'Welcome home']
+    : ['ごめんね', 'ありがとう', '本当は、さみしかった', 'いてくれて、うれしかった', 'ちゃんと聞いていたよ', '返事が遅くなって、ごめん', '元気でいてね', 'また会いたい', 'あの日々が、好きだった', 'うまく言えなかった', 'おやすみ', 'おかえり'];
+  let sayI = 0;
+  const say = (d) => { sayI = (sayI + d + SAY_WORDS.length) % SAY_WORDS.length; word.value = SAY_WORDS[sayI]; };
   const sendWord = () => {
     if (SEA.ending) return;
-    const v = (word.value || '').replace(/\s+/g, ' ').trim().slice(0, 30);
-    if (!v) return;
-    addBoat(v, true);
-    word.value = '';
+    addBoat(SAY_WORDS[sayI], true);
+    say(1);
     if (paused) render();
   };
   if (word && send) {
     send.addEventListener('click', sendWord);
-    word.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendWord(); } });
+    say(0);
+    word.addEventListener('click', () => say(1));
+    word.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); sendWord(); }
+      else if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); say(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); say(-1); }
+    });
   }
   const pauseBtn = $('pause');
   const setPaused = (v) => { paused = v; pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.textContent = v ? L('動きを再開する', 'Resume') : L('動きを止める', 'Pause'); last = 0; };
   pauseBtn.addEventListener('click', () => setPaused(!paused));
   const speedBtn = $('speed');
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   $('restart').addEventListener('click', () => { if (SEA.ending) return; seed(); if (paused) { T = 40; warm(); render(); } });
   const textBtn = $('textBtn'), textSec = $('text');
   textBtn.addEventListener('click', () => { const open = !textSec.classList.contains('on'); textSec.classList.toggle('on', open); textBtn.setAttribute('aria-expanded', String(open)); });

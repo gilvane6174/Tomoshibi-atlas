@@ -1063,7 +1063,7 @@
   if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
   if (addBtn) addBtn.addEventListener('click', () => { if (S.phase !== 'garden') return; touch(); S.st = SEA + 0.01; dirty = true; });
   const speedBtn = $('speed');
-  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
+  if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const restart = $('restart'); if (restart) restart.addEventListener('click', () => { restartAll(); emit('loop'); dirty = true; });
   if (pickBuild) pickBuild.addEventListener('click', () => { if (S.phase === 'choose') { startBuild(false); dirty = true; } });
   if (pickNo) pickNo.addEventListener('click', () => { if (S.phase === 'choose') { startRot(); dirty = true; } });

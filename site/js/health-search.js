@@ -3,6 +3,7 @@
 // 結果のリンクは、検査（scripts/validate-data.mjs）を通った公的機関の公式ページだけ。
 
 import { setupKanaSwitch } from './kana-switch.js';
+import { safeHttpsUrl } from './data.js';
 import { revealResults } from './reveal.js';
 
 // 全角・半角をそろえ、カタカナをひらがなにし、空白や区切りを除く
@@ -82,8 +83,10 @@ function card(item) {
     ul.append(li);
   }
   for (const l of item.links) {
+    const href = safeHttpsUrl(l.url);
+    if (!href) continue;
     const a = document.createElement('a');
-    a.href = l.url;
+    a.href = href;
     a.rel = 'noopener noreferrer';
     a.target = '_blank';
     a.textContent = l.name;

@@ -227,4 +227,6 @@ if (x) requestAnimationFrame(frame); // 絵を描けないブラウザでは、�
 const startAt = readHash();
 build();
 if (startAt) idx = Math.min(list.length, startAt) - 1;
+// 動きを減らす設定の人には、自動で次へ進まず一時停止から始める
+if (reduce.matches) setPause(true);
 show();
