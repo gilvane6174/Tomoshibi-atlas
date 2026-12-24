@@ -60,6 +60,7 @@ import { cleanOpenNews, inspectOpenNews, OPEN_SOURCES } from './fetch-open-news.
 import { ZONES, ALIASES } from '../site/js/places.js';
 import { cleanValidators } from './lib/http.mjs';
 import { stampHtml, stampJs } from './lib/stamp.mjs';
+import { keepTail } from './lib/tail.mjs';
 import { sceneFor, seasonFor } from '../site/js/season-days.js';
 
 const NOW = Date.parse('2026-10-25T00:00:00Z');
@@ -2082,6 +2083,13 @@ test('部品の版の印：同じサイトの JS・CSS・言語ファイルに�
 test('天気の種類：雷の書き方（弱い・強い・近く・ほかの現象つき）を読む', () => {
   for (const w of ['TS', '-TSRA', '+TSRAGR', 'VCTS', 'TSSN']) assert.equal(weatherKind(`METAR RJTT 241430Z ${w} FEW030`), 'thunder', w);
   assert.equal(weatherKind('METAR RJTT 241430Z 34005KT FEW030'), 'clear');
+});
+
+test('文末の1〜2文字だけが次の行に残らないように、見出し・段落・一覧の項目・リンクの最後の4文字をまとめる（文字は変えない）', () => {
+  const nb = (s) => `<span class="nb">${s}</span>`;
+  assert.equal(keepTail('<h3>偽の変更の提案を使った攻撃の事例の照合</h3>'), `<h3>偽の変更の提案を使った攻撃の事${nb('例の照合')}</h3>`);
+  assert.equal(keepTail('<h3><a href="x">愛知県知多市などで震度5強</a></h3>'), `<h3><a href="x">愛知県知多市などで${nb('震度5強')}</a></h3>`);
+  for (const s of ['<h2>短い見出し</h2>', '<a class="er-tel" href="tel:110"><span class="kana-std">電話番号のボタンには付けない</span></a>', '<li><a href="#hs">目次の項目には付けないことにしている</a></li>', '<p>この文の終わりは英語なので付けない AWS</p>', '<p>記号のある文には付けない &amp;あ</p>']) assert.equal(keepTail(s), s);
 });
 
 for (const [name, fn] of queue) {

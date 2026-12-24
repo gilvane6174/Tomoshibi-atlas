@@ -1,6 +1,7 @@
 // 「探したが、いまは載せていないもの」のページ（not-listed.html）。data/directory.json の notListed を一覧にする。
 // 理由は種類ごとに決まった文だけを出す（not-listed.js。相手のサイトや団体を悪く書かない）。文字はすべて textContent で入れる
 import { notListedLines } from './not-listed.js';
+import { keepTail } from './tail.js';
 
 const isEn = document.documentElement.lang === 'en';
 const el = (tag, text) => {
@@ -26,7 +27,7 @@ async function show() {
       const ul = el('ul');
       for (const x of lines) {
         const li = el('li');
-        li.append(el('strong', x.name), ' — ' + x.reason);
+        li.append(el('strong', x.name), keepTail(el('span', ' — ' + x.reason)));
         ul.append(li);
       }
       frag.append(ul);

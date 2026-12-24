@@ -10,7 +10,7 @@ body.sw .doc-top { position: sticky; z-index: 5; }
 .sw-eyebrow { margin: 0; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--sw-acc); opacity: .8; }
 .sw-head h1 { margin: 10px 0 6px; font-family: var(--sw-font); font-weight: 500; font-size: clamp(26px, 4.6vw, 40px); letter-spacing: .1em; }
 .sw-h1sub { display: block; margin-top: 6px; font-size: .42em; letter-spacing: .32em; opacity: .82; }
-.sw-lead { max-width: 46em; text-wrap: balance; margin: 8px auto 0; font-size: 14.5px; line-height: 1.9; opacity: .9; }
+.sw-lead { max-width: 46em; text-wrap: var(--wrap-head, balance); margin: 8px auto 0; font-size: 14.5px; line-height: 1.9; opacity: .9; }
 .sw-note { position: relative; text-align: left; max-width: 40em; margin: 12px auto 0; padding: 10px 40px 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.8; background: var(--sw-panel); border: 1px solid var(--sw-line); }
 .sw-note a { color: var(--sw-acc); }
 

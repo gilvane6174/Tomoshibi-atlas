@@ -12,7 +12,7 @@ const listFiles = (dir) =>
 
 // HTML：<script src> と <link rel="stylesheet／modulepreload"> の、同じサイトの .js・.css だけに付ける
 export const stampHtml = (html, v) =>
-  html.replace(/<(?:script|link)\b[^>]*>/g, (tag) => tag.replace(/\b(src|href)="(?!https?:|\/\/|data:)([^"?#]+\.(?:js|css))"/, `$1="$2?v=${v}"`));
+  html.replace(/<(?:script|link)\b[^>]*>/gi, (tag) => tag.replace(/\b(src|href)="(?!https?:|\/\/|data:)([^"?#]+\.(?:js|css))"/, `$1="$2?v=${v}"`));
 
 // JS：import の相手と、言語ファイルの読み込み先に付ける
 export const stampJs = (js, v) =>

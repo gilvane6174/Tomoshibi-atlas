@@ -4,6 +4,7 @@ import { prefTopUrl, MUNI_SEARCH, PREF_KANA } from './pref-top.js';
 // 「ひらがなで よむ」を押すと、一覧もひらがな（＋カタカナ）で作り直す（日本語ページだけ）。
 import { setupKanaSwitch } from './kana-switch.js';
 import { notListedLines } from './not-listed.js';
+import { keepTail } from './tail.js';
 
 const isEn = document.documentElement.lang === 'en';
 const el = (tag, cls, text) => {
@@ -23,7 +24,7 @@ function safeUrl(url) {
 function link(url, text) {
   const href = safeUrl(url);
   if (!href) return null;
-  const a = el('a', null, text);
+  const a = keepTail(el('a', null, text));
   a.href = href;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
@@ -69,7 +70,7 @@ function national(dir) {
       if (!a) continue;
       const li = el('li');
       li.append(a);
-      if (l.desc) li.append(el('span', 'guide-desc', pick(l.desc)));
+      if (l.desc) li.append(keepTail(el('span', 'guide-desc', pick(l.desc))));
       if (l.checkedAt) li.append(el('span', 'guide-checked', isEn ? `checked ${fmtDate(l.checkedAt)}` : kana ? `${kanaDate(l.checkedAt)} かくにん` : `${fmtDate(l.checkedAt)}確認`));
       // 確認から半年（183日）以上たったリンクは、そのことを示す
       if (l.checkedAt && Date.now() - Date.parse(l.checkedAt) > 183 * 86400000) li.append(el('span', 'guide-stale', isEn ? 'Checked over 6 months ago; the page may have changed' : kana ? 'かくにんから はんとし いじょう たって います' : '確認から半年以上たっています。内容が変わっている場合があります'));
@@ -210,7 +211,11 @@ function prefectures(dir) {
       if (nl.length) {
         const sub = el('ul', 'guide-notlisted');
         sub.setAttribute('aria-label', isEn ? 'Pages we looked for but have not listed' : kana ? 'さがしたが のせて いない ページ' : '探したが、いまは載せていないページ');
-        for (const x of nl) sub.append(el('li', null, (isEn ? 'Not listed: ' : kana ? 'のせて いない もの：' : '載せていないもの：') + x.name + ' — ' + x.reason));
+        for (const x of nl) {
+          const li = el('li');
+          li.append(keepTail(el('span', null, (isEn ? 'Not listed: ' : kana ? 'のせて いない もの：' : '載せていないもの：') + x.name + ' — ' + x.reason)));
+          sub.append(li);
+        }
         li.append(sub);
       }
       ul.append(li);

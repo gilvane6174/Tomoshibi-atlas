@@ -70,7 +70,8 @@ export class Labels {
   }
 
   update() {
-    const placed = [];
+    const avoid = this.globe.insets?.avoid || [];
+    const placed = [...avoid];
     const visible = [];
     for (const g of this.groups) {
       const v = this.globe.visibility(g.lon, g.lat);
@@ -97,14 +98,14 @@ export class Labels {
       let x = p[0] + 9;
       if (x + el._w > maxX) x = p[0] - 9 - el._w; // 右にはみ出すなら点の左側に出す
       if (x < minX) x = minX;
-      const y = p[1] - el._h / 2 - 12;
+      const y = Math.max((ins.top || 0) + 4, p[1] - el._h / 2 - 12); // 上の帯の下に潜らないようにする
       if (x + el._w > maxX) {
         el.hidden = true;
         continue;
       }
       const box = [x - 4, y - 3, x + el._w + 4, y + el._h + 3];
       const hit = placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
-      if (hit || placed.length >= limit) {
+      if (hit || placed.length - avoid.length >= limit) {
         el.hidden = true;
         continue;
       }

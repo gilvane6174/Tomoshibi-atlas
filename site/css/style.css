@@ -795,8 +795,12 @@ body.doc .doc-wrap .toc ul { padding-left: 0; }
 .qe-small { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 2px 0 0; font-size: 12px; }
 .qe-small a, .text-link { color: var(--text-dim); background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .qe-small a:hover, .text-link:hover { color: var(--text); }
-.theme-note { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--header-h, 64px) + 52px); z-index: 6; margin: 0; padding: 6px 12px; font-size: 12.5px; background: rgba(10, 15, 22, 0.75); border: var(--bw) solid rgba(242, 194, 122, 0.4); border-radius: 999px; max-width: min(92vw, 640px); }
-.theme-note a { color: var(--accent); margin-left: 6px; }
+.theme-note { position: absolute; left: 0; right: 0; top: var(--note-top, calc(var(--header-h, 64px) + 52px)); z-index: 6; width: fit-content; max-width: min(calc(100vw - 24px), 640px); box-sizing: border-box; margin: 0 auto; padding: 6px 14px; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; font-size: 12.5px; line-height: 1.5; background: rgba(10, 15, 22, 0.88); border: var(--bw) solid rgba(242, 194, 122, 0.4); border-radius: 14px; }
+.theme-note[hidden] { display: none; }
+.theme-note-sub { grid-column: 1 / -1; grid-row: 2; font-size: 11.5px; color: var(--text-dim); }
+.theme-note a { position: relative; grid-column: 2; grid-row: 1; margin: 0; color: var(--accent); white-space: nowrap; }
+.theme-note a::after { content: ""; position: absolute; inset: -10px -14px; } /* 押せる範囲を広げる */
+@media (orientation: landscape) and (max-height: 500px) { .theme-note { right: auto; left: max(12px, env(safe-area-inset-left)); margin: 0; max-width: 232px; grid-template-columns: 1fr; } .theme-note a { grid-column: 1; grid-row: 3; justify-self: start; } }
 
 /* ── v1.8 文字の大きさ・線の太さをサイト全体でそろえる ───────── */
 :root { --bw: 1.5px; --fs-body: 15px; --fs-btn: 14px; --fs-small: 12.5px; }
@@ -1484,9 +1488,9 @@ body.cosmic .statusbar .today-btn { display: none !important; }
 /* 文末の1〜2文字だけが次の行に残る改行を防ぐ（2026-12-23）。対応していないブラウザでは今までどおり */
 /* iPhone・iPad・Mac の Safari の pretty は、段落のどの行も短めに折って行の長さをそろえるため、日本語では右側が大きく余る。
    Safari だけ、ふつうの折り返しにする（ほかのブラウザの pretty は、最後の行の1文字残りを防ぐだけ） */
-@supports (font: -apple-system-body) { :root { --wrap-text: wrap; } }
+@supports (font: -apple-system-body) { :root { --wrap-text: wrap; --wrap-head: wrap; } }
 :where(body.doc, .welcome, .panel, .site-dialog, .purpose-card) :where(p, li, dt, dd, td, summary, figcaption, blockquote, a) { text-wrap: var(--wrap-text, pretty); }
-:where(body.doc, .welcome, .panel, .site-dialog) :where(h1, h2, h3, h4) { text-wrap: balance; }
+:where(body.doc, .welcome, .panel, .site-dialog) :where(h1, h2, h3, h4) { text-wrap: var(--wrap-head, balance); }
 :where(body.doc, .panel, .site-dialog) :where(h1, h2, h3, h4, button, th, td:first-child, .cmp-table td, .td-city td, .hub-cards li > a, .lp-name, .archive-attr, .archive-meta, .mu-plaque):lang(ja) { word-break: auto-phrase; }
 .nb { white-space: nowrap; } /* ＃7119 などの番号を、行の終わりで分けない */
 /* 本文は、ふつうの折り返し（文節で折ると、行の途中で早く折れたり、判定ちがいで語が切れたりするため） */
