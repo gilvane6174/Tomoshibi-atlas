@@ -930,8 +930,7 @@ export class Cosmos {
     const t = this.ui.text;
     if (!w || !h || !t) return;
     const rectOf = (el) => (el && !el.hidden ? el.getBoundingClientRect() : null);
-    const head = rectOf(document.querySelector('.topbar'));
-    let top = (head && head.height ? head.bottom : 56) + 10;
+    let top = h > 500 ? 40 : 16; // 宇宙にいるあいだは上の帯を出さない（style.css）ので、上まで使う
     let bottom = h - 8;
     const sb = rectOf(document.querySelector('.statusbar'));
     if (sb && sb.height && sb.top > h * 0.5) bottom = Math.min(bottom, sb.top - 8);
@@ -993,13 +992,13 @@ export class Cosmos {
     if (k >= 1) [this.galR, this.galCy, this.galBase] = [to.r, to.cy, to.base];
   }
 
-  // 小さな銀河を重ねない場所：真ん中の文字、上の帯、下のリンクとボタン。1秒に1回だけ計り直す
+  // 小さな銀河を重ねない場所：真ん中の文字、下のリンクとボタン。1秒に1回だけ計り直す
   #busy(tb) {
     const now = performance.now();
     if (!this.busyAt || now - this.busyAt > 1000) {
       this.busyAt = now;
       const c = this.canvas.getBoundingClientRect();
-      this.busyBox = ['.topbar .brand', '#btn-space', '#btn-menu', '.menu-btn', '#btn-lang', '#cosmos-info-btn', '#cosmos-info-panel', '#operator-link', '#disclaimer-link']
+      this.busyBox = ['#btn-space', '#cosmos-info-btn', '#cosmos-info-panel', '#operator-link', '#disclaimer-link']
         .map((q) => document.querySelector(q))
         .filter((e) => e && e.offsetParent !== null)
         .map((e) => e.getBoundingClientRect())
@@ -1040,6 +1039,7 @@ export class Cosmos {
   #finish() {
     this.dir = 0;
     this.active = false;
+    this.globe.glideUntil = performance.now() + 600; // このあと置き場所が変わっても、地球を飛ばさない
     document.body.classList.remove('cosmic');
     this.canvas.hidden = true;
     if (this.front) {

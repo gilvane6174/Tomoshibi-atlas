@@ -24,6 +24,7 @@ import { prefFileEn, prefNameEn, renderPrefHeadEn, renderPrefIndexEn, renderPref
 import { pickWeekly, renderWeekly, renderRss, renderPrefIndex, renderPrefPage, renderErTable, renderErTableEn, unlinkUnchecked, kanaPair, prefKanaOf, prefFile, replaceBlock, linkTerms, stripCssComments, renderTerms, unwrapBlock, replaceHead, verifyGenerated, keepHashNumbers } from './lib/static-pages.mjs';
 import { validateSecurityLog, validateHealthGuide, validateCountryProfiles, validateNotListed, validateDays } from './validate-data.mjs';
 import { readHealthChecks, isEverChecked as isHumanChecked, emergencyUrls, strictPublish, HUMAN_CHECK_DAYS, EMERGENCY_PAGE_EN } from './lib/health-checks.mjs';
+import { stampAssets } from './lib/stamp.mjs';
 import { isDue, nextLog, readPublished, carriedItems, cleanLog } from './lib/fetch-plan.mjs';
 import { withinDays } from './importance-rules.mjs';
 import { dailyWord } from './lib/daily-word.mjs';
@@ -433,8 +434,13 @@ async function main() {
   // 年末年始の相談窓口の案内：12月20日〜1月3日（日本時間）だけ出す。その年の内容に入れ替えていなければ、公式の一覧への短い案内にする
   for (const [f, lang] of [['kokoro-care.html', 'ja'], ['kokoro-care.en.html', 'en']]) {
     const p = resolve(OUT, f);
-    if (!existsSync(p)) continue;
-    const r = applyYearEnd(readFileSync(p, 'utf8'), lang, now.getTime());
+    let page;
+    try {
+      page = readFileSync(p, 'utf8'); // 有無を先に調べず、読めたときだけ直す
+    } catch {
+      continue;
+    }
+    const r = applyYearEnd(page, lang, now.getTime());
     if (r.state === 'generic') console.warn(`${f}：年末年始の相談窓口の案内が、まだ今年の内容ではない。公式の一覧への案内だけを出す（docs/OPERATIONS.md）`);
     writeFileSync(p, r.html);
   }
@@ -777,6 +783,7 @@ async function main() {
     if (kept !== page) writeFileSync(resolve(OUT, f), kept);
   }
   writeSeo(OUT, { siteUrl: process.env.SITE_URL, repo: process.env.GITHUB_REPOSITORY, google: process.env.GOOGLE_SITE_VERIFICATION, bing: process.env.BING_SITE_VERIFICATION, now, extraPaths });
+  stampAssets(OUT); // 部品の読み込み先に版の印を付ける（更新の直後に、古い部品と混ざらないように）
   // 見つからないページ（404.html）：GitHub Pages は、どの深さの存在しない URL にもこのページを返すため、
   // 公開 URL が分かるときは、相対のリンク（css/… など）をサイトの先頭からの絶対パスに直す
   {

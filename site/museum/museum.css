@@ -261,7 +261,8 @@ html.light .mu-fold > summary { color: #5a4a30; }
 .mu-more-s { font-size: 12px; }
 
 /* 文の終わりの1〜2文字だけが次の行に残る改行を防ぐ（2026-12-23） */
-.museum :is(p, li) { text-wrap: pretty; }
+@supports (font: -apple-system-body) { :root { --wrap-text: wrap; } } /* 理由は css/style.css の同じ指定を参照 */
+.museum :is(p, li) { text-wrap: var(--wrap-text, pretty); }
 @media (min-width: 641px) { .museum :is(p, li):lang(ja) { word-break: auto-phrase; } }
 .mu-plaque:lang(ja) { word-break: auto-phrase; }
 /* 上の固定の帯に、移動先の見出しやフォーカスが隠れないようにする */

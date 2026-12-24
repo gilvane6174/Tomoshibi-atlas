@@ -2054,6 +2054,15 @@
         "en": "Redrew the whale and seasonal scenes in finer light, let every museum room run at up to double speed, and fixed a brief dimming in the Breathing Room"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "地球儀の昼の側を落ち着いた色にし、「宇宙へ」では上の帯を消して星空を広く見せた。iPhoneでの早すぎる改行、横向きの画面の並び、宇宙から帰るときの表示、更新の直後に表示が崩れることがあるのを直した",
+        "en": "Calmed the globe's daylight colours, cleared the top bar from the space view, and fixed early line breaks on iPhone, the landscape layout, the return from space and brief glitches after updates"
+      },
+      "ids": []
     }
   ]
 }
