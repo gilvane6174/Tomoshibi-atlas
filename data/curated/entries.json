@@ -2139,8 +2139,8 @@
         "en": "Five countries' cyber agencies issue joint guidance on agentic AI adoption"
       },
       "summary": {
-        "ja": "豪・米・加・NZ・英の6機関が、エージェント型AIシステムを安全に導入するためのベストプラクティスと実行可能な推奨事項をまとめた指針を公表した。",
-        "en": "Six agencies from Australia, the US, Canada, New Zealand and the UK published guidance with best practices and actionable recommendations for securely adopting agentic AI systems."
+        "ja": "豪・米・加・NZ・英の6機関が、エージェント型AIシステムを安全に導入するためのベストプラクティスと実行可能な推奨事項をまとめた指針を公表した。2026年12月14日には、その後に分かった教訓を加えた改訂版が出ている。",
+        "en": "Six agencies from Australia, the US, Canada, New Zealand and the UK published guidance on adopting agentic AI systems securely. An updated edition followed on 14 December 2026."
       },
       "attribution": {
         "ja": "NCSC-NZほかの共同発表（2026年5月）によれば",
@@ -2162,10 +2162,10 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-05-01",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "ニュージーランド国家サイバーセキュリティセンター（NCSC-NZ） / New Zealand National Cyber Security Centre",
-        "url": "https://www.ncsc.govt.nz/protect-your-organisation/careful-adoption-of-agentic-ai-services/"
+        "url": "https://www.ncsc.govt.nz/protect-your-organisation/careful-adoption-of-agentic-ai-services-2/"
       },
       "sourceType": "public_agency"
     },

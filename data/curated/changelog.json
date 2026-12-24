@@ -2072,6 +2072,15 @@
         "en": "Fixed headings that wrapped too early on iPhone and other Apple devices, and lines that left only one or two characters at the end in Japanese; the note about theme lines no longer covers the globe"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "全ページの区切りの線を見やすくし、「今日の世界」のパソコン表示や「過去の記録」の絞り込みなど、画面のバランスを整えた。なくなった市のページへのリンク3件を外し、エージェント型AIの指針を12月の改訂版に差し替えた",
+        "en": "Made dividing lines easier to see, rebalanced page layouts, removed three links to city pages that no longer exist, and updated the agentic AI guidance to its December edition"
+      },
+      "ids": []
     }
   ]
 }

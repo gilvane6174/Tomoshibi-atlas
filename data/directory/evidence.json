@@ -6483,13 +6483,6 @@
       "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "えしこに （ふれあいの里総合相談支援センター）/米子市ホームページ"
     },
-    "jp-local-31-yonago-kurashi": {
-      "url": "https://www.city.yonago.lg.jp/29140.htm",
-      "checkedAt": "2026-12-18",
-      "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "失業等により生活やお仕事にお困りの方へ/米子市ホームページ"
-    },
     "jp-local-31-yonago-soudan": {
       "url": "https://www.city.yonago.lg.jp/9972.htm",
       "checkedAt": "2026-12-18",
@@ -7218,26 +7211,12 @@
       "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "無料相談のご案内 - 日田市"
     },
-    "jp-local-44-usa": {
-      "url": "https://www.city.usa.oita.jp/sougo/soshiki/12/fukushi/3/1_2/seikatsukonkyushien/11481.html",
-      "checkedAt": "2026-12-18",
-      "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "生活困窮者自立支援制度について/宇佐市"
-    },
     "jp-local-44-usa-soudan": {
       "url": "https://www.city.usa.oita.jp/sougo/soshiki/12/tiikikyouseishakaisuisin/3425/22570.html",
       "checkedAt": "2026-12-18",
       "method": "fetched",
       "how": "AIが公式ページを開いて確認（2026-12-18）",
       "evidence": "みんなのまちの相談室開催について/宇佐市"
-    },
-    "jp-local-44-usuki": {
-      "url": "https://www.city.usuki.oita.jp/docs/2014020400694/",
-      "checkedAt": "2026-12-18",
-      "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
-      "evidence": "臼杵市社会福祉センター（臼杵市社会福祉協議会）"
     },
     "jp-local-45-nobeoka": {
       "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/29/29670.html",

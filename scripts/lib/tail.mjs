@@ -14,12 +14,14 @@ const isParts = (html, at) => {
 };
 export const keepTail = (html) => html.replace(TAIL, (all, before, end, at) => (isParts(html, at) ? all : `${before}<span class="nb">${end}</span>`));
 
+// 美術館の入口は、横に並べる作りの部品が多いので、説明の段落だけに付ける
+const keepMuseum = (html) => html.replace(/<p class="mu-(?:dose-main|dose-sub|lead)[^>]*>.*?<\/p>/gs, keepTail);
+
 export function keepTails(out) {
-  for (const f of readdirSync(out)) {
-    if (!f.endsWith('.html') || f.endsWith('.en.html')) continue;
+  const pages = readdirSync(out).filter((f) => f.endsWith('.html') && !f.endsWith('.en.html'));
+  for (const f of [...pages, 'museum/index.html']) {
     const html = readFileSync(join(out, f), 'utf8');
-    if (!html.includes('css/style.css')) continue;
-    const next = keepTail(html);
+    const next = f === 'museum/index.html' ? keepMuseum(html) : html.includes('css/style.css') ? keepTail(html) : html;
     if (next !== html) writeFileSync(join(out, f), next);
   }
 }

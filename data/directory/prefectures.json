@@ -8093,20 +8093,6 @@
           "url": "https://www.city.yonago.lg.jp/36965.htm"
         },
         {
-          "id": "jp-local-31-yonago-kurashi",
-          "kind": "city",
-          "name": {
-            "ja": "米子市",
-            "en": "Yonago City"
-          },
-          "nameKana": "よなごし",
-          "title": {
-            "ja": "米子市「失業等により生活やお仕事にお困りの方へ」",
-            "en": "Yonago City: for people struggling with living or work"
-          },
-          "url": "https://www.city.yonago.lg.jp/29140.htm"
-        },
-        {
           "id": "jp-local-31-yonago-soudan",
           "kind": "city",
           "name": {
@@ -11503,20 +11489,6 @@
           "url": "https://www.city.hita.oita.jp/site/consultation/"
         },
         {
-          "id": "jp-local-44-usa",
-          "kind": "city",
-          "name": {
-            "ja": "宇佐市",
-            "en": "Usa City"
-          },
-          "nameKana": "うさし",
-          "title": {
-            "ja": "宇佐市「生活困窮者自立支援制度」",
-            "en": "Usa City: support for people in financial hardship"
-          },
-          "url": "https://www.city.usa.oita.jp/sougo/soshiki/12/fukushi/3/1_2/seikatsukonkyushien/11481.html"
-        },
-        {
           "id": "jp-local-44-usa-soudan",
           "kind": "city",
           "name": {
@@ -11529,20 +11501,6 @@
             "en": "Usa City: community consultation sessions"
           },
           "url": "https://www.city.usa.oita.jp/sougo/soshiki/12/tiikikyouseishakaisuisin/3425/22570.html"
-        },
-        {
-          "id": "jp-local-44-usuki",
-          "kind": "city",
-          "name": {
-            "ja": "臼杵市",
-            "en": "Usuki City"
-          },
-          "nameKana": "うすきし",
-          "title": {
-            "ja": "臼杵市「社会福祉センター（社会福祉協議会）」",
-            "en": "Usuki City: social welfare center"
-          },
-          "url": "https://www.city.usuki.oita.jp/docs/2014020400694/"
         },
         {
           "id": "jp-local-44-yufu",
