@@ -2081,6 +2081,15 @@
         "en": "Made dividing lines easier to see, rebalanced page layouts, removed three links to city pages that no longer exist, and updated the agentic AI guidance to its December edition"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "見出しが言葉の途中で折り返さないようにし、行の頭に「ー」や小さい「っ」が来ないようにした。救急のページの「電話の補足」などの余白もそろえた。なくなったページへのリンクを今のページに替えた。高額療養費の説明に、月の上限額の見直しを足した。美術館の題名と戻るリンクを読みやすくした",
+        "en": "Japanese headings no longer break mid-word, spacing was tidied, moved links were updated, the high-cost medical benefit note was expanded, and museum titles are easier to read"
+      },
+      "ids": []
     }
   ]
 }

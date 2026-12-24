@@ -269,7 +269,7 @@ self.EW_LV["09"] = [
 [266,"keyness","参照コーパスとの比較で示される特徴的な頻度差"],
 [267,"evolutionary literary criticism","進化論的視点から文学を考察する批評"],
 [268,"executive summary","意思決定者向けの要約"],
-[269,"abduction","最も妥当な説明を選ぶ仮説的推論"],
+[269,"abduction","誘拐・拉致、（論理学で）最も妥当な説明を選ぶ仮説的推論"],
 [270,"constitutional law","国家の基本秩序を扱う憲法学"],
 [271,"fictional mind","虚構内人物の思考・感情の表象"],
 [272,"media archaeology","メディアの非直線的な歴史を掘り起こす研究"],

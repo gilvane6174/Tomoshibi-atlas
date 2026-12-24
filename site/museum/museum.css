@@ -1,6 +1,7 @@
 /* 吉岡美術館（Tomoshibi Atlas の小さな展示室）の共通の見た目。
    入口（museum/index.html）と、各展示（museum/<展示名>/）が使う。外部の書体・画像・スクリプトは使わない。
    動きは光がゆっくり明滅するだけ。動きを減らす設定（prefers-reduced-motion）では止める。 */
+:root:lang(ja) { line-break: strict; }
 :root {
   --mu-bg: #07090d;
   --mu-wall: #0d1118;
@@ -47,6 +48,8 @@ a:focus-visible { outline: 2px solid var(--mu-focus); outline-offset: 3px; borde
 .mu-status { display: inline-flex; align-items: center; gap: 10px; margin: 12px 0 10px; padding: 7px 16px; border: 1px solid var(--mu-line); border-radius: 999px; font-size: 14px; letter-spacing: 0.12em; color: var(--mu-gold); background: rgba(226, 189, 127, 0.05); }
 .mu-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mu-gold); box-shadow: 0 0 10px rgba(226, 189, 127, 0.8); animation: mu-breathe 5s ease-in-out infinite; }
 .mu-lead { margin: 0; color: var(--mu-dim); font-size: 15px; }
+/* 何行にも折り返す幅では、上下の枠と同じ幅・左寄せにそろえる */
+@media (max-width: 899.98px) { .mu-lead { max-width: 560px; margin-inline: auto; text-align: left; } }
 
 /* 展示の壁：額縁が3つ。中は、まだ光が灯るのを待っている */
 .mu-wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }

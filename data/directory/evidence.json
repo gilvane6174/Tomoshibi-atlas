@@ -2501,11 +2501,11 @@
       "evidence": "生活困窮者自立支援制度について | 広島県"
     },
     "jp-pref-37-main": {
-      "url": "https://www.pref.kagawa.lg.jp/kenkosomu/livelihood/wrwhr6200323091634.html",
-      "checkedAt": "2026-10-26",
+      "url": "https://www.pref.kagawa.lg.jp/kenko/fukushi/1002501/1002502/1002506.html",
+      "checkedAt": "2026-12-25",
       "method": "fetched",
       "how": "AIが公式ページを開いて確認",
-      "evidence": "生活困窮者自立支援制度について（香川県実施分）｜香川県"
+      "evidence": "生活困窮者自立支援制度（香川県実施分）｜香川県公式ホームページ"
     },
     "jp-pref-38-main": {
       "url": "https://www.pref.ehime.jp/page/14914.html",
@@ -7415,10 +7415,10 @@
       "evidence": "No.2070 青色申告制度｜国税庁"
     },
     "jp-w-izokunenkin": {
-      "url": "https://www.nenkin.go.jp/service/jukyu/izokunenkin/jukyu-yoken/20150401-03.html",
-      "checkedAt": "2026-12-18",
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-03.html",
+      "checkedAt": "2026-12-25",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-18）",
+      "how": "AIが公式ページを開いて確認（2026-12-25）",
       "evidence": "遺族年金｜日本年金機構"
     },
     "jp-w-menjo": {
@@ -8682,11 +8682,11 @@
       "evidence": "こころの健康相談・依存症・自死遺族の相談の案内"
     },
     "jp-pref-42-mind": {
-      "url": "https://www.pref.nagasaki.jp/section/na-shien-c/index.html",
-      "checkedAt": "2026-12-23",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/kekodukuri/kokorokenko/kokorokenkou/kokorosoudan/",
+      "checkedAt": "2026-12-25",
       "method": "fetched",
       "how": "AIが公式ページを開いて確認",
-      "evidence": "こころの健康・依存症・ひきこもりの相談の案内"
+      "evidence": "こころの健康相談｜長崎県ホームページ"
     },
     "jp-pref-43-mind": {
       "url": "https://www.pref.kumamoto.jp/soshiki/40/",

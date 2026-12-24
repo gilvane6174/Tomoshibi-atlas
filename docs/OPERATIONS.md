@@ -74,7 +74,7 @@ git config core.hooksPath .githooks
 ## 部品の更新
 
 - 部品の版の印：組み立てのとき、JS・CSS・言語ファイルの読み込み先に `?v=…` を自動で付ける（`scripts/lib/stamp.mjs`）。更新の直後に、ブラウザに残った古い部品と新しい部品が混ざるのを防ぐため。`site/` の中のファイルには手で書かない
-- 文末の改行：組み立てのとき、日本語ページの見出し・段落・一覧の項目・リンクの最後の4文字を自動でまとめ、1〜2文字だけが次の行に残らないようにする（`scripts/lib/tail.mjs`。画面の中で組み立てる題名は `site/js/tail.js`）
+- 日本語の改行：組み立てのとき、見出しと開く部分の題名は文節の切れ目だけで折り返し、段落・一覧の項目・リンクは文の終わりのひとまとまり（4〜7文字）を分けないようにする（`scripts/lib/tail.mjs`。文節の分け方と、画面の中で組み立てる題名は `site/js/tail.js`）
 - Node.js：公開は24系。22系は2027年4月ごろサポートが終わる予定なので、そのあと `package.json` の engines と `scripts/lib/node-guard.mjs` から外す
 - 地図データ：`node scripts/prepare-geo.mjs <110m.geojson> <50m.geojson>`（Natural Earth のファイルを手元に置いて実行）
 - d3-geo / d3-array：`site/vendor/` のファイルを差し替える。差し替え前後で SHA-256 を記録する

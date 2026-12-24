@@ -1,3 +1,4 @@
+:root:lang(ja){line-break:strict}
 /* 吉岡美術館 No. 01「深呼吸の間」の見た目 */
 :root{--ink:#e6eef1;--dim:#b6c9d2;--line:rgba(220,238,245,.22);--glass:rgba(13,31,43,.78);--side:clamp(16px,4vw,56px)}
 body:not(.dark){--ink:#233b48;--dim:#415b69;--line:rgba(42,69,83,.19);--glass:rgba(249,252,251,.88)}
