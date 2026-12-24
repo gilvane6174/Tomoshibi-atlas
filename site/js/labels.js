@@ -95,17 +95,19 @@ export class Labels {
       const ins = this.globe.insets || { left: 0, right: 0 };
       const minX = ins.left + 8;
       const maxX = this.globe.w - ins.right - 8;
-      let x = p[0] + 9;
-      if (x + el._w > maxX) x = p[0] - 9 - el._w; // 右にはみ出すなら点の左側に出す
-      if (x < minX) x = minX;
       const y = Math.max((ins.top || 0) + 4, p[1] - el._h / 2 - 12); // 上の帯の下に潜らないようにする
-      if (x + el._w > maxX) {
-        el.hidden = true;
-        continue;
+      // 点の右に置けなければ左に置く。どちらも、画面の外・ほかの札・案内の枠に重なるなら出さない
+      let x = 0;
+      let box = null;
+      for (const at of [p[0] + 9, p[0] - 9 - el._w]) {
+        x = Math.max(minX, at);
+        if (x + el._w > maxX) continue;
+        const next = [x - 4, y - 3, x + el._w + 4, y + el._h + 3];
+        if (placed.some((b) => !(next[2] < b[0] || next[0] > b[2] || next[3] < b[1] || next[1] > b[3]))) continue;
+        box = next;
+        break;
       }
-      const box = [x - 4, y - 3, x + el._w + 4, y + el._h + 3];
-      const hit = placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
-      if (hit || placed.length - avoid.length >= limit) {
+      if (!box || placed.length - avoid.length >= limit) {
         el.hidden = true;
         continue;
       }

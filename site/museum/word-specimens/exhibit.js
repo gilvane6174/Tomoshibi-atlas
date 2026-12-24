@@ -521,7 +521,7 @@
         f.x += Math.cos(f.a) * sp * dt; f.y += Math.sin(f.a) * sp * dt * 0.7 + Math.sin(f.ph) * 10 * dt;
         f.tilt = Math.cos(f.a) * 0.25;
         if (f.x < -50) f.x = S.W + 40; if (f.x > S.W + 50) f.x = -40;
-        const top = S.H * 0.08, bot = Lr.floor - S.H * 0.08; if (f.y < top) f.a = Math.abs(f.a); if (f.y > bot) f.a = -Math.abs(f.a); f.y = clamp(f.y, top - 10, bot + 10);
+        const top = Math.max(S.H * 0.08, S.W < 700 ? 176 : Math.min(150, S.H * 0.3)), bot = Lr.floor - S.H * 0.08; if (f.y < top) f.a = Math.abs(f.a); if (f.y > bot) f.a = -Math.abs(f.a); f.y = clamp(f.y, top - 10, bot + 10);
         if (f.w === HOME && S.since > 25 && !b) {
           const [wx, wy] = Lr.win; f.x = lerp(f.x, wx, dt * 0.7); f.y = lerp(f.y, wy, dt * 0.7);
           if (Math.hypot(f.x - wx, f.y - wy) < 8 && !f.gone) { f.gone = true; S.home = 1; emit('heal'); say('「ただいま」は、つかまえられないまま、小さな窓の明かりへ帰った。', '“I’m home” was never caught, and went back to the small lit window.'); }

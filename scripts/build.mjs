@@ -115,6 +115,9 @@ async function main() {
     if (!it.attribution || !it.summary) continue;
     const s = { ...it.summary };
     if (typeof s.ja === 'string') s.ja = s.ja.replace(/^[^、。]{1,40}によれば、/, '');
+    // 「厚生労働省の案内によれば、厚生労働省が、〜」のように同じ機関の名前が続くときは、2つ目を外す（2026-12-25）
+    const org = /^([^の（）]{2,20})(?:の|によれば)/.exec(it.attribution.ja || '')?.[1];
+    for (const head of org ? [`${org}が`, `${org}は`] : []) if (s.ja?.startsWith(head)) s.ja = s.ja.slice(head.length).replace(/^、/, '');
     if (typeof s.en === 'string') s.en = s.en.replace(/^According to [^,]{1,80},\s*/, '');
     it.summary = s;
   }

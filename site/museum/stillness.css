@@ -1,4 +1,5 @@
 /* 吉岡美術館「毒と静寂」の展示に共通の見た目（No. 02 から先）。外部の書体・画像は使わない */
+:root:lang(ja) { line-break: strict; } /* 小さい字や「ー」を行の頭に置かない */
 :root { color-scheme: dark; --ink: #eee6f2; --dim: #b8adc4; --faint: #857c92; --lime: #c4f08a; --pink: #f08ad0; --line: rgba(196, 240, 138, 0.28); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #06040a; color: var(--ink);
@@ -12,9 +13,10 @@ body.no-gl #scene { display: none; }
 body.immersive .ui { opacity: 0; pointer-events: none; }
 .st-title { top: 18px; left: 20px; max-width: 60vw; pointer-events: none; }
 .st-title h1 { margin: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; font-size: clamp(20px, 3.2vw, 30px); letter-spacing: 0.16em; text-shadow: 0 0 18px rgba(0, 0, 0, 0.8); }
-.st-title span { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: 0.32em; color: var(--lime); opacity: 0.8; }
-.st-nav { top: 88px; left: 20px; display: flex; gap: 14px; font-size: 12.5px; }
-.st-nav a { color: var(--dim); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 1px; }
+.st-title span { display: block; margin-top: 4px; font-size: 11.5px; letter-spacing: 0.32em; color: var(--lime); opacity: 0.8; }
+.st-nav { top: 88px; left: 20px; display: flex; gap: 8px; font-size: 12.5px; }
+/* 絵の明るい所に重なっても読めるように、戻るリンクの後ろに薄い暗い地を敷く */
+.st-nav a { color: var(--ink); text-decoration: none; padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(8, 6, 14, 0.58); }
 .st-nav a:hover, .st-nav a:focus-visible { color: var(--ink); }
 
 #notice { bottom: 76px; left: 50%; transform: translateX(-50%); max-width: min(560px, 80vw); padding: 9px 16px; border-radius: 8px; font-size: 13px; line-height: 1.6;

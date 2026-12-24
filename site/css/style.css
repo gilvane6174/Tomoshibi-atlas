@@ -770,6 +770,8 @@ body.doc .doc-wrap { padding-bottom: 64px; }
 body.doc .doc-wrap section { margin: 28px 0; }
 body.doc .doc-wrap h2 { margin: 0 0 12px; }
 body.doc .doc-wrap h3 { margin: 20px 0 8px; }
+.doc-wrap :is(h1, h2, h3) { line-height: 1.5; }
+body.doc .doc-wrap .steps > li > h3:first-child { margin-top: 0; }
 /* 箇条書きの字下げは、ほかで余白を決めていないリストだけに当てる（:where で強さを0にし、印のない並び（◇の一覧・時計・チェック欄など）の余白を上書きしない。スマホで左右が偏って見えた原因。2026-12-19） */
 :where(body.doc .doc-wrap ul) { padding-left: 1.3em; }
 body.doc .doc-wrap li { margin: 6px 0; }
@@ -1427,7 +1429,7 @@ details.er-fold > summary { display: flex; align-items: center; gap: 0.55em; min
 details.er-fold > summary::-webkit-details-marker { display: none; }
 details.er-fold > summary::before { content: ""; flex: none; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; transition: transform .15s ease; }
 details.er-fold[open] > summary::before { transform: rotate(90deg); }
-details.er-fold > p { margin: 0 14px 12px; }
+body.doc .doc-wrap details.er-fold > p { margin: 0 14px 12px; }
 html.light details.er-fold { background: rgba(255, 255, 255, 0.7); }
 @media (prefers-reduced-motion: reduce) { details.er-fold > summary::before { transition: none; } }
 @media print { details.er-fold > *:not(summary) { display: block !important; } }
@@ -1493,6 +1495,8 @@ body.cosmic .statusbar .today-btn { display: none !important; }
 :where(body.doc, .welcome, .panel, .site-dialog, .purpose-card) :where(p, li, dt, dd, td, summary, figcaption, blockquote, a) { text-wrap: var(--wrap-text, pretty); }
 :where(body.doc, .welcome, .panel, .site-dialog) :where(h1, h2, h3, h4) { text-wrap: var(--wrap-head, balance); }
 :where(body.doc, .panel, .site-dialog) :where(h1, h2, h3, h4, button, th, td:first-child, .cmp-table td, .td-city td, .hub-cards li > a, .lp-name, .archive-attr, .archive-meta, .mu-plaque):lang(ja) { word-break: auto-phrase; }
+.ph:lang(ja) { word-break: keep-all; overflow-wrap: anywhere; } /* 見出しは、組み立てのときに入れた文節の切れ目（<wbr>）だけで折り返す */
+:root:lang(ja) { line-break: strict; } /* 「ー」「っ」「ゃ」などの小さい字を、行の頭に置かない */
 .nb { white-space: nowrap; } /* ＃7119 などの番号を、行の終わりで分けない */
 /* 本文は、ふつうの折り返し（文節で折ると、行の途中で早く折れたり、判定ちがいで語が切れたりするため） */
 

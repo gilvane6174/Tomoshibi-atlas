@@ -1,18 +1,40 @@
-// 見出し・段落・一覧の項目・リンクの最後の4文字をひとまとまりにして、1〜2文字だけが次の行に残る改行を防ぐ。
-// iPhone などの Safari は日本語の改行の調整が合わず、ふつうの折り返しにしているため、組み立てのときに付ける。
-// 文字は変えない。中に英数字やタグがある終わり方と、短い文には付けない。
+// 日本語の改行を、言葉の途中で折れないようにする（文字は変えない）。文節の分け方は site/js/tail.js と同じものを使う。
+// ・見出しと、開く部分の題名：文節の切れ目だけで折り返す（<span class="ph"> の中に <wbr> を入れる）
+// ・段落・一覧の項目・リンク：文の終わりのひとまとまり（4〜7文字）を分けない（<span class="nb">）
+// Safari は日本語の改行の調整が合わず、ふつうの折り返しにしているため、組み立てのときに付ける。
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { phrases, tailOf } from '../../site/js/tail.js';
 
+const HEAD = /<(h[1-4]|summary)\b[^>]*>.*?<\/\1>/gs;
 const JA = '\\u3041-\\u3096\\u30a1-\\u30fc\\u3005\\u4e00-\\u9fff、。（）「」！？';
-const END = '\\s*(?:</(?:b|strong|span)>\\s*)*</(?:h[1-4]|p|li|dd|a|summary)>';
-const TAIL = new RegExp(`([^<>&]{5}[${JA}])([${JA}0-9]{4})(?=${END}|</span>\\s*<span class="kana-alt")`, 'g');
+const END = '\\s*(?:</(?:b|strong|span)>\\s*)*</(?:p|li|dd|a)>';
+const TAIL = new RegExp(`(?<=>)([^<>&]{4,}[${JA}])(?=${END}|</span>\\s*<span class="kana-alt")`, 'g');
+
+// 見出しの中の文字を文節に分ける。部品を横に並べる作りでも分かれないように、文字の続きごとに1つの span で包む
+const breakHead = (html) => html.replace(/(<span class="kana-alt"[^>]*>[^<]*<\/span>)|(?<=>)([^<>]+)(?=<)/g, (all, kana, text) => {
+  if (kana || !text || /&/.test(text) || !/[\u3041-\u9fff]/.test(text) || /[ぁ-ゖ] [ぁ-ゖ]/.test(text)) return all;
+  const list = phrases(text);
+  return list.length < 2 ? all : `<span class="ph">${list.join('<wbr>')}</span>`;
+});
 // 電話番号のボタンと目次（ページの中へのリンク）は、部品を横に並べる作りなので付けない
 const isParts = (html, at) => {
   const a = html.lastIndexOf('<a ', at);
   return a > html.lastIndexOf('</a>', at) && /^<a [^>]*href="(?:tel:|#)/.test(html.slice(a, at + 1));
 };
-export const keepTail = (html) => html.replace(TAIL, (all, before, end, at) => (isParts(html, at) ? all : `${before}<span class="nb">${end}</span>`));
+const isKana = (html, at) => /<span class="kana-alt"[^>]*>$/.test(html.slice(Math.max(0, at - 60), at));
+const breakTail = (html) => html.replace(TAIL, (all, text, at) => {
+  const t = isParts(html, at) || isKana(html, at) ? '' : tailOf(text);
+  return t && text.trimStart().length >= t.length + 3 ? `${text.slice(0, -t.length)}<span class="nb">${t}</span>` : all;
+});
+export const keepTail = (html) => {
+  let out = '', at = 0;
+  for (const m of html.matchAll(HEAD)) {
+    out += breakTail(html.slice(at, m.index)) + breakHead(m[0]);
+    at = m.index + m[0].length;
+  }
+  return out + breakTail(html.slice(at));
+};
 
 // 美術館の入口は、横に並べる作りの部品が多いので、説明の段落だけに付ける
 const keepMuseum = (html) => html.replace(/<p class="mu-(?:dose-main|dose-sub|lead)[^>]*>.*?<\/p>/gs, keepTail);

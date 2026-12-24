@@ -92,8 +92,8 @@ async function start() {
       else if (id === 'list-panel') ins.left = r.right + 8;
       else ins.right = Math.max(ins.right, w - r.left + 8);
     }
-    // 国名の札が、下のボタン（回転を止める・初期表示）の裏に入らないように、ボタンの場所を渡す
-    ins.avoid = [...document.querySelectorAll('.globe-controls button')].map((b) => b.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]);
+    // 国名の札が、下のボタン（回転を止める・初期表示）や左右の案内の裏に入らないように、場所を渡す
+    ins.avoid = [...document.querySelectorAll('.globe-controls button, .quick-panel, .purpose-card')].map((b) => b.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]);
     if (!cosmic) earthInsets = { w, h, ins };
     return ins;
   };

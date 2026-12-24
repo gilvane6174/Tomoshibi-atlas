@@ -1,12 +1,59 @@
-// 日本語の題名の最後の4文字をひとまとまりにして、1〜2文字だけが次の行に残る改行を防ぐ（文字は変えない）。
+// 日本語の改行を、言葉の途中で折れないようにする（文字は変えない）。
+// 見出しは文節の切れ目だけで折り返し、本文は文の終わりのひとまとまりが、1〜2文字だけ次の行に残らないようにする。
 // ページの本文は、組み立てのときに同じ処理をしている（scripts/lib/tail.mjs）。
-const TAIL = /^(.{5,}[ぁ-ゖァ-ー々一-鿿、。（）「」！？])([ぁ-ゖァ-ー々一-鿿、。（）「」！？0-9]{4})$/su;
+const seg = typeof Intl === 'object' && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+const KANA = /^[ぁ-ゖー]+$/u;
+const CLOSE = /^[、。，．・：；！？）」』】〕〉》…～〜ー％%／/]/u;
+const OPEN = /[（「『【〔〈《]$/u;
+const SMALL = /^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮーんン]/u;
+const words = (text) => (seg ? [...seg.segment(text)].map((x) => x.segment) : [text]);
+
+// 文節に分ける：助詞や送りがなは前の言葉につけ、かっこは中の言葉につける
+export function phrases(text) {
+  const out = [];
+  for (const w of words(text)) {
+    const prev = out[out.length - 1];
+    const join = prev !== undefined && (
+      OPEN.test(prev) || /^（?[おご一-鿿]$/u.test(prev) || CLOSE.test(w) || SMALL.test(w) || /^\s/u.test(w)
+      || (KANA.test(w) && !/[、。・）」』】]$/u.test(prev) && !(w.length > 2 && /[をは]$/u.test(prev)))
+      || (/^[一-鿿々]$/u.test(w) && /[一-鿿々ァ-ヶー0-9０-９]$/u.test(prev))
+      || (/^[^ぁ-ゖァ-ヶ一-鿿（「『【]/u.test(w) && /[!-~＃]$/u.test(prev))
+      || (/^[一-鿿]/u.test(w) && /[0-9０-９]$/u.test(prev))
+      || /＃$/u.test(prev)
+    );
+    if (join) out[out.length - 1] += w; else out.push(w);
+  }
+  return out;
+}
+
+// 文の終わりで、分けずに置くひとまとまり（4〜7文字）。無ければ空
+export function tailOf(text) {
+  for (const list of [phrases(text), words(text)]) {
+    let t = '';
+    for (let i = list.length - 1; i > 0 && t.length < 4; i--) t = list[i] + t;
+    if (t.length >= 4 && t.length <= 7 && !SMALL.test(t) && !CLOSE.test(t)) return t;
+  }
+  return '';
+}
+
+const JA_END = /[ぁ-ゖァ-ー々一-鿿、。（）「」！？]$/u;
 export function keepTail(e) {
-  const m = TAIL.exec(e.textContent);
-  if (!m || e.childElementCount) return e;
+  const text = e.textContent;
+  if (e.childElementCount || text.length < 9 || !JA_END.test(text)) return e;
+  if (/^H[1-4]$/.test(e.tagName)) {
+    const list = phrases(text);
+    if (list.length < 2) return e;
+    const s = document.createElement('span');
+    s.className = 'ph';
+    list.forEach((p, i) => s.append(...(i ? [document.createElement('wbr'), p] : [p])));
+    e.replaceChildren(s);
+    return e;
+  }
+  const t = tailOf(text);
+  if (!t || text.length < t.length + 3) return e;
   const s = document.createElement('span');
   s.className = 'nb';
-  s.textContent = m[2];
-  e.replaceChildren(m[1], s);
+  s.textContent = t;
+  e.replaceChildren(text.slice(0, -t.length), s);
   return e;
 }

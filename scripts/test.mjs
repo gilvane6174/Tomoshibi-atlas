@@ -2085,11 +2085,14 @@ test('天気の種類：雷の書き方（弱い・強い・近く・ほかの�
   assert.equal(weatherKind('METAR RJTT 241430Z 34005KT FEW030'), 'clear');
 });
 
-test('文末の1〜2文字だけが次の行に残らないように、見出し・段落・一覧の項目・リンクの最後の4文字をまとめる（文字は変えない）', () => {
-  const nb = (s) => `<span class="nb">${s}</span>`;
-  assert.equal(keepTail('<h3>偽の変更の提案を使った攻撃の事例の照合</h3>'), `<h3>偽の変更の提案を使った攻撃の事${nb('例の照合')}</h3>`);
-  assert.equal(keepTail('<h3><a href="x">愛知県知多市などで震度5強</a></h3>'), `<h3><a href="x">愛知県知多市などで${nb('震度5強')}</a></h3>`);
-  for (const s of ['<h2>短い見出し</h2>', '<a class="er-tel" href="tel:110"><span class="kana-std">電話番号のボタンには付けない</span></a>', '<li><a href="#hs">目次の項目には付けないことにしている</a></li>', '<p>この文の終わりは英語なので付けない AWS</p>', '<p>記号のある文には付けない &amp;あ</p>']) assert.equal(keepTail(s), s);
+test('見出しは文節の切れ目だけで折り返し、段落・一覧の項目・リンクは文の終わりのひとまとまりを分けない（文字は変えない）', () => {
+  const plain = (s) => s.split(/<[^>]*>/).join('');
+  assert.equal(keepTail('<h1>個人でできるセキュリティ対策</h1>'), '<h1><span class="ph">個人でできる<wbr>セキュリティ<wbr>対策</span></h1>');
+  assert.equal(keepTail('<p>知っておくと、実際に役立つ知識です。</p>'), '<p>知っておくと、実際に役立つ<span class="nb">知識です。</span></p>');
+  assert.equal(keepTail('<li><a href="x">報告書</a>（年ごとのまとめ）</li>'), '<li><a href="x">報告書</a>（年ごとの<span class="nb">まとめ）</span></li>');
+  for (const s of ['<h2><span class="kana-std">急な病気・けがの電話相談</span><span class="kana-alt">きゅうな びょうきの でんわ</span></h2>', '<summary>電話の補足（迷ったときの手引き）</summary>']) assert.equal(plain(keepTail(s)), plain(s));
+  assert.ok(!keepTail('<h2><span class="kana-std">見出し</span><span class="kana-alt">きゅうな びょうきの でんわ</span></h2>').includes('wbr'));
+  for (const s of ['<h2>目次</h2>', '<a class="er-tel" href="tel:110"><span class="kana-std">電話番号のボタンには付けない</span></a>', '<li><a href="#hs">目次の項目には付けないことにしている</a></li>', '<p>この文の終わりは英語なので付けない AWS</p>', '<p>記号のある文には付けない &amp;あ</p>']) assert.equal(keepTail(s), s);
 });
 
 for (const [name, fn] of queue) {
