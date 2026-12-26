@@ -230,7 +230,7 @@ const VS_QUAD = `attribute vec2 aQ; varying vec2 vUv; void main(){ vUv=aQ*.5+.5;
 
 /* 背景：暗い深海・白い呼吸する壁・水中・青空（太陽は左上） */
 const FS_BG = `precision highp float; float sq(float x){return x*x;}  varying vec2 vUv;
-uniform vec3 uTop, uBot; uniform float uLand, uWall, uCaus, uTime, uBreath, uAspect, uGreyWall, uNightWall, uRip, uPulse;
+uniform vec3 uTop, uBot; uniform float uLand, uWall, uCaus, uTime, uBreath, uAspect, uGreyWall, uNightWall, uRip, uPulse, uSakura;
 uniform vec4 uDrop[16];
 uniform vec2 uSolarUV; uniform float uSolar;
 uniform vec2 uPar; uniform float uBokeh; uniform vec3 uBokehCol;
@@ -309,6 +309,7 @@ void main(){
       wc=mix(wc,vec3(1.,.8,.46),clamp(uBolt*bl.z*.30,0.,.45));
       wc=mix(wc,vec3(1.,.995,.94),clamp(uBolt*(bl.x*.97+bl.y*.48),0.,1.));
       wc+=uBolt*vec3(.14,.085,.035)*bl.z; }
+    wc=mix(wc,wc*mix(vec3(.985,.86,.9),vec3(1.,.93,.95),smoothstep(0.,1.,uv.y)),uSakura); // 桜：壁がほのかな桜色に
     c=mix(c,wc,uWall);
   }
   // Layered underwater light, with a soft falloff instead of a hard flare.
@@ -593,6 +594,46 @@ void main(){
 }`;
 
 /* 立方体の中の天気（雨・雪・葉・水・星） */
+const VS_PET = `precision highp float;
+attribute vec4 aE, aL;
+uniform mat4 uProj, uView, uM; uniform float uTime, uA, uAspect, uRes, uDpr, uFront, uPx, uMaxPt;
+varying vec4 vCol; varying vec2 vMisc;
+void main(){
+  float k=aL.w, t=uTime, dep=pow(aE.z,1.6); vec4 e=aE;
+  bool inCube=k>1.5&&k<2.5, fine=k>2.5, flower=k>.5&&k<1.5;
+  // ひらひら：ゆっくり回りながら、表と裏を見せる
+  float a=e.x*6.28+t*(.25+.5*e.w)*(e.y>.5?1.:-1.)+.7*sin(t*(.5+.4*e.z)+e.w*20.);
+  float fl=flower?.75+.25*sin(t*.5+e.x*30.):cos(t*(.7+.9*e.y)+e.z*30.); fl=sign(fl+.0001)*max(.16,abs(fl));
+  vec2 l=vec2(aL.x*fl,aL.y); l=vec2(l.x*cos(a)-l.y*sin(a),l.x*sin(a)+l.y*cos(a));
+  float al=1.; float ps=1.;
+  if(inCube){
+    float f=fract(e.y+t*(.028+.03*e.w)); float y=mix(.62,-.52,f);
+    vec3 p=vec3((e.x*2.-1.)*.86+.1*sin(t*.5+e.w*20.)+.05*sin(t*1.1+e.z*30.), y, (e.z*2.-1.)*.86+.09*cos(t*.43+e.y*20.));
+    p.xz=clamp(p.xz,-.95,.95);
+    p+=vec3(l.x,l.y,l.x*.5*sin(a))*(.026+.016*e.w);
+    al=smoothstep(0.,.08,f)*(1.-smoothstep(.94,1.,f));
+    gl_Position=uProj*uView*uM*vec4(p,1.);
+    ps=max(1.15*uDpr,uPx*.0021/max(.01,-(uView*uM*vec4(p,1.)).z));
+    if(uFront<1.5) al=0.;
+  } else {
+    float fr=step(.8,e.z); if(abs(fr-uFront)>.5) al=0.; // 手前を舞うのは、ほんの一部
+    float sp=.012+.022*dep+.008*e.w, f=fract(e.y+t*sp);
+    float gust=.05*sin(t*.11+e.z*2.)+.03*sin(t*.23+e.x*3.);
+    float x=fract(e.x+t*(.006+.014*dep)+gust*(.4+dep)+.03*sin(t*(.35+.3*e.w)+e.y*30.))*2.5-1.25, y=1.2-2.4*f;
+    float sz=(flower?.028+.03*dep:.016+.05*dep)*min(1.25,.75+.35*uAspect);
+    if(fine){ sz=0.; }
+    gl_Position=vec4(x+l.x*sz*2./uAspect*1.,y+l.y*sz*2.,0.,1.);
+    ps=(fine?1.2+2.2*e.w:1.5+1.7*dep)*uDpr*max(.8,uRes/900.); ps=max(ps,1.5);
+    al*=fine?.35+.4*sin(t*.6+e.w*40.)*sin(t*.31+e.x*30.):mix(.7,1.,dep);
+  }
+  float sh=aL.z; vec3 deep=vec3(.9,.36,.56), pale=vec3(.99,.78,.87);
+  vec3 c=mix(deep,pale,clamp(sh*.95+.12*sin(t*.8+e.x*40.+aL.x*9.),0.,1.));
+  if(sh<-.4) c=mix(vec3(.93,.62,.3),vec3(.86,.3,.45),step(.0,sh+.7)); // 花の芯
+  c=mix(c,c*vec3(.95,.84,.9),fl<0.?.6:0.); // 裏側は、すこし影
+  if(fine) c=mix(vec3(1.,.74,.84),vec3(1.,.93,.95),e.w);
+  vCol=vec4(c,clamp(al,0.,1.)*uA*(flower?.9:.86)); vMisc=vec2(0.);
+  gl_PointSize=min(ps,uMaxPt);
+}`;
 const VS_WX = `precision highp float; float sq(float x){return x*x;} 
 attribute vec4 aP, aR;
 uniform mat4 uProj, uView, uM; uniform float uTime, uRain, uSnow, uLeaves, uFlood, uStars, uWind, uSlant, uA, uPx, uSize, uLight, uMaxPt, uLeafPh, uOver, uBeat, uBeatN, uDrip, uStream, uTor, uTorX, uLevelW;
@@ -740,9 +781,9 @@ void main(){
   gl_PointSize=clamp(uSize*(.7+.5*aF.w)*(1.+1.7*pop*pop)*uPx/-v.z,1.,uMaxPt);
 }`;
 
-let P_BG, P_P, P_FISH, P_WX, P_POST, P_BABY;
+let P_BG, P_P, P_FISH, P_WX, P_POST, P_BABY, P_PET;
 try {
-  P_BG = prog(VS_QUAD, FS_BG); P_P = prog(VS_P, FS_PB); P_FISH = prog(VS_FISH, FS_P); P_WX = prog(VS_WX, FS_P); P_POST = prog(VS_QUAD, FS_POST); P_BABY = prog(VS_BABY, FS_P);
+  P_BG = prog(VS_QUAD, FS_BG); P_P = prog(VS_P, FS_PB); P_FISH = prog(VS_FISH, FS_P); P_WX = prog(VS_WX, FS_P); P_POST = prog(VS_QUAD, FS_POST); P_BABY = prog(VS_BABY, FS_P); P_PET = prog(VS_PET, FS_P);
 } catch (e) {
   console.error(String(e && e.message || e));
   noGL(L('この端末では光の粒の映像を準備できませんでした。景色：暗い空間で水の立方体が鯨に変わり、光にほどけて白へ。海の底から森をぬけ、白い空間に景色の立方体が浮かびます。', 'The particle animation could not be prepared on this device. Scene: in a dark space a cube of water turns into a whale and bursts into light, turning white; rising from the sea floor through a forest, a cube holding a landscape floats in a white space.'));
@@ -1056,6 +1097,12 @@ function leafPoint(t) {
   const n = V.norm(V.add(V.mul(d, 0.55), V.mul(V.norm(V.sub(p, cl.c)), 0.45)));
   const lam = Math.max(0, V.dot(n, LDIR)), up = clamp((p[1] - (cl.c[1] - cl.r * cl.sq)) / (2 * cl.r * cl.sq), 0, 1);
   const ao = (0.42 + 0.58 * up) * (0.72 + 0.28 * clamp(p[1] / t.h, 0, 1)) * (0.78 + 0.22 * clamp(V.dot(V.sub(p, cl.c), V.sub(p, cl.c)) / (cl.r * cl.r), 0, 1));
+  if (t.sakura !== undefined) { // 桜：花の房。木ごとに、白に近い桜から少し濃い桜まで。すきまに濃い花芯の色
+    const q = rnd(), deep = mix3([0.8, 0.4, 0.55], [0.72, 0.32, 0.5], t.sakura), pale = mix3([1, 0.9, 0.94], [1, 0.78, 0.86], t.sakura);
+    let f = mix3(deep, pale, clamp(lam * 0.75 + up * 0.35, 0, 1)).map((v) => v * (0.72 + 0.28 * ao));
+    if (q < 0.1) f = [1, 0.96, 0.97]; else if (q < 0.15) f = [0.86, 0.3, 0.47];
+    return [p[0], p[1], p[2], f[0], f[1], f[2], 0.94];
+  }
   const dark = [t.leaf[0] * 0.38, t.leaf[1] * 0.42, t.leaf[2] * 0.55 + 0.02], lit = [t.leaf[0] * 1.45 + 0.07, t.leaf[1] * 1.3 + 0.06, t.leaf[2] * 1.05];
   let c = mix3(dark, lit, clamp(lam * 1.1, 0, 1)).map((v) => v * ao);
   if (rnd() < 0.035 && lam > 0.55) c = [0.62, 0.78, 0.32]; // 日に透ける葉
@@ -1078,7 +1125,21 @@ const TREES = (() => {
   let acc = 0; arr.forEach((t) => (t.cum = acc += t.w)); arr.total = acc;
   return arr;
 })();
-function pickTree() { const u = rnd() * TREES.total; for (const t of TREES) if (u <= t.cum) return t; return TREES[0]; }
+// 桜の木々（「景色を選ぶ」の桜を選んだときだけ使う）：低い所で枝分かれして、横へ広がる丸い花の房
+let SAKURA = null, treeSet = TREES;
+function makeSakura() {
+  if (SAKURA) return SAKURA;
+  seed = 3303;
+  const arr = []; let guard = 0;
+  while (arr.length < 24 && guard++ < 9000) {
+    const big = arr.length < 13, x = R(-0.8, 0.8), z = R(-0.8, 0.8), h = big ? R(0.62, 0.96) : R(0.36, 0.56), cr = h * R(0.36, 0.44);
+    if (nearWater(x, z) < 0.05 || arr.some((o) => Math.hypot(o.x - x, o.z - z) < (cr + o.cr) * 0.62)) continue;
+    const t = makeTree(0, x, z, h, cr); t.sakura = R(0, 1); t.bark = [0.27, 0.18, 0.16]; t.pale = false; t.flower = null; t.w *= 1.15; arr.push(t);
+  }
+  let acc = 0; arr.forEach((t) => (t.cum = acc += t.w)); arr.total = acc;
+  return (SAKURA = arr);
+}
+function pickTree() { const u = rnd() * treeSet.total; for (const t of treeSet) if (u <= t.cum) return t; return treeSet[0]; }
 // 地上の森の木々。立方体の中の木を並べ直すのではなく、地上用に大きさ・形・間隔を変えた木を、手前から奥へ層にして植える。
 // 手前の数本は大きく（幹と枝分かれ、葉の房の輪郭がはっきり見える）、奥ほど高く密になり、空気にかすんで奥行きが出る。
 const r4aHill = (x, z) => { const dz = -z; return -0.55 - 0.0028 * x * x - 0.0015 * dz * dz * 0.25 + 0.35 * Math.max(0, Math.sin(x * 0.35 + z * 0.2)) * clamp((dz - 8) / 10, 0, 1); };
@@ -1110,11 +1171,12 @@ const JTREES = (() => {
   return arr;
 })();
 function pickJTree() { const u = rnd() * JTREES.total; for (const t of JTREES) if (u <= t.cum) return t; return JTREES[0]; }
-const treeShade = (x, z) => { let k = 1; for (const t of TREES) { const d = Math.hypot(x - t.x, z - t.z); if (d < t.cr * 1.25) k = Math.min(k, 0.55 + 0.45 * d / (t.cr * 1.25)); } return k; };
+const treeShade = (x, z) => { let k = 1; for (const t of treeSet) { const d = Math.hypot(x - t.x, z - t.z); if (d < t.cr * 1.25) k = Math.min(k, 0.55 + 0.45 * d / (t.cr * 1.25)); } return k; };
 
 const SUN_W = [-9, 8, -27];
 const JT = [[0, 0], [1.9, -1.2], [-1.9, -1.2], [0.9, -2.8], [-0.9, -2.8], [2.8, -3.6], [-2.8, -3.6], [0, -4.6]];
-function sceneLand(sx, sz, jungle) {
+function sceneLand(sx, sz, jungle, sakura) {
+  treeSet = sakura ? makeSakura() : TREES;
   seed = 777;
   const s = mk();
   const ts = jungle ? 1.5 : small ? 0.74 : 0.6;
@@ -1162,7 +1224,8 @@ function sceneLand(sx, sz, jungle) {
     const ux = jungle ? R(-2.4, 2.4) : R(-0.975, 0.975), uz = R(-0.975, 0.975), q = rnd(); // 地上の森では地面を左右に広げる
     const pn = 0.5 + 0.5 * Math.sin(ux * 5.1 + Math.sin(uz * 3.7) * 1.3) * Math.cos(uz * 4.3 - ux * 1.7);
     let c = mix3([0.15, 0.3, 0.1], [0.38, 0.54, 0.18], clamp(pn * 0.7 + rnd() * 0.3, 0, 1)), y = groundY(ux, uz) + gauss() * 0.004, sz = gs;
-    if (q < 0.012) c = FLOWER[(rnd() * FLOWER.length) | 0];
+    if (sakura && q < 0.3) { c = mix3([0.96, 0.66, 0.77], [1, 0.9, 0.94], rnd()); y += 0.004; } // 散った花びらのじゅうたん
+    else if (q < 0.012) c = FLOWER[(rnd() * FLOWER.length) | 0];
     else if (q < 0.06) c = mix3([0.5, 0.36, 0.16], [0.66, 0.5, 0.22], rnd());
     else if (q < 0.4 && !jungle) { const k = rnd(); y += k * k * 0.03; c = c.map((v, j) => v * (1 + k * 0.45) + (j === 1 ? k * 0.04 : 0)); }
     if (!jungle) { const nw = nearWater(ux, uz); if (nw < 0.035) c = mix3([0.36, 0.3, 0.2], [0.55, 0.5, 0.4], rnd()); c = c.map((v) => v * treeShade(ux, uz)); }
@@ -1264,6 +1327,30 @@ for (const k in RAW) {
   BUF[k] = b;
 }
 for (const k in RAW) delete RAW[k];
+// 桜の立方体は、はじめて選ばれたときに作る（ふだんは出さないので、読み込みを重くしない）
+function ensureSakura() {
+  if (BUF.sakura) return;
+  const keep = seed, r = sceneLand(1, 1, false, true), b = { pos: gl.createBuffer(), col: gl.createBuffer() };
+  treeSet = TREES; seed = keep;
+  gl.bindBuffer(gl.ARRAY_BUFFER, b.pos); gl.bufferData(gl.ARRAY_BUFFER, r.pos, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, b.col); gl.bufferData(gl.ARRAY_BUFFER, r.col, gl.STATIC_DRAW);
+  BUF.sakura = b;
+}
+// 舞う花びら：一枚一枚を、細かな粒の集まりで作る。aE＝その花びらだけの乱数、aL＝花びらの中の粒（位置・明るさ・種類）
+// 種類：0 背景の花びら／1 背景の花／2 立方体の中の花びら／3 背景に漂う細かな粒
+const PETN = (() => {
+  seed = 7171; const E = [], Lc = [];
+  const petal = () => { const u = Math.pow(rnd(), 0.8), v = R(-1, 1), w = 0.36 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u * 0.82)), 0.8), notch = 0.17 * Math.max(0, 1 - Math.abs(v) * 2.6) * u * u; return [v * w, u - notch, 0.22 + 0.7 * u + 0.08 * rnd()]; };
+  const add = (cnt, per, kind, f) => { for (let i = 0; i < cnt; i++) { const e = [rnd(), rnd(), rnd(), rnd()]; for (let j = 0; j < per; j++) { const q = f(j); E.push(...e); Lc.push(q[0], q[1], q[2], kind); } } };
+  add(small ? 110 : 170, small ? 240 : 330, 0, () => { const q = petal(); return [q[0], q[1] - 0.5, q[2]]; });
+  add(small ? 14 : 24, small ? 900 : 1200, 1, (j) => { if (j < 90) { const a = R(0, TAU), r = 0.16 * rnd(); return [Math.cos(a) * r, Math.sin(a) * r, -0.5 - rnd() * 0.4]; } const q = petal(), a = (j % 5) / 5 * TAU, x = q[0] * 1.02, y = 0.09 + q[1] * 0.74; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), q[2]]; });
+  add(small ? 300 : 520, 26, 2, () => { const q = petal(); return [q[0], q[1] - 0.5, q[2]]; });
+  add(small ? 900 : 1800, 1, 3, () => [0, 0, rnd()]);
+  const n = E.length / 4, eb = gl.createBuffer(), lb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, eb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(E), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(Lc), gl.STATIC_DRAW);
+  return { n, eb, lb };
+})();
 seed = 31337;
 const rndArr = new Float32Array(N * 4); for (let i = 0; i < N * 4; i++) rndArr[i] = rnd();
 const rndBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, rndBuf); gl.bufferData(gl.ARRAY_BUFFER, rndArr, gl.STATIC_DRAW);
@@ -1375,6 +1462,9 @@ const WX = {
     text: L('熱帯の森に、ふしぎな雪が静かに降っています。雪は立方体の中に下から積もり、やがて上まで白く埋めます。立方体の輪郭が薄れると、上から粒がほどけて雪になって散り、画面の下から雪が積もって、ゆっくり真っ白になります。立方体の角に太陽が現れ、その光の粒から昼の立方体ができ直して、雪はやみます。雪を選んだときは、晴れるとすぐ、また雪が降りはじめてくり返します（自動のときは、しばらくすると日が暮れて星空になります）。', 'A strange snow falls quietly on the tropical forest. It piles up inside the cube from the bottom until the cube is white to the top. As the outline fades, particles come loose from the top and scatter as snow, and snow piles up from the bottom of the screen until everything slowly turns white. The sun appears at a corner of the cube, the daytime cube forms again from its particles of light, and the snow stops. If you chose snow, it starts snowing again soon after the sky clears, over and over (in automatic mode, the sun sets after a while and the stars come out).') },
   night: { name: L('星空', 'Starry night'), top: '#060d28', bot: '#354477', cloud: 0.10, dark: 0.1, rain: 0, snow: 0, wind: 0.1, flood: 0, light: 0.62, stars: 1, bolt: 0, leaves: 0, slant: 0.1,
     text: L('日が暮れると、立方体の中の森は消えて星だけになり、画面いっぱいに星が散ります。やがて、どこにもない星座が浮かび、流れ星が降りしきって渦を巻き、立方体はほどけて消えます。星座の漂う空間を奥へ奥へと進むうちに、星の粒が舞って画面がゆっくり明るくなり、立方体の角があった所に太陽が現れます。太陽の光の粒が集まって、昼の立方体ができ直します。星空を選んだときは、晴れるとすぐ、また日が暮れて星空に戻り、くり返します。', 'Night falls: the forest in the cube disappears, leaving only stars, and stars fill the screen. Then constellations that exist nowhere appear, shooting stars pour down in a swirl, and the cube comes apart. Travelling deeper through a space of drifting constellations, the stars swirl like dust and the screen slowly brightens until the sun appears where a corner of the cube was. Its particles of light gather and the daytime cube forms again. If you chose the starry night, night falls again soon after the sky clears, over and over.') },
+  // 自動の移り変わりには入らない。「景色を選ぶ」で選んだときだけ
+  sakura: { name: L('桜', 'Cherry blossoms'), top: '#9cc4ea', bot: '#fdeaf1', cloud: 0.22, dark: 0, rain: 0, snow: 0, wind: 0.24, flood: 0, light: 1, stars: 0, bolt: 0, leaves: 0, slant: 0.1,
+    text: L('森の木々が、粒のひとつひとつを組み替えるようにして、満開の桜になります。立方体の中では、細かな光の粒でできた花びらが、枝からひらひらと散って、小川と地面をうすい桜色に染めていきます。立方体の外の白い空間も、ほのかな桜色になり、大小の花びらと、ときどき花が、向きも速さもばらばらに、いつまでも舞い続けます。ほかの景色を選ぶと、花の粒はまた、もとの森へ戻ります。', 'The trees of the forest rearrange themselves, particle by particle, into cherry trees in full bloom. Inside the cube, petals made of fine grains of light flutter from the branches and tint the stream and the ground a pale pink. The white space outside turns faintly pink too, and petals large and small, with now and then a whole blossom, keep drifting, each at its own angle and pace. Choose another scene and the blossoms return to the forest they came from.') },
 };
 const NUM_KEYS = ['cloud', 'dark', 'rain', 'snow', 'wind', 'flood', 'light', 'stars', 'bolt', 'leaves', 'slant'];
 const toState = (k) => { const w = WX[k]; const o = { top: hex(w.top), bot: hex(w.bot) }; NUM_KEYS.forEach((n) => (o[n] = w[n])); return o; };
@@ -1438,8 +1528,10 @@ function stepEpisode() {
   wxKey = 'clear'; target = toState('clear'); updateLabel(); // 星空のあとは、昼の立方体のまま
 }
 let toNight = -1;
-function setWeather(k) { toNight = -1; wxKey = k; target = toState(k); ep = k === 'night' || k === 'snow' ? { k, t0: Math.max(T, T_MAIN) } : null; updateLabel(); }
+function setWeather(k) { toNight = -1; if (k === 'sakura') ensureSakura(); wxKey = k; target = toState(k); ep = k === 'night' || k === 'snow' ? { k, t0: Math.max(T, T_MAIN) } : null; updateLabel(); }
+let sakMix = 0; // 桜への移り変わり（0＝もとの森、1＝桜）
 function stepWeather(dt) {
+  sakMix = clamp(sakMix + (wxKey === 'sakura' ? dt / 5 : -dt / 4), 0, 1);
   const r = 1 - Math.exp(-dt / 2.2);
   cur.top = mix3(cur.top, target.top, r); cur.bot = mix3(cur.bot, target.bot, r);
   NUM_KEYS.forEach((n) => (cur[n] = lerp(cur[n], target[n], r)));
@@ -1504,6 +1596,7 @@ const BG = {
   dark: { top: hex('#103a4e'), bot: hex('#020910'), sun: 0, land: 0, wall: 0, caus: 0 },
   white: { top: hex('#f3f4f2'), bot: hex('#f3f4f2'), sun: 0, land: 0, wall: 1, caus: 0 },
   sea: { top: hex('#57b9c8'), bot: hex('#07334b'), sun: 0, land: 0, wall: 0, caus: 1 },
+  sakura: { top: hex('#f3c3d2'), bot: hex('#f9dbe4'), sun: 0, land: 0, wall: 1, caus: 0 },
   sky: { top: hex('#3f8fdc'), bot: hex('#c4e3f7'), sun: 0, land: 1, wall: 0, caus: 0 }, // 昼の青空
 };
 const mixBg = (a, b, k) => ({ top: mix3(a.top, b.top, k), bot: mix3(a.bot, b.bot, k), sun: lerp(a.sun, b.sun, k), land: lerp(a.land, b.land, k), wall: lerp(a.wall, b.wall, k), caus: lerp(a.caus, b.caus, k) });
@@ -1576,6 +1669,7 @@ function phase(t, b) {
     const sc = sunCorner(t, b), sunM = M4.chain(M4.t(sc[0], sc[1], sc[2]), M4.ry(t * 0.2), M4.s(0.16 * z.sunCR));
     if (z.reform > 0 || z.hidden) { s.from = 'sunball'; s.to = 'cube'; s.mix = z.reform; s.MF = sunM; s.MT = cubeM(t, b); }
     else if (z.out > 0) { s.from = 'cube'; s.to = 'space'; s.mix = z.out; s.MF = cubeM(t, b); s.MT = M4.chain(M4.ry(0.55 + 0.02 * t), M4.rz(0.15 * Math.sin(t * 0.05)), M4.s(0.64 * z.grow)); s.glow = lerp(s.glow, 0.85, z.out); }
+    else if (sakMix > 0) { const sk = easeIO(sakMix); s.from = 'cube'; s.to = 'sakura'; s.mix = sk; s.MF = s.MT = cubeM(t, b); s.bg = mixBg(BG.white, BG.sakura, sk); }
     s.cubeWx = (1 - z.out * (1 - z.reform)) * (z.hidden ? z.reform : 1 - z.scatter); // 立方体の中の雨・雪・水滴は、立方体がほどけている間は消す
   }
   return s;
@@ -1586,7 +1680,7 @@ function u1(P, n, v) { if (P.u[n]) gl.uniform1f(P.u[n], v); }
 function u3(P, n, v) { if (P.u[n]) gl.uniform3fv(P.u[n], v); }
 function um(P, n, v) { if (P.u[n]) gl.uniformMatrix4fv(P.u[n], false, v); }
 
-const SF = { scatter: 1, water: 0.8, whale: 0.9, dissolve: 1, sea: 1, jungle: 1, cube: 0.6, space: 1, sunball: 0.8 };
+const SF = { scatter: 1, water: 0.8, whale: 0.9, dissolve: 1, sea: 1, jungle: 1, cube: 0.6, sakura: 0.6, space: 1, sunball: 0.8 };
 function projUV(proj, view, p) { const v = M4.mul(proj, view); const x = v[0] * p[0] + v[4] * p[1] + v[8] * p[2] + v[12], y = v[1] * p[0] + v[5] * p[1] + v[9] * p[2] + v[13], w = v[3] * p[0] + v[7] * p[1] + v[11] * p[2] + v[15]; return w > 0 ? [x / w * 0.5 + 0.5, y / w * 0.5 + 0.5] : [0.2, 0.86]; }
 // 画面の中で、景色の主役を置ける場所（CSS ピクセル）。下の操作（90px）と左上の題名をよける
 function freeRect() {
@@ -1664,7 +1758,7 @@ function render(t, b) {
   u3(P_BG, 'uTop', bg.top); u3(P_BG, 'uBot', bg.bot);
   u1(P_BG, 'uNightWall', bOn ? cur.stars * s.wxA : 0);
   if (P_BG.u.uDrop) gl.uniform4fv(P_BG.u.uDrop, drops);
-  u1(P_BG, 'uRip', s.rip); u1(P_BG, 'uPulse', Math.min(1.2, Math.max(lubS * thump(t - lubT), dubS * thump(t - dubT)))); u1(P_BG, 'uLand', bg.land); u1(P_BG, 'uWall', bg.wall); u1(P_BG, 'uCaus', bg.caus);
+  u1(P_BG, 'uSakura', bOn ? easeIO(sakMix) * s.wxA : 0); u1(P_BG, 'uRip', s.rip); u1(P_BG, 'uPulse', Math.min(1.2, Math.max(lubS * thump(t - lubT), dubS * thump(t - dubT)))); u1(P_BG, 'uLand', bg.land); u1(P_BG, 'uWall', bg.wall); u1(P_BG, 'uCaus', bg.caus);
   const solarUV = projUV(proj, view, SUN_W);
   if(P_BG.u.uSolarUV) gl.uniform2fv(P_BG.u.uSolarUV, solarUV);
   u1(P_BG, 'uSolar', bg.land*(1-bg.wall));
@@ -1685,6 +1779,13 @@ function render(t, b) {
     u3(P_BG, 'uBokehCol', dk ? (bg.caus > 0.5 ? [0.75, 0.95, 1] : [0.35, 0.65, 0.8]) : [1, 0.93, 0.8]);
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const petals = (front) => { // 桜の花びら（奥のものは景色より先に、手前のものは最後に描く）
+    const a = bOn ? easeIO(clamp((sakMix - 0.15) / 0.85, 0, 1)) * s.wxA : 0; if (a < 0.004) return;
+    resetAttrs(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P_PET.p); attr(P_PET, 'aE', PETN.eb, 4); attr(P_PET, 'aL', PETN.lb, 4);
+    um(P_PET, 'uProj', proj); um(P_PET, 'uView', view); um(P_PET, 'uM', s.MT); u1(P_PET, 'uTime', t); u1(P_PET, 'uA', a); u1(P_PET, 'uAspect', asp); u1(P_PET, 'uRes', H); u1(P_PET, 'uDpr', cv.height / H); u1(P_PET, 'uFront', front); u1(P_PET, 'uPx', pxs); u1(P_PET, 'uMaxPt', MAXPT); u1(P_PET, 'uAdd', 0);
+    gl.drawArrays(gl.POINTS, 0, PETN.n);
+  };
+  petals(0);
   // 奥行きの判定は、明るさを足し合わせない場面（白い部屋・森）だけで使う
   const useDepth = hasDepth && s.add < 0.08;
   if (useDepth) { gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); }
@@ -1766,7 +1867,9 @@ function render(t, b) {
     gl.drawArrays(gl.POINTS, 0, WXN);
   }
 
+  petals(2); // 立方体の中を散る花びら（木のうしろでは隠れる）
   gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
+  petals(1);
   // 仕上げ（水の膜・水滴・やわらかな光）
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.viewport(0, 0, cv.width, cv.height);
@@ -1847,7 +1950,7 @@ chips.addEventListener('click', (e) => {
   const bt = e.target.closest('button[data-w]'); if (!bt) return;
   if (bt.dataset.w === 'auto') { auto = true; autoTimer = 0; setWeather(AUTO_LIST[autoIdx]); }
   else { auto = false; setWeather(bt.dataset.w); }
-  if (paused) { cur.top = target.top.slice(); cur.bot = target.bot.slice(); NUM_KEYS.forEach((n) => (cur[n] = target[n])); }
+  if (paused) { cur.top = target.top.slice(); cur.bot = target.bot.slice(); NUM_KEYS.forEach((n) => (cur[n] = target[n])); sakMix = wxKey === 'sakura' ? 1 : 0; }
   dirty = true;
 });
 pauseBtn.addEventListener('click', () => {
@@ -1912,7 +2015,12 @@ skipBtn.addEventListener('click', skipIntro);
 { const sp = $('speed'), SP = [1, 1.25, 1.5, 2];
   sp.addEventListener('click', () => { speed = SP[(SP.indexOf(speed) + 1) % SP.length]; sp.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); sp.setAttribute('aria-pressed', String(speed !== 1)); }); }
 $('quality').addEventListener('change',()=>{qualityMode=$('quality').value;adaptiveScale=1;if(!contextFailed)resize();});
-$('restart').addEventListener('click',()=>{songs.fill(-99);holdK=0;turnT0=-99;turnYaw=0;T=0;ep=null;toNight=-1;rotA=0;tor=0;torT=-1;lastPh=0;lastBeat=-99;lubT=-99;dubT=-99;beatS=1;drops.fill(0);flash=0;boltAge=99;boltLine=0;cloudOff=0;leafPh=0;dirty=true;last=performance.now();skipBtn.classList.remove('hide');wxBtn.classList.remove('show');wxLabel.classList.remove('show');chips.classList.remove('show');wxBtn.setAttribute('aria-expanded','false');updateText();});
+// 最初から：天気の順番と待ち時間も、はじめの状態に戻す（残すと、2周目が途中の天気から始まり、昼の場面や雪・星空の物語がとぶ）
+function resetScene() {
+  auto = true; autoIdx = 0; autoTimer = 0; setWeather('clear'); Object.assign(cur, toState('clear')); sakMix = 0;
+  boltTimer = 4; boltGrow = 1; torWait = 14; torX = 0; dropIdx = 0; beatN = 0; lubS = 1; dubS = 1; songS = 0.8; songIdx = 0; holdDown = false; lastTextAt = -1;
+}
+$('restart').addEventListener('click',()=>{resetScene();songs.fill(-99);holdK=0;turnT0=-99;turnYaw=0;T=0;ep=null;toNight=-1;rotA=0;tor=0;torT=-1;lastPh=0;lastBeat=-99;lubT=-99;dubT=-99;beatS=1;drops.fill(0);flash=0;boltAge=99;boltLine=0;cloudOff=0;leafPh=0;dirty=true;last=performance.now();skipBtn.classList.remove('hide');wxBtn.classList.remove('show');wxLabel.classList.remove('show');chips.classList.remove('show');wxBtn.setAttribute('aria-expanded','false');updateText();});
 function immersion(on){
   // 鑑賞モードでは、景色の選択も閉じて隠す
   if(on){chips.classList.remove('show');wxBtn.setAttribute('aria-expanded','false');}

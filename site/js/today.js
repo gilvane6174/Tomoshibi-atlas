@@ -1,6 +1,9 @@
 // 今日の世界：日付・時刻・月・日の出・祝日はこの画面の中で計算し、できごと・天気・何の日は同じサイトの中のデータだけを読む（外部への通信・保存なし）。
 // 日本の外から見たときは、端末の時刻の設定（時刻帯）から国を選び、その国の時刻・天気・公式サイトを先に出す
+import { isOver } from './until.js';
 import { setupKanaSwitch } from './kana-switch.js';
+import { setupExtra } from './today-extra.js';
+import { setupLife } from './today-life.js';
 import { ZONES, ALIASES } from './places.js';
 
 const D = document, $ = (id) => D.getElementById(id);
@@ -15,6 +18,7 @@ const ymd = (d, tz = JST) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, ye
 const dayNo = (s) => Math.round(Date.parse(s + 'T00:00:00Z') / DAY); // 「年-月-日」を通し番号に
 const isoAt = (n) => new Date(n * DAY).toISOString().slice(0, 10);
 const HM = EN ? { hour: 'numeric', minute: '2-digit', hour12: true } : { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+const KD = { 1: 'ついたち', 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか', 10: 'とおか', 14: '14か', 20: 'はつか', 24: '24か' }, kd = (n) => KD[n] || `${n}にち`; // 日付の読み
 const WD = ['にち', 'げつ', 'か', 'すい', 'もく', 'きん', 'ど'];
 
 // ---- 見ている国・地域：端末の時刻帯から選ぶ。手で変えてもよい（保存しない） ----
@@ -29,7 +33,7 @@ const abroad = () => place.id !== 'JPN';
 function dateText(iso, long) {
   const d = new Date(iso + 'T00:00:00Z');
   if (EN) return fmt('UTC', { weekday: long ? 'long' : 'short', month: long ? 'long' : 'short', day: 'numeric' }).format(d);
-  if (kana) return `${d.getUTCMonth() + 1}がつ ${d.getUTCDate()}にち（${WD[d.getUTCDay()]}ようび）`;
+  if (kana) return `${d.getUTCMonth() + 1}がつ ${kd(d.getUTCDate())}（${WD[d.getUTCDay()]}ようび）`;
   return fmt('UTC', { month: 'long', day: 'numeric' }).format(d) + '（' + fmt('UTC', { weekday: 'short' }).format(d) + '）';
 }
 
@@ -48,13 +52,13 @@ function moon(ms) { // 太陽と月の方向の差（離角）から、形と光
     [280, '下弦（左半分が光る月）のころ', 'ひだり はんぶんが ひかる つき', 'around last quarter'], [353, '明け方に見える細い月', 'あけがたに みえる ほそい つき', 'a crescent, seen before dawn'], [361, '新月のころ', 'しんげつの ころ', 'around new moon'],
   ];
   const south = place.lat < 0, flip = (x) => (south ? x.replace(/右半分|左半分|みぎ はんぶん|ひだり はんぶん/, (h) => ({ 右半分: '左半分', 左半分: '右半分', 'みぎ はんぶん': 'ひだり はんぶん', 'ひだり はんぶん': 'みぎ はんぶん' })[h]) : x); // 南半球では、光る側が左右逆に見える
-  return { name: flip(say(names.find((n) => e < n[0]).slice(1))), pct: Math.round((1 - Math.cos(e * rad)) * 50) };
+  return { name: flip(say(names.find((n) => e < n[0]).slice(1))), pct: Math.round((1 - Math.cos(e * rad)) * 50), e };
 }
-function sunTimes(iso, lat, lon) { // 日の出・日の入り（ミリ秒）
+function sunTimes(iso, lat, lon, alt = -0.833) { // 日の出・日の入り（ミリ秒）。alt は太陽の高さ（度）
   const noon = Date.parse(iso + 'T12:00:00Z') - (lon / 15) * 36e5, T = cent(noon), L = sunLon(noon) * rad, ob = (23.4393 - 0.013 * T) * rad;
   const dec = Math.asin(Math.sin(ob) * Math.sin(L)), ra = Math.atan2(Math.cos(ob) * Math.sin(L), Math.cos(L)) / rad;
   const eq = ((wrap(280.46646 + 36000.76983 * T) - 0.0057 - ra + 540) % 360) - 180; // 均時差（度）
-  const h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad;
+  const h = Math.acos((Math.sin(alt * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad;
   const mid = Date.parse(iso + 'T00:00:00Z') + ((180 - lon - eq) / 360) * DAY;
   return [mid - (h / 360) * DAY, mid + (h / 360) * DAY];
 }
@@ -121,13 +125,14 @@ let shownDay = '';
 function drawDay(now, force) {
   const s = ymd(now, place.tz);
   if (s === shownDay && !force) return;
+  if (shownDay && !force) setTimeout(() => extra.draw()); // 日付が変わったら、予報や旬の札も描き直す
   shownDay = s;
   const y = +s.slice(0, 4), n = dayNo(s), i = n - dayNo(y + '-01-01') + 1, left = dayNo(y + '-12-31') - n;
   const wd = new Date(s + 'T00:00:00Z');
   $('tdDate').classList.toggle('kana', kana);
-  $('tdDate').replaceChildren(EN ? fmt('UTC', { month: 'long', day: 'numeric' }).format(wd) : kana ? `${wd.getUTCMonth() + 1}がつ ${wd.getUTCDate()}にち` : fmt('UTC', { month: 'long', day: 'numeric' }).format(wd), el('small', '', kana ? WD[wd.getUTCDay()] + 'ようび' : fmt('UTC', { weekday: 'long' }).format(wd)));
+  $('tdDate').replaceChildren(EN ? fmt('UTC', { month: 'long', day: 'numeric' }).format(wd) : kana ? `${wd.getUTCMonth() + 1}がつ ${kd(wd.getUTCDate())}` : fmt('UTC', { month: 'long', day: 'numeric' }).format(wd), el('small', '', kana ? WD[wd.getUTCDay()] + 'ようび' : fmt('UTC', { weekday: 'long' }).format(wd)));
   const m = moon(Date.parse(s + 'T21:00:00Z') - (place.lon / 15) * 36e5), t = daysOf(s), spot = SUN_AT[place.tz] || (abroad() ? place : { lat: 35.6581, lon: 139.7414 });
-  const sun = sunTimes(s, spot.lat, spot.lon).map((x) => (Number.isFinite(x) ? fmt(place.tz, HM).format(new Date(x)) : null));
+  const sun = sunTimes(s, spot.lat, spot.lon).map((x) => (Number.isFinite(x) ? fmt(place.tz, HM).format(new Date(x + 3e4)) : null));
   // どの国・どの言葉でも、1行目に小さな見出し、2行目に中身（長さで行の数がばらつかないように）
   // 記念日が1つも無いとき：「無い」「この国の祝日は載せていない」「読めていない」を言い分ける（読めないのに「ふつうの日」と断定しない）
   const noDay = daysState === 'loading' ? ['読み込んでいます…', 'よみこんで います…', 'Loading…']
@@ -224,7 +229,9 @@ function drawWorld(now) {
   more('tdWorld', [...new Set([...near, WORLD[0], ...WORLD])].map(([c, n, tz, id]) => {
     const tr = el('tr'), iso = ymd(now, tz), w = new Date(iso + 'T00:00:00Z').getUTCDay();
     const date = kana ? `${+iso.slice(5, 7)}/${+iso.slice(8)}（${WD[w]}）` : fmt(tz, EN ? { month: 'short', day: 'numeric', weekday: 'short' } : { month: 'numeric', day: 'numeric', weekday: 'short' }).format(now);
-    tr.append(rowHead(c, n), el('td', 'd' + (iso === today ? '' : ' other'), date), el('td', 't', fmt(tz, HM).format(now)), el('td', 'x', diffText(offMin(tz, now) - base, tz)), ...cells(id, tz));
+    const day = el('td', 'd' + (iso === today ? '' : ' other'), date);
+    if (iso !== today) day.append(el('small', '', say(iso < today ? ['前の日', 'まえの ひ', 'Previous day'] : ['次の日', 'つぎの ひ', 'Next day']))); // 日付の違いを、色だけにしない
+    tr.append(rowHead(c, n), day, el('td', 't', fmt(tz, HM).format(now)), el('td', 'x', diffText(offMin(tz, now) - base, tz)), ...cells(id, tz));
     return tr;
   }));
 }
@@ -235,7 +242,10 @@ function drawJapan() {
   $('tdJapan').closest('table').hidden = wxState === 'none' || !rows.length; // 天気が無いときは、「—」だけの表を出さない
   $('tdNoWx').hidden = !abroad() || rows.length > 0;
   more('tdJapan', rows.map(([c, id]) => { const tr = el('tr'); tr.append(rowHead(c), ...cells(id, obsTz(id))); return tr; }));
-  if (abroad()) $('tdMet').replaceChildren(...[MET[place.id], WMO].filter(Boolean).map(([n, u]) => linkBtn(say(n), u)));
+  if (abroad()) {
+    const li = el('li'), h = el('a', 'td-btn', say(['緊急の番号と相談先', 'きんきゅうの ばんごうと そうだんさき', 'Emergency numbers and help'])); h.href = `country-help${EN ? '.en' : ''}.html#c-${place.id}`; li.append(h);
+    $('tdMet').replaceChildren(...[MET[place.id], WMO].filter(Boolean).map(([n, u]) => linkBtn(say(n), u)), li);
+  }
   let text = '';
   if (wxState === 'ok') {
     const at = new Date(wx.observedTo), when = dateText(ymd(at, place.tz)) + ' ' + fmt(place.tz, HM).format(at), zone = say(abroad() ? [`${placeName()}の時間`, `${placeName()}の じかん`, `${placeName()} time`] : ['日本時間', 'にほん じかん', 'Japan time']);
@@ -284,7 +294,7 @@ function drawEvents() {
   // 日付の新しい順。日本の外では、同じ日ならその国のものを先にする
   const byDay = (a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : abroad() ? here(b) - here(a) : 0);
   const all = got.flatMap(([k, d]) => (d?.items || []).map((i) => ({ k, i }))).concat(open.map((o) => ({ k: 'open', i: { id: o.id, title: { en: o.title }, countries: [], publishedAt: o.publishedAt, source: { name: o.source, url: o.url } } })))
-    .filter(({ i }) => !i.superseded && (i.title?.ja || i.title?.en) && safe(i.source?.url)).map((x) => ({ ...x, day: x.i.publishedAt.length > 10 ? ymd(new Date(x.i.publishedAt)) : x.i.publishedAt })).filter((x) => today - dayNo(x.day) >= -1).sort(byDay);
+    .filter(({ i }) => !i.superseded && !isOver(i) && (i.title?.ja || i.title?.en) && safe(i.source?.url)).map((x) => ({ ...x, day: x.i.publishedAt.length > 10 ? ymd(new Date(x.i.publishedAt)) : x.i.publishedAt })).filter((x) => today - dayNo(x.day) >= -1).sort(byDay);
   // 最初に見える5件は、同じ分野ばかりにならないよう per 件までにする。残りは新しい順
   const pick = (test, keep, per) => {
     const n = {}, top = [], fit = all.filter((x) => !seen.has(x.i.id) && test(x) && today - dayNo(x.day) <= keep);
@@ -312,6 +322,13 @@ function drawEvents() {
   const lost = failed.size + (openLost ? 1 : 0), part = $('tdPartial');
   part.hidden = !lost || !got.some(([, d]) => d);
   part.textContent = part.hidden ? '' : say(['一部の情報を読み込めませんでした。前に読み込んだ情報のままの所や、下の一覧に出ていない発表があるかもしれません。大事なことは、公式のページでも確かめてください。', 'いちぶの じょうほうを よみこめませんでした。まえに よみこんだ じょうほうの ままの ところや、したの いちらんに でて いない はっぴょうが あるかも しれません。だいじな ことは、こうしきの ページでも たしかめて ください。', 'Some information could not be loaded, so parts of this page may show earlier data or miss some announcements. For anything important, please also check the official pages.']);
+  // 取得が1日以上止まっている分野は、いつの内容かを書く（「○時の時点」は、いちばん新しい分野の時刻のため）
+  const old = got.filter(([, d]) => base - Date.parse(d?.retrievedAt || '') > 26 * 36e5);
+  if (old.length) {
+    const names = (i) => old.map(([k, d]) => `${NAMES[k][i]}（${dateText(ymd(new Date(d.retrievedAt), place.tz))}）`).join(i === 2 ? ', ' : '、');
+    part.hidden = false;
+    part.textContent += say([`次の分野は、新しい情報を取得できていません。（）の日に取れた内容です：${names(0)}。`, `つぎの ぶんやは、あたらしい じょうほうを しゅとく できて いません。（）の ひに とれた ないよう です：${names(1)}。`, ` New information could not be retrieved for these topics; the date shows when it was last retrieved: ${names(2)}.`]);
+  }
   const at = new Date(base), when = dateText(ymd(at, place.tz)) + ' ' + fmt(place.tz, HM).format(at);
   $('tdAsOf').textContent = !got.some(([, d]) => d) ? '' : say([`（${when}の時点）`, `（${when} の とき）`, ` (as of ${when})`]);
 }
@@ -319,8 +336,6 @@ function drawEvents() {
 // ---- 今日の動物と英単語 ----
 let animal = null, word = null;
 function drawRest() {
-  if (!animal && !word) return;
-  $('tdRest').hidden = false;
   $('tdAnimal').parentElement.hidden = !animal; $('tdWord').parentElement.hidden = !word;
   if (animal) $('tdAnimal').replaceChildren(el('b', '', EN ? animal.title.en : animal.title.ja), EN ? animal.summary.en : animal.summary.ja);
   if (word) { const b = el('b', '', word.en); b.lang = 'en'; const s = el('span', '', word.ja); s.lang = 'ja'; $('tdWord').replaceChildren(b, s); }
@@ -335,7 +350,7 @@ const AB = {
   tab: (n) => n, name: (n) => n,
   safe: () => say(['緊急のときの情報源ではありません。避難などの判断は、お住まいの国の気象機関や自治体の発表で確かめてください。', 'きんきゅうの ときの じょうほうげんでは ありません。ひなん などの はんだんは、すんで いる くにの きしょう きかんや じちたいの はっぴょうで たしかめて ください。', 'This is not a source for emergencies. For evacuation and other decisions, check your national weather service and local authorities.']),
   newsH: (n) => say([`${n}と世界のニュース`, `${n}と せかいの ニュース`, `News: ${n} and the world`]),
-  worldLead: (n) => say([`日付の色が違う都市は、${n}と日付が違います。`, `ひづけの いろが ちがう まちは、${n}と ひづけが ちがいます。`, 'A coloured date means it differs from your local date. ']),
+  worldLead: (n) => say([`日付の色が違う都市は、${n}と日付が違います。`, `ひづけの いろが ちがう まちは、${n}と ひづけが ちがいます。`, 'A colored date means it differs from your local date. ']),
   wxH: (n) => say([`${n}の天気と気圧`, `${n}の てんきと きあつ`, `Weather: ${n}`]),
   daysH: () => say(['祝日と国際デー', 'しゅくじつと こくさい デー', 'Holidays and international days']),
   daysLead: (n) => say(place.id === 'DEU' ? ['ドイツは、多くの祝日を州が決めています。ここに載せるのは、連邦で決まる「ドイツ統一の日」と、国連の国際デーです。今日から3週間分。', 'ドイツは、おおくの しゅくじつを しゅうが きめて います。ここに のせるのは、くにで きまる「ドイツ とういつの ひ」と、こくれんの こくさい デー です。きょうから 3しゅうかん ぶん。', 'In Germany most holidays are set by each state. This list has only the federal Day of German Unity and UN international days, for the next three weeks.'] : ABROAD[place.id] ? [`${n}の主な祝日と、国連の国際デーです。今日から3週間分。地域ごとの休日や振替休日は、その国の公式の情報で確かめてください。`, `${n}の おもな しゅくじつと、こくれんの こくさい デー です。きょうから 3しゅうかん ぶん。ちいきごとの やすみや ふりかえ きゅうじつは、その くにの こうしきの じょうほうで たしかめて ください。`, `Main holidays in ${n} and UN international days for the next three weeks. Please check official sources there for regional and substitute holidays.`] : [`国連の国際デーです。今日から3週間分。${n}の祝日は、まだ載せていません。`, `こくれんの こくさい デー です。きょうから 3しゅうかん ぶん。${n}の しゅくじつは、まだ のせて いません。`, `UN international days for the next three weeks. Holidays in ${n} are not listed yet.`]),
@@ -355,11 +370,29 @@ function drawPlace() {
   const box = $('tdOff'), links = a && official ? official[place.id] || [] : [];
   box.hidden = !links.length;
   box.replaceChildren(...links.filter((l) => safe(l.url)).map((l) => linkBtn(EN ? l.name.en : kana ? l.name.jaKana || l.name.ja : l.name.ja, l.url)));
-  if (a && !official) { official = {}; json('data/today-places.json').then((d) => { official = d; drawPlace(); }, () => {}); }
+  if (a && !official) { official = {}; json('data/today-places.json').then((d) => { official = d; drawPlace(); }, () => { official = null; }); }
 }
 $('tdPlace').addEventListener('change', (e) => { const z = PLACES.get(e.target.value); if (!z) return; place = devicePlace?.id === e.target.value ? devicePlace : z[0]; drawAll(); });
 
-function drawAll() { const now = new Date(); drawPlace(); drawDay(now, true); drawWorld(now); drawJapan(); drawEvents(); drawRest(); }
+// ---- 予報・地震・イベント・旅の目安など（today-extra.js）に渡すもの ----
+const nextHoliday = (iso) => { // 今日から1年のうちで、いちばん近い祝日（日本と、祝日を計算できる国だけ）
+  const n = dayNo(iso);
+  for (let k = 0; k <= 366; k++) { const d = isoAt(n + k), y = +d.slice(0, 4), h = abroad() ? (ABROAD[place.id] || []).find((x) => x[0](y) === d)?.slice(1) : holidays(y).get(d); if (h) return { k, name: say(abroad() ? h : [h, ...HOL[h]]) }; }
+  return null;
+};
+const offToday = (iso) => { const y = +iso.slice(0, 4), nm = (id, ja) => { const c = countries.get(id); return c ? (EN ? c.enName : kana ? placeKana(c.ja) : c.ja) : ja; }; return [...(holidays(y).has(iso) ? [nm('JPN', '日本')] : []), ...Object.keys(ABROAD).filter((id) => ABROAD[id].some((h) => h[0](y) === iso)).map((id) => nm(id, '')).filter(Boolean)]; };
+const flu = () => { // 載せてある、いちばん新しい週のインフルエンザの公表
+  const d = got?.find(([k]) => k === 'prevent')?.[1]?.items?.filter((i) => /-influenza-week\d+$/.test(i.id) && safe(i.source?.url)).sort((x, y) => (x.publishedAt < y.publishedAt ? 1 : -1))[0];
+  return d && Date.now() - Date.parse(d.publishedAt) < 21 * DAY ? { url: safe(d.source.url), text: EN ? d.title.en : d.title.ja } : null;
+};
+const life = setupLife({ say, el, dateText, sunLon, sunTimes, hol: (s) => holidays(+s.slice(0, 4)).has(s), clock: (ms) => fmt(JST, HM).format(new Date(ms + 3e4)) });
+const moonAt = (s) => moon(Date.parse(s + 'T21:00:00+09:00'));
+const extra = setupExtra({ after: ({ tomorrow, spot, name }) => { // 日本のときだけ：明日のしたく・くらし・空と海・こよみ
+  if (abroad()) return;
+  const s = ymd(new Date());
+  life.drawPrep(tomorrow); life.drawLife(s); life.drawSky(s, spot, name, moonAt(s)); life.drawCal(s);
+},  say, el, ymd, dayNo, isoAt, dateText, EN, more, linkBtn, abroad, id: () => place.id, tz: () => place.tz, hm: (d) => fmt(JST, HM).format(d), moon: () => moon(Date.parse(ymd(new Date(), place.tz) + 'T21:00:00Z') - (place.lon / 15) * 36e5), nextHoliday, offToday, flu });
+function drawAll() { const now = new Date(); drawPlace(); drawDay(now, true); drawWorld(now); drawJapan(); drawEvents(); drawRest(); extra.draw(); }
 let minute = '', loadedAt = Date.now(), openLost = false;
 function tick() {
   const now = new Date(), m = String(Math.floor(now / 6e4));
@@ -374,7 +407,7 @@ D.addEventListener('visibilitychange', () => { if (!D.hidden) tick(); });
 
 function load() {
   loadedAt = Date.now();
-  json('data/today.json').then((d) => { DAYS = Array.isArray(d.days) ? d.days : []; daysState = 'ok'; word = d.word || null; open = Array.isArray(d.open) ? d.open : []; openLost = false; wx = d.weather; wxState = wx?.stations ? 'ok' : 'none'; }, () => { if (!wx) wxState = 'none'; if (daysState !== 'ok') daysState = 'none'; openLost = true; }).then(drawAll);
+  json('data/today.json').then((d) => { DAYS = Array.isArray(d.days) ? d.days : []; daysState = 'ok'; word = d.word || null; open = Array.isArray(d.open) ? d.open : []; openLost = false; wx = d.weather; wxState = wx?.stations ? 'ok' : 'none'; extra.set(d, true); }, () => { extra.set(null, false); if (!wx) wxState = 'none'; if (daysState !== 'ok') daysState = 'none'; openLost = true; }).then(drawAll);
   json('data/layers/animals.json').then((d) => { animal = d.items?.[0] || null; drawRest(); }, () => {});
   Promise.all([...Object.keys(NAMES).map((k) => json(`data/layers/${k}.json`).then((d) => [k, d], () => [k, null])), json('data/geo/country-index.json').then((l) => { countries = new Map(l.map((c) => [c.id, c])); return ['_', null]; }, () => ['_', null])])
     .then((r) => { failed = new Set(r.filter(([k, d]) => k !== '_' && !d).map(([k]) => k)); const old = new Map(got || []); got = r.filter(([k]) => k !== '_').map(([k, d]) => [k, d || old.get(k) || null]); base = Math.max(0, ...got.map(([, d]) => Date.parse(d?.retrievedAt || '') || 0)) || Date.now(); drawAll(); });
@@ -387,8 +420,8 @@ let active = null;
 function spy() {
   const line = D.querySelector('.td-tabs').getBoundingClientRect().bottom + 24, end = innerHeight + scrollY >= D.documentElement.scrollHeight - 4;
   let on = null;
-  for (const a of tabs) if (D.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= line) on = a;
-  if (end) on = tabs[tabs.length - 1];
+  for (const a of tabs) { const t = D.getElementById(a.hash.slice(1)); if (!t.hidden && t.getBoundingClientRect().top <= line) on = a; }
+  if (end && on) on = tabs[tabs.length - 1];
   if (on === active) return;
   active?.removeAttribute('aria-current');
   active = on;

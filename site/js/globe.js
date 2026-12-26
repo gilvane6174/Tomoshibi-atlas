@@ -424,8 +424,9 @@ export class Globe {
       this.dirty = false; // 描いている間に「次も描く」と決まったら、それを残す
       this.#draw(t);
       this.onFrame?.();
-    } else if (this.dots.length || this.waves) {
-      this.#draw(t); // 光点のゆらぎ・海の波
+    } else if ((this.dots.length || this.waves) && !this.still && (this.autoRotate || t - (this.idleDraw || 0) > 100)) {
+      this.idleDraw = t;
+      this.#draw(t); // 光点のゆらぎ・海の波（回転を止めているときは、描く回数を減らして電池をいたわる）
     }
     requestAnimationFrame((n) => this.#loop(n));
   }

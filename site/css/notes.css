@@ -93,12 +93,6 @@ html.light .survival .door-quiet { --door: #4d5e2c; }
   .survival .tk-memo #cm-place, .survival .tk-memo #cm-date { height: 12mm; }
   .survival .tk-memo label { break-after: avoid; }
   .survival .door::before { display: none; }
-  /* カードだけ印刷：2列に並べ、切り取り線（点線）つきで1枚に収める */
-  html.sv-print-card .survival .tk-cards { display: grid !important; grid-template-columns: repeat(2, 88mm); gap: 6mm; }
-  html.sv-print-card .survival .tk-card { break-inside: avoid; margin: 0; max-width: 88mm; }
-  html.sv-print-card .survival main, html.sv-print-card .survival .doc-wrap, html.sv-print-card .survival .sv-card-sec { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
-  html.sv-print-card .survival .tk-card { font-size: 11px; padding: 3mm 4mm !important; }
-  html.sv-print-card .survival .tk-card input { height: 6.5mm; min-height: 0; }
 }
 /* 入口の箱の並びは、左右の余白をそろえる（説明ページの箇条書きの字下げが当たって、スマホで全体が右へずれ、左寄りの見た目になっていた。2026-12-19） */
 body.survival .doc-wrap .door-grid { padding-left: 0; padding-right: 0; }

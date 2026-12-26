@@ -5,10 +5,13 @@
   padding: 18px 20px 14px; border-radius: 12px; background: rgba(8, 6, 14, 0.9); border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6); color: #eee6f2; font-size: 13.5px; line-height: 1.8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #how[hidden] { display: none; }
+/* 部品（museum-ui.js）が届くまで、説明の文と操作のボタンを見せない（開いた直後に一瞬だけ見えるのを防ぐ）。8秒たっても届かないときと、JavaScript が無いときは見せる */
+@media (scripting: enabled) { body:not(.mui) :is(#how, #ctrl, .st-note, .st-hint) { visibility: hidden; animation: ui-late 0s linear 8s forwards; } }
+@keyframes ui-late { to { visibility: visible; } }
 #how h2 { margin: 0 0 8px; font-size: 15px; font-weight: 500; letter-spacing: 0.08em; }
 #how ul { margin: 0; padding: 0 0 0 1.1em; }
 #how li { margin: 0 0 8px; }
-#how li b { font-weight: 500; color: #f4e2b0; }
+#how li b { font-weight: 500; color: #f4e2b0; margin-inline-end: 0.7em; }
 /* 説明のどこに触れても閉じる。右上の×は大きく、はっきり */
 #how.how-tap { cursor: pointer; padding-right: 58px; }
 #how .how-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center;
@@ -111,3 +114,24 @@ html.framed body::before { content: "このページは、ほかのサイトの�
 }
 /* 横向きの iPhone：左上の題字と移動の文字が、画面の切り欠きに入らないようにする */
 body.mui :is(.st-title, .st-nav, #hud) { left: max(20px, env(safe-area-inset-left)); }
+
+/* 画質（軽い・ふつう・きれい）を選ぶところ。音の有無を選ぶ画面の中（museum-quality.js） */
+.mu-q { margin: 0 0 14px; text-align: center; cursor: auto; }
+.mu-q p { margin: 0; }
+.mu-q .mu-q-h { margin-bottom: 7px; font-size: 13px; line-height: 1.4; letter-spacing: 0.1em; color: #e6dcea; }
+.mu-q-row { display: flex; gap: 6px; justify-content: center; }
+.mu-q-row button { flex: 1 1 0; max-width: 132px; min-width: 0; min-height: 44px; padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.04); color: #eee6f2; font: inherit; font-size: 14px; cursor: pointer; }
+.mu-q-row button[aria-pressed="true"] { border-color: #f4e2b0; background: rgba(244, 226, 176, 0.2); color: #fff8e6; box-shadow: inset 0 0 0 1px #f4e2b0; }
+.mu-q-row button:hover { border-color: #fff; }
+.mu-q-row button:focus-visible { outline: 2px solid #f4e2b0; outline-offset: 2px; }
+.mu-q .mu-q-n { margin-top: 7px; font-size: 12px; line-height: 1.5; color: #cfc4d6; }
+#gate .mu-q { margin-top: 14px; }
+/* 入る前の確認：中身が画面より高いときも、上の題と注意が切れないように（まんなか寄せは余白で行う） */
+body #gate:not([hidden]) { align-items: flex-start; }
+body #gate .gate-box { margin: auto; }
+/* 音の確認の小さなカード：文字を大きくしたときや低い画面でも、中で送れる */
+.mu-ask-card { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+@media (max-height: 360px) { .mu-ask { padding-bottom: 14px; } }
+/* 左上の戻るリンク：明るい絵の上でも読めるように、ほかの部屋と同じ地をつける */
+body:is([data-work="paint"], [data-work="forest"], [data-work="sound"], [data-work="town"], [data-work="constellations"], [data-work="window"]) .st-nav { gap: 8px; }
+body:is([data-work="paint"], [data-work="forest"], [data-work="sound"], [data-work="town"], [data-work="constellations"], [data-work="window"]) .st-nav a { padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(8, 6, 14, 0.58); color: #eee6f2; }

@@ -2,6 +2,7 @@
 // 夜の森の奥、洞のような窪地。名前のない花が、内側から光って咲いている。
 // ・触れた所に芽が出て、光る花が咲く（釣り鐘・杯・星・穂・光の綿毛の5つの形。何が咲くかは咲いてのお楽しみ）
 // ・咲いた花に触れると、光の胞子がふわりと舞い、落ちた所からまた芽が出ることがある
+// ・ときどき、光の雨・くらげ・光の幕・魚の群れ・綿毛・大輪・光の輪・光の木のどれかが、ふいに訪れる（GIFT）
 // ・ときどき、庭じゅうの花が、左から右へ、ひと息ずつ順に明るくなる。光る蛾が花をたずねてくる
 // 2D の canvas だけで描く。外部の読み込み・保存・通信はない。HTML 文字列の差し込みは使わない。点滅はしない（明るさはゆっくり変わる）
 // 奥の森の幹をやめ、洞の口の向こうに夜空（大きさも色も違う星が、数秒かけてまたたく）と遠い山並みを開いた。
@@ -736,21 +737,82 @@
     }
     c.restore();
   }
+  // =====================================================================
+  // ときどき訪れる、癒しの出来事。どれも光の粒だけで描き、ゆっくり現れて、ゆっくり消える
+  //   rain 光の雨／jelly 宙をただようくらげ／aurora 洞の奥の光の幕／fish 光の魚の群れ／fluff 風にのる綿毛／lotus 光の大輪／ring 足もとにひろがる光の輪／tree 光の木
+  // ひととおり現れるまで、同じものは続けて出ない。ひとつが終わってから、しばらく間をおいて次へ
+  // =====================================================================
+  const GIFT = { rain: 26, jelly: 46, aurora: 40, fish: 34, fluff: 30, lotus: 34, ring: 26, tree: 40 };
+  let gift = null, giftBag = [], giftNext = 14, giftLast = '';
+  const hh = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  function giftStart(k) {
+    if (!k) { if (!giftBag.length) { giftBag = Object.keys(GIFT).sort(() => Math.random() - 0.5); if (giftBag[giftBag.length - 1] === giftLast) giftBag.unshift(giftBag.pop()); } k = giftBag.pop(); }
+    giftLast = k; const side = Math.random() < 0.5 ? -1 : 1, g = gift = { k, t0: T, dur: GIFT[k], side, sd: Math.floor(R(0, 900)), hue: pick([182, 196, 268, 318]) };
+    if (k === 'tree') { // 枝ぶりは毎回ちがう。o：現れる順番
+      const pts = []; const br = (x, y, a, l, d, o) => { const n = Math.max(5, Math.round(l * 34)); for (let i = 0; i < n; i++) { const u = i / n, aa = a + 0.12 * Math.sin(u * 3 + d); x += Math.cos(aa) * l / n; y += Math.sin(aa) * l / n; for (let q = 0, m = d > 3 ? 4 : d > 1 ? 2 : 1; q < m; q++) pts.push({ x: x + R(-1, 1) * 0.014 * d, y: y + R(-1, 1) * 0.008, o: o + u * 0.16, s: 0.35 + 0.14 * d, leaf: 0 }); } if (d <= 0) { for (let i = 0; i < 15; i++) { const an = R(0, TAU), q = Math.sqrt(Math.random()) * 0.2; pts.push({ x: x + Math.cos(an) * q, y: y + Math.sin(an) * q * 0.75, o: o + 0.16 + Math.random() * 0.12, s: R(0.5, 1.1), leaf: 1, h: Math.random(), ph: R(0, TAU) }); } return; } const m = d > 3 ? 3 : Math.random() < 0.45 ? 3 : 2; for (let i = 0; i < m; i++) br(x, y, a + (i - (m - 1) / 2) * R(0.5, 0.75) + R(-0.12, 0.12), l * R(0.62, 0.8), d - 1, o + 0.16); };
+      br(0, 0, -Math.PI / 2 + R(-0.08, 0.08), 0.62, 4, 0); g.pts = pts; g.z = 0.3; const y = zy(g.z), rI = clamp(Math.round(y / 4), 0, OPEN_L.length - 1), rx = riverX(g.z); g.x = (rx - OPEN_L[rI] > OPEN_R[rI] - rx) ? lerp(OPEN_L[rI], rx, 0.5) : lerp(rx, OPEN_R[rI], 0.5);
+    }
+    emit('heal'); return g;
+  }
+  function drawGift(c, front) {
+    const g = gift; if (!g) return; const e = T - g.t0, a = ease(e / 4) * ease((g.dur - e) / 5), eco = quality === 'eco' ? 0.45 : 1; if (a < 0.004) return;
+    const isFront = g.k === 'fluff'; if (front !== isFront) return;
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const dot = (x, y, r, h, al, li) => { if (al < 0.012) return; const v = al * 1.75 * clamp(U / 150, 0.5, 1); c.globalAlpha = v > 1 ? 1 : v; const q = r < 9 ? r * 4 : r * 2.4; c.drawImage(sprite(Math.round(h / 6) * 6, 88, li || 74), x - q, y - q, q * 2, q * 2); }, px = U / 120;
+    if (g.k === 'rain') { // 天井から、細い光がゆっくり降る。落ちた所に、小さな輪がひろがる
+      const n = Math.round(120 * eco); for (let i = 0; i < n; i++) { const z = 0.08 + 0.92 * hh(i, 1), x = W * (0.04 + 0.92 * hh(i, 2)), y1 = zy(z), sp = 0.085 + 0.05 * hh(i, 3), v = (e * sp + hh(i, 4)) % 1, h = [182, 196, 212, 268, 48][i % 5], f = v / 0.8; if (v < 0.8) { const y = lerp(-20, y1, f * f * 0.35 + f * 0.65); for (let k = 0; k < 7; k++) dot(x, y - k * 5 * px * zs(z), (1.7 - k * 0.17) * zs(z) * px, h, a * (0.75 - k * 0.1) * ease(f * 4)); } else { const q = (v - 0.8) / 0.2; if (inOpen(x, y1 - 4)) for (let k = 0; k < 18; k++) { const an = k / 18 * TAU; dot(x + Math.cos(an) * q * 30 * zs(z) * px, y1 + Math.sin(an) * q * 9 * zs(z) * px, 1.3 * zs(z) * px, h, a * 0.7 * (1 - q)); } } }
+    } else if (g.k === 'jelly') { // かさは、きゅっと縮んで、ふわっとひらく
+      for (let j = 0; j < 4; j++) {
+        const s = U * (0.42 - 0.075 * j), v = e / g.dur, x = W * (0.5 + g.side * (0.24 - 0.17 * j)) + Math.sin(e * 0.13 + j * 2) * U * 0.35, y = lerp(HZ + H * (0.24 - 0.03 * j), HZ - H * (0.12 + 0.03 * (j % 2)), ease(v)) - Math.sin(e * 0.75 - 0.6 + j * 1.9) * U * 0.035, h = [196, 286, 182, 330][(j + g.sd) % 4], f = e * 0.75 + j * 1.9, pl = (q) => { const t = f - q; return 0.5 - 0.5 * Math.cos(t + 0.55 * Math.sin(t)); }, tilt = 0.15 * Math.sin(e * 0.2 + j), ct = Math.cos(tilt), st = Math.sin(tilt), G2 = (u, w) => [x + u * ct - w * st, y + u * st + w * ct];
+        const prof = (k) => { const p = pl(k * 0.9); return [s * Math.sin(k * 1.62) * (1 - 0.24 * p * k), -s * (0.62 + 0.18 * pl(0.2)) * Math.cos(k * 1.5) + s * 0.1 * p * k * k]; };
+        dot(x, y - s * 0.25, s * 0.55, h, a * 0.3, 60);
+        for (let i = 0, n = Math.round(420 * eco); i < n; i++) { const rib = i % 5 < 2, th = rib ? Math.floor(hh(i, 5) * 16) / 16 * TAU : hh(i, 5) * TAU, k = i % 5 === 4 ? 0.97 : Math.sqrt(hh(i, 6)), [r0, y0] = prof(k), q = G2(Math.cos(th) * r0, y0 + Math.sin(th) * r0 * 0.2); dot(q[0], q[1], (0.75 + 0.5 * hh(i, 7)) * px, h, a * (0.34 + 0.16 * Math.sin(th) + (rib ? 0.14 : 0) + (k > 0.95 ? 0.2 : 0)) * clamp(s / U * 1.7, 0.4, 0.75), 74); }
+        for (let q = 0; q < 13; q++) { const an = q / 13 * TAU, [r1, y1] = prof(1), ln = s * (1.6 + hh(q, 8 + j)), n = Math.round(34 * eco); for (let k = 0; k < n; k++) { const d = k / n, w = (Math.sin(e * 0.8 - d * 3 + q * 1.7) * 0.13 + Math.sin(e * 0.45 - d * 1.5 + q) * 0.1) * s * d * 1.7, p = G2(Math.cos(an) * r1 * (1 - 0.3 * d) + w, y1 + Math.sin(an) * r1 * 0.2 + d * ln); dot(p[0], p[1], (1 - 0.45 * d) * px, h, a * 0.42 * (1 - d), 80); } }
+      }
+    } else if (g.k === 'aurora') { // 奥の広間に、すその明るい光の幕
+      const n = Math.round(150 * eco); for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) { const u = i / n, x = W * (0.14 + 0.72 * u) + Math.sin(u * 7 + e * 0.14 + k * 2) * W * 0.03, y = HZ + H * (0.02 - 0.05 * k) + Math.sin(u * 5.5 + e * 0.11 + k * 1.9) * H * 0.035, b = (0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(u * 9 - e * 0.25 + k * 2.4), 1.5)) * Math.sin(Math.PI * u) * a, l = H * (0.19 + 0.05 * Math.sin(u * 11 + e * 0.2 + k)), h = [160, 192, 276][k]; c.globalAlpha = Math.min(1, 0.17 * b); const w = W * 0.72 / n * 2.6; c.drawImage(sprite(h, 85, 62), x - w, y - l, w * 2, l * 1.25); for (let j = 0; j < 3; j++) { const v = (hh(i * 3 + j, k) + e * 0.025) % 1; dot(x + (hh(i, j + 9) - 0.5) * W * 0.012, y - l * 0.9 * v, (0.8 + 0.7 * hh(i + j, 11)) * px, h, b * (1 - v) * 0.75, 80); } }
+    } else if (g.k === 'fish') { // 川をさかのぼるように、宙を泳ぐ光の魚
+      const n = Math.round(15 * (eco < 1 ? 0.6 : 1)); for (let j = 0; j < n; j++) {
+        const P0 = (tt) => { const v = clamp((tt - 1.1 * hh(j, 1) * 6) / 24, 0, 1), q = v * 1.3 - 0.15; return [W * (g.side > 0 ? q : 1 - q), HZ + H * (0.2 - 0.3 * q + 0.09 * Math.sin(q * 7 + g.sd) + 0.2 * (hh(j, 2) - 0.5) + 0.02 * Math.sin(tt * 0.8 + j))]; };
+        const [x, y] = P0(e), [x2, y2] = P0(e + 0.4), an = Math.atan2(y2 - y, x2 - x || g.side), L0 = U * (0.17 + 0.13 * hh(j, 3)), h = [30, 48, 196, 330, 182][(j + g.sd) % 5], ct = Math.cos(an), st = Math.sin(an);
+        dot(x, y, L0 * 0.3, h, a * 0.3, 62);
+        for (let i = 0, m = Math.round(74 * eco); i < m; i++) { const u = hh(i, 12), v = hh(i, 13) * 2 - 1, tail = i % 4 === 0, bend = Math.sin(e * 2.1 - u * 3 + j) * L0 * 0.13 * u * u; let bx, by; if (!tail) { bx = (0.5 - u) * L0; by = v * L0 * 0.15 * Math.sin(Math.PI * Math.pow(Math.min(1, u * 0.93 + 0.05), 0.7)) + bend; } else { const q = hh(i, 14); bx = -(0.48 + 0.42 * q) * L0; by = v * L0 * 0.2 * q + Math.sin(e * 2.1 - 3 - q * 1.4 + j) * L0 * 0.17 * (0.7 + q); } dot(x + bx * ct - by * st, y + bx * st + by * ct, (tail ? 0.7 : 1) * px, h, a * (tail ? 0.26 : 0.32), 70); }
+      }
+    } else if (g.k === 'fluff') { // 風にのって、横へ流れていく綿毛
+      const n = Math.round(46 * eco); for (let j = 0; j < n; j++) { const v = (e * (0.028 + 0.02 * hh(j, 1)) + hh(j, 2)) % 1, x = W * (g.side > 0 ? v * 1.2 - 0.1 : 1.1 - v * 1.2), y = H * (0.18 + 0.68 * hh(j, 3)) + Math.sin(e * 0.5 + j * 1.7) * U * 0.18 - v * U * 0.4, s = U * (0.05 + 0.07 * hh(j, 4) * hh(j, 4)), al = a * Math.sin(Math.PI * v), tl = 0.3 * Math.sin(e * 0.6 + j), h = [48, 196, 182, 318][j % 4]; for (let k = 0; k < 13; k++) { const an = -Math.PI * (0.08 + 0.84 * k / 12) + tl; for (let i = 1; i < 5; i++) dot(x + Math.cos(an) * s * i / 4, y + Math.sin(an) * s * i / 4, (i === 4 ? 0.95 : 0.55) * px, h, al * (i === 4 ? 0.75 : 0.3), 86); } for (let i = 0; i < 5; i++) dot(x - Math.sin(tl) * s * i * 0.2, y + s * i * 0.2, 0.7 * px, h, al * 0.5, 80); }
+    } else if (g.k === 'lotus') { // 光の川の上に、大きな花がひらき、粒になってのぼっていく
+      const z = 0.42, x = riverX(z), y0 = zy(z), op = ease((e - 2) / 11), up = ease((e - 20) / 12), R0 = U * (W / H < 0.9 ? 1.2 : 1); dot(x, y0 - R0 * 0.1, R0 * 0.75, g.hue, a * 0.3, 60);
+      for (let q = 0; q < 3; q++) for (let p = 0; p < 9; p++) { const an = (p + q * 0.5) / 9 * TAU + e * 0.012, rise = lerp(1.35, 0.22 + 0.36 * q, op), ln = R0 * (1 - 0.2 * q); for (let i = 0, m = Math.round(64 * eco); i < m; i++) { const id = i + p * 70 + q * 700, t = Math.sqrt(hh(id, 1)), w = (hh(id, 2) * 2 - 1), rim = i % 3 === 0, ww = (rim ? Math.sign(w) : w) * 0.24 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.08)), 0.8), el = rise * (0.7 + 0.5 * t), fr = Math.cos(el) * t * ln, hg = Math.sin(el) * t * ln * 0.8, u = up * (0.4 + 1.2 * hh(id, 3)); dot(x + Math.cos(an) * fr - Math.sin(an) * ww * ln + Math.sin(e * 0.5 + id) * u * U * 0.2, y0 + (Math.sin(an) * fr + Math.cos(an) * ww * ln) * 0.36 - hg - u * U * 1.1, (0.8 + 0.5 * hh(id, 4)) * px, g.hue + 30 * t - 12 * q, a * (0.05 + 0.6 * t * t * t) * (rim ? 0.8 : 0.4) * (0.75 + 0.25 * Math.sin(an)) * (1 - 0.75 * clamp(u, 0, 1)), 80); } }
+      for (let i = 0; i < 60 * eco; i++) { const an = hh(i, 20) * TAU, r0 = R0 * 0.16 * Math.sqrt(hh(i, 21)); dot(x + Math.cos(an) * r0, y0 - R0 * 0.16 + Math.sin(an) * r0 * 0.4 - (0.3 + 0.3 * hh(i, 22)) * R0 * 0.2 - up * U * hh(i, 23), 0.9 * px, 48, a * op * 0.35 * (1 - up), 76); }
+    } else if (g.k === 'ring') { // 足もとから、光の輪がゆっくり、いくつもひろがる。通った所の花が、ひと息ずつ明るくなる
+      const x0 = riverX(0.45), y0 = zy(0.45); for (let k = 0; k < 5; k++) { const q = (e - 1 - k * 3.4) / 11; if (q < 0 || q > 1) continue; const rr = W * 0.62 * (q * 0.6 + q * q * 0.4), n = Math.round(260 * eco), al = a * Math.sin(Math.PI * Math.min(1, q * 1.1 + 0.06)); for (let i = 0; i < n; i++) { const an = i / n * TAU, w = 1 + 0.012 * Math.sin(an * 3 + e * 0.6), x = x0 + Math.cos(an) * rr * w, y = y0 + Math.sin(an) * rr * 0.3 * w; if (y < HZ || y > H + 5 || !inOpen(x, y - 3)) continue; dot(x, y + Math.sin(e * 1.3 + i) * 1.5, (0.8 + 0.6 * hh(i, k)) * px * zs(clamp((y - HZ) / (H - HZ), 0, 1)), g.hue + k * 14, al * (0.42 + 0.3 * hh(i, k + 5)), 78); } for (const f of FL) { const d = Math.hypot(f.x - x0, (zy(f.z) - y0) / 0.3); if (Math.abs(d - rr) < U * 0.25) f.boost = Math.max(f.boost, 0.55 * a); } }
+    } else { // 光の木：根もとから枝がのび、葉がともり、やがて葉は蛍のように舞い上がる
+      const y0 = zy(g.z), s = U * (W / H < 0.9 ? 0.85 : 0.98), gr = e / 13, fl2 = ease((e - 24) / 13); dot(g.x, y0 - s * 1.5, s * 0.8, 170, a * 0.24 * ease(gr), 60);
+      for (let i = 0; i < g.pts.length; i++) { if (eco < 1 && i % 2) continue; const p = g.pts[i], b = ease((gr - p.o) / 0.12); if (b <= 0) continue; const sw = Math.sin(e * 0.5 + p.y * 1.2) * 0.022 * p.y * p.y, u = p.leaf ? fl2 * (0.3 + 1.2 * p.h) : 0; dot(g.x + (p.x + sw) * s + (p.leaf ? Math.sin(e * 0.6 + p.ph) * u * U * 0.5 : 0), y0 + p.y * s - u * U * 0.9, p.s * (p.leaf ? 1.25 : 1.05) * px, p.leaf ? 150 + 60 * p.h : 48, a * b * (p.leaf ? (0.5 + 0.22 * Math.sin(e * 0.9 + p.ph)) * (1 - 0.6 * clamp(u, 0, 1)) : 0.42 * (1 - 0.5 * fl2)), p.leaf ? 78 : 70); }
+    }
+    c.restore();
+  }
+  function stepGift() { if (gift) { if (T - gift.t0 > gift.dur) { gift = null; giftNext = T + R(9, 20); } } else if (T > giftNext) giftStart(); }
+
   function render() {
     dirty = false;
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(BG0, 0, 0); cx.drawImage(BG, 0, 0);
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawCrystals(cx, true); // 奥の広間の、遠い結晶
+    if (gift && gift.k === 'aurora') drawGift(cx, false);
     drawRiver(cx);
     drawGlows(cx);
     drawMush(cx);
+    if (gift && (gift.k === 'tree' || gift.k === 'lotus' || gift.k === 'ring')) drawGift(cx, false);
     for (const f of FL) drawFlower(cx, f);
+    if (gift && (gift.k === 'rain' || gift.k === 'jelly' || gift.k === 'fish')) drawGift(cx, false);
     // 手前の岩（天井と壁）と、そこに光る鉱石
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(FRONT, 0, 0); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawCrystals(cx, false);
     drawDrops(cx);
     drawAir(cx);
     drawButterflies(cx);
+    drawGift(cx, true);
   }
 
   // =====================================================================
@@ -778,7 +840,7 @@
     if (T > waveNext) { waveT = T; waveNext = T + R(34, 55); emit('wave'); }
     // 光る蝶
     stepButterflies(dt);
-    stepCrystals(); stepDrops(dt);
+    stepCrystals(); stepDrops(dt); stepGift();
     // 花は、ひとりでに、前より頻繁に芽吹く（数が多すぎると、いちばん古い花から眠る）
     if (T > autoNext) {
       const alive = FL.filter((q) => !q.dying).length;
@@ -858,7 +920,7 @@
     buildBG(); seedDrops(); seedMush(); seedCrystals(); if (!RIV.length) seedRiver(); dirty = true;
   }
   function seed() {
-    FL.length = 0; SPORE.length = 0; FIRE.length = 0; MOTES.length = 0; BUT.length = 0; DUST.length = 0; T = 0; waveT = -99; waveNext = 22; butNext = 9; autoNext = 3;
+    FL.length = 0; SPORE.length = 0; FIRE.length = 0; MOTES.length = 0; BUT.length = 0; DUST.length = 0; T = 0; waveT = -99; waveNext = 22; butNext = 9; autoNext = 3; gift = null; giftBag = []; giftNext = R(8, 14);
     const spots = [[0.18, 0.55, 'cup'], [0.3, 0.8, 'bell'], [0.46, 0.35, 'star'], [0.6, 0.7, 'spike'], [0.74, 0.5, 'orb'], [0.86, 0.85, 'cup'], [0.1, 0.9, 'star'], [0.55, 0.95, 'bell'], [0.38, 0.62, 'orb'], [0.7, 0.25, 'cup'], [0.25, 0.3, 'spike']];
     for (const [x, z, kd] of spots) { const zz = clamp(z + R(-0.05, 0.05), 0.05, 1), rI = clamp(Math.round(zy(zz) / 4), 0, OPEN_L.length - 1); addFlower(clamp(W * (x + R(-0.03, 0.03)), OPEN_L[rI] + U * 0.3, OPEN_R[rI] - U * 0.3), zz, true, kd); }
     for (let i = 0; i < 16; i++) FIRE.push({ x: R(0, W), y: R(HZ - H * 0.05, H * 0.9), a: R(0, TAU), v: R(8, 22), turn: R(-1, 1), sp: R(0.6, 1.4), ph: R(0, TAU), r: R(0.7, 1.3), hue: pick([96, 150, 182]) });

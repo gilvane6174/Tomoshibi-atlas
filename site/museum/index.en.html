@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="site-menu.css">
   <script src="../js/theme.js"></script>
   <script src="../js/site-dialog.js" defer></script>
+  <script src="wings.js" defer></script>
 </head>
 <body class="museum">
   <a class="mu-skip" href="#main">Skip to content</a>
@@ -51,6 +52,11 @@
         <p>To enjoy novels, essays and articles too (in Japanese)<br><a href="https://note.com/yoshiokayutaka" target="_blank" rel="noopener noreferrer">Yutaka Yoshioka on note</a></p>
       </div></details>
     </div>
+    <nav class="mu-tabs" id="mu-tabs" aria-label="Choose a wing">
+      <a class="mu-tab mu-tab-q" href="#wing-quiet" aria-current="true"><span>Wing of Stillness</span><small>Quiet exhibits</small></a>
+      <a class="mu-tab mu-tab-p" href="#wing-poison" aria-describedby="mu-warn"><span>Wing of Poison</span><small>Unsettling exhibits</small></a>
+    </nav>
+    <p class="mu-warn" id="mu-warn"><strong>Before you open the Wing of Poison</strong>: its exhibits are unsettling and eerie. Some scenes may disturb or frighten you, with dark screens and grotesque pictures and sounds, and some people may feel unwell. If that is not for you, or you are not feeling your best today, please leave it closed and stay in the Wing of Stillness.</p>
     <section class="mu-wing mu-wing-quiet" id="wing-quiet" aria-labelledby="wq-h">
       <h2 id="wq-h" class="mu-wing-h">Wing of Stillness<span lang="ja">静寂の棟</span></h2>
       <p class="mu-wing-lead">A place where you do not have to achieve anything or become anyone. No scores, no goals, nothing that suddenly startles you.</p>
@@ -88,7 +94,25 @@
         <li class="mu-frame">
           <a class="mu-open" href="your-sound/index.en.html">
           <div class="mu-canvas mu-q2 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">S-06</span><span class="mu-name">The Sound of You</span><span class="mu-soon mu-now">View the exhibit (a new music video: a song for someone who is gone, played as instrumental music with no singing voice; the Japanese lyrics run as text on screen; you can choose a dog, cat, rabbit or hamster as “you”)</span><span class="mu-caution">A sad song about loss and regret. You choose sound on or off before it starts.</span></p>
+          <p class="mu-plaque"><span class="mu-no">S-06</span><span class="mu-name">The Sound of You</span><span class="mu-soon mu-now">View the exhibit (a new music video: a song for someone who is gone, played as instrumental music with no singing voice; the lyrics run as text on screen, in English translation; you can choose a dog, cat, rabbit or hamster as “you”)</span><span class="mu-caution">A sad song about loss and regret. You choose sound on or off before it starts.</span></p>
+          </a>
+        </li>
+        <li class="mu-frame">
+          <a class="mu-open" href="station-without-passengers/index.en.html">
+          <div class="mu-canvas mu-q3 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
+          <p class="mu-plaque"><span class="mu-no">S-07</span><span class="mu-name">Station Without Passengers</span><span class="mu-soon mu-now">See the exhibit (an empty train takes you to a sea at dawn, a city by night, a harbor with a big wheel: thirty places made of light)</span><span class="mu-caution">Brightness changes slowly. You can stop it any time with “Pause”. Information about where to get help appears on the page.</span></p>
+          </a>
+        </li>
+        <li class="mu-frame">
+          <a class="mu-open" href="night-companions/index.en.html">
+          <div class="mu-canvas mu-q1 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
+          <p class="mu-plaque"><span class="mu-no">S-08</span><span class="mu-name">Night Companions</span><span class="mu-soon mu-now">See the exhibit (a cat and small birds asleep in a lamplit room; no care, no rewards)</span><span class="mu-caution">Light changes slowly. You can stop the motion at any time.</span></p>
+          </a>
+        </li>
+        <li class="mu-frame">
+          <a class="mu-open" href="starlit-walk/index.en.html">
+          <div class="mu-canvas mu-q4 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
+          <p class="mu-plaque"><span class="mu-no">S-09</span><span class="mu-name">Starlit Walk</span><span class="mu-soon mu-now">See the exhibit (choose a star and grains of light form a picture and open a story, with its source)</span><span class="mu-caution">Light changes slowly. You can stop the motion at any time.</span></p>
           </a>
         </li>
       </ul>
@@ -166,7 +190,7 @@
         <li class="mu-frame">
           <a class="mu-open" href="four-seasons-diorama/index.en.html">
           <div class="mu-canvas mu-cp mu-t1 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">P-12</span><span class="mu-name">Four Impossible Seasons</span><span class="mu-soon mu-now">See the exhibit (a building drops into the boxed seasons each year; the garden rests only while no one watches)</span><span class="mu-caution">Contains unsettling scenes. Buildings crush trees, and the scenery turns red with heat. You are asked before entering.</span></p>
+          <p class="mu-plaque"><span class="mu-no">P-12</span><span class="mu-name">Four Impossible Seasons</span><span class="mu-soon mu-now">See the exhibit (buildings drop into the boxed seasons at the end of every summer and winter; the garden rests only while no one watches)</span><span class="mu-caution">Contains unsettling scenes. Buildings crush trees, and the scenery turns red with heat. You are asked before entering.</span></p>
           </a>
         </li>
         <li class="mu-frame">
@@ -178,19 +202,13 @@
         <li class="mu-frame">
           <a class="mu-open" href="loom-of-light/index.en.html">
           <div class="mu-canvas mu-cp mu-t3 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">P-14</span><span class="mu-name">Loom of Light</span><span class="mu-soon mu-now">See the exhibit (the more you rush them, the fainter the weavers grow, until robots weave in their place)</span><span class="mu-caution">Contains unsettling scenes: weavers fading away, words asking for help, cloth rotting apart. You are asked before entering.</span></p>
+          <p class="mu-plaque"><span class="mu-no">P-14</span><span class="mu-name">Loom of Light</span><span class="mu-soon mu-now">See the exhibit (weavers who take a full hour’s break; rush them and they fade)</span><span class="mu-caution">Contains unsettling scenes: weavers fading away, words asking for help, robots breaking, the screen going dark. You are asked before entering.</span></p>
           </a>
         </li>
         <li class="mu-frame">
           <a class="mu-open" href="little-planet/index.en.html">
           <div class="mu-canvas mu-cp mu-t4 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
           <p class="mu-plaque"><span class="mu-no">P-15</span><span class="mu-name">Little Alien Planet</span><span class="mu-soon mu-now">See the exhibit (lines are drawn on a tiny planet; it shatters and is reborn, again and again)</span><span class="mu-caution">Contains unsettling scenes. Tiny people quarrel and the planet shatters. It repeats again and again. You are asked before entering.</span></p>
-          </a>
-        </li>
-        <li class="mu-frame">
-          <a class="mu-open" href="station-without-passengers/index.en.html">
-          <div class="mu-canvas mu-cp mu-t1 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">P-16</span><span class="mu-name">Station Without Passengers</span><span class="mu-soon mu-now">See the exhibit (whatever train you take, the station is “Here”; another train stops only for those who wait)</span><span class="mu-caution">Nothing frightening happens. At the end there is a link to places you can talk to.</span></p>
           </a>
         </li>
       </ul>

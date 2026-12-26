@@ -1,0 +1,40 @@
+# 公開中のサイトの見回り（1日1回）。読むだけで、リポジトリにもサイトにも書き込まない。外部のサイトへは行かず、開くのは自分のサイトだけ。
+# main から組み立てたものと、公開中のものが同じかを照らし合わせ、更新が止まっていないかも見る。
+# 合わないとき・止まっているときに失敗になり、運用者に通知が届く（届くかは GitHub の通知の設定による。docs/OPERATIONS.md）。
+# 秘密情報は使わない。生成AIは関与しない。
+name: 公開サイトの見回り（1日1回）
+
+on:
+  schedule:
+    - cron: '37 21 * * *' # 毎日 06:37（日本時間）
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: patrol
+  cancel-in-progress: false
+
+jobs:
+  patrol:
+    name: 公開中のサイトが main と同じか・更新が続いているか
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          check-latest: true
+      - name: 比べる相手を main から組み立てる（通信なしの組み立て）
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/build.mjs --offline
+      - name: 公開中のサイトと照らし合わせる
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/check-live.mjs

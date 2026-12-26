@@ -37,7 +37,7 @@
     <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
   <button id="restart" type="button">最初から</button>
-  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
   <button id="immerse" type="button">鑑賞モード</button>
 </div>
 <button id="restore" type="button">操作を表示</button>
@@ -53,6 +53,7 @@
 
 <div id="lampsEnd" hidden><p id="lampsEndQ" aria-live="polite"></p><a id="lampsTop" href="../index.html">トップへ</a></div>
 
+<script src="../museum-quality.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="scene.js"></script>
 <script src="bgm.js" data-preset="lamps"></script>

@@ -263,7 +263,8 @@ html.light .mu-fold > summary { color: #5a4a30; }
 .mu-more a:hover { color: var(--mu-gold); }
 .mu-more-s { font-size: 12px; }
 
-/* 文の終わりの1〜2文字だけが次の行に残る改行を防ぐ（2026-12-23） */
+/* 日本語の文は、ふつうに折り返す（理由は css/style.css の同じ指定を参照） */
+:root:lang(ja) { --wrap-text: wrap; }
 @supports (font: -apple-system-body) { :root { --wrap-text: wrap; } } /* 理由は css/style.css の同じ指定を参照 */
 .museum :is(p, li) { text-wrap: var(--wrap-text, pretty); }
 @media (min-width: 641px) { .museum :is(p, li):lang(ja) { word-break: auto-phrase; } }
@@ -282,3 +283,30 @@ html:has(body.museum) { scroll-padding-top: 84px; }
   .mu-lang, .theme-btn, .to-top, .mu-canvas { display: none !important; }
   body.museum, body.museum * { color: #111 !important; text-shadow: none !important; background: none !important; }
 }
+/* 説明の枠は、同じ段の中で高さをそろえる（文の長さがちがっても、枠の下の線が段ちがいにならない。2026-12-25 運用者の依頼） */
+.mu-frame { display: flex; flex-direction: column; }
+.mu-frame > .mu-open { flex: 1; display: flex; flex-direction: column; }
+.mu-frame .mu-canvas { flex: none; }
+.mu-frame .mu-plaque { flex: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.mu-frame .mu-caution { margin-top: auto; padding-top: 8px; }
+
+/* 棟のタブ：毒の棟は、タブを押すまで出さない（wings.js と対。スクリプトを使わない設定では、押すと下に出る） */
+.mu-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; margin: 26px auto 0; }
+.mu-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; padding: 9px 8px; border: 1px solid var(--mu-line); border-radius: 12px; text-align: center; text-decoration: none; color: var(--mu-dim); background: rgba(255, 255, 255, 0.025); }
+.mu-tab span { font-family: var(--mu-serif); font-size: 18px; letter-spacing: 0.14em; }
+.mu-tab small { font-size: 12px; }
+html[lang="en"] .mu-tab span { font-size: 16px; letter-spacing: 0.03em; }
+.mu-tab:focus-visible { outline: 2px solid var(--mu-focus); outline-offset: 3px; border-radius: 12px; }
+.mu-tab-q:is([aria-selected="true"], [aria-current]) { color: #dfeee6; border-color: rgba(168, 214, 190, 0.7); background: rgba(120, 190, 155, 0.14); }
+.mu-tab-p[aria-selected="true"] { color: #f0c8e6; border-color: rgba(210, 140, 215, 0.75); background: rgba(170, 80, 175, 0.18); }
+html .museum .mu-warn { max-width: 560px; margin: 10px auto 30px; padding: 10px 14px; border: 1px solid rgba(210, 140, 215, 0.4); border-radius: 12px; background: rgba(120, 50, 120, 0.12); text-align: left; font-size: 13.5px; line-height: 1.8; color: #dccbd8; }
+.mu-warn strong { color: #f0c8e6; }
+.mu-wing-poison { display: none; padding-top: 0; border-top: 0; }
+.mu-wing-poison.mu-on { display: block; }
+.mu-tabbed .mu-wing:not(.mu-on) { display: none; }
+.museum:not(.mu-tabbed) .mu-wing-poison:target { display: block; }
+html.light .mu-tab { background: rgba(255, 255, 255, 0.6); color: #5f574d; }
+html.light .mu-tab-q:is([aria-selected="true"], [aria-current]) { color: #2f4539; border-color: #6f8f7e; background: #e3ece5; }
+html.light .mu-tab-p[aria-selected="true"] { color: #5c3358; border-color: #9a6c98; background: #f0e2ee; }
+html.light .museum .mu-warn { color: #54404f; background: #f8eff6; border-color: rgba(140, 90, 138, 0.45); }
+html.light .mu-warn strong { color: #6b3d67; }

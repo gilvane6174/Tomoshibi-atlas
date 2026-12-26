@@ -211,7 +211,7 @@
     const hi = qSel && qSel.value === 'high';
     dpr = Math.min(G.devicePixelRatio || 1, hi ? 2 : 1.5);
     let w = Math.round(vw * dpr), h = Math.round(vh * dpr);
-    const cap = wantLite() ? 1100 : (hi ? 2200 : 1700);
+    const cap = qSel && qSel.value === 'eco' ? 860 : wantLite() ? 1100 : (hi ? 2200 : 1700);
     if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); dpr *= s; }
     if (w === W && h === H && fA) return;
     W = w; H = h; cv.width = W; cv.height = H; src.width = W; src.height = H;
@@ -221,7 +221,7 @@
     buildPoints(W, H, cell);
   }
   G.addEventListener('resize', resize);
-  if (qSel) qSel.addEventListener('change', () => { W = 0; resize(); });
+  if (qSel) qSel.addEventListener('change', () => { lite = qSel.value === 'eco'; slow = 0; W = 0; resize(); }); // 選び直したら、自動で軽くした分も測り直す
 
   // ---------------- 止める ----------------
   let frozen = false;
@@ -258,6 +258,7 @@
     resize();
     // 速さを見て、重ければ軽くし、それでも重ければこの層を外す
     frames++;
+    if (!lite && qSel && qSel.value === 'eco') lite = true; // 「軽い」は、はじめから少なめに。それでも重ければ、この層を外す
     if (frames > 30 && dt > 0.045) slow++; else if (slow > 0) slow -= 0.25;
     if (slow > 50 && !lite) { lite = true; slow = 0; W = 0; resize(); }
     else if (slow > 60 && lite) { stop(); return; }

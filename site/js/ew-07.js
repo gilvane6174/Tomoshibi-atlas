@@ -68,7 +68,7 @@ self.EW_LV["07"] = [
 [65,"disappearance","消失、消滅"],
 [66,"tame","飼いならされた、人になれた"],
 [67,"disrupt","を混乱させる、を中断させる"],
-[68,"impediment","障害、妨げ"],
+[68,"impediment","妨げ、支障"],
 [69,"foresee","を予知する"],
 [70,"tariff","関税、料金表"],
 [71,"procurement","調達"],

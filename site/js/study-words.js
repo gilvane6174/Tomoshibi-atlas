@@ -74,6 +74,7 @@ function setPause(v) {
   paused = v;
   pauseBtn.setAttribute('aria-pressed', String(v));
   pauseBtn.textContent = v ? (EN ? 'Resume' : '再開') : (EN ? 'Pause' : '一時停止');
+  D.querySelector('.sw-card').setAttribute('aria-live', v ? 'polite' : 'off'); // 自動で進む間は、読み上げを割り込ませない（英単語のページと同じ）
   if (v) { clearT(); D.body.classList.remove('sw-out'); D.body.classList.add('sw-open'); } else show();
 }
 pauseBtn.addEventListener('click', () => setPause(!paused));
@@ -92,11 +93,13 @@ const listing = () => !$('swList').hidden;
 for (const id of ['swField', 'swOrder']) $(id).addEventListener('change', () => { build(); if (listing()) { clearT(); shown = 60; renderList(); } else show(); });
 $('swSpeed').addEventListener('change', () => { if (!listing()) show(); });
 D.addEventListener('keydown', (e) => {
-  if (e.target.closest('select, input, textarea, button, a, dialog') || !$('swList').hidden) return;
-  if (e.key === ' ') { e.preventDefault(); setPause(!paused); }
+  if (e.target.closest('select, input, textarea, dialog') || !$('swList').hidden) return;
+  if (e.key === ' ') { if (e.target.closest('button, a')) return; e.preventDefault(); setPause(!paused); }
   else if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
 });
+// 見ていない間（別のタブ・画面を消したとき）は進めない。戻ったら、今の語から続ける
+D.addEventListener('visibilitychange', () => { if (paused || listing()) return; if (D.hidden) clearT(); else show(); });
 
 // ---- 注意書きの×：その場で閉じるだけ（保存しないので、開き直すとまた出る） ----
 const noteX = $('swNoteX');
@@ -105,9 +108,10 @@ if (noteX) noteX.addEventListener('click', () => { $('swNote').hidden = true; me
 // ---- 一覧（探す）：文字は textContent で入れる。60語ずつ表示 ----
 let shown = 60;
 const listBox = $('swList'), q = $('swQ'), ul = $('swItems'), hits = $('swHits'), more = $('swMore');
+const norm = (s) => s.normalize('NFKC').toLowerCase(); // 全角・半角・大文字・小文字の違いをそろえて探す
 function renderList() {
-  const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const rows = rowsOf($('swField').value).filter(([, t, d]) => words.every((w) => (t + ' ' + d).toLowerCase().includes(w)));
+  const words = norm(q.value).trim().split(/\s+/).filter(Boolean);
+  const rows = rowsOf($('swField').value).filter(([, t, d]) => words.every((w) => norm(t + ' ' + d).includes(w)));
   hits.textContent = rows.length ? T.hits(rows.length) : (KEYS.length ? T.empty : T.fail);
   ul.replaceChildren(...rows.slice(0, shown).map(([k, t, d]) => {
     const li = D.createElement('li'), dt = D.createElement('p'), dd = D.createElement('p'), s = D.createElement('span');

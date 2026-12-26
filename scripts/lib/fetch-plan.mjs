@@ -13,6 +13,7 @@ export const FETCH_EVERY_HOURS = {
   jmaWarnings: 1, // 気象庁の長期フィード（毎時更新・数日分）
   jmaQuakes: 1, // 気象庁の地震（最大震度５弱以上）。新しく出た電文だけを取りに行く（2026-12-10）
   metar: 1, // 空港の気象観測（30分〜1時間ごとに更新。決めた空港を2回の通信でまとめて取る。2026-12-23）
+  jmaRegular: 1, // 気象庁の天気予報（定時の長期フィードと、府県予報区ごとの新しい電文だけ。1回60件まで。2026-12-25）
   metarMore: 1, // 同じ観測の2回目の通信（そのほかの国）。失敗したら、こちらだけ間隔を空ける
   // 2時間ごと：災害のあいだは1日に何度も更新されるもの
   gdacsAlerts: 2,
@@ -23,6 +24,7 @@ export const FETCH_EVERY_HOURS = {
   // 6時間ごと：発表は1日に数回まで（CISA は1回の応答が約1.5MBと大きい）
   whoDon: 6,
   cisaKev: 6,
+  metNorway: 6, // 世界の都市の予報（48都市。まだ使っていない。2026-12-25）
   // 12時間ごと：報道発表・宇宙天気の概況
   fsaNews: 12,
   ftcConsumer: 12,
@@ -36,6 +38,7 @@ export const FETCH_EVERY_HOURS = {
   owidArticles: 12, // 非営利の情報源（更新は週に数回。2026-12-23）
   owidInsights: 12,
   scidevNews: 12,
+  bodikEvents: 12, // 自治体が公開しているイベントの一覧（BODIK API。1日1〜2回で足りる。2026-12-25）
   // 24時間ごと：年単位の統計（世界銀行・ILO・Eurostat の指標を1回ずつ読む）
   worldBank: 24,
 };
@@ -55,16 +58,40 @@ export function isDue(key, log, now = Date.now(), { force = false } = {}) {
   return now - attempted >= wait - SLACK_MS;
 }
 
+// 取得できなかった理由を、決まった短い言葉だけにする（エラー文や URL は、公開する記録に残さない）
+export const WHY = /^(HTTP [45]\d\d|timeout|network|format)$/;
+export function whyOf(err) {
+  const s = `${err?.name || ''} ${err?.message ?? err ?? ''} ${err?.cause?.code || ''}`;
+  const code = (s.match(/\bHTTP ([45]\d\d)\b/) || [])[1];
+  if (code) return `HTTP ${code}`;
+  if (/timeout|timed out|abort/i.test(s)) return 'timeout';
+  if (/fetch failed|network|socket|ECONN|ENOTFOUND|EAI_|UND_ERR/i.test(s)) return 'network';
+  return 'format';
+}
+// 月のまとめに出す言葉
+export const whyText = (why) => (/^HTTP 5/.test(why) ? `相手のサーバーの不調。${why}` : /^HTTP 4(03|29)$/.test(why) ? `相手が自動の取得を断っている。${why}` : /^HTTP 4/.test(why) ? `取得先のアドレスが変わった可能性。${why}` : { timeout: '時間切れ', network: '接続できない', format: '届いた内容の形が変わった可能性' }[why] || '');
+
 // 取得の記録を更新する（成功：fails を0に、失敗：fails を1増やす。取りに行かなかった回は前回の記録のまま）
-export function nextLog(prev, key, outcome, now = Date.now()) {
+export function nextLog(prev, key, outcome, now = Date.now(), err = null) {
   const rec = { ...(prev?.[key] || {}) };
   if (outcome === 'skipped') return rec;
   rec.attemptedAt = new Date(now).toISOString();
   if (outcome === 'ok') {
     rec.fetchedAt = rec.attemptedAt;
     rec.fails = 0;
-  } else rec.fails = Math.min((rec.fails || 0) + 1, 99);
+    delete rec.why;
+  } else {
+    rec.fails = Math.min((rec.fails || 0) + 1, 99);
+    rec.why = whyOf(err);
+  }
   return rec;
+}
+
+// 主な取得元が取れないときに、前回公開した内容で続けてよいか（最後に取れてから72時間以内で、前回の内容があるときだけ）
+export const CARRY_HOURS = 72;
+export function canCarry(rec, count, now = Date.now()) {
+  const t = Date.parse(rec?.fetchedAt || '');
+  return count > 0 && Number.isFinite(t) && t <= now && now - t <= CARRY_HOURS * 3600000;
 }
 
 // 公開中の meta.json から読んだ記録を、決まった情報源・決まった形のものだけに絞る（読んだ値をそのまま信じない）
@@ -79,6 +106,7 @@ export function cleanLog(log) {
     if (ISO.test(r.attemptedAt)) rec.attemptedAt = r.attemptedAt;
     if (ISO.test(r.fetchedAt)) rec.fetchedAt = r.fetchedAt;
     if (Number.isInteger(r.fails) && r.fails >= 0 && r.fails < 100) rec.fails = r.fails;
+    if (rec.fails && WHY.test(r.why)) rec.why = r.why;
     if (rec.attemptedAt) out[key] = rec;
   }
   return Object.keys(out).length ? out : null;

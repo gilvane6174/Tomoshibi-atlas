@@ -4797,18 +4797,18 @@
       "evidence": "生活福祉資金貸付制度（厚生労働省）"
     },
     "jp-w-dai3go": {
-      "url": "https://www.nenkin.go.jp/oshirase/topics/2015/20150216-02.html",
-      "checkedAt": "2026-12-15",
+      "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/syuunyuuzouka.html",
+      "checkedAt": "2026-12-26",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-15 N回）",
-      "evidence": "扶養から外れたときの年金の手続き（日本年金機構）"
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "収入の増加で配偶者の健康保険の扶養から外れたときの年金の手続き（日本年金機構、2026年4月22日更新）"
     },
     "jp-w-kabe": {
-      "url": "https://www.kantei.go.jp/jp/headline/nennsyuunokabe/index.html",
-      "checkedAt": "2026-12-15",
+      "url": "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html",
+      "checkedAt": "2026-12-26",
       "method": "fetched",
-      "how": "AIが公式ページを開いて確認（2026-12-15 N回）",
-      "evidence": "年収の壁への対応（内閣官房）"
+      "how": "AIが公式ページを開いて確認",
+      "evidence": "2026年10月に社会保険の短時間労働者に係る賃金要件が撤廃されました（日本年金機構、2026年10月1日更新）"
     },
     "jp-w-fukugyo": {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000192188.html",
@@ -8745,11 +8745,11 @@
       "evidence": "こころの健康センター - 群馬県ホームページ（相談のご案内・県内の相談機関一覧）"
     },
     "jp-pref-12-mind": {
-      "url": "https://www.pref.chiba.lg.jp/shoufuku/soudan/index.html",
-      "checkedAt": "2026-10-20",
+      "url": "https://www.pref.chiba.lg.jp/kenzu/kokoro/soudanitiran.html",
+      "checkedAt": "2026-12-26",
       "method": "fetched",
       "how": "AIが公式ページを開いて確認",
-      "evidence": "相談窓口のページに、精神保健福祉センター（千葉県こころセンター）のこころの電話相談の案内あり"
+      "evidence": "こころの健康、悩みなどの相談窓口（千葉県。こころの電話相談の番号と時間あり）"
     },
     "jp-pref-17-mind": {
       "url": "https://www.pref.ishikawa.lg.jp/fukusi/kokoro-home/kokoro/top.html",
@@ -8822,11 +8822,11 @@
       "evidence": "精神保健福祉相談について（岡山県精神保健福祉センターのこころの健康相談の案内）"
     },
     "jp-pref-36-mind": {
-      "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/shogaifukushi/2013061800050",
-      "checkedAt": "2026-12-23",
+      "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/shogaifukushi/2008062500047/",
+      "checkedAt": "2026-12-26",
       "method": "fetched",
       "how": "AIが公式ページを開いて確認",
-      "evidence": "徳島県精神保健福祉センター（トップ）（心の相談の案内あり）"
+      "evidence": "心の相談（徳島県。相談の番号と受付時間あり）"
     },
     "jp-pref-38-mind": {
       "url": "https://www.pref.ehime.jp/h25118/index.html",

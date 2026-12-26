@@ -443,7 +443,7 @@
     },
     {
       "host": "www.healthdirect.gov.au",
-      "path": "^(?:/mental-health-crisis-support|/healthcare-and-services/mental-health/mental-health-crisis-support)$",
+      "path": "^/healthcare-and-services/mental-health/mental-health-crisis-support$",
       "label": "オーストラリア healthdirect（政府が資金を出す健康情報サービス）。こころの危機のときの相談先のページだけ（2026-12-10 追加。2026-12-17 運用者が承認）"
     },
     {
@@ -5525,132 +5525,6 @@
         "js/today-extra.js"
       ],
       "label": "環境省 そらまめくん（今日の世界。2026-12-25 運用者の依頼）"
-    },
-    {
-      "url": "https://cpa-learning.com/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：FINACラーニング（旧CPAラーニング）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
-    },
-    {
-      "url": "https://www.hangul.or.jp/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：ハングル能力検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
-    },
-    {
-      "url": "https://products.kinzai.or.jp/exam-fp/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：FP技能検定（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
-    },
-    {
-      "url": "https://www.cord.osaka-geidai.ac.jp/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：大阪芸術大学（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
-    },
-    {
-      "url": "https://www.sanno.ac.jp/tukyo/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：産業能率大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
-    },
-    {
-      "url": "https://www.nurse-center.net/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直しページ：eナースセンター（ナースセンター）（2026-12-07 AIが公式ページを開いて確認）"
-    },
-    {
-      "url": "https://www.tohoho-web.com/www.htm",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：とほほのWWW入門（個人運営。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
-    },
-    {
-      "url": "https://www.freecodecamp.org/japanese/learn/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：freeCodeCamp（日本語。民間の非営利団体。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
-    },
-    {
-      "url": "https://mos.odyssey-com.co.jp/about/index.html",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：MOS「MOSとは」（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
-    },
-    {
-      "url": "https://www.doit-japan.org/",
-      "pages": [
-        "learning.html",
-        "learning.en.html",
-        "disability-services.html",
-        "disability-services.en.html"
-      ],
-      "label": "学ぶことの困りごと（学習障害など）の節：DO-IT Japan（東京大学先端科学技術研究センター。障害のある学生の進学・就職の支援）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
-    },
-    {
-      "url": "https://www.npo-edge.jp/",
-      "pages": [
-        "learning.html",
-        "learning.en.html",
-        "disability-services.html",
-        "disability-services.en.html"
-      ],
-      "label": "学ぶことの困りごと（学習障害など）の節：NPO法人エッジ（ディスレクシアの理解と支援の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
-    },
-    {
-      "url": "https://www.e-club.jp/",
-      "pages": [
-        "disability-services.html",
-        "disability-services.en.html"
-      ],
-      "label": "学ぶことの困りごと（学習障害など）の節：NPO法人えじそんくらぶ（ADHDの理解と支援の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
-    },
-    {
-      "url": "https://www.sapie.or.jp/",
-      "pages": [
-        "disability-services.html",
-        "disability-services.en.html"
-      ],
-      "label": "学ぶことの困りごと（学習障害など）の節：サピエ（視覚障害者等情報総合ネットワーク）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
-    },
-    {
-      "url": "https://www.nichibenren.or.jp/legal_advice.html",
-      "pages": [
-        "troubles.html",
-        "troubles.en.html"
-      ],
-      "label": "困りごとの逆引き・差別いじめ：日本弁護士連合会 法律相談のご案内。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
-    },
-    {
-      "url": "https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/",
-      "pages": [
-        "hidden-support.en.html",
-        "hidden-support.html",
-        "life-restart.en.html",
-        "life-restart.html"
-      ],
-      "label": "全国健康保険協会（協会けんぽ）「傷病手当金」（人生の再建ノート・知らないと受けられない支援。公的な医療保険の保険者。2026-12-17 に追加、同日に運用者が承認）"
     },
     {
       "url": "https://www.tdgc.jp/areainfo/teiden/",

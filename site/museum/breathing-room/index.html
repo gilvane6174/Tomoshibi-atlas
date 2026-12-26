@@ -43,6 +43,7 @@
   <button type="button" data-w="storm">嵐・ハリケーン</button>
   <button type="button" data-w="snow">雪</button>
   <button type="button" data-w="night">星空</button>
+  <button type="button" data-w="sakura">桜</button>
   <button type="button" data-w="auto">自動に戻す</button>
 </div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
@@ -53,7 +54,7 @@
   <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
   <button id="restart" type="button">最初から</button>
-  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
   <button id="immerse" type="button">鑑賞モード</button>
 </div>
 <button id="restore" type="button">操作を表示</button>
@@ -74,11 +75,12 @@
   <li><b>長押し</b>：押しているあいだ、いっしょに息を吸います。鯨は少しふくらみ、白い部屋では森の木々が伸びて花が咲きます。指をはなすと、ゆっくり吐いて元に戻ります。</li>
   <li><b>三つの光の輪に合わせて呼吸</b>：白い部屋の立方体のまわりに、琥珀色の輪が三つ重なっています。輪が4秒かけて広がるあいだに吸い、6秒かけて縮むあいだに吐きます。鼓動のたびに、細い光の波が輪から順にこぼれます。長押し中は、輪が息の深さを映します。苦しくなったら、いつもの呼吸に戻してください。</li>
   <li><b>マウスを動かす</b>（パソコン）：景色が少しだけ奥行きをもって動きます。</li>
-  <li><b>景色を選ぶ</b>：晴れ・雨・大雨・嵐・雪・星空を選べます。星空では星座がつながり、雪では白い世界の物語が始まります。雪と星空は、晴れるとすぐにまた雪（星空）に戻って、くり返します。</li>
+  <li><b>景色を選ぶ</b>：晴れ・雨・大雨・嵐・雪・星空・桜を選べます。桜は、ここで選んだときだけ現れます。森の木々が満開の桜になり、花びらが立方体の中にも外にも舞い続けます。星空では星座がつながり、雪では白い世界の物語が始まります。雪と星空は、晴れるとすぐにまた雪（星空）に戻って、くり返します。</li>
   <li><b>雷の光・速さ・鑑賞モード</b>：嵐のときは、ときどき画面全体が一度光り、稲妻が一本落ちます（強い点滅はしません。端末で「動きを減らす」を選んでいると弱くなります）。まぶしいときは「雷の光」で「なし」にできます。鑑賞モードでは操作を隠して景色だけになります。</li>
   <li><b>はじめの映像をとばす・最初から・文字で見る</b>：海と鯨の場面をとばしたり、最初から見たり、いまの景色を文字で読んだりできます。</li>
 </ul></section>
 
+<script src="../museum-quality.js"></script>
 <script src="breathing-room.js"></script>
 <script src="bgm.js" data-preset="breath"></script>
 <script src="../museum-ui.js"></script>

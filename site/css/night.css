@@ -1,0 +1,16 @@
+/* 「今、世界のどこかでは」と「夜に読む短い文章」（js/night.js）。今日の世界と、さびしい夜にのページで使う。色は、まわりの文字の色にあわせる */
+.nw-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.nw-list li { display: grid; grid-template-columns: 8.5em 4.8em 1fr; gap: 2px 14px; align-items: baseline; padding: 11px 2px; border-bottom: 1px solid rgba(140, 150, 170, .28); line-height: 1.75; }
+.nw-list b { font-weight: 600; } .nw-list time { font-variant-numeric: tabular-nums; opacity: .8; }
+.nw-near { margin: 14px 0 0; line-height: 1.9; } .nw-near[hidden] { display: none; }
+.nw-btn { margin: 16px 0 0; padding: 10px 18px; min-height: 44px; border: 1px solid rgba(140, 150, 170, .55); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.nw-btn:hover { background: rgba(140, 150, 170, .16); } .nw-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.nr-body { margin-top: 10px; padding: 20px 22px 16px; border-left: 2px solid rgba(214, 170, 100, .75); background: rgba(150, 160, 180, .08); }
+.nr-body .nr-title { margin: 0 0 12px; padding: 0; border: 0; font-family: var(--font-serif, serif); font-size: 19px; font-weight: 600; letter-spacing: .06em; }
+.nr-body .nr-sub { margin: 20px 0 8px; padding: 0; border: 0; font-size: 14px; font-weight: 600; opacity: .85; }
+.nr-text p { margin: 0 0 1.1em; font-family: var(--font-serif, serif); font-size: 17px; line-height: 2.15; letter-spacing: .05em; }
+.nr-en p { line-height: 1.95; letter-spacing: .01em; } .nr-sub + .nr-text p { font-size: 15px; opacity: .85; }
+.nr-src { margin: 14px 0 0; font-size: 13px; line-height: 1.8; opacity: .85; }
+.nr-src a { color: inherit; text-underline-offset: 4px; }
+@media (max-width: 560px) { .nw-list li { grid-template-columns: 1fr auto; } .nw-list li > span { grid-column: 1 / -1; } .nr-body { padding: 16px 16px 12px; } }
+@media print { .nw-btn { display: none; } }

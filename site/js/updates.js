@@ -1,6 +1,7 @@
 // 更新一覧のページ：「サイトの更新」（data/changelog.json）と「セキュリティ対策」（data/security-log.json）をタブで切り替える。
 // 文字はすべて textContent で入れる（HTML として解釈しない）。出典のリンクは https のものだけ（組み立て時に許可リストで検査済み）。
 // 外部への通信はしない（同じサイトの JSON だけを読む）。
+import { sourceName } from './source-name.js';
 import { revealResults } from './reveal.js';
 import { showPaged } from './pager.js';
 
@@ -103,12 +104,12 @@ export function securityItem(e) {
       if (i) p.append(document.createTextNode(isEn ? ', ' : '、'));
       const href = s.url ? safeUrl(s.url) : null;
       if (href) {
-        const a = el('a', null, s.name);
+        const a = el('a', null, sourceName(s.name, isEn ? 'en' : 'ja'));
         a.href = href;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         p.append(a);
-      } else p.append(document.createTextNode(s.name));
+      } else p.append(document.createTextNode(sourceName(s.name, isEn ? 'en' : 'ja')));
     });
     li.append(p);
   }

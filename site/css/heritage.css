@@ -62,10 +62,10 @@ body.heritage a:focus-visible, body.heritage input:focus-visible { outline: 2px 
 .wh-c::before { background: #b97a8b; }
 .wh-n::before { background: #5f8a4c; }
 .wh-no { font-family: var(--font-serif); font-size: 12px; color: var(--text-faint); letter-spacing: 0.1em; }
-.wh-kind { position: absolute; top: 12px; right: 14px; font-size: 11.5px; padding: 1px 9px; border-radius: 999px; }
+.wh-kind { position: absolute; top: 12px; right: 14px; font-size: 12px; padding: 1px 9px; border-radius: 999px; }
 .wh-c .wh-kind { color: #7e3a4f; background: rgba(201, 141, 160, 0.18); }
 .wh-n .wh-kind { color: #355c26; background: rgba(95, 138, 76, 0.16); }
-.wh-new { align-self: flex-start; font-size: 11.5px; color: #6b420f; background: rgba(217, 181, 106, 0.3); padding: 0 8px; border-radius: 999px; }
+.wh-new { align-self: flex-start; font-size: 12px; color: #6b420f; background: rgba(217, 181, 106, 0.3); padding: 0 8px; border-radius: 999px; }
 .wh-name { font-weight: 600; font-size: 15px; color: #26301f; padding-right: 64px; }
 .wh-sub { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
 .wh-meta { font-size: 12.5px; color: var(--text-dim); }

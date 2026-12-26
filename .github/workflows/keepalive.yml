@@ -1,0 +1,46 @@
+# 自動の更新が60日で止まらないように、月に2回、このリポジトリのワークフローへ「有効のまま」と伝える（2026-12-26 運用者の決定）。
+# GitHub は、公開リポジトリに60日間動きが無いと、定時の実行を止める。
+#
+# 安全のための約束（中身は scripts/check-repo.mjs が一字一句で確かめる。変えるときは、両方を直す）：
+#   - 権限は actions: write の1つだけ。ファイルを読む権限も、書き換える権限も持たない。この権限を持つのは、このファイルだけ
+#   - リポジトリの中身を取り出さない。外部の処理（uses）・外部の部品を使わない。動かすのは下の決まった命令だけ
+#   - 秘密情報は使わない。GitHub がその回だけ発行する鍵を使う
+#   - 人が手で止めたワークフローは、そのままにする（緊急停止を打ち消さない）
+name: 自動の更新を続ける（月2回）
+
+on:
+  schedule:
+    - cron: '7 2 1,15 * *' # 毎月1日と15日の 11:07（日本時間）
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    name: 有効のままにする
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: 動いているものと、60日で止められたものだけを有効にする
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          again() { "$@" || { sleep 20; "$@"; }; }
+          for f in deploy.yml patrol.yml link-check.yml codeql.yml keepalive.yml; do
+            state=$(again gh api "repos/$REPO/actions/workflows/$f" --jq .state)
+            case "$state" in
+              active|disabled_inactivity)
+                again gh api -X PUT "repos/$REPO/actions/workflows/$f/enable"
+                echo "$f：有効のまま" ;;
+              *)
+                echo "$f：人が止めたものなので、触らない" ;;
+            esac
+          done

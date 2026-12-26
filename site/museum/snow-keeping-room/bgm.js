@@ -298,6 +298,10 @@
         else if (d.t === 'shake') { burst(t, 110, 1, 0.12, 0.25, { type: 'lowpass', rv: 0.3 }); for (let i = 0; i < 4; i++) note(mf([71, 68, 66, 64][i]), t + 0.4 + i * 0.22, 'box', 0.03, { rv: 0.8 }); }
         else if (d.t === 'full') [64, 68, 71, 76, 80, 83, 88].forEach((m, i) => note(mf(m), t + i * 0.18, 'bell', 0.022, { rv: 1.2, ec: 0.25 }));
         else if (d.t === 'page') note(mf(83), t, 'glass', 0.02, { rv: 1.2, ec: 0.3 });
+        else if (d.t === 'purr') { // のどを鳴らす音：低い息を、こまかくふるわせる。小さく、五呼吸ぶん
+          const t0 = t + S.t0, s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 210; const am = ctx.createGain(); am.gain.value = 0.5; const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = 25; const od = ctx.createGain(); od.gain.value = 0.5; o.connect(od); od.connect(am.gain);
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); for (let i = 0; i < 5; i++) { const q = t0 + i * 1.9; g.gain.linearRampToValueAtTime(0.09, q + 0.5); g.gain.linearRampToValueAtTime(0.03, q + 1.05); g.gain.linearRampToValueAtTime(0.075, q + 1.45); g.gain.linearRampToValueAtTime(0.02, q + 1.9); } g.gain.linearRampToValueAtTime(0.0001, t0 + 10.2);
+          s.connect(f); f.connect(am); am.connect(g); out(g, { rv: 0.08 }); s.start(t0); o.start(t0); s.stop(t0 + 10.4); o.stop(t0 + 10.4); }
       });
     },
     step(t, u) {

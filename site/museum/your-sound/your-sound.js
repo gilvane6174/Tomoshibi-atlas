@@ -27,6 +27,7 @@
     const R = { scale: 0.5, bloom: 1 };
     // 最初に選んだ「君」（犬・猫・うさぎ・ハムスター）。選ばれていなければ、これまでどおり丸まった光だけ
     let PET = null, petDraw = null, petWarm = null, sceneW = 1;
+    const PET_UP = 30; // 座布団の上にちょこんとのって見える高さ（大きくすると上へ）
     R.setPet = (p) => { PET = p || null; };
     let TL = { dur: 1, sections: [{ id: 'intro', t: 0 }], lines: [] };
     let lastSing = 0;
@@ -615,13 +616,13 @@
         x.restore();
         // 姿そのものは、光のにじみをかけたあとで、くっきり描く（R.render の最後）
         const m = x.getTransform();
-        const spec = { m, cx: cx - 14 * u, cy: cy - 6 * u, s: 166 * u, t: a * MS, o: { sp: PET.sp, br: PET.br, col: PET.col, look: ss(0.3, 1, turn), alpha: pa } };
+        const spec = { m, cx: cx - 14 * u, cy: cy - PET_UP * u, s: 166 * u, t: a * MS, o: { sp: PET.sp, br: PET.br, col: PET.col, pat: PET.pat, pc: PET.pc, look: ss(0.3, 1, turn), alpha: pa, tint: [255, 196, 140] } };
         if (pa > 0.004 && (!petDraw || pa > petDraw.o.alpha)) petDraw = spec;
         else if (!petWarm) { spec.o.warm = true; petWarm = spec; }
       } else if (PET && PETS && amt > 0 && !petWarm) {
         // まだ姿は見せないが、絵だけ先に用意しておく（あらわれるときに、つかえないように）
         const m = x.getTransform();
-        petWarm = { m, cx: cx - 14 * u, cy: cy - 6 * u, s: 166 * u, t: a * MS, o: { sp: PET.sp, br: PET.br, col: PET.col, look: 0, alpha: 0, warm: true } };
+        petWarm = { m, cx: cx - 14 * u, cy: cy - PET_UP * u, s: 166 * u, t: a * MS, o: { sp: PET.sp, br: PET.br, col: PET.col, pat: PET.pat, pc: PET.pc, look: 0, alpha: 0, warm: true } };
       }
     }
     // 光の足あと：座布団から、窓の光のほうへ、ひとつずつ（k 0〜1）
@@ -985,15 +986,18 @@
       const neb = [[0.2, 0.28, SP.lilac], [0.8, 0.2, SP.teal], [0.62, 0.66, SP.rose], [0.28, 0.78, SP.cool], [0.92, 0.82, SP.lilac]];
       neb.forEach((n, i) => sprE(x, n[2], (n[0] + Math.sin(a * 0.01 * MS + i) * 0.04) * W, (n[1] + Math.cos(a * 0.012 * MS + i) * 0.03) * H, 600 * u, 420 * u, 0.26));
       sprE(x, SP.gold, W * 0.5, H * 0.62, 700 * u, 260 * u, 0.1);
+      // 語りの文字が出るまんなかには、光の丸をかけない（近づくほど、静かに薄くなる）
+      const hw = (W > H ? 0.33 : 0.47) * W, hh = (W > H ? 0.075 : 0.085) * H;
+      const open = (px, py, r) => ss(1, 1.45, Math.max(Math.abs(px - W / 2) / (hw + r), Math.abs(py - H / 2) / (hh + r)));
       for (const s of STARS) {
-        const tw = 0.75 + 0.25 * Math.sin(a * MS * TAU / s.per + s.ph);
-        spr(x, SP.white, s.nx * W, s.ny * H * 0.95, s.r * u * 2.6, Math.min(1, s.a * tw * 1.1));
-        if (s.r > 2.2) spr(x, BK.gold, s.nx * W, s.ny * H * 0.95, s.r * u * 9, 0.28 * tw);
+        const tw = 0.75 + 0.25 * Math.sin(a * MS * TAU / s.per + s.ph), sx = s.nx * W, sy = s.ny * H * 0.95;
+        spr(x, SP.white, sx, sy, s.r * u * 2.6, Math.min(1, s.a * tw * 1.1) * mix(0.15, 1, open(sx, sy, 0)));
+        if (s.r > 2.2) spr(x, BK.gold, sx, sy, s.r * u * 9, 0.28 * tw * open(sx, sy, s.r * u * 9));
       }
       for (const f of FLOAT) {
         const yy = wrap(f.ny * H - a * f.vy * u * MS, -40, H + 40), xx = f.nx * W + Math.sin(a * 0.09 * MS + f.ph) * 24 * u;
         const big = f.z > 0.9;
-        spr(x, big ? BK.gold : (f.c < 0.6 ? SP.gold : SP.warm), xx, yy, (big ? 36 + f.r * 4 : f.r) * u, f.a * (big ? 0.1 : 0.55));
+        spr(x, big ? BK.gold : (f.c < 0.6 ? SP.gold : SP.warm), xx, yy, (big ? 36 + f.r * 4 : f.r) * u, f.a * (big ? 0.1 : 0.55) * open(xx, yy, (big ? 36 + f.r * 4 : f.r) * u));
       }
       glow(x, W * 0.5, H * 1.06, 760 * u, [120, 70, 90], 0.22, 0.4);
       reset(x);
@@ -1103,11 +1107,12 @@
     // =================================================================
     // 筆致の層：景色の上に、細く細かい筆の線を重ねる
     // ・景色そのもの（下絵）は見えたまま。その上に、色とりどりの細い線を、形の流れにそって何本も重ねる
-    // ・決まった場所に置いた「筆の席」を、少しずつ順番に塗り直す。古い線はゆっくり薄れて消える（ちらつかない）
     // ・線は両はしがすっと細くなる形（太い丸い筆・黒い走り書きは使わない）
     // ・色は景色の色を読み、明るさをそろえたまま、影に青・すみれ、なかほどにばら色・橙、光にクリーム・金を少しだけ
     // =================================================================
-    const BRS = { c: null, x: null, W: 0, H: 0, mid: [], fine: [], im: 0, ifn: 0, lastT: -9, fresh: true };
+    // 筆の層は2枚。見えていない1枚に少しずつ描きため、できあがったら、ゆっくり溶けるように入れかえる
+    // （一本ずつ現れたり消えたりしないので、ざらつかない）
+    const BRS = { cur: null, nxt: null, W: 0, H: 0, mid: [], fine: [], im: 0, ifn: 0, ph: 0, p: 0, lastT: -9, lastA: 0, n: 0, fresh: true, D: null, sk: 0 };
     R.brush = 1;   // 筆の量（重い端末では自動で下げる）
     R.reset = () => { BRS.fresh = true; };
     function brushSlots(W, H) {
@@ -1167,25 +1172,34 @@
     // calm：場面の移り変わりのあいだ（0〜1）。仮の境目を「形」と見まちがえないように
     function brushPaint(base, W, H, t, a, fl, calm) {
       fl = fl || FLOW.v1; calm = calm || 0;
-      if (!BRS.c || BRS.W !== W || BRS.H !== H) {
-        BRS.c = mk(W, H); BRS.x = BRS.c.getContext('2d'); BRS.W = W; BRS.H = H; brushSlots(W, H); BRS.fresh = true;
+      if (!BRS.cur || BRS.W !== W || BRS.H !== H) {
+        BRS.cur = mk(W, H); BRS.nxt = mk(W, H); BRS.W = W; BRS.H = H; brushSlots(W, H); BRS.fresh = true;
       }
-      const x = BRS.x;
-      const jump = BRS.fresh || Math.abs(t - BRS.lastT) > 2.5;
-      BRS.lastT = t;
-      // 色を読む小さな見本（景色を縮めたもの）
+      const jump = BRS.fresh || Math.abs(t - BRS.lastT) > 2.5, da = clamp(a - BRS.lastA, 0, 0.12);
+      BRS.lastT = t; BRS.lastA = a;
+      // 0：次の1枚を描きためる　1：溶けるように入れかえる
+      const PAINT = 1.5, FADE = 1.9;
+      const painting = jump || BRS.ph === 0;
+      // 色を読む小さな見本（景色を縮めたもの）。描いているあいだだけ、何こまかに1回読む
       const sw = 240, sh = Math.max(2, Math.round((240 * H) / W));
-      if (smpC.width !== sw || smpC.height !== sh) { smpC.width = sw; smpC.height = sh; }
-      const sx = smpC.getContext('2d');
-      reset(sx); sx.drawImage(base, 0, 0, sw, sh);
-      const D = sx.getImageData(0, 0, sw, sh).data;
+      if (painting && (jump || !BRS.D || BRS.sk-- <= 0)) {
+        BRS.sk = 3;
+        if (smpC.width !== sw || smpC.height !== sh) { smpC.width = sw; smpC.height = sh; }
+        const sx = smpC.getContext('2d', { willReadFrequently: true });
+        reset(sx); sx.drawImage(base, 0, 0, sw, sh);
+        BRS.D = sx.getImageData(0, 0, sw, sh).data;
+      }
+      const D = BRS.D;
       const at = (ix, iy) => { ix = ix < 0 ? 0 : ix >= sw ? sw - 1 : ix | 0; iy = iy < 0 ? 0 : iy >= sh ? sh - 1 : iy | 0; return (iy * sw + ix) * 4; };
       const lumAt = (i) => D[i] * 0.3 + D[i + 1] * 0.55 + D[i + 2] * 0.15;
-      reset(x);
-      let batches = 1;
-      if (jump) { x.clearRect(0, 0, W, H); batches = reduce ? 30 : 8; BRS.fresh = false; }
-      else if (!reduce) { x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.03; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); reset(x); }
-      const rate = (reduce ? 30 : 24) / Math.max(0.35, R.brush), kx = sw / W, ky = sh / H, q = BRS.q;
+      let part = 0; // この回に描く割合
+      if (jump) { BRS.fresh = false; BRS.ph = 0; BRS.p = 0; BRS.im = BRS.ifn = 0; const c = BRS.cur.getContext('2d'); reset(c); c.clearRect(0, 0, W, H); part = reduce ? 1 : 0.5; }
+      else if (!reduce && BRS.ph === 0) {
+        if (BRS.p === 0) { const c = BRS.nxt.getContext('2d'); reset(c); c.clearRect(0, 0, W, H); BRS.im = BRS.ifn = 0; BRS.n++; }
+        part = Math.min(1 - BRS.p, Math.max(da, 0.004) / PAINT); BRS.p += part;
+      } else if (!reduce) BRS.p += da / FADE;
+      const x = (jump ? BRS.cur : BRS.nxt).getContext('2d'); reset(x);
+      const kx = sw / W, ky = sh / H, q = BRS.q;
       const flow0 = fl.ang, sws = fl.sw || [];
       function angAt(px, py, ix, iy, sl) {
         const gx = lumAt(at(ix + 1, iy)) - lumAt(at(ix - 1, iy)), gy = lumAt(at(ix, iy + 1)) - lumAt(at(ix, iy - 1));
@@ -1200,32 +1214,36 @@
         }
         return [Math.atan2(vy, vx) / 2 + sl.aj * 0.35, g];
       }
-      for (let b = 0; b < batches; b++) {
-        const nM = Math.ceil(BRS.mid.length / rate), nF = Math.ceil(BRS.fine.length / rate);
-        for (let k = 0; k < nM; k++) {
-          const sl = BRS.mid[BRS.im]; BRS.im = (BRS.im + 1) % BRS.mid.length;
-          const ix = sl.x * kx, iy = sl.y * ky, i = at(ix, iy), c = [D[i], D[i + 1], D[i + 2]];
-          const ag = angAt(sl.x, sl.y, ix, iy, sl);
+      // 筆の席は、1枚ごとに流れの向きへ少しだけずらす（絵の具が、ゆっくり流れていくように見える）
+      const drift = (sl, ang, k) => { const d = ((((BRS.n * 0.21 + sl.j1) % 1) - 0.5) * k) * q; return [sl.x + Math.cos(ang) * d, sl.y + Math.sin(ang) * d]; };
+      const lay = (list, idx, fine) => {
+        const use = Math.round(list.length * clamp(R.brush, 0.4, 1)), end = Math.min(use, idx + Math.ceil(use * part));
+        for (; idx < end; idx++) {
+          const sl = list[idx], ix = sl.x * kx, iy = sl.y * ky, ag = angAt(sl.x, sl.y, ix, iy, sl), p = drift(sl, ag[0], fine ? 11 : 16);
+          const i = at(p[0] * kx, p[1] * ky), c = [D[i], D[i + 1], D[i + 2]];
           // 縁の近くでは短く（形をくずさない）
-          const sh2 = 1 - 0.65 * (1 - 0.7 * calm) * clamp(ag[1] / 30, 0, 1);
-          bstroke(x, sl.x, sl.y, ag[0], sl.len * sh2, sl.w * (0.75 + 0.25 * sh2), sl.bend, brushCol(c, sl, a, sl.x, sl.y, false), 0.5 + sl.j2 * 0.3);
+          const sh2 = fine ? 1 - 0.5 * clamp(ag[1] / 40, 0, 1) : 1 - 0.65 * (1 - 0.7 * calm) * clamp(ag[1] / 30, 0, 1);
+          if (fine) bstroke(x, p[0], p[1], ag[0], sl.len * sh2, sl.w, sl.bend * 1.4, brushCol(c, sl, a, sl.x, sl.y, true), 0.5 + sl.j3 * 0.3);
+          else bstroke(x, p[0], p[1], ag[0], sl.len * sh2, sl.w * (0.75 + 0.25 * sh2), sl.bend, brushCol(c, sl, a, sl.x, sl.y, false), 0.5 + sl.j2 * 0.3);
         }
-        for (let k = 0; k < nF; k++) {
-          const sl = BRS.fine[BRS.ifn]; BRS.ifn = (BRS.ifn + 1) % BRS.fine.length;
-          const ix = sl.x * kx, iy = sl.y * ky, i = at(ix, iy), c = [D[i], D[i + 1], D[i + 2]];
-          const ag = angAt(sl.x, sl.y, ix, iy, sl);
-          const sh2 = 1 - 0.5 * clamp(ag[1] / 40, 0, 1);
-          bstroke(x, sl.x, sl.y, ag[0], sl.len * sh2, sl.w, sl.bend * 1.4, brushCol(c, sl, a, sl.x, sl.y, true), 0.55 + sl.j3 * 0.35);
-        }
-      }
-      reset(x);
-      // 下絵の上に、筆の線を重ねる
+        return idx;
+      };
+      if (part > 0) { BRS.im = lay(BRS.mid, BRS.im, false); BRS.ifn = lay(BRS.fine, BRS.ifn, true); reset(x); }
+      if (jump) { BRS.im = BRS.ifn = 0; }
+      // 下絵の上に、筆の線を重ねる。場面が変わるあいだは筆を薄くして、下絵の新しい色を先に見せる
       const P = buf('bp', W, H), px2 = P.getContext('2d');
       reset(px2); px2.globalCompositeOperation = 'copy';
       if ('imageSmoothingQuality' in px2) px2.imageSmoothingQuality = 'high';
       px2.drawImage(base, 0, 0, W, H);
-      px2.globalCompositeOperation = 'source-over'; px2.globalAlpha = 0.92; px2.drawImage(BRS.c, 0, 0);
+      const A0 = 0.92 * (1 - 0.5 * calm), wf = BRS.ph === 1 ? ss(0, 1, BRS.p) : 0;
+      px2.globalCompositeOperation = 'source-over';
+      px2.globalAlpha = (A0 * (1 - wf)) / Math.max(0.05, 1 - A0 * wf); if (wf < 1) px2.drawImage(BRS.cur, 0, 0);
+      if (wf > 0) { px2.globalAlpha = A0 * wf; px2.drawImage(BRS.nxt, 0, 0); }
       reset(px2);
+      if (!reduce && !jump && BRS.p >= 0.999) {
+        if (BRS.ph === 1) { const c = BRS.cur; BRS.cur = BRS.nxt; BRS.nxt = c; }
+        BRS.ph = 1 - BRS.ph; BRS.p = 0;
+      }
       return P;
     }
     // ---- 場面の移り変わり：大きな筆で、次の景色を塗り重ねていく ----
@@ -1395,7 +1413,9 @@
 
   // ---- 大きさ（画面の細かさに合わせて、くっきり描く）----
   const coarse = !!(G.matchMedia && G.matchMedia('(pointer: coarse)').matches);
-  let pxCap = coarse ? 3.0e6 : 4.2e6, dirty = true;
+  const qSel = $('quality'), QCAP = { eco: 0.8e6, auto: coarse ? 2.2e6 : 2.9e6, high: 4.6e6 }; // 画質（../museum-quality.js）
+  let pxCap = QCAP.auto, dirty = true;
+  if (qSel) qSel.addEventListener('change', () => { pxCap = QCAP[qSel.value] || QCAP.auto; resize(); });
   function resize() {
     const dpr = Math.min(coarse ? 2.5 : 2, G.devicePixelRatio || 1);
     let w = Math.max(1, G.innerWidth) * dpr, h = Math.max(1, G.innerHeight) * dpr;
@@ -1471,7 +1491,7 @@
   }
 
   // ---- 描画ループ ----
-  let rafId = 0, lastFrame = 0, slow = 0, frames = 0, holdUntil = 0;
+  let rafId = 0, lastFrame = 0, gap = 33, slow = 0, frames = 0, holdUntil = 0;
   function drawNow() {
     const t = Math.min(clockT(), DUR), a = animT(t);
     const t0 = perf();
@@ -1479,11 +1499,11 @@
     const dt = perf() - t0;
     // 重い端末では、自動で少しずつ軽くする（筆の数 → 景色の下絵の細かさ → 画面の細かさ の順）
     frames++; slow = slow * 0.95 + dt * 0.05;
-    if (frames > 40 && slow > 24) {
+    if (frames > 40 && (slow > 24 || gap > 46)) {
       if (R.brush > 0.55) R.brush = Math.max(0.5, R.brush - 0.15);
       else if (R.scale > 0.36) R.scale = Math.max(0.34, R.scale - 0.06);
       else if (pxCap > 1.2e6) { pxCap *= 0.75; resize(); }
-      frames = 0; slow = 16;
+      frames = 0; slow = 16; gap = 33;
     }
     if (S.started) {
       if (!S.ended) showLine(lineAt(t));
@@ -1500,6 +1520,7 @@
     const minGap = !S.started ? 1000 / 12 : S.ended ? 1000 / 24 : 1000 / 36;
     if (!S.started && now < holdUntil) return;
     if (now - lastFrame < minGap && !dirty) return;
+    if (S.started && !S.ended && lastFrame) gap = gap * 0.95 + Math.min(200, now - lastFrame) * 0.05; // 画面に出るまでの間隔も見る（絵を出す側が重いとき）
     lastFrame = now; dirty = false;
     const t = drawNow();
     if (S.started && !S.ended && clockT() >= DUR) finish();
@@ -1629,17 +1650,19 @@
   // 始める前の画面を触っているあいだは、景色を描くのを少し待つ（ボタンの反応を最優先に）
   if (startBox) startBox.addEventListener('pointerdown', () => { holdUntil = perf() + 450; }, { passive: true });
 
-  // ---- 「君」をえらぶ（犬・猫・うさぎ・ハムスター → 種類 → 毛の色）----
+  // ---- 「君」をえらぶ（犬・猫・うさぎ・ハムスター → 種類 → 全身の毛の色 → 模様）----
   // 選んだものはこのページを開いているあいだだけ使う（保存しない）。「えらばない」なら、これまでどおり丸まった光のまま
   // ボタンは一度だけ作り、押したときは表示だけを切りかえる（作り直さないので、1回で確実に反応する）
   const PETS = G.YS_PETS, pickBox = $('petPick');
   if (PETS && pickBox) {
-    const sel = { sp: '', br: '', col: 0 };
+    const sel = { sp: '', br: '', col: 0, pat: 'none', pc: 0 };
     const mkEl = (tag, cls, txt) => { const e = D.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const spRow = mkEl('div', 'ys-pp-row'); spRow.setAttribute('role', 'group'); spRow.setAttribute('aria-label', T('どの子ですか', 'Who were they?'));
     const brWrap = mkEl('label', 'ys-pp-br'); const brTxt = mkEl('span', null, T('種類', 'Breed')); const brSel = mkEl('select'); brSel.id = 'petBreed';
     brWrap.appendChild(brTxt); brWrap.appendChild(brSel);
-    const colRow = mkEl('div', 'ys-pp-cols'); colRow.setAttribute('role', 'group'); colRow.setAttribute('aria-label', T('毛の色', 'Coat colour'));
+    const colH = mkEl('p', 'ys-pp-lab', T('毛の色（全身）', 'Coat color (all over)')), colRow = mkEl('div', 'ys-pp-cols'); colRow.setAttribute('role', 'group'); colRow.setAttribute('aria-label', T('毛の色（全身）', 'Coat color (all over)'));
+    const patWrap = mkEl('label', 'ys-pp-br'), patSel = mkEl('select'); patSel.id = 'petPattern'; patWrap.appendChild(mkEl('span', null, T('模様', 'Pattern'))); patWrap.appendChild(patSel);
+    const pcH = mkEl('p', 'ys-pp-lab', T('模様の色', 'Pattern color')), pcRow = mkEl('div', 'ys-pp-cols ys-pp-cols2'); pcRow.setAttribute('role', 'group'); pcRow.setAttribute('aria-label', T('模様の色', 'Pattern color'));
     const prev = mkEl('canvas', 'ys-pp-prev'); prev.setAttribute('aria-hidden', 'true');
     const status = mkEl('p', 'ys-pp-status'); status.setAttribute('aria-live', 'polite');
     const spBtns = {};
@@ -1649,47 +1672,50 @@
       b.addEventListener('click', () => choose(k)); spRow.appendChild(b); spBtns[k] = b;
     }
     noneBtn.addEventListener('click', () => choose('')); spRow.appendChild(noneBtn);
-    let colBtns = [], colFor = '';
+    let colBtns = [], pcBtns = [];
+    const css3 = (c) => 'rgb(' + c.join(',') + ')';
     function fillBreeds() {
       while (brSel.firstChild) brSel.removeChild(brSel.firstChild);
+      while (patSel.firstChild) patSel.removeChild(patSel.firstChild);
       const L = PETS.LIST[sel.sp];
       for (const b of L.br) { const o = mkEl('option', null, T(b.ja, b.en)); o.value = b.id; brSel.appendChild(o); }
-      brSel.value = sel.br;
+      for (const b of L.pats) { const o = mkEl('option', null, T(b.ja, b.en)); o.value = b.id; patSel.appendChild(o); }
+      brSel.value = sel.br; patSel.value = sel.pat;
     }
-    function fillCols() {
-      if (colFor !== sel.sp) {
-        colFor = sel.sp;
-        while (colRow.firstChild) colRow.removeChild(colRow.firstChild);
-        colBtns = PETS.LIST[sel.sp].cols.map((c, i) => {
-          const b = mkEl('button', 'ys-pp-col'); b.type = 'button';
-          b.style.backgroundColor = 'rgb(' + c.c.join(',') + ')';
-          if (c.patch) b.style.backgroundImage = 'linear-gradient(135deg, transparent 50%, rgb(' + c.patch.join(',') + ') 50%)';
-          if (c.calico) b.style.backgroundImage = 'linear-gradient(135deg, rgb(226,140,70) 33%, transparent 33%, transparent 66%, rgb(50,44,46) 66%)';
-          b.title = T(c.ja, c.en); b.setAttribute('aria-label', T(c.ja, c.en));
-          b.addEventListener('click', () => { sel.col = i; apply(); });
-          colRow.appendChild(b); return b;
-        });
-      }
-      colBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === sel.col ? 'true' : 'false'));
+    // 色見本のボタン（毛の色・模様の色）。一度だけ作る
+    function swatches(row, list, set) {
+      return list.map((c, i) => {
+        const b = mkEl('button', 'ys-pp-col' + (c.c ? '' : ' ys-pp-auto'), c.c ? null : T('自動', 'Auto')); b.type = 'button';
+        if (c.c) b.style.backgroundColor = css3(c.c);
+        b.title = T(c.ja, c.en); b.setAttribute('aria-label', T(c.ja, c.en));
+        b.addEventListener('click', () => { set(i); apply(); });
+        row.appendChild(b); return b;
+      });
     }
     function apply() {
       for (const k in spBtns) spBtns[k].setAttribute('aria-pressed', k === sel.sp ? 'true' : 'false');
       noneBtn.setAttribute('aria-pressed', sel.sp ? 'false' : 'true');
-      brWrap.hidden = colRow.hidden = prev.hidden = !sel.sp;
-      if (!sel.sp) { R.setPet(null); status.textContent = T('最後まで、丸まった光のままです。', '“You” stays a soft, curled light to the end.'); return; }
-      fillCols();
-      const L = PETS.LIST[sel.sp], b = L.br.find((v) => v.id === sel.br) || L.br[0], c = L.cols[sel.col];
-      R.setPet({ sp: sel.sp, br: b.id, col: sel.col });
-      status.textContent = T('最後に、' + c.ja + 'の' + b.ja + 'があらわれます。', 'At the end, ' + (/^[aeiou]/i.test(c.en) ? 'an ' : 'a ') + c.en.toLowerCase() + ' ' + b.en + ' appears.');
+      brWrap.hidden = colH.hidden = colRow.hidden = patWrap.hidden = prev.hidden = !sel.sp;
+      if (!sel.sp) { pcH.hidden = pcRow.hidden = true; R.setPet(null); status.textContent = T('最後まで、丸まった光のままです。', '“You” stays a soft, curled light to the end.'); return; }
+      const L = PETS.LIST[sel.sp], b = L.br.find((v) => v.id === sel.br) || L.br[0], c = PETS.COLS[sel.col], p = L.pats.find((v) => v.id === sel.pat) || L.pats[0];
+      const has = p.id !== 'none';
+      pcH.hidden = pcRow.hidden = !has || p.auto; // 模様を選んだときだけ、模様の色も選べる
+      colBtns.forEach((q, i) => q.setAttribute('aria-pressed', i === sel.col ? 'true' : 'false'));
+      pcBtns.forEach((q, i) => q.setAttribute('aria-pressed', i === sel.pc ? 'true' : 'false'));
+      R.setPet({ sp: sel.sp, br: b.id, col: sel.col, pat: p.id, pc: sel.pc });
+      status.textContent = T('最後に、' + c.ja + 'の' + b.ja + (has ? '（' + p.ja + '）' : '') + 'があらわれます。', 'At the end, ' + (/^[aeiou]/i.test(c.en) ? 'an ' : 'a ') + c.en.toLowerCase() + ' ' + b.en + (has ? ' (' + p.en.toLowerCase() + ')' : '') + ' appears.');
       drawPrev();
     }
     function choose(k) {
       sel.sp = k;
-      if (k) { const L = PETS.LIST[k]; sel.br = L.br[0].id; sel.col = L.br[0].def || 0; fillBreeds(); }
+      if (k) { const L = PETS.LIST[k]; sel.br = L.br[0].id; sel.col = L.br[0].def || 0; sel.pat = 'none'; sel.pc = 0; fillBreeds(); }
       apply();
     }
     brSel.addEventListener('change', () => { sel.br = brSel.value; const b = PETS.LIST[sel.sp].br.find((v) => v.id === sel.br); if (b) sel.col = b.def || 0; apply(); });
-    pickBox.appendChild(spRow); pickBox.appendChild(brWrap); pickBox.appendChild(colRow); pickBox.appendChild(prev); pickBox.appendChild(status);
+    pickBox.appendChild(spRow); pickBox.appendChild(brWrap); pickBox.appendChild(colH); pickBox.appendChild(colRow); pickBox.appendChild(patWrap); pickBox.appendChild(pcH); pickBox.appendChild(pcRow); pickBox.appendChild(prev); pickBox.appendChild(status);
+    patSel.addEventListener('change', () => { sel.pat = patSel.value; sel.pc = 0; apply(); });
+    colBtns = swatches(colRow, PETS.COLS, (i) => { sel.col = i; });
+    pcBtns = swatches(pcRow, PETS.PATC, (i) => { sel.pc = i; });
     // 見本（画面の細かさに合わせて、くっきり。始める前だけ、ゆっくり息をする）
     const pc = prev.getContext('2d'), p0 = perf();
     const pdpr = Math.min(2.5, G.devicePixelRatio || 1), PW = 260, PH = 150;
@@ -1730,7 +1756,7 @@
       pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, prev.width, prev.height); pc.globalAlpha = 1;
       pc.drawImage(bgC, 0, 0);
       pc.setTransform(pdpr, 0, 0, pdpr, 0, 0);
-      PETS.draw(pc, 140, 88, 62, tt, { sp: sel.sp, br: sel.br, col: sel.col, look: 0.62, alpha: 1, detail: 0.8 }); // 見本は、目をあけてこちらを見ている顔
+      PETS.draw(pc, 112, 100, 66, tt, { sp: sel.sp, br: sel.br, col: sel.col, pat: sel.pat, pc: sel.pc, look: 0.62, alpha: 1, detail: 0.8 }); // 見本は、目をあけてこちらを見ている顔
     }
     const prevTimer = setInterval(() => { if (S.started) { clearInterval(prevTimer); return; } if ((!startBox || !startBox.hidden) && !reduce && perf() >= holdUntil) drawPrev(); }, 1000 / 8);
     choose('dog');

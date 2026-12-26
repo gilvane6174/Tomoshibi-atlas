@@ -13,6 +13,7 @@
 import { fetchBytes } from './lib/http.mjs';
 import { readJson, cleanText, stripTags, isAllowedUrl } from './lib/safety.mjs';
 import { parseFeedDate } from './lib/feed.mjs';
+import { eachBody, firstBody, firstTag, openCdata } from './lib/xml-read.mjs';
 import { decodeFeed } from './fetch-feeds.mjs';
 import { RULES, withinDays } from './importance-rules.mjs';
 
@@ -29,7 +30,7 @@ const INT_JA = { '5-': '５弱', '5+': '５強', '6-': '６弱', '6+': '６強',
 const INT_EN = { '5-': '5 Lower', '5+': '5 Upper', '6-': '6 Lower', '6+': '6 Upper', 7: '7' };
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const decode = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+const decode = (s) => openCdata(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
   if (e[0] === '#') {
     const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
     return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '';
@@ -37,9 +38,9 @@ const decode = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(
   return ENT[e.toLowerCase()] ?? m;
 });
 // 名前空間の接頭辞（jmx_eb: など）は付いていてもいなくてもよい
-const block = (b, name) => new RegExp(`<(?:[A-Za-z_][\\w.-]*:)?${name}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:[A-Za-z_][\\w.-]*:)?${name}>`, 'i').exec(b);
+const block = (b, name) => { const body = firstBody(b, name, { prefix: true }); return body === null ? null : [body, body]; };
 const tag = (b, name) => decode(block(b, name)?.[1] || '').trim();
-const attr = (b, name, a) => decode(new RegExp(`<(?:[A-Za-z_][\\w.-]*:)?${name}\\s[^>]*\\b${a}="([^"]*)"`, 'i').exec(b)?.[1] || '').trim();
+const attr = (b, name, a) => { const find = new RegExp(`\\b${a}="([^"]*)"`, 'i'); return decode(find.exec(firstTag(b, name, (t) => find.test(t), { prefix: true }))?.[1] || '').trim(); };
 
 // 個別の電文の URL が許可した形か（https・決まったホスト・決まったパス・? や # なし）
 export function isQuakeDetailUrl(url) {
@@ -68,8 +69,7 @@ export function readQuakeEntries(xml) {
   if (!/<feed[\s>]/i.test(xml) || !/<\/feed>\s*$/i.test(xml)) throw new Error('JMA feed: malformed');
   const entries = [];
   const flash = new Set();
-  for (const m of xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)) {
-    const b = m[1];
+  for (const { body: b } of eachBody(xml, 'entry')) {
     const title = tag(b, 'title');
     const content = cleanText(stripTags(tag(b, 'content')), 200);
     if (title === '震度速報') {
@@ -78,7 +78,7 @@ export function readQuakeEntries(xml) {
       continue;
     }
     if (title !== '震源・震度に関する情報') continue;
-    const href = decode(/<link\s[^>]*\bhref="([^"]+)"/i.exec(b)?.[1] || '');
+    const href = attr(b, 'link', 'href');
     entries.push({ url: href, date: parseFeedDate(tag(b, 'updated')), time: timeKey(content) });
   }
   return { entries, flash };
@@ -185,6 +185,25 @@ export function mergeJmaQuakes(details, previous, now = Date.now()) {
   return { items, errors };
 }
 
+// 「今日の世界」の「この2日の地震」：同じ電文から、最大震度３以上のものを短い記録にする（取りに行く電文は増やさない）
+export const RECENT_INT = ['3', '4', ...JMA_QUAKE_MIN_INT];
+const RECENT_MS = 48 * 3600000;
+export function cleanRecentQuakes(list, now = Date.now()) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((q) => q && /^\d{14}$/.test(q.id) && Number.isFinite(Date.parse(q.at)) && Date.parse(q.at) <= now + 3600000 && Date.parse(q.at) >= now - RECENT_MS && RECENT_INT.includes(q.int) && typeof q.area === 'string' && /^[\p{L}\p{N}ー・、（）() 　]{1,40}$/u.test(q.area) && typeof q.mag === 'string' && /^(\d\.\d)?$/.test(q.mag))
+    .map(({ id, at, int, area, mag }) => ({ id, at: new Date(Date.parse(at)).toISOString(), int, area, mag })).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 20);
+}
+export function recentQuakes(details, prev = [], now = Date.now()) {
+  const byId = new Map(cleanRecentQuakes(prev, now).map((q) => [q.id, q]));
+  for (const d of [...details].sort((a, b) => a.reportAt - b.reportAt)) {
+    if (d.status !== '通常' || d.title !== '震源・震度に関する情報') continue;
+    byId.delete(d.eventId); // 新しい電文で決め直す（取消・震度の訂正）
+    if (d.infoType === '取消' || !Number.isFinite(d.originAt)) continue;
+    byId.set(d.eventId, { id: d.eventId, at: new Date(d.originAt).toISOString(), int: d.maxInt, area: d.area, mag: /(\d\.\d)/.exec(zen(d.magText).replace('．', '.'))?.[1] || '' });
+  }
+  return cleanRecentQuakes([...byId.values()], now);
+}
+
 // 本番の取得。eqvol_l.xml は防災（特別警報など）の取得と同じものを1回だけ読む（fetch-jma.mjs の readEqvolOnce）
 export async function fetchJmaQuakes({ now = Date.now(), since, previous = [], readFeed } = {}) {
   const parsed = readQuakeEntries(decodeFeed(await readFeed()));
@@ -203,6 +222,6 @@ export async function fetchJmaQuakes({ now = Date.now(), since, previous = [], r
     }
   }
   const r = mergeJmaQuakes(details, previous, now);
-  return { items: r.items, raw: picked.length, errors: errors + r.errors };
+  return { items: r.items, raw: picked.length, errors: errors + r.errors, details };
 }
 

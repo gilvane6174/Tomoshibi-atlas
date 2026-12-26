@@ -5,6 +5,7 @@
 // ・毒の棟の入口の注意（#gate）は、どこに触れても入れる（リンクとボタンはそのまま）。「音ありで入る」「音なしで入る」を選べる。
 //   独自の音の選び方を持つMV（#goSnd / #playSound があるページ）では、触れると「音なし」で入る。
 // ・注意のない展示では、入ったときに「音を出して見ますか？」と小さくたずねる（外側に触れる・Esc は「音なし」）。
+// ・その画面で、画質（軽い・ふつう・きれい）も選べる（museum-quality.js）。
 // ・仕掛けごとの説明の吹き出し（#notice）は画面に出さない（読み上げ用には残す。見た目は museum-ui.css）。
 // 音は、見る人がボタンを押したときだけ鳴る。何も送らず、何も保存しない。外部の読み込みはない。innerHTML は使わない。
 (function () {
@@ -100,6 +101,7 @@
     const no = D.createElement('button');
     no.type = 'button'; no.className = 'mu-ask-no'; no.textContent = EN ? 'Without sound' : '音なしで見る';
     row.appendChild(yes); row.appendChild(no);
+    if (window.MuQ) card.appendChild(window.MuQ.picker()); // 画質（軽い・ふつう・きれい）
     card.appendChild(h); card.appendChild(row); wrap.appendChild(card);
     B.appendChild(wrap);
     B.classList.add('ask-open');
@@ -114,9 +116,10 @@
     };
     const onKey = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); return; }
-      if (e.key === 'Tab') { // 二つのボタンの中だけを行き来する
+      if (e.key === 'Tab') { // この小さな画面のボタンの中だけを行き来する
         e.preventDefault();
-        (D.activeElement === yes ? no : yes).focus();
+        const all = [...card.querySelectorAll('button')], i = all.indexOf(D.activeElement);
+        all[(i + (e.shiftKey ? all.length - 1 : 1)) % all.length].focus();
       }
     };
     yes.addEventListener('click', (e) => { e.stopPropagation(); done(true); });

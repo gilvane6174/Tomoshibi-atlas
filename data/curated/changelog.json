@@ -2090,6 +2090,235 @@
         "en": "Japanese headings no longer break mid-word, spacing was tidied, moved links were updated, the high-cost medical benefit note was expanded, and museum titles are easier to read"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "アプリの中で開いたときに、ページの上が隠れないようにした。自動の更新が何日も止まったときは画面で知らせる。災害用伝言板（web171）の使い方を足し、英単語のページは、つらい意味の語を自動では流さない。美術館は、固まる部屋と、深呼吸の間の「最初から」で一部がとぶのを直し、道化・動物・灯台・山小屋・織物の部屋などの絵を描き直した。スマホやパソコンにアプリのように置くアイコンと、置き方の説明を足した",
+        "en": "In-app browsers no longer hide page tops, a notice appears if automatic updates stop, several museum rooms are redrawn and fixed, and an app-style icon with instructions is added"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "インフルエンザと新型コロナの第51週（12月14日〜20日）の数を、厚生労働省の発表で確かめて足した",
+        "en": "Added influenza and COVID-19 figures for week 51 (14-20 December), checked against the health ministry's releases"
+      },
+      "ids": [
+        "prevent-2026-jpn-influenza-week51",
+        "prevent-2026-jpn-covid-week51"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "期間を限った呼びかけは、終わると自動で表示から外れ、過去の記録に1年だけ印つきで残るようにした。吉岡美術館は、全部の部屋で画質（軽い・ふつう・きれい）を選べる。長い題名と、短いリンクの途中での折り返しも直した",
+        "en": "Time-limited notices now leave the site automatically and stay in the archive, marked, for a year. Every museum room offers Light, Normal or Fine picture quality; long page titles were shortened"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "「今日の世界」を探しやすく並べ直し、ひと目で分かる一覧、くわしい地域まで選べる7日間の天気予報（現在地は押したときだけ）、この2日の地震、各地のイベント、季節の目安と見どころを足した。道具箱に絵カードと素材サイトの案内、季節の絵を10。美術館の雪の部屋に猫を迎え、光の粒を細かくした",
+        "en": "Today in the World has an at-a-glance list, a seven-day forecast by area, recent earthquakes, events and a season guide. Printable cards and ten seasonal scenes were added; the snow room is finer"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "北海道・三陸沖後発地震注意情報の「特別な備え」の呼びかけが12月25日22時に終わったことを、防災庁の発表で確かめて直した",
+        "en": "Updated the Hokkaido/Sanriku advisory entry: the extra readiness call ended at 10 PM JST on 25 December, checked against the official release"
+      },
+      "ids": [
+        "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "by": "operator",
+      "summary": {
+        "ja": "ともしび道具箱を12種から22種に増やした。大きく見せることば、見えるタイマー、記録や当番の表、毎月の支払いの控え、クーリング・オフの日数、残業代と有給、医療費控除、年齢と和暦、日数、貯める・返す。絵カードと紙カードは、1枚ずつ大きさ・色・枚数を選べる",
+        "en": "The Tomoshibi Toolkit grew from 12 to 22 tools, including large-text messages, a visual timer, record sheets, renewals, cooling-off days, overtime and leave. Cards can be sized and coloured one by one"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "「今日の世界」に、明日のしたく（傘・服・洗濯・水道の凍結）、役所と銀行の休み、近い期限、停電・道路・リコール・値段の公式ページ、昼の長さや潮の目安、七十二候、今日のひとつを足した",
+        "en": "Today in the World now has tips for tomorrow, office and bank closing days, dates coming up, official pages for outages, recalls and prices, daylight and tide guides, and the 72 micro-seasons"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "公開中のサイトが正しい内容のままか、更新が続いているかを、1日1回自動で確かめるようにした。見直しの時期を過ぎた情報も、週1回自動で知らせる",
+        "en": "The published site is now checked automatically once a day for unexpected changes and stalled updates, and items due for review are listed once a week"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "運用の知らせを、急ぐものと月に1回のまとめに整理した。世界保健機関や米国CISAの情報を一時的に取得できないときも、3日までは前回の内容で更新を続けるようにした",
+        "en": "Operational alerts were reduced to urgent ones and a monthly summary. If WHO or CISA data cannot be retrieved for a while, the site keeps updating with the previous content for up to three days"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "「国ごとの緊急の番号と相談先」のページを作った。40の国と地域の警察・救急・消防の番号を外務省のページで確かめ、公式の相談先と一緒に見られる",
+        "en": "Added Emergency numbers and help by country: police, ambulance and fire numbers for 40 countries and areas, checked against Japan's Ministry of Foreign Affairs, with official services"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "「日本に来た人・日本で暮らし始めた人へ」のページを作った。119・110のかけ方、見せることば、地震のときの動き方、外国語で相談できる公的な窓口をまとめた",
+        "en": "Added a page for people visiting or new to Japan: how to call 119 and 110, words to show, what to do in an earthquake, and official advice services in other languages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "日本語以外の端末で開いたときに、英語版への案内を1行出すようにした。ともしび道具箱の英語版は、日本の制度の道具を分け、お金の道具をどの通貨でも使えるようにした",
+        "en": "Devices not set to Japanese now see a one-line link to the English version. In the English toolkit, tools based on Japanese rules are grouped separately and the money tools work in any currency"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "マイナポータルの一部の停止、冷蔵庫の部品の自主回収、スキー場の移動設備、渡航の申請代行サイト、やわらかいおもちゃの事故について、公的機関の発表を確かめて足した",
+        "en": "Added official notices on Myna Portal outages, a refrigerator part recall, ski-area conveyors, travel authorization agency sites and squeeze toy accidents"
+      },
+      "ids": [
+        "welfare-2026-jpn-myna-portal-suspended",
+        "prevent-2026-jpn-refrigerator-ice-maker-recall",
+        "prevent-2026-jpn-snow-escalator",
+        "crime-2026-jpn-kokusen-esta-agents",
+        "prevent-2026-jpn-squeeze-toy-burns"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "免責事項に、国ごとの緊急の番号・日本に来た人への案内・「今日の世界」・停止や回収のお知らせの扱いを足した。説明ページの下から、免責事項と修正依頼へすぐ行けるようにした",
+        "en": "Extended the disclaimer to cover emergency numbers, the guide for newcomers, Today’s World and notices about outages or recalls, and linked to it from the bottom of the guide pages"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "自動の見守りを増やした。緊急の番号が出典から消えていないか、「停止中」のお知らせが古くなっていないかを確かめ、情報を取得できない理由も月のまとめに出す",
+        "en": "Automatic checks now watch for emergency numbers missing from their source pages and outdated outage notices, and the monthly summary shows why a source could not be fetched"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "トップの鯨に、小さな胸びれをつけた",
+        "en": "Gave the whale on the top page small flippers"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "高齢者向けの住まいを探す国のサイトが止まっていることを、国土交通省の発表で確かめて足した。介護事業所を探すシステムがまだ止まっていることも確かめた。年末年始の大雪の呼びかけは、1月5日に自動で外れるようにした",
+        "en": "Noted that the national search site for serviced senior housing is offline and rechecked the care provider search outage. The New Year heavy snow notice now expires on January 5"
+      },
+      "ids": [
+        "welfare-2026-jpn-senior-housing-search-offline",
+        "welfare-2026-jpn-care-info-system-offline"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "全ページを、スマートフォンの縦と横・タブレット・パソコン、明るい表示と暗い表示、ひらがなと英語で点検した。明るい表示で「国ごとの緊急の番号」の国を選ぶ欄が黒くなっていたのを直し、地球儀の読み込みを待つ画面を見やすくした。英語版の日付と情報源の名前もそろえた",
+        "en": "Checked every page on phones, tablets and computers. Fixed the country selector in light view, tidied the loading screen, and made dates and source names in English consistent"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "エボラとMERSの状況、市販薬に似た処方薬の負担、SNSの会員勧誘、モバイルバッテリーの発火、生活保護の車の扱いを、公的機関の発表を確かめて足した。マイナポータルと冷蔵庫の部品のお知らせは、新しい発表に合わせて直した。年金・千葉県・徳島県の相談先のリンクも、分かりやすいページに替えた",
+        "en": "Added notices on Ebola, MERS, prescription charges, paid-membership offers, power banks and cars on public assistance. Updated the Myna Portal and refrigerator notices and several links"
+      },
+      "ids": [
+        "research-2026-drc-ebola-december",
+        "research-2026-chn-mers-urumqi",
+        "programs-2027-jpn-otc-like-drugs",
+        "crime-2026-jpn-caa-sns-affiliate",
+        "prevent-2026-jpn-power-bank-fire",
+        "welfare-2026-jpn-public-assistance-car",
+        "welfare-2026-jpn-myna-portal-suspended",
+        "prevent-2026-jpn-refrigerator-ice-maker-recall"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館の入口で、毒の棟を、タブを押すまで出ない形にし、タブのそばに注意書きを置いた。急な病気・けがの検索に、インフルエンザ・新型コロナとノロウイルスを足した。マイナポータルのお知らせに、デジタル庁の発表へのリンクを足した",
+        "en": "In the museum lobby, the Wing of Poison now opens only from its tab, with a warning beside it. Added flu, COVID-19 and norovirus to the illness search, and a Digital Agency link"
+      },
+      "ids": [
+        "welfare-2026-jpn-myna-portal-suspended"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "by": "operator",
+      "summary": {
+        "ja": "夜の港（さびしい夜、眠れない夜に）を新しく作り、詩・手紙・今夜の月・話せる窓口を、動く港の絵の中に置いた。吉岡美術館に「夜更かしの相棒」と「星空の散歩道」を加え、誰もいない駅は三十の景色へ行けるようにし、音の水面・名前のない庭・深呼吸の間も描き足した。トップには季節の絵と、朝早く・夜更けだけの絵を足した。各ページのメニューは、同じ並びにそろえた。投資の勧誘への注意も足した",
+        "en": "New: Midnight Harbor for lonely nights, and two museum rooms, Night Companions and Starlit Walk. Other rooms and the top page gained new pictures, and page menus now share one order"
+      },
+      "ids": [
+        "crime-2026-jpn-caa-overseas-property"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "by": "operator",
+      "summary": {
+        "ja": "停電のときの食品・発電機・低体温症の説明を、公的機関の案内に合わせてくわしくした。防災・携帯版に大雪と噴火のとき、日本に来た人のページに在留の手数料を足した。年金の猶予や学費の支援の条件、ひとり親控除の変更も書き足した。「今日の世界」に、世界の街の今と、夜に読む短い詩を足した。メニューで言葉を切り替えると、行き先のページも変わるようにした",
+        "en": "Safety notes on food, generators and hypothermia in power cuts are clearer. Added heavy snow and eruptions to the pocket guide, and visa fees. Menu links now follow the language you choose"
+      },
+      "ids": [
+        "crime-2026-jpn-caa-early-warning",
+        "programs-2027-jpn-otc-like-drugs",
+        "welfare-2026-jpn-myna-portal-suspended"
+      ]
     }
   ]
 }

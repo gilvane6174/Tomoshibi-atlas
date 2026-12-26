@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>星空の散歩道｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="description" content="海ぞいの丘の小道を、灯りをさげた人がゆっくり歩いていく。明るい星を選ぶと、光の粒が集まって絵になり、宇宙の豆知識や、世界各地の星の物語がひらく。どの話にも、国立天文台・NASA などの出典つき。吉岡美術館 静寂の棟 S-09。">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="星空の散歩道｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）">
+  <meta property="og:description" content="海ぞいの丘の小道を、灯りをさげた人がゆっくり歩いていく。明るい星を選ぶと、光の粒が集まって絵になり、宇宙の豆知識や、世界各地の星の物語がひらく。どの話にも、国立天文台・NASA などの出典つき。吉岡美術館 静寂の棟 S-09。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../quiet-kit.css">
+</head>
+<body data-work="starlit-walk" data-wing="quiet" data-mood="heal" data-paint="off">
+<canvas id="scene" role="img" aria-label="海ぞいの丘の夜。空に天の川がかかり、水面に星が映っている。さくのある小道を、灯りをさげた人がゆっくり歩いている。ひときわ明るい星が、いくつも光っている。"></canvas>
+<div class="ui st-title"><h1>星空の散歩道</h1><span>静寂の棟 S-09 · STARLIT WALK</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">つぎの星へ</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 静寂の棟 S-09 · 星のならびは想像のものです。話の中身は、出典の原文を読んで書きました。明るさはゆっくり変わり、点滅はしません。音楽は最初は鳴りません。</p>
+
+<noscript><p class="st-noscript">この展示は JavaScript を有効にすると動く絵になります。景色：海ぞいの丘の夜。空に天の川がかかり、水面に星が映っている。さくのある小道を、灯りをさげた人がゆっくり歩いている。ひときわ明るい星が、いくつも光っている。</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>海ぞいの丘に、さくのある小道が続いています。灯りをさげた人が、急がずに歩いています。空には天の川。水面にも、同じ星が映っています。</p><p>ひときわ明るい星は、十八。選ぶと、まわりの光の粒が集まって、月や、土星や、空の大きな鳥の絵になります。</p><p>読みたい話を、ここから選べます。</p><ul id="starList" class="qp-list"></ul>
+  <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　考えごとから、少しだけ離れたいときに。</p><p><b>用量</b>　一晩に、星ひとつでも。</p><p><b>注意</b>　ぜんぶ読まなくてよい。星は、明日の夜もあります。</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>明るい星に触れる</b>光の粒が集まって絵になり、話がひらく</li><li><b>「つぎの星へ」</b>まだ読んでいない星へ、連れていってくれる</li><li><b>横に動かす</b>小道を先へ歩いたり、もどったりする</li><li><b>読んだ星</b>細い光の線で、つながっていく</li><li><b>空の何もない所に触れる</b>流れ星がひとつ</li><li><b>文字で見る</b>すべての話の一覧からも、選べる</li><li><b>音：なし</b>静かな音楽が鳴る（最初は鳴らない）</li></ul></section>
+<section id="stories" aria-label="星の話">
+<article class="qp" id="s-tanabata" aria-labelledby="h-tanabata"><p class="qp-kind">物語・東アジア</p><h2 id="h-tanabata">織り姫と彦星</h2><p>働き者だった二人が、結ばれてからは仕事を忘れて過ごすようになり、天の川の両岸に離されてしまう。会えるのは、年に一度、七月七日の夜だけ。昔の中国で生まれ、日本にも伝わった物語です。</p><p>織り姫はこと座のベガ、彦星はわし座のアルタイル。二つの星の間は、およそ14.4光年あります。光の速さで会いに行っても、十四年半ほどかかる計算です。</p><p class="qp-src">出典：<a href="https://www.nao.ac.jp/faq/a0309.html" target="_blank" rel="noopener noreferrer">国立天文台「よくある質問」</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-oldcal" aria-labelledby="h-oldcal"><p class="qp-kind">豆知識・暦</p><h2 id="h-oldcal">もうひとつの七夕</h2><p>七夕には、もうひとつの日があります。昔の暦（太陰太陽暦）の七月七日にあたる日で、国立天文台は「伝統的七夕」と呼んでいます。</p><p>今の暦では毎年ちがう日になり、たとえば2026年は8月19日でした。梅雨が明けたあとになるので、そのころは星が見えやすくなります。</p><p class="qp-src">出典：<a href="https://www.nao.ac.jp/faq/a0310.html" target="_blank" rel="noopener noreferrer">国立天文台「よくある質問：伝統的七夕について教えて」</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-matariki" aria-labelledby="h-matariki"><p class="qp-kind">物語・アオテアロア（ニュージーランド）</p><h2 id="h-matariki">一年を始める星、マタリキ</h2><p>おうし座にある小さな星の集まりを、マオリの人々は「マタリキ」と呼びます。真冬のころ、明け方の空にふたたび姿を見せると、マオリの新しい年が始まります。</p><p>大切な人たちと集まって、これからのことを思い描く時。ニュージーランドでは2022年から、国の祝日になりました。</p><p class="qp-src">出典：<a href="https://tepapa.govt.nz/discover-collections/read-watch-play/matariki-maori-new-year/what-and-who-matariki/what-matariki" target="_blank" rel="noopener noreferrer">ニュージーランド国立博物館テ・パパ・トンガレワ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-subaru" aria-labelledby="h-subaru"><p class="qp-kind">物語・世界の呼び名</p><h2 id="h-subaru">同じ星を、それぞれの名で</h2><p>日本で「すばる」と呼ぶ星の集まりには、世界中に名前があります。マオリの「マタリキ」、ハワイの「マカリイ」、英語の「セブン・シスターズ（七人の姉妹）」、古代ギリシャ語からきた「プレアデス」。</p><p>「すばる」は、集まってひとつになる、という意味だと紹介されています。遠く離れた人どうしが、同じ小さな光を見上げて、名前をつけてきました。</p><p class="qp-src">出典：<a href="https://blog.tepapa.govt.nz/2022/06/28/stars-of-the-matariki-cluster-waipunarangi/" target="_blank" rel="noopener noreferrer">ニュージーランド国立博物館テ・パパ・トンガレワのブログ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-emu" aria-labelledby="h-emu"><p class="qp-kind">物語・オーストラリア</p><h2 id="h-emu">天の川の、暗い鳥</h2><p>星と星をつなぐのではなく、天の川の「暗いところ」に形を見る人々がいます。オーストラリアのカミラロイの人々は、そこに大きな鳥、エミューを見てきました。</p><p>空のエミューが見えはじめる四月の終わりから五月は、エミューの卵を集める時期。六月のはじめごろに薄れていくと、卵がかえった合図です。空が、暮らしの暦になっていました。</p><p class="qp-src">出典：<a href="https://www.csiro.au/en/news/all/articles/2016/june/five-ways-indigenous-science-is-helping-us-understand-the-world-around-us" target="_blank" rel="noopener noreferrer">オーストラリア連邦科学産業研究機構（CSIRO。英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-kamuy" aria-labelledby="h-kamuy"><p class="qp-kind">物語・日本</p><h2 id="h-kamuy">カムイと、ちゅら</h2><p>かんむり座の方向に、「カムイ」という星と、そのまわりを回る「ちゅら」という惑星があります。2019年に、日本で募集した案の中から選ばれた名前です。</p><p>「カムイ」はアイヌの言葉、「ちゅら」は沖縄・琉球の言葉から。どちらも、話す人が少なくなっている言葉です。自然をうやまう気持ちが、空に残りました。</p><p class="qp-src">出典：<a href="https://www.nao.ac.jp/news/topics/2019/20191217-exoworlds.html" target="_blank" rel="noopener noreferrer">国立天文台の発表（2019年）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-north" aria-labelledby="h-north"><p class="qp-kind">豆知識・星</p><h2 id="h-north">北の目じるしは、交代する</h2><p>北極星は、いちばん明るい星ではありません。空の北の軸のすぐ近くにあって、ほとんど動かないから、道しるべになってきました。</p><p>ただ、地球の軸は約二万六千年かけて、こまのようにゆっくり首をふります。一万四千年ほど前、軸の先は織り姫の星ベガのほうを向いていました。一万二千年ほどたつと、またベガの番がきます。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/" target="_blank" rel="noopener noreferrer">NASA の北極星のページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-moon" aria-labelledby="h-moon"><p class="qp-kind">豆知識・月</p><h2 id="h-moon">月までの間に、地球が三十個</h2><p>絵本ではすぐそばに見える月も、平均するとおよそ38万4400km先にいます。間に、地球を三十個ならべられる遠さです。</p><p>そして毎年、およそ3.8センチずつ、少しずつ離れています。いつも同じ顔をこちらに向けたまま。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener noreferrer">NASA の月のページ（英語のページ）</a>（新しいタブで開きます）。離れる速さは、国立天文台 暦Wiki「潮汐摩擦」。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-venus" aria-labelledby="h-venus"><p class="qp-kind">豆知識・惑星</p><h2 id="h-venus">一日が、一年より長い星</h2><p>夕方や明け方に明るく光る金星は、とてもゆっくり回っています。一回りするのに、地球の243日分。太陽のまわりを一周する225日よりも、長いのです。</p><p>回る向きも、ほとんどの惑星と逆。もし金星の地面に立てたら、太陽は西からのぼります。ゆっくりな星も、ちゃんと空で光っています。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/venus/venus-facts/" target="_blank" rel="noopener noreferrer">NASA の金星のページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-saturn" aria-labelledby="h-saturn"><p class="qp-kind">豆知識・惑星</p><h2 id="h-saturn">水より軽い惑星</h2><p>土星は、太陽系の惑星の中でただひとつ、平均すると水より密度の小さい惑星です。</p><p>輪は、土星から28万kmほどの所まで広がっているのに、おもな輪の厚みは、ふつう10mほどしかありません。太陽の光は、80分ほどかけて、この輪にとどきます。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noopener noreferrer">NASA の土星のページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-stardust" aria-labelledby="h-stardust"><p class="qp-kind">豆知識・わたしたち</p><h2 id="h-stardust">からだの中の、星</h2><p>からだをつくっている酸素や炭素、鉄。そのほとんどは、ずっと昔の星の中で生まれたものです。</p><p>水素はもっと古く、宇宙が始まってすぐのころに生まれました。今夜、眠れずにいるからだも、とても長い旅をしてきた粒の集まりです。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/astrobiology/learning-resources/alp/are-we-really-made-of-star-stuff/" target="_blank" rel="noopener noreferrer">NASA 宇宙生物学の学習ページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-andromeda" aria-labelledby="h-andromeda"><p class="qp-kind">豆知識・銀河</p><h2 id="h-andromeda">目で見える、250万光年</h2><p>暗い夜空なら、道具がなくても見える、よその銀河があります。アンドロメダ銀河。秋の空の、ぼんやりした小さな光です。</p><p>そこまでの遠さは、およそ250万光年。今夜その光が目に入ったら、それは250万年前に旅に出た光です。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/" target="_blank" rel="noopener noreferrer">NASA ハッブル宇宙望遠鏡「メシエ31」（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-iss" aria-labelledby="h-iss"><p class="qp-kind">豆知識・人</p><h2 id="h-iss">一日に、十六回の夜明け</h2><p>空のずっと上で、人が暮らしている場所があります。国際宇宙ステーションは、およそ90分で地球をひとまわりします。</p><p>だから、一日のあいだに、日の出が十六回、日の入りも十六回。どんな夜にも、つぎの朝がすぐそこで待っている場所です。</p><p class="qp-src">出典：<a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener noreferrer">NASA の宇宙ステーションのページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-voyager" aria-labelledby="h-voyager"><p class="qp-kind">豆知識・人</p><h2 id="h-voyager">宇宙へ送った「こんにちは」</h2><p>1977年に旅立った二機の探査機ボイジャーは、金色のレコードを積んでいます。いつか、どこかのだれかに届くかもしれない、地球からの手紙です。</p><p>中には、55の言葉のあいさつ、雷や鳥の声、いろいろな土地の音楽。返事が来るかわからなくても、「こんにちは」を送った人たちがいました。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/" target="_blank" rel="noopener noreferrer">NASA のゴールデンレコードのページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-hayabusa" aria-labelledby="h-hayabusa"><p class="qp-kind">豆知識・探査</p><h2 id="h-hayabusa">小さな星の、ひとつまみ</h2><p>日本の探査機「はやぶさ2」は、小惑星リュウグウから、5.4グラムほどの砂や石を持ち帰りました。ほんの、ひとすくいです。</p><p>その中から、アミノ酸をふくむたくさんの種類の有機物と、液体の水が見つかりました。地球の水や命とどうつながるのかは、まだ、これからの研究です。はやぶさ2は今も、つぎの小さな星へ向かっています。</p><p class="qp-src">出典：<a href="https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html" target="_blank" rel="noopener noreferrer">JAXA 宇宙科学研究所「はやぶさ2」</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-oldlight" aria-labelledby="h-oldlight"><p class="qp-kind">豆知識・光</p><h2 id="h-oldlight">星の光は、昔からの手紙</h2><p>光は、一秒におよそ30万km進みます。それでも宇宙は広いので、1万光年はなれた星の光は、1万年前に出発して、今やっと届いたものです。</p><p>夜空には、ちがう時代の光が、いっしょに並んでいます。急がずに来た光も、ちゃんと、ここに着いています。</p><p class="qp-src">出典：<a href="https://www.nao.ac.jp/faq/a0602.html" target="_blank" rel="noopener noreferrer">国立天文台「よくある質問」</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-signs" aria-labelledby="h-signs"><p class="qp-kind">豆知識・星座</p><h2 id="h-signs">星座が八十八になるまで</h2><p>昔の人が思い思いに描いてきた星座は、1922年、世界の天文学者の集まりで八十八に整理されました。</p><p>1928年には境目も決まって、空のどの星も、かならずどれかひとつの星座に入ることになりました。仲間はずれの星は、ひとつもありません。</p><p class="qp-src">出典：<a href="https://www.nao.ac.jp/news/blog/2022/20220809-constellation.html" target="_blank" rel="noopener noreferrer">国立天文台のブログ</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+<article class="qp" id="s-galyear" aria-labelledby="h-galyear"><p class="qp-kind">豆知識・太陽</p><h2 id="h-galyear">じっとしていても、旅の途中</h2><p>太陽は、天の川銀河の中を、およそ2億3000万年かけてひとまわりしています。わたしたちの地球も、いっしょに。</p><p>何もできなかった日も、ふとんの中にいるあいだも、銀河をめぐる大きな旅は、静かに続いています。</p><p class="qp-src">出典：<a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener noreferrer">NASA の太陽のページ（英語のページ）</a>（新しいタブで開きます）。2026年12月に、出典の原文を読んで確かめました。</p><p><button type="button" class="qp-next">ほかの星へ</button></p></article>
+</section>
+<script src="../museum-quality.js"></script>
+<script src="../../js/quiet-kit.js"></script>
+<script src="walk.js"></script>
+<script src="bgm.js" data-preset="starlit"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

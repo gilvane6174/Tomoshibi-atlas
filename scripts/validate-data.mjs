@@ -7,6 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { scanText } from './check-privacy.mjs';
 import { emergencyUrls } from './lib/health-checks.mjs';
+import { validateTemporary } from './lib/temporary.mjs';
 import { DATA_ROOT, readCode, readData, isAllowedUrl, isDirectoryUrl, isAnimalUrl, looksLikeHtml, isValidDate, findForbidden, findAttackDetail, hasInvisible, hasMixedScript, notFutureJst, siWithoutExplanation, mentionsSuperIntelligence } from './lib/safety.mjs';
 
 // 2026-12-12：灯（ともしび）に4分野を追加（予防と医療の備え・新しい支援の制度・国際デーと啓発・助け合いとボランティア。手動掲載だけ）
@@ -659,6 +660,11 @@ export function validateHealthGuide(rel = 'data/curated/health-guide.json') {
 // 公開の画面には理由の種類に応じた決まった文だけを出すので、ここでは形と言葉の長さ・見えない文字を調べる
 export const NOT_LISTED_REASONS = ['safety', 'unverified', 'policy', 'notfound'];
 // 何の日（今日の世界）：毎年同じ日のものだけ。3つの言葉がそろい、ひらがなの欄に漢字が無いこと
+// 期間限定の表示の一覧（終わりの日時を過ぎると自動で消える。scripts/lib/temporary.mjs）
+export function checkTemporary() {
+  return validateTemporary(readData('data/curated/temporary.json'), readData('data/curated/entries.json').items.map((x) => x.id), readData('data/curated/connections.json').themes.flatMap((th) => th.items));
+}
+
 export function validateDays(rel = 'data/curated/days.json') {
   const doc = readData(rel);
   if (!isObj(doc) || !Array.isArray(doc.days) || !/^\d{4}-\d{2}-\d{2}$/.test(doc.checkedAt || '')) return [`${rel}: 形式が不正`];
@@ -719,6 +725,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ...validateHealthGuide(),
     ...validateNotListed(),
     ...validateDays(),
+    ...checkTemporary(),
   ];
   if (errors.length) {
     console.error(`検査失敗: ${errors.length}件`);

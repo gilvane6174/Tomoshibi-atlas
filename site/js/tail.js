@@ -6,6 +6,8 @@ const KANA = /^[ぁ-ゖー]+$/u;
 const CLOSE = /^[、。，．・：；！？）」』】〕〉》…～〜ー％%／/]/u;
 const OPEN = /[（「『【〔〈《]$/u;
 const SMALL = /^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮーんン]/u;
+const KATA = /^[ァ-ヶー]+$/u; // 「スマ／ホ」「パス／キー」のように、カタカナの言葉を分けない
+const ALONE = /^[方人]$/u; // 「探し／方」「している／人」のように、1文字だけを次の行に残さない
 const words = (text) => (seg ? [...seg.segment(text)].map((x) => x.segment) : [text]);
 
 // 文節に分ける：助詞や送りがなは前の言葉につけ、かっこは中の言葉につける
@@ -14,7 +16,10 @@ export function phrases(text) {
   for (const w of words(text)) {
     const prev = out[out.length - 1];
     const join = prev !== undefined && (
-      OPEN.test(prev) || /^（?[おご一-鿿]$/u.test(prev) || CLOSE.test(w) || SMALL.test(w) || /^\s/u.test(w)
+      OPEN.test(prev) || ALONE.test(w) || /っ$/u.test(prev) || (/その$/u.test(prev) && /^[0-9]/u.test(w))
+      || (KATA.test(w) && KATA.test(prev) && prev.length + w.length <= 8)
+      || (/[）」』】]$/u.test(prev) && KANA.test(w) && w.length <= 2)
+      || /^（?[おご一-鿿]$/u.test(prev) || CLOSE.test(w) || SMALL.test(w) || /^\s/u.test(w)
       || (KANA.test(w) && !/[、。・）」』】]$/u.test(prev) && !(w.length > 2 && /[をは]$/u.test(prev)))
       || (/^[一-鿿々]$/u.test(w) && /[一-鿿々ァ-ヶー0-9０-９]$/u.test(prev))
       || (/^[^ぁ-ゖァ-ヶ一-鿿（「『【]/u.test(w) && /[!-~＃]$/u.test(prev))
@@ -26,12 +31,12 @@ export function phrases(text) {
   return out;
 }
 
-// 文の終わりで、分けずに置くひとまとまり（4〜7文字）。無ければ空
+// 文の終わりで、分けずに置くひとまとまり（4・5文字）。長いまとまりは、前の行が大きく余るので付けない。無ければ空
 export function tailOf(text) {
   for (const list of [phrases(text), words(text)]) {
     let t = '';
     for (let i = list.length - 1; i > 0 && t.length < 4; i--) t = list[i] + t;
-    if (t.length >= 4 && t.length <= 7 && !SMALL.test(t) && !CLOSE.test(t)) return t;
+    if (t.length >= 4 && t.length <= 5 && !SMALL.test(t) && !CLOSE.test(t)) return t;
   }
   return '';
 }

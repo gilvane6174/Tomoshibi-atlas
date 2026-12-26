@@ -38,10 +38,10 @@
     'Someone ironing a shirt for an interview.', 'Someone listening to the rain they cannot hear from here.', 'Someone folding a child’s small socks.', 'Someone rereading an old message and smiling.',
     'Someone feeding a cat that came back late.', 'Someone writing a letter they may never send.', 'Someone on a night shift, eating a cold rice ball.', 'Someone watering a plant they forgot this morning.',
     'Someone deciding to rest tomorrow.', 'Someone counting the ceiling’s stains again.', 'Someone humming a song from long ago.', 'Someone waiting for the kettle to boil.',
-    'Someone practising a speech in a whisper.', 'Someone who finally cried, and then slept.', 'Someone fixing a broken umbrella.', 'Someone reading the same page for the third time.',
+    'Someone practicing a speech in a whisper.', 'Someone who finally cried, and then slept.', 'Someone fixing a broken umbrella.', 'Someone reading the same page for the third time.',
     'Someone turning off the TV and listening to the quiet.', 'Someone stroking a dog’s ear until it sleeps.', 'Someone putting away the last plate.', 'Someone looking at the same window you are.',
     'Someone wrapping a present early.', 'Someone stretching a stiff back.', 'Someone writing tomorrow’s to-do list, then crossing out half.', 'Someone who is just breathing, and that is enough.',
-    'Someone peeling a mandarin in the dark.', 'Someone listening to an old radio programme.', 'Someone sewing a button back on.', 'Someone who took a long bath and forgot the time.',
+    'Someone peeling a mandarin in the dark.', 'Someone listening to an old radio program.', 'Someone sewing a button back on.', 'Someone who took a long bath and forgot the time.',
     'Someone checking that the baby is breathing.', 'Someone translating a poem, one word at a time.', 'Someone lying awake, planning a trip they may never take.', 'Someone who said sorry today.',
     'Someone drawing in a sketchbook nobody will see.', 'Someone eating ice cream straight from the tub.', 'Someone baking bread for the morning.', 'Someone switching off the light at last.',
   ] : [
@@ -1007,7 +1007,7 @@
     showNotice(L('動きを減らす設定に合わせて、止めた状態で表示しています。「動きを再開する」で動きます。', 'Shown paused to match your reduced-motion setting. Press “Resume” to start.'), 12000);
   } else {
     setPaused(false);
-    showNotice(L('眠った港町です。街に触れると、誰かの夜が一行だけ見えます。空に触れると、流れ星。何も記録しません。', 'A harbour town asleep. Touch the town to glimpse one line of someone’s night; touch the sky for a shooting star. Nothing is recorded.'), 10000);
+    showNotice(L('眠った港町です。街に触れると、誰かの夜が一行だけ見えます。空に触れると、流れ星。何も記録しません。', 'A harbor town asleep. Touch the town to glimpse one line of someone’s night; touch the sky for a shooting star. Nothing is recorded.'), 10000);
   }
   requestAnimationFrame(frame);
 })();

@@ -92,7 +92,7 @@ self.EW_LV["04"] = [
 [89,"invention","発明"],
 [90,"trigger","引き起こす"],
 [91,"prose","散文"],
-[92,"disorder","障害、疾患、混乱"],
+[92,"disorder","障がい・病気、混乱"],
 [93,"conquer","征服する、克服する"],
 [94,"negotiate","交渉する"],
 [95,"artificial","人工の"],

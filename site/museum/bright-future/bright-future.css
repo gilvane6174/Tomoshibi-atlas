@@ -31,7 +31,7 @@ body.idle #top,body.idle #nv,body.idle #ctrl{opacity:.18}
 #gate[hidden]{display:none}
 .gate-box{max-width:460px;border:1px solid var(--line);border-radius:16px;padding:26px 24px 20px;background:rgba(6,6,8,.9);text-align:center}
 .gate-wing{margin:0;font-size:12px;letter-spacing:.3em;color:var(--dim)}
-.gate-box h1{margin:8px 0 2px;font-size:clamp(26px,6vw,34px);letter-spacing:.18em;font-weight:600}
+.gate-box h1{margin:8px 0 2px;font-size:clamp(26px,6vw,34px);letter-spacing:.18em;font-weight:600;word-break:keep-all;overflow-wrap:anywhere} /* 題名は、言葉の切れ目（wbr）でだけ折り返す */
 .gate-en{margin:0 0 14px;font-size:11px;letter-spacing:.18em;color:var(--dim)}
 .gate-box p.w{font-size:13px;line-height:1.8;text-align:left;margin:0 0 10px;color:rgba(236,235,228,.85)}
 .gate-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
@@ -53,8 +53,19 @@ body.idle #top,body.idle #nv,body.idle #ctrl{opacity:.18}
 #nv a+a{margin-left:12px}
 /* 2026-12-19：高さの低い横向き画面で入口の確認が切れないように */
 #gate{overflow-y:auto}
+#gate{place-items:start center}#gate>*{margin:auto 0}
 @media (max-height:500px){#gate{place-items:start center;padding:10px 16px}#gate>*{margin:auto 0}}
 /* ほかのサイトの枠の中では、中身を出さない（ほかの展示と同じ） */
 html.framed body > * { display: none !important; }
 html.framed body::before { content: "このページは、ほかのサイトの中では表示しません。ともしびアトラスを直接開いてください。 / Please open Tomoshibi Atlas directly."; display: block; padding: 32px 24px; color: #f1e7d4; font-size: 15px; line-height: 1.8; }
 .gl-lost { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 50; margin: 0; padding: 14px 18px; max-width: 86vw; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; background: rgba(8, 8, 14, 0.9); color: #f3ecf7; font-size: 14px; line-height: 1.8; }
+/* 画質（軽い・ふつう・きれい）。../museum-quality.js */
+#ctrl select{min-height:38px;padding:8px 10px;border-radius:8px;border:1px solid rgba(196,240,138,.28);background:rgba(10,6,16,.72);color:#eee6f2;font:inherit;font-size:13px}
+.mu-q{margin:14px 0 0;text-align:center}
+.mu-q p{margin:0}
+.mu-q .mu-q-h{margin-bottom:7px;font-size:13px;letter-spacing:.1em}
+.mu-q-row{display:flex;gap:6px;justify-content:center}
+.mu-q-row button{flex:1 1 0;max-width:132px;min-width:0;min-height:44px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.mu-q-row button[aria-pressed="true"]{border-color:#ecebe4;background:rgba(236,235,228,.18);box-shadow:inset 0 0 0 1px #ecebe4}
+.mu-q-row button:focus-visible{outline:2px solid #c4f08a;outline-offset:2px}
+.mu-q .mu-q-n{margin-top:7px;font-size:12px;line-height:1.5;color:var(--dim)}

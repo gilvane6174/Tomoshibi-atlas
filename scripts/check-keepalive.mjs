@@ -7,8 +7,10 @@
 // 日付を確かめられないときも、異常として失敗にする（黙って成功にしない）。
 // 外部への通信はしない。リポジトリへは書き込まない。
 import { execFileSync } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+
+import { pruneList } from './lib/temporary.mjs';
 
 export const KEEPALIVE_DAYS = 45;
 export const STOP_DAYS = 60;
@@ -23,7 +25,7 @@ export function keepaliveMessage(days) {
   };
 }
 
-function lastCommitDays(nowMs = Date.now()) {
+export function lastCommitDays(nowMs = Date.now()) {
   try {
     const sec = Number(execFileSync('git', ['log', '-1', '--format=%ct'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
     return Number.isFinite(sec) && sec > 0 ? Math.floor((nowMs - sec * 1000) / 86400000) : null;
@@ -36,6 +38,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const m = keepaliveMessage(lastCommitDays());
   console.log(m.text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## 取り込み忘れの確認\n${m.text}\n`);
+  // 期間限定の情報で、終わって1年を過ぎたもの（サイトのどこにも出ていない）を知らせる。ここでは消さない
+  const old = pruneList(JSON.parse(readFileSync(new URL('../data/curated/temporary.json', import.meta.url), 'utf8')), Date.now());
+  if (old.length) {
+    const text = `期間が終わって1年を過ぎた情報が ${old.length} 件あります。entries.json と temporary.json から消してかまいません：${old.join('、')}`;
+    console.log(`::warning title=古い期間限定の情報の片づけ::${text}`);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## 期間限定の情報の片づけ\n${text}\n`);
+  }
   if (!m.ok) {
     console.log(`::error title=取り込みが必要（60日で自動更新が止まります）::${m.text}`);
     process.exit(1);

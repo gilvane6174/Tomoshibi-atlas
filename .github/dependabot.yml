@@ -1,16 +1,16 @@
-# 使用している GitHub Actions の更新を週1回プルリクエストで知らせる（自動マージはしない）。
+# 使用している GitHub Actions の更新を月1回、1つのプルリクエストにまとめて知らせる（自動マージはしない）。
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 3
+      interval: monthly
+    open-pull-requests-limit: 1
     # 新しい版が出てから7日たってから知らせる（乗っ取られた版が出回る期間を避けるため。GitHub Docs「Optimizing PR creation for version updates」の cooldown）
     cooldown:
       default-days: 7
-    # CodeQL の init と analyze は同じ版でないと動かないため、1つのプルリクエストにまとめて知らせる
+    # 全部を1つのプルリクエストにまとめて知らせる（知らせの数を減らす。CodeQL の init と analyze は同じ版でそろえる必要もある）
     groups:
-      codeql-action:
+      actions:
         patterns:
-          - "github/codeql-action*"
+          - "*"

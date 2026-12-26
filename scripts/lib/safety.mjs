@@ -99,7 +99,16 @@ export function findAttackDetail(text) {
 
 // HTMLタグらしきものが含まれていれば true（取得データでは除去、手動データでは拒否に使う）
 export const looksLikeHtml = (s) => /<\s*\/?\s*[a-zA-Z!][^>]*>/.test(s);
-export const stripTags = (s) => s.replace(/<[^>]*>/g, ' ');
+// <…> を空白に替える。s.replace(/<[^>]*>/g, ' ') と同じ結果を、長さに比例した時間で返す
+export const stripTags = (s) => {
+  let out = '';
+  for (let at = 0; ; ) {
+    const a = s.indexOf('<', at), b = a < 0 ? -1 : s.indexOf('>', a);
+    if (b < 0) return out + s.slice(at);
+    out += s.slice(at, a) + ' ';
+    at = b + 1;
+  }
+};
 
 // 許可リストに一致し、https で、認証情報・ポート指定の無いURLだけ通す。
 // 各エントリ：host（必須）、subdomains（true ならサブドメインも許可）、path（パスの正規表現、任意）

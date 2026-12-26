@@ -132,13 +132,20 @@ const PAGES = [
   ['unfinished-problems.en.html', 'unfinished-problems.en.html', 'en'],
   ['everyday-life-world.html', 'everyday-life-world.html', 'ja'],
   ['everyday-life-world.en.html', 'everyday-life-world.en.html', 'en'],
+  // 2026-12-26：国ごとの緊急の番号・日本に来た人へ
+  ['country-help.html', 'country-help.html', 'ja'],
+  ['country-help.en.html', 'country-help.en.html', 'en'],
+  ['japan-guide.html', 'japan-guide.html', 'ja'],
+  ['japan-guide.en.html', 'japan-guide.en.html', 'en'],
+  ['midnight-harbor.html', 'midnight-harbor.html', 'ja'], // 夜の港
+  ['midnight-harbor.en.html', 'midnight-harbor.en.html', 'en'],
 ];
 // 英語版と日本語版の組（canonical・hreflang 用）。2026-11 に追加したページも同じ形
 // world3d は検索に出さない（noindex）ので、サイトマップ（PAGES）には入れず、組だけ作る
 // 2026-12-11：急な病気・けが（emergency-care）と安全に暮らす（safety）に英語版を追加
 // 2026-12-16：情報・セキュリティのことば（it-words）と心理学のことば（psychology-words）を追加
 // 2026-12-12：防犯・情報漏えい・障がい福祉・ひとり親・暮らしの相談の5ページに英語版を追加
-for (const n of ['today', 'weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket']) {
+for (const n of ['today', 'weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket', 'country-help', 'japan-guide', 'midnight-harbor']) {
   PAIR_EXTRA[`${n}.html`] = [`${n}.html`, `${n}.en.html`];
   PAIR_EXTRA[`${n}.en.html`] = [`${n}.html`, `${n}.en.html`];
 }
@@ -168,6 +175,8 @@ const NESTED = [
   ['museum/loom-of-light/index.html', 'museum/loom-of-light/index.en.html'],
   ['museum/little-planet/index.html', 'museum/little-planet/index.en.html'],
   ['museum/station-without-passengers/index.html', 'museum/station-without-passengers/index.en.html'],
+  ['museum/night-companions/index.html', 'museum/night-companions/index.en.html'],
+  ['museum/starlit-walk/index.html', 'museum/starlit-walk/index.en.html'],
   ['museum/soft-cage/index.html', 'museum/soft-cage/index.en.html'],
   ['museum/bright-future/index.html', 'museum/bright-future/index.en.html'],
 ];
@@ -188,6 +197,19 @@ const putTags = (html, tags) => {
   return tags.length ? html.replace('</head>', () => `  ${tags.join('\n  ')}\n</head>`) : html;
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// 検索結果で途中から切れないように、長すぎる題名だけ、うしろのサイト名と運営者名を短くする（説明や共有用の題名は変えない）
+//   目安は半角で数えて60（全角30文字ほど）。ページの名前そのものは短くしない。運営者を示す「このサイトについて」とトップは変えない
+const wide = (s) => [...s.replace(/&(?:amp|lt|gt|quot|#39);/g, '&')].reduce((n, c) => n + (c.codePointAt(0) < 0x2000 ? 1 : 2), 0);
+const JA_TAIL = /｜Tomoshibi Atlas（ともしびアトラス）(?:— Yutaka Yoshioka(?:（吉岡有隆）)?)?$/, EN_TAIL = / \| Tomoshibi Atlas(?: — Yutaka Yoshioka(?:（吉岡有隆）)?)?$/;
+export function fitTitle(html) {
+  return html.replace(/<title>([^<]*)<\/title>/, (all, t) => {
+    if (wide(t) <= 60) return all;
+    const s = JA_TAIL.test(t) ? t.replace(JA_TAIL, '｜ともしびアトラス') : t.replace(EN_TAIL, ' | Tomoshibi Atlas');
+    return `<title>${s}</title>`;
+  });
+}
+const KEEP_TITLE = new Set(['index.html', 'about.html', 'about.en.html']);
 
 // extraPaths：組み立て時に作ったページ（都道府県別のページなど）を sitemap に足す
 export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), extraPaths = [] }) {
@@ -230,6 +252,7 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
       if (bing && VERIFY.test(bing)) tags.push(`<meta name="msvalidate.01" content="${bing}">`);
     }
     html = putTags(html, tags);
+    if (!KEEP_TITLE.has(name)) html = fitTitle(html);
     writeFileSync(file, html);
   }
   // 入れ子のページ（相対の hreflang を絶対URLに置き換え、canonical などを付ける）
@@ -247,7 +270,7 @@ export function writeSeo(out, { siteUrl, repo, google, bing, now = new Date(), e
         tags.push(...imageTags(base, museumArt, self.endsWith('.en.html') ? 'en' : 'ja'));
         tags.push(`<link rel="alternate" hreflang="ja" href="${esc(base + ja)}">`, `<link rel="alternate" hreflang="en" href="${esc(base + en)}">`, `<link rel="alternate" hreflang="x-default" href="${esc(base + ja)}">`);
       }
-      html = putTags(html, tags);
+      html = fitTitle(putTags(html, tags));
       writeFileSync(file, html);
     }
   }

@@ -4,6 +4,7 @@
 import './lib/node-guard.mjs';
 import { fetchJson, fetchText } from './lib/http.mjs';
 import { cleanText, stripTags, isValidDate, toIsoDate, isAllowedUrl, readJson } from './lib/safety.mjs';
+import { countTags, eachBody, openCdata } from './lib/xml-read.mjs';
 import { kevImportance, jpcertImportance, withinDays, RULES } from './importance-rules.mjs';
 
 const { fetchEndpoints, enabledFetchers } = readJson('scripts/allowed-sources.json');
@@ -67,23 +68,22 @@ export function inspectJpcertRdf(xml, now = Date.now()) {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('JPCERT RSS: DOCTYPE/ENTITY is not allowed');
   if (!/<rdf:RDF[\s>]/.test(xml) || !/<\/rdf:RDF>\s*$/.test(xml) || !/<channel\b/.test(xml)) throw new Error('JPCERT RSS: not an RSS 1.0 (RDF) document');
   // 閉じタグの欠けた item（途中で壊れた項目）を読み飛ばして「正常な0件」に見せないよう、開始と終了の数をそろえて確かめる
-  const opens = (xml.match(/<item\b[^>]*>/g) || []).length;
-  const closes = (xml.match(/<\/item>/g) || []).length;
+  const { opens, closes, nested } = countTags(xml, 'item', { flags: '' });
   if (opens !== closes) throw new Error(`JPCERT RSS: broken item structure (${opens} opening / ${closes} closing tags)`);
-  if (/<item\b[^>]*>(?:(?!<\/item>)[\s\S])*<item\b/.test(xml)) throw new Error('JPCERT RSS: nested or unclosed item');
+  if (nested) throw new Error('JPCERT RSS: nested or unclosed item');
   const items = [];
   let raw = 0;
   let errors = 0;
-  const decode = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+  const decode = (s) => openCdata(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
   const pick = (block, tag) => {
-    const m = block.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
-    return m ? decode(m[1]).trim() : '';
+    const from = block.indexOf(`<${tag}>`), to = from < 0 ? -1 : block.indexOf(`</${tag}>`, from); // 属性の付いた印は受け付けない
+    return to < 0 ? '' : decode(block.slice(from + tag.length + 2, to)).trim();
   };
-  for (const m of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/g)) {
+  for (const { body } of eachBody(xml, 'item', { flags: '' })) {
     raw++;
-    const title = cleanText(stripTags(pick(m[1], 'title')), 200);
-    const raw0 = pick(m[1], 'link');
-    const date = pick(m[1], 'dc:date');
+    const title = cleanText(stripTags(pick(body, 'title')), 200);
+    const raw0 = pick(body, 'link');
+    const date = pick(body, 'dc:date');
     if (!title || !raw0 || !isValidDate(date)) {
       errors++;
       continue;

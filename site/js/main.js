@@ -31,8 +31,20 @@ function hideLoading() {
 function showLoadError() {
   hideLoading();
   const e = $('load-error');
-  if (e) e.hidden = false;
+  if (!e) return;
+  // 英語で開いた人には、英語の文とリンクを先に出す（見出し・一覧の中の順を入れ替えるだけ）
+  if (detectLanguage() === 'en' && !e.classList.contains('en-first')) {
+    e.classList.add('en-first');
+    for (const x of e.querySelectorAll('p[lang="en"]')) if (x.previousElementSibling?.tagName === 'P') x.previousElementSibling.before(x);
+    const h = e.querySelector('h2'), sp = h && h.querySelector('[lang="en"]');
+    if (sp) { const ja = h.firstChild.textContent.trim(); sp.textContent = sp.textContent.replace(/^\s*\/\s*/, ''); h.replaceChildren(sp, document.createTextNode(` / ${ja}`)); }
+    for (const li of e.querySelectorAll('li')) { const [ja, en] = li.querySelectorAll('a'); if (ja && en) { en.textContent = en.textContent === 'English' ? enName(en.getAttribute('href')) : en.textContent; ja.textContent = '日本語'; li.replaceChildren(en, document.createTextNode(' ('), ja, document.createTextNode(')')); } }
+  }
+  e.hidden = false;
 }
+// 読み込みに失敗したときの、英語のページの名前（言語ファイルが読めないときも出せるように、ここに書いておく）
+const EN_PAGES = { start: 'Start by purpose (all pages)', safety: 'Staying safe: disasters and crime', 'emergency-care': 'Sudden illness or injury', 'bousai-pocket': 'Disaster pocket guide', 'welfare-guide': 'Finding public support', 'security-basics': 'Personal security basics' };
+const enName = (href) => EN_PAGES[String(href).replace('.en.html', '')] || 'English';
 
 async function start() {
   try {
@@ -147,8 +159,13 @@ async function start() {
   function renderChrome() {
     applyStatic();
     // メニュー内の「灯／警鐘」見出しに印を付ける（applyStatic で文字が入れ替わるため毎回付け直す）
-    for (const p of document.querySelectorAll('.drawer-group:not(.plain)')) p.prepend(groupIcon(['caution', 'calm'].find((g) => p.classList.contains(g)) || 'light'));
-    document.title = lang === 'en' ? 'Tomoshibi Atlas | Welfare, prevention, volunteering, outbreaks, disasters, earthquakes and cyber threats on a globe — Yutaka Yoshioka' : 'Tomoshibi Atlas（ともしびアトラス）｜福祉・予防・助け合いと、感染症・防災・地震・サイバー脅威を地球儀で — Yutaka Yoshioka（吉岡有隆）';
+    markGroups();
+    drawerKana(false);
+    if (matchMedia('(display-mode: standalone)').matches) document.title = lang === 'en' ? 'Tomoshibi Atlas' : 'ともしびアトラス'; // アプリのように置いて開いたときは短く
+    else document.title = lang === 'en' ? 'Tomoshibi Atlas | Welfare, prevention, volunteering, outbreaks, disasters, earthquakes and cyber threats on a globe — Yutaka Yoshioka' : 'Tomoshibi Atlas（ともしびアトラス）｜福祉・予防・助け合いと、感染症・防災・地震・サイバー脅威を地球儀で — Yutaka Yoshioka（吉岡有隆）';
+    // ホーム画面に置くとき：英語で見ている人には、英語で開くアイコンと名前にする
+    document.querySelector('link[rel="manifest"]')?.setAttribute('href', lang === 'en' ? 'manifest.en.webmanifest' : 'manifest.webmanifest');
+    for (const n of ['application-name', 'apple-mobile-web-app-title']) document.querySelector(`meta[name="${n}"]`)?.setAttribute('content', lang === 'en' ? 'Tomoshibi Atlas' : 'ともしびアトラス');
     const aboutHref = lang === 'en' ? 'about.en.html' : 'about.html';
     for (const id of ['disclaimer-link']) $(id).href = aboutHref + '#disclaimer';
     $('operator-link').href = aboutHref;
@@ -163,10 +180,13 @@ async function start() {
     $('quick-welfare').href = lang === 'en' ? 'welfare-guide.en.html' : 'welfare-guide.html';
     $('quick-security').href = lang === 'en' ? 'security-basics.en.html' : 'security-basics.html';
     for (const id of ['quick-heritage', 'drawer-heritage']) $(id).href = lang === 'en' ? 'world-heritage.en.html' : 'world-heritage.html';
+    for (const id of ['quick-harbor', 'drawer-harbor']) $(id).href = lang === 'en' ? 'midnight-harbor.en.html' : 'midnight-harbor.html';
     for (const id of ['quick-museum', 'drawer-museum']) $(id).href = lang === 'en' ? 'museum/index.en.html' : 'museum/index.html';
     $('drawer-start').href = lang === 'en' ? 'start.en.html' : 'start.html';
     $('drawer-life').href = lang === 'en' ? 'life-support.en.html' : 'life-support.html';
     $('drawer-safety').href = lang === 'en' ? 'safety.en.html' : 'safety.html';
+    $('drawer-abroad').href = lang === 'en' ? 'country-help.en.html' : 'country-help.html';
+    $('drawer-japan').href = lang === 'en' ? 'japan-guide.en.html' : 'japan-guide.html';
     $('welcome-text1').href = lang === 'en' ? 'safety.en.html' : 'safety.html'; // 地球儀を使わずに読めるページ（読み込みが遅いときの案内と同じ先）
     $('welcome-text2').href = lang === 'en' ? 'emergency-care.en.html' : 'emergency-care.html';
     for (const id of ['welcome-today', 'quick-today', 'drawer-today', 'status-today']) $(id).href = lang === 'en' ? 'today.en.html' : 'today.html';
@@ -203,8 +223,11 @@ async function start() {
     // 最終更新（サイトを組み立てた時刻）。トップが動物の分野でも、いつの情報か分かるように画面の上に出す
     const updated = data.meta.mode === 'live' && data.meta.builtAt ? t('updated.at', { date: formatDateTime(data.meta.builtAt) }) : t('updated.local');
     for (const id of ['site-updated', 'site-updated-m']) if ($(id)) $(id).textContent = updated;
-    $('sample-banner').hidden = data.meta.mode === 'live';
-    $('sample-banner').textContent = t(data.meta.mode === 'snapshot' ? 'status.snapshot' : 'status.offline');
+    // 確認版のとき、または自動の更新が3日以上止まっているときだけ出す帯
+    const live = data.meta.mode === 'live';
+    const stopped = live && Date.now() - Date.parse(data.meta.builtAt || '') > 3 * 864e5;
+    $('sample-banner').hidden = live && !stopped;
+    $('sample-banner').textContent = stopped ? t('status.stopped', { date: formatDate(data.meta.builtAt) }) : t(data.meta.mode === 'snapshot' ? 'status.snapshot' : 'status.offline');
     for (const l of LAYERS) {
       const doc = data.layers[l.id];
       const count = doc.status === 'preparing' ? t('status.preparing') : doc.status === 'notFetched' || doc.status === 'fetchFailed' ? '—' : String(data.meta.layers[l.id].count);
@@ -520,6 +543,20 @@ async function start() {
   $('guide-close').addEventListener('click', () => hidePanel('guide-panel'));
 
   // ── スマートフォンのメニュー ──
+  // メニューの「ひらがなで よむ」：メニューの中の文だけを入れ替える（英語の表示のときは出さない。記録は残さない）
+  function markGroups() {
+    for (const p of document.querySelectorAll('.drawer-group:not(.plain)')) p.prepend(groupIcon(['caution', 'calm'].find((g) => p.classList.contains(g)) || 'light'));
+  }
+  function drawerKana(on) {
+    const b = $('drawer-kana');
+    for (const el of $('menu-drawer').querySelectorAll('[data-i18n]')) el.textContent = t(on ? el.dataset.i18n + '.kana' : el.dataset.i18n);
+    markGroups();
+    b.hidden = lang === 'en';
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? 'かんじで よむ' : 'ひらがなで よむ';
+    $('menu-drawer').classList.toggle('kana-on', on);
+  }
+  $('drawer-kana').addEventListener('click', () => drawerKana($('drawer-kana').getAttribute('aria-pressed') !== 'true'));
   // メニュー（ページの案内）と分野の切り替えは、別々の引き出しにする。どちらも開いている間は背後を操作の対象から外す
   function openDrawer(id, opener, focusEl) {
     closeDrawers(false);
@@ -661,7 +698,7 @@ async function start() {
   // 「分野を切り替える・一覧で見る」（パソコン）：一覧を開く。分野の切り替えは上の分野のボタンで
   $('quick-switch').addEventListener('click', () => {
     if ($('list-panel').hidden) toggleList();
-    document.querySelector('#layers-nav [aria-pressed="true"], #layers-nav button')?.focus({ preventScroll: true });
+    (document.querySelector('#layers-nav [aria-pressed="true"], #layers-nav [aria-selected="true"]') || document.querySelector('#layers-nav button'))?.focus({ preventScroll: true });
   });
   // 同時に開く入口は1つだけ（パソコン）
   for (const d of document.querySelectorAll('.quick-panel details'))
@@ -797,6 +834,8 @@ async function start() {
             if (!best || dd < best.dd) best = { c, dd };
           }
           if (best && best.dd < 40) id = best.c.id;
+          // 地図に描いていない日本の離島（与那国・八丈・父島・南大東・南鳥島）
+          else if ([[122.98, 24.46], [139.79, 33.11], [142.19, 27.09], [131.24, 25.85], [153.98, 24.29]].some((p) => d3.geoDistance([lon, lat], p) * 6371 < 40)) id = 'JPN';
         }
         const phase = sunPhase(lon, lat);
         $('toast').hidden = true;
@@ -837,6 +876,7 @@ async function start() {
   });
   window.addEventListener('resize', () => {
     if (!isNarrow()) closeMenu();
+    else if (!$('detail-panel').hidden && !$('list-panel').hidden) hidePanel('list-panel'); // 横から縦に回したとき、一覧と国の欄が重ならないように
   });
 
   renderChrome();

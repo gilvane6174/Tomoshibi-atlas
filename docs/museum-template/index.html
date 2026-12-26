@@ -2,30 +2,57 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#07090d">
-  <title>【展示の題名】｜吉岡美術館｜Tomoshibi Atlas（ともしびアトラス）</title>
+  <meta name="theme-color" content="#06040a">
+  <title>【展示の題名】｜吉岡美術館　毒と静寂｜Tomoshibi Atlas（ともしびアトラス）</title>
   <meta name="description" content="【展示の説明を一文で】">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="【展示の題名】">
+  <meta property="og:description" content="【展示の説明を一文で】">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="index.en.html">
-  <link rel="stylesheet" href="../museum.css">
-  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../quiet-kit.css">
   <link rel="stylesheet" href="exhibit.css">
-  <script src="exhibit.js" defer></script>
 </head>
-<body class="museum">
-  <header class="mu-top">
-    <a class="mu-brand" href="../index.html"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="mu-brand-name">Tomoshibi Atlas</span><span class="mu-brand-sub">美術館の入口へ</span></a>
-    <a class="mu-lang" href="index.en.html" hreflang="en" lang="en">English</a>
-  </header>
-  <main id="main" class="mu-hall">
-    <h1 class="mu-title"><span class="mu-title-main">【展示の題名】</span></h1>
-    <div class="ex-stage" aria-hidden="true"></div>
-    <p><button type="button" class="ex-pause" id="ex-pause" aria-pressed="false">動きを止める</button></p>
-    <p class="mu-lead">【何の展示か、文だけで分かる説明】</p>
-  </main>
+<body data-work="exhibit-name" data-wing="quiet" data-mood="heal" data-paint="off">
+<canvas id="scene" role="img" aria-label="【絵の説明】"></canvas>
+<div class="ui st-title"><h1>【展示の題名】</h1><span>静寂の棟 S-00 · EXHIBIT TITLE</span></div>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">動きを止める</button>
+  <button id="add" type="button">【この展示だけの動き】</button>
+  <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
+  <button id="restart" type="button">最初から</button>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
+  <button id="immerse" type="button">鑑賞モード</button>
+</div>
+<button id="restore" type="button">操作を表示</button>
+<p class="ui st-note">吉岡美術館 静寂の棟 S-00 · 明るさはゆっくり変わり、点滅はしません。何も記録しません。</p>
+
+<noscript><p class="st-noscript">【絵の説明】</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">文字で見る</h2>
+  <p>【何の展示か、文だけで分かる説明】</p>
+  <div class="rx"><p><b>処方メモ</b></p><p>【用法・用量・注意】</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>【操作】</b>【起きること】</li></ul></section>
+
+<script src="../museum-quality.js"></script>
+<script src="../../js/quiet-kit.js"></script>
+<script src="exhibit.js"></script>
+<script src="../museum-bgm.js" data-preset="breath"></script>
+<script src="../museum-ui.js"></script>
 </body>
 </html>

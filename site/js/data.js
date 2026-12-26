@@ -1,6 +1,7 @@
 // 表示データの読み込みと、分野（レイヤー）の定義。
 // 読み込むのは同じサイト内の JSON だけ（CSP で外部通信は禁止している）。
 
+import { dropOver } from './until.js';
 import { lang, t } from './i18n.js';
 
 // 2026-12-12：感染症を「警鐘」へ移し、「灯」に4分野（予防と医療の備え・新しい支援の制度・国際デーと啓発・助け合いとボランティア）を追加
@@ -52,7 +53,7 @@ export async function loadAll() {
     getJson('data/geo/countries-110m.json'),
     // 今日の動物たちは補助的な分野。読めなくても、ほかの分野は表示する
     // 分野のデータは1つ読めなくても、ほかの分野と地球儀は表示する（読めなかった分野は、その分野を開いたときに案内する）
-    ...LAYERS.map((l) => getJson(`data/layers/${l.id}.json`).catch(() => ({ layer: l.id, status: l.id === 'animals' ? 'preparing' : 'loadFailed', kind: l.id === 'animals' ? 'daily' : 'auto', items: [] }))),
+    ...LAYERS.map((l) => getJson(`data/layers/${l.id}.json`).then((d) => dropOver(d)).catch(() => ({ layer: l.id, status: 'loadFailed', kind: l.id === 'animals' ? 'daily' : 'auto', items: [] }))),
   ]);
   const layers = {};
   LAYERS.forEach((l, i) => (layers[l.id] = layerDocs[i]));

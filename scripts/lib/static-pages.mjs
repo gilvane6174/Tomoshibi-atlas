@@ -63,7 +63,7 @@ export function renderWeekly(week, lang, isOkUrl) {
   for (const x of week.items) {
     const url = isOkUrl(x.source.url) ? x.source.url : null;
     const layer = LAYER_NAMES[x.layer] ? t(LAYER_NAMES[x.layer], lang) : '';
-    const meta = [layer, en ? `published ${fmtDate(x.publishedAt, 'en')}` : `公表 ${fmtDate(x.publishedAt, 'ja')}`, t({ ja: x.source.name, en: x.source.name }, lang)].filter(Boolean).join(en ? ' · ' : '・');
+    const meta = [layer, en ? `published ${fmtDate(x.publishedAt, 'en')}` : `公表 ${fmtDate(x.publishedAt, 'ja')}`, sourceName(x.source.name, lang)].filter(Boolean).join(en ? ' · ' : '・');
     out.push('      <li>');
     out.push(`        <h3>${esc(t(x.title, lang))}</h3>`);
     out.push(`        <p class="item-meta">${esc(meta)}</p>`);
@@ -261,7 +261,7 @@ export function renderErTableEn(prefs, er) {
   if (er && !er.show) out.push(er.expired ? '    <p class="item-meta">The hours of each line are not shown at the moment, because the operator\u2019s regular check is overdue. Please check the FDMA list below.</p>' : '    <p class="item-meta">The hours of each line will be shown after the operator has compared them with the FDMA list (being checked now).</p>');
   if (missing) out.push('    <p class="item-meta">For some lines, the hours are shown only on the <a href="emergency-care.html#er-lines" hreflang="ja" lang="ja">Japanese page</a>.</p>');
   out.push('    <p class="item-meta">Some phones (rotary-dial lines, some IP phones) and some areas cannot reach #7119. In that case, check the number for your area in the FDMA list below.</p>');
-  out.push(`    <p class="item-meta">Sources: <a href="${esc(ER_SOURCE.url)}" target="_blank" rel="noopener noreferrer">FDMA: areas where #7119 is available (Japanese)</a> (checked ${esc(ER_SOURCE.checkedAt)}), <a href="https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html" target="_blank" rel="noopener noreferrer">MHLW: children\u2019s symptoms, #8000 (Japanese)</a> (available in all 47 prefectures). Some areas run an emergency advice line on a number other than #7119. Numbers, hours, areas and age limits can change, so please also check the official website of your prefecture or city. Most of these lines are in Japanese.</p>`);
+  out.push(`    <p class="item-meta">Sources: <a href="${esc(ER_SOURCE.url)}" target="_blank" rel="noopener noreferrer">FDMA: areas where #7119 is available (Japanese)</a> (checked ${esc(new Date(ER_SOURCE.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}), <a href="https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html" target="_blank" rel="noopener noreferrer">MHLW: children\u2019s symptoms, #8000 (Japanese)</a> (available in all 47 prefectures). Some areas run an emergency advice line on a number other than #7119. Numbers, hours, areas and age limits can change, so please also check the official website of your prefecture or city. Most of these lines are in Japanese.</p>`);
   return out.join('\n');
 }
 
@@ -340,6 +340,7 @@ export function unlinkUnchecked(html, shouldUnlink, note = '（リンクは運�
   return html.replace(/<a href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, text) => (shouldUnlink(href.replace(/&amp;/g, '&')) ? `<span class="link-pending">${text}<small>${note}</small></span>` : all));
 }
 
+import { sourceName } from '../../site/js/source-name.js';
 import { PUBLIC_TEL } from '../check-privacy.mjs';
 import { prefTopUrl, MUNI_SEARCH, PREF_KANA } from '../../site/js/pref-top.js';
 // 「ひらがなで よむ」用：漢字の表示と読みを並べる（切り替えは CSS）

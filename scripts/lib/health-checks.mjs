@@ -86,8 +86,8 @@ export function humanDue(urls, checks, now = new Date()) {
   return out;
 }
 
-// 本番の公開（GitHub Actions で --offline なしに組み立てるとき）だけ、運用者がまだ確かめていない
+// 本番の公開（GitHub Actions か、別の場所の scripts/elsewhere.mjs で --offline なしに組み立てるとき）だけ、運用者がまだ確かめていない
 // 救急の電話相談の時間・番号と、急な病気・けがのリンクを出さない。手元の確認版では、確かめる前から全部出す（運用者の決定 2026-11-21）
 export function strictPublish(env = process.env, argv = process.argv) {
-  return env.GITHUB_ACTIONS === 'true' && !argv.includes('--offline');
+  return (env.GITHUB_ACTIONS === 'true' || env.TA_ELSEWHERE === '1') && !argv.includes('--offline');
 }

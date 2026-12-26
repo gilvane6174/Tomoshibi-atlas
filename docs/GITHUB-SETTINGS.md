@@ -22,9 +22,15 @@ Settings → Actions → General
 
 - Actions permissions：「Allow … and select non-…」で **GitHub が作成した Action のみ** を許可（`actions/*` だけ使っているため）
 - **「Require actions to be pinned to a full-length commit SHA」を有効化**（タグ書き換え攻撃への対策。2025年8月に GitHub が追加した設定）
-- Workflow permissions：**Read repository contents and packages permissions**（読み取りのみ）
+- Workflow permissions：**Read repository contents and packages permissions**（読み取りのみ。このままでよい。要る権限は、ワークフローごとに中で決めている）
 - 「Allow GitHub Actions to create and approve pull requests」：**オフ**
 - Fork pull request workflows：外部の協力者からの PR は **承認してから実行**（Require approval for all external contributors）
+
+自分で動くワークフローのうち、公開・検査のほかの2つ：
+
+- `patrol.yml`（公開サイトの見回り。1日1回。読み取りだけ）
+- `keepalive.yml`（自動の更新を続ける。月2回）。**ただ1つ、Actions の操作（actions: write）の権限を持つ例外**。ファイルの読み書きはできず、中身は `scripts/check-repo.mjs` が一字一句確かめる。くわしくは docs/KEEPALIVE.md
+- 月のまとめ（`scripts/check-monthly.mjs`）は、見直しの時期（`scripts/check-upkeep.mjs`）もまとめて知らせる
 
 ## 2.5 リポジトリ変数
 

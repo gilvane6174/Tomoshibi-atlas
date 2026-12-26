@@ -19,16 +19,19 @@ import { publicChangelog } from './lib/history.mjs';
 import { fitCount, RULES, MAX_BY_LAYER } from './importance-rules.mjs';
 import { isShownLink } from './lib/link-shown.mjs';
 import { writeSeo, parseSiteUrl } from './lib/seo.mjs';
+import { makeIcons } from './lib/app-icon.mjs';
 import { applyYearEnd } from './lib/yearend.mjs';
+import { splitTemporary, validateTemporary, applyUntilBlocks } from './lib/temporary.mjs';
 import { prefFileEn, prefNameEn, renderPrefHeadEn, renderPrefIndexEn, renderPrefPageEn } from './lib/pref-en.mjs';
 import { pickWeekly, renderWeekly, renderRss, renderPrefIndex, renderPrefPage, renderErTable, renderErTableEn, unlinkUnchecked, kanaPair, prefKanaOf, prefFile, replaceBlock, linkTerms, stripCssComments, renderTerms, unwrapBlock, replaceHead, verifyGenerated, keepHashNumbers } from './lib/static-pages.mjs';
 import { validateSecurityLog, validateHealthGuide, validateCountryProfiles, validateNotListed, validateDays } from './validate-data.mjs';
 import { readHealthChecks, isEverChecked as isHumanChecked, emergencyUrls, strictPublish, HUMAN_CHECK_DAYS, EMERGENCY_PAGE_EN } from './lib/health-checks.mjs';
 import { stampAssets } from './lib/stamp.mjs';
 import { keepTails } from './lib/tail.mjs';
-import { isDue, nextLog, readPublished, carriedItems, cleanLog } from './lib/fetch-plan.mjs';
+import { canCarry, isDue, nextLog, readPublished, carriedItems, cleanLog } from './lib/fetch-plan.mjs';
+import { addPageNote } from './lib/page-note.mjs';
 import { withinDays } from './importance-rules.mjs';
-import { dailyWord } from './lib/daily-word.mjs';
+import { dailyWord, dailyTerms } from './lib/daily-word.mjs';
 import { cleanValidators, useValidators, forgetValidator, learnedValidators } from './lib/http.mjs';
 const STRICT = strictPublish();
 
@@ -152,7 +155,7 @@ async function main() {
     }
     try {
       const got = await fetcher();
-      fetchLog[key] = nextLog(prevLog, key, got && !got.error ? 'ok' : 'fail', now.getTime());
+      fetchLog[key] = nextLog(prevLog, key, got && !got.error ? 'ok' : 'fail', now.getTime(), got?.error);
       return got;
     } catch (e) {
       if (e?.notModified) {
@@ -162,14 +165,24 @@ async function main() {
         forgetValidator(fetchEndpoints[key]);
         return fetcher();
       }
-      fetchLog[key] = nextLog(prevLog, key, 'fail', now.getTime());
+      fetchLog[key] = nextLog(prevLog, key, 'fail', now.getTime(), e);
       throw e;
     }
   };
   const auto = {};
   for (const layer of ['outbreak', 'security']) {
     const key = layer === 'outbreak' ? 'whoDon' : 'cisaKev';
-    const got = await planned(key, layer, async () => ({ items: await loadAuto(layer) }));
+    let got;
+    try {
+      got = await planned(key, layer, async () => ({ items: await loadAuto(layer) }));
+    } catch (e) {
+      // 取得できないとき：最後に取れてから3日以内なら、前回公開した内容で公開を続ける（ほかの分野の更新まで止めない。画面の取得時刻は、最後に取れた時刻のまま）。
+      // 3日を過ぎたら、いままでどおり公開を止める。前回の内容も、下の検査をもう一度通す
+      const items = carriedItems(LIVE ? await prevLayer(layer) : null, key);
+      if (!canCarry(prevLog?.[key], items.length, now.getTime())) throw e;
+      console.log(`::warning::${key} を取得できなかった（${e.message}）。前回の内容で公開を続ける`);
+      got = { items };
+    }
     auto[layer] = got.items;
     errors.push(...validateItems(auto[layer], { layer, curated: false }));
     if (!OFFLINE && !SNAPSHOT && auto[layer].length === 0) errors.push(`${layer}: 取得結果が0件 — 異常とみなして公開を中止`);
@@ -201,6 +214,8 @@ async function main() {
     // 1つの情報源だけで分野が埋まらないよう、情報源ごとの上限（新しい順）を設ける
     extra[layer].push(...(maxShown ? valid.slice(0, maxShown) : valid));
     feeds[key] = { layer, status: quakeStatusOf({ raw: got.raw, normalized: got.items.length, errors: got.errors, valid: valid.length }), raw: got.raw, dropped };
+    // 取りに行かなかった回でも、前の回の取得が失敗のままなら「取れていない」を知らせ続ける（0件を「何も無い」に見せない）
+    if (got.carried && fetchLog[key]?.fails) feeds[key].status = 'failed';
   };
   if (enabledFetchers.usgsQuakes) {
     if (OFFLINE) accept('usgsQuakes', 'quake', null);
@@ -247,11 +262,11 @@ async function main() {
             forgetValidator(fetchEndpoints[k]);
             results[k] = (await fetchFeeds((key) => key === k))[k];
           }
-          fetchLog[k] = nextLog(prevLog, k, results[k] && !results[k].error ? 'ok' : 'fail', now.getTime());
+          fetchLog[k] = nextLog(prevLog, k, results[k] && !results[k].error ? 'ok' : 'fail', now.getTime(), results[k]?.error);
           continue;
         }
         results[k] = r;
-        fetchLog[k] = nextLog(prevLog, k, r && !r.error ? 'ok' : 'fail', now.getTime());
+        fetchLog[k] = nextLog(prevLog, k, r && !r.error ? 'ok' : 'fail', now.getTime(), r?.error);
       }
     }
     for (const f of on) accept(f.key, f.layer, results[f.key] || null, f.maxShown);
@@ -307,9 +322,15 @@ async function main() {
       got = { error: e.message };
     }
     accept(key, 'disaster', got, maxShown);
+    // 取れなかった回も、前回公開した項目は残す（消えると、警報が無くなったように見えるため）。保持日数を過ぎたものは外す。状態は failed のまま
+    if (LIVE && got?.error) {
+      const keep = carriedItems(await prevLayer('disaster'), key).filter((it) => withinDays(it.publishedAt, keepDays, now.getTime()) && validateItems([it], { layer: 'disaster', curated: false }).length === 0);
+      extra.disaster.push(...keep.slice(0, maxShown));
+    }
   }
   // 地震（日本）：気象庁の「震源・震度に関する情報」から、最大震度５弱以上の地震だけ（2026-12-10 運用者の決定）。
   // 新しく出た電文だけを取りに行くため、前回公開した項目（jmaquakes-）に足していく。失敗しても公開は止めない（前回の項目を引き継ぐ）
+  let quakeDetails = []; // 今回読んだ電文（「今日の世界」の、この2日の地震に使う）
   if (enabledFetchers.jmaQuakes) {
     const q = await import('./fetch-jma-quake.mjs');
     let got = null;
@@ -340,6 +361,7 @@ async function main() {
         const since = Date.parse(prevLog?.jmaQuakes?.fetchedAt || '');
         got = await planned('jmaQuakes', 'quake', () => q.fetchJmaQuakes({ now: now.getTime(), since, previous, readFeed: readEqvolOnce }));
         if (got?.carried) got = { ...got, items: got.items.filter((it) => withinDays(it.publishedAt, RULES.quake.keepDays, now.getTime())) };
+        quakeDetails = got?.details || [];
       }
     } catch (e) {
       got = { error: e.message };
@@ -377,7 +399,18 @@ async function main() {
     security: { kind: 'auto', retrievedAt: OFFLINE ? null : SNAPSHOT ? (auto.security.length ? snapAt : null) : actualAt(['cisaKev', ...Object.entries(feeds).filter(([, f]) => f.layer === 'security' && (f.status === 'ok' || f.status === 'empty')).map(([k]) => k)]), items: fitCount(applySupersede([...auto.security, ...extra.security], now), RULES.securityKev.keepDays, now) },
   };
   // 手動掲載の分野も、新しい順に最大100件（新しい情報が入ると、古いものから表示を外れる）
-  const curatedOf = (...ls) => curated.items.filter((it) => ls.includes(it.layer));
+  // 期間限定の情報は、終わりの日時を過ぎたら出さない（data/curated/temporary.json。scripts/lib/temporary.mjs）
+  const temporary = readData('data/curated/temporary.json');
+  {
+    const errs = validateTemporary(temporary, curated.items.map((x) => x.id), readData('data/curated/connections.json').themes.flatMap((th) => th.items));
+    if (errs.length) {
+      console.error(`検査失敗のため公開を中止: ${errs.join('／')}`);
+      process.exit(1);
+    }
+  }
+  const { live, archive: kept, untilOf } = splitTemporary(curated.items, temporary, now.getTime());
+  const withUntil = (it) => (untilOf.has(it.id) ? { ...it, until: untilOf.get(it.id) } : it);
+  const curatedOf = (...ls) => live.filter((it) => ls.includes(it.layer));
   // 研究と対策：手動掲載＋CDC などの自動の見出し（自動の分は情報源ごとの上限つき）
   layers.research = { kind: Object.values(feeds).some((f) => f.layer === 'research') ? 'mixed' : 'curated', retrievedAt: fetchedAt('research'), reviewedAt: curated.reviewedAt, items: fitCount(applySupersede([...curatedOf('research'), ...extra.research], now), null, now, MAX_BY_LAYER.research ?? undefined) };
   // こころと福祉：手動掲載の「こころ」と「福祉」を一つの分野で表示する（元の分類は sub に残し、画面で小さく示す）
@@ -448,6 +481,11 @@ async function main() {
     if (r.state === 'generic') console.warn(`${f}：年末年始の相談窓口の案内が、まだ今年の内容ではない。公式の一覧への案内だけを出す（docs/OPERATIONS.md）`);
     writeFileSync(p, r.html);
   }
+  // 期限つきの段落（<!-- until:日時 --> … <!-- /until -->）：過ぎたものは、公開するページから外す
+  for (const f of readdirSync(OUT).filter((n) => n.endsWith('.html'))) {
+    const p = resolve(OUT, f), page = readFileSync(p, 'utf8');
+    if (page.includes('<!-- until:') || page.includes('<!-- /until -->')) writeFileSync(p, applyUntilBlocks(page, now.getTime()));
+  }
   // 福祉・住まい・支援制度のことばの説明（2026-12-18）：<!-- gen:terms --> のあるページに、本文に出てくることばの説明を入れる。
   // ほかの差し替えより先に行う（あとの処理が、このページを元のページとして読むため）
   for (const f of readdirSync(OUT).filter((n) => n.endsWith('.html'))) {
@@ -484,7 +522,7 @@ async function main() {
               spaceWeather = prevSw;
               fetchLog.swpcScales = nextLog(prevLog, 'swpcScales', 'ok', now.getTime());
             } else {
-              fetchLog.swpcScales = nextLog(prevLog, 'swpcScales', 'fail', now.getTime());
+              fetchLog.swpcScales = nextLog(prevLog, 'swpcScales', 'fail', now.getTime(), e);
               throw e;
             }
           }
@@ -515,12 +553,12 @@ async function main() {
             const wantMore = isDue('metarMore', prevLog, now.getTime(), { force });
             const got = await m.fetchMetar(now.getTime(), { wantMore, prev });
             weather = got.weather;
-            if (wantMore) fetchLog.metarMore = nextLog(prevLog, 'metarMore', got.moreError ? 'fail' : 'ok', now.getTime());
+            if (wantMore) fetchLog.metarMore = nextLog(prevLog, 'metarMore', got.moreError ? 'fail' : 'ok', now.getTime(), got.moreError);
             if (got.moreError) console.log(`::warning::metarMore を取得できなかった（${got.moreError}）`);
             fetchLog.metar = nextLog(prevLog, 'metar', 'ok', now.getTime());
           } catch (e) {
             weather = prev; // 前回の観測が6時間以内なら、それを使う（観測の時刻は画面に出る）
-            fetchLog.metar = nextLog(prevLog, 'metar', 'fail', now.getTime());
+            fetchLog.metar = nextLog(prevLog, 'metar', 'fail', now.getTime(), e);
             console.log(`::warning::metar を取得できなかった（${e.message}）`);
           }
         }
@@ -538,13 +576,43 @@ async function main() {
       const res = await o.fetchOpenNews((key) => isDue(key, prevLog, now.getTime(), { force }), now.getTime());
       for (const s of o.OPEN_SOURCES) {
         const r = res[s.key];
-        fetchLog[s.key] = nextLog(prevLog, s.key, !r ? 'skipped' : r.error ? 'fail' : 'ok', now.getTime());
+        fetchLog[s.key] = nextLog(prevLog, s.key, !r ? 'skipped' : r.error ? 'fail' : 'ok', now.getTime(), r?.error);
         if (r?.error) console.log(`::warning::${s.key} を取得できなかった（${r.error}）`);
       }
       open = o.cleanOpenNews([...Object.values(res).flatMap((r) => r.items || []), ...prev], now.getTime());
     }
+    // 予報・この2日の地震・各地のイベント（日本）。取りに行かない回・取れない回は、公開中の分を使う（古いものは中で落ちる）。どれが失敗しても公開は止めない
+    let forecast = {}, quakes = [], events = [], abroad = {};
+    if (LIVE) {
+      const last = await readPublished('data/today.json'), pub = last || {};
+      const step = async (key, use, run) => {
+        const go = enabledFetchers[key] && (!last || isDue(key, prevLog, now.getTime(), { force })); // 前回の分を読めないときは、間隔に関係なく取りに行く（空のまま公開しない）
+        fetchLog[key] = nextLog(prevLog, key, 'skipped');
+        if (go) {
+          try {
+            use(await run());
+            fetchLog[key] = nextLog(prevLog, key, 'ok', now.getTime());
+          } catch (e) {
+            fetchLog[key] = nextLog(prevLog, key, 'fail', now.getTime(), e);
+            console.log(`::warning::${key} を取得できなかった（${e.message}）`);
+          }
+        }
+      };
+      const fc = await import('./fetch-jma-forecast.mjs');
+      forecast = fc.cleanForecast(pub.forecast, now.getTime());
+      await step('jmaRegular', (r) => { forecast = r.forecast; if (r.left || r.errors) console.log(`予報：残り ${r.left} 件は次の回に読む・形の違うもの ${r.errors} 件`); }, () => fc.fetchForecast({ now: now.getTime(), prev: forecast }));
+      quakes = (await import('./fetch-jma-quake.mjs')).recentQuakes(quakeDetails, pub.quakes, now.getTime());
+      const ev = await import('./fetch-events.mjs');
+      events = ev.cleanEvents(pub.events, todayJ);
+      const met = await import('./fetch-met-forecast.mjs');
+      if (enabledFetchers.metNorway) {
+        abroad = met.cleanMet(pub.abroad, now.getTime());
+        await step('metNorway', (r) => { abroad = r; }, () => met.fetchMet({ now: now.getTime(), prev: abroad }));
+      }
+      await step('bodikEvents', (r) => { events = ev.cleanEvents(r, todayJ); }, () => ev.fetchEvents({ today: todayJ }));
+    }
     const { days } = readData('data/curated/days.json');
-    writeFileSync(resolve(OUT, 'data/today.json'), JSON.stringify({ builtAt: now.toISOString(), weather, days, word: dailyWord(todayJ), open }));
+    writeFileSync(resolve(OUT, 'data/today.json'), JSON.stringify({ builtAt: now.toISOString(), weather, days, word: dailyWord(todayJ), terms: dailyTerms(todayJ), forecast, abroad, quakes, events, open }));
   }
   const meta = { builtAt: now.toISOString(), mode: OFFLINE ? 'offline' : SNAPSHOT ? 'snapshot' : 'live', layers: {} };
   for (const [layer, v] of Object.entries(layers)) {
@@ -562,7 +630,7 @@ async function main() {
             : v.kind === 'auto' && (SNAPSHOT || OFFLINE)
               ? 'notFetched'
               : 'preparing';
-    writeFileSync(resolve(OUT, `data/layers/${layer}.json`), JSON.stringify({ layer, status, ...v }));
+    writeFileSync(resolve(OUT, `data/layers/${layer}.json`), JSON.stringify({ layer, status, ...v, items: v.items.map(withUntil) }));
     meta.layers[layer] = { kind: v.kind, status, count: v.items.filter((x) => !x.superseded).length, retrievedAt: v.retrievedAt ?? null, reviewedAt: v.reviewedAt ?? null };
     const fs = Object.entries(feeds).filter(([, f]) => f.layer === layer);
     if (fs.length) meta.layers[layer].feeds = Object.fromEntries(fs.map(([k, f]) => [k, { status: f.status, raw: f.raw, dropped: f.dropped }]));
@@ -573,8 +641,9 @@ async function main() {
   // 過去の記録の一覧（データベース）：手動で掲載した情報（entries.json）を、表示から外れたものも含めてすべて出す。
   // 自動取得の情報は保存しない（Actions に書き込み権限を持たせないため。2026-10-27 運用者の決定）
   const ARCHIVE_LAYER = { mental: 'care', welfare: 'care' };
-  const archive = curated.items
-    .map(({ id, layer, title, summary, attribution, tags, countries, publishedAt, checkedAt, source, sourceType, nature }) => ({
+  const archive = kept
+    .map(withUntil)
+    .map(({ until, id, layer, title, summary, attribution, tags, countries, publishedAt, checkedAt, source, sourceType, nature }) => ({
       id,
       layer: ARCHIVE_LAYER[layer] || layer,
       ...(ARCHIVE_LAYER[layer] ? { sub: layer } : {}),
@@ -588,6 +657,7 @@ async function main() {
       source,
       sourceType,
       ...(nature ? { nature } : {}),
+      ...(until ? { until } : {}),
     }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id));
   writeFileSync(resolve(OUT, 'data/archive.json'), JSON.stringify({ reviewedAt: curated.reviewedAt, count: archive.length, items: archive }));
@@ -621,7 +691,7 @@ async function main() {
         fetchLog.worldBank = nextLog(prevLog, 'worldBank', 'skipped');
       } else {
         const fresh = await buildCompare({ countryIds, offline: false, now });
-        fetchLog.worldBank = nextLog(prevLog, 'worldBank', fresh.indicators.some((i) => i.status === 'ok') ? 'ok' : 'fail', now.getTime());
+        fetchLog.worldBank = nextLog(prevLog, 'worldBank', fresh.indicators.some((i) => i.status === 'ok') ? 'ok' : 'fail', now.getTime(), new Error(fresh.indicators.find((i) => i.why)?.why || 'format'));
         compare = keepLast(fresh, same ? prev : null);
       }
     }
@@ -632,7 +702,7 @@ async function main() {
         process.exit(1);
       }
     writeFileSync(resolve(OUT, 'data/compare.json'), JSON.stringify({ mode: meta.mode, ...compare }));
-    meta.compare = Object.fromEntries(compare.indicators.map((i) => [i.key, { status: i.status, count: i.count }]));
+    meta.compare = Object.fromEntries(compare.indicators.map((i) => [i.key, { status: i.status, count: i.count, ...(i.why ? { why: i.why } : {}) }]));
   }
   // 取りに行った時刻・失敗の回数（次の回が「取りに行くか」を決めるのに使う。公開ページには表示しない）
   if (spaceWeather) meta.spaceWeather = spaceWeather;
@@ -685,12 +755,12 @@ async function main() {
       console.error(`検査失敗のため公開を中止: 組み立てたページ ${name}：${errs.join('／')}`);
       process.exit(1);
     };
-    const week = pickWeekly(applySupersede(curated.items, now.getTime()), now.getTime());
+    const week = pickWeekly(applySupersede(live, now.getTime()), now.getTime());
     writeFileSync(resolve(OUT, 'data/weekly.json'), JSON.stringify({ from: week.from, to: week.to, filled: week.filled, ids: week.items.map((x) => x.id) }));
     for (const [name, lang, feed] of [['weekly.html', 'ja', 'feed.xml'], ['weekly.en.html', 'en', 'feed.en.xml']]) {
       const tpl = readFileSync(resolve(OUT, name), 'utf8');
       let html = replaceBlock(tpl, 'weekly', renderWeekly(week, lang, okCurated));
-      const rss = renderRss(curated.items, lang, base, now.getTime(), okCurated);
+      const rss = renderRss(live, lang, base, now.getTime(), okCurated);
       if (rss) {
         writeFileSync(resolve(OUT, feed), rss);
         html = unwrapBlock(unwrapBlock(html, 'feed'), 'feedlink');
@@ -783,11 +853,36 @@ async function main() {
   for (const f of readdirSync(OUT)) {
     if (!f.endsWith('.html')) continue;
     const page = readFileSync(resolve(OUT, f), 'utf8');
-    const kept = keepHashNumbers(page);
+    const kept = keepHashNumbers(addPageNote(f, page));
     if (kept !== page) writeFileSync(resolve(OUT, f), kept);
   }
   writeSeo(OUT, { siteUrl: process.env.SITE_URL, repo: process.env.GITHUB_REPOSITORY, google: process.env.GOOGLE_SITE_VERIFICATION, bing: process.env.BING_SITE_VERIFICATION, now, extraPaths });
   keepTails(OUT);
+  // 組み立てた時刻を各ページに入れる（何日も更新が止まったときに、site-dialog.js がページの上で知らせる）。公開用だけ
+  if (LIVE) for (const f of readdirSync(OUT)) {
+    if (!f.endsWith('.html')) continue;
+    const html = readFileSync(resolve(OUT, f), 'utf8');
+    writeFileSync(resolve(OUT, f), html.replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n  <meta name="built-at" content="${now.toISOString()}">`));
+  }
+  // ホーム画面に置いたときのアイコンと名前（絵は scripts/lib/app-icon.mjs で描く。リポジトリに画像は置かない）
+  // トップは manifest も付け、どこから置いてもトップが開く。ほかのページは、置いたページがそのまま開く
+  for (const [name, buf] of Object.entries(makeIcons(JSON.parse(readFileSync(resolve(OUT, 'data/geo/countries-110m.json'), 'utf8'))))) writeFileSync(resolve(OUT, name), buf);
+  for (const [f, name, lang, start] of [['manifest.webmanifest', 'ともしびアトラス', 'ja', './'], ['manifest.en.webmanifest', 'Tomoshibi Atlas', 'en', './?lang=en']]) writeFileSync(resolve(OUT, f), JSON.stringify({
+    name, short_name: name, lang, id: start, start_url: start, scope: './', display: 'standalone', background_color: '#04060f', theme_color: '#0a0f16',
+    icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icon-mask-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
+  }) + '\n');
+  const addIcons = (dir, up) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) { addIcons(resolve(dir, e.name), up + '../'); continue; }
+      if (!e.name.endsWith('.html') || e.name === '404.html') continue;
+      const file = resolve(dir, e.name), html = readFileSync(file, 'utf8'), top = !up && e.name === 'index.html';
+      // アプリのように置いたときの名前は、どのページも「ともしびアトラス」だけ（2026-12-26 運用者の依頼。英語のページは Tomoshibi Atlas）
+      const short = /<html lang="en/.test(html) ? 'Tomoshibi Atlas' : 'ともしびアトラス';
+      const next = html.replace(/<link rel="icon" [^>]*>/, (m) => `${m}\n  <link rel="apple-touch-icon" sizes="180x180" href="${up}icon-180.png">${top ? '\n  <link rel="manifest" href="manifest.webmanifest">' : ''}\n  <meta name="application-name" content="${short}">\n  <meta name="apple-mobile-web-app-title" content="${short}">`);
+      if (next !== html) writeFileSync(file, next);
+    }
+  };
+  addIcons(OUT, '');
   stampAssets(OUT); // 部品の読み込み先に版の印を付ける（更新の直後に、古い部品と混ざらないように）
   // 見つからないページ（404.html）：GitHub Pages は、どの深さの存在しない URL にもこのページを返すため、
   // 公開 URL が分かるときは、相対のリンク（css/… など）をサイトの先頭からの絶対パスに直す

@@ -39,10 +39,13 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var W = 2, H = 2, K = 1, CX = 1, CY = 1, L = -1, R = 1, T = -1, B = 1, qual = 1, PXR = 1, portrait = false;
+  // 画質（../museum-quality.js の #quality）：軽い・ふつう・きれい
+  var qSel = document.getElementById('quality'), QM = qSel ? qSel.value : 'auto';
+  if (qSel) qSel.addEventListener('change', function () { QM = qSel.value; qual = 1; resize(); });
   function resize() {
     var cw = Math.max(1, window.innerWidth), ch = Math.max(1, window.innerHeight);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var maxPix = (Math.min(cw, ch) < 700 ? 0.9e6 : 1.5e6) * qual;
+    var maxPix = (Math.min(cw, ch) < 700 ? 0.9e6 : 1.5e6) * qual * (QM === 'eco' ? 0.42 : QM === 'high' ? 2 : 1);
     var s = dpr;
     if (cw * ch * s * s > maxPix) s = Math.sqrt(maxPix / (cw * ch));
     PXR = s;
@@ -362,23 +365,23 @@
     if (a <= 0) return;
     var m = g.getTransform(), c = lg;
     c.save(); c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
-    c.globalAlpha = a; c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.globalAlpha = a; c.fillStyle = '#0a0604'; c.textAlign = 'center'; c.textBaseline = 'middle'; // 墨の黒だけ（ふちも光も付けない）
     if (EN) {
       // 英語のページ：題と作者名を英語にし、縦書きと同じ位置に、文字を横に寝かせて縦に並べる（本の背表紙のように上から下へ読む）
       c.translate(x, y - 20); c.rotate(Math.PI / 2); c.textAlign = 'left';
-      c.font = '600 32px "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif';
+      c.font = '700 38px "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif';
       c.fillText('Soft Cage', 0, 0);
-      c.font = '13px "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif';
-      c.fillText('Yutaka Yoshioka', 256, 0);
+      c.font = '600 17px "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif';
+      c.fillText('Yutaka Yoshioka', 250, 0);
       c.restore();
       return;
     }
-    c.font = '600 34px "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
+    c.font = '700 41px "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
     var s = '柔らかな檻';
-    for (var i = 0; i < s.length; i++) c.fillText(s[i], x, y + i * 40);
-    c.font = '13px "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
+    for (var i = 0; i < s.length; i++) c.fillText(s[i], x, y + i * 48);
+    c.font = '600 17px "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
     var s2 = '吉岡有隆';
-    for (i = 0; i < s2.length; i++) c.fillText(s2[i], x, y + 236 + i * 15);
+    for (i = 0; i < s2.length; i++) c.fillText(s2[i], x, y + 262 + i * 20);
     c.restore();
   }
 
@@ -717,7 +720,8 @@
     // 題と歌詞（明朝・墨色の縦書き。文字は別の透明な画面に描く）
     lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, lyc.width, lyc.height);
     // 縦長の画面では、左上の展示名の文字と重ならないよう少し下げる（2026-12-17）
-    vtitle(portrait ? L + 34 : L + 70, portrait ? T + 128 : -150, tA);
+    // 紙の暗いふちから離して、明るいところに置く（2026-12-25 運用者の依頼）
+    vtitle(portrait ? L + 62 : L + 172, portrait ? T + 152 : -136, tA);
     drawLyrics(t);
     // 終わり：何もなくなった紙に、赤い目のしみがひとつ残り、一度だけまばたく
     var es = win(b, 46.2, 47.2, 49.3, 49.9);

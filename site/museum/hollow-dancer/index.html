@@ -25,9 +25,9 @@
 <body data-work="hollow" data-wing="poison">
 <canvas id="scene" role="img" aria-label="鉛筆と木炭で古い紙に描いたような、白黒の動く絵。どこまでも平らな白っぽい地面と、低すぎる地平線。空のどこからか二本の細い線で吊られた蛍光灯が一本だけ灯り、その下で、少し大きすぎる背広を着たおじさんが、ずれた拍子でいつまでも踊っている。顔は青白く、目は底の見えない黒い穴のようで、口の端だけが少し上がっている。左には扉が一枚だけ立ち、遠くには細い柱が二本。地平線のすぐ上に白い円が浮かび、おじさんや扉や柱の影は、ありえないほど長く、その白い光のほうへ伸びている。空には、どこにも着かない階段が浮かんでいる。ときどき、鞄を持った一人が書類を宙にばらまいて逃げ、ほかの人に追いかけられていく。文字の版は「文字で見る」から読めます。"></canvas>
 <div id="fallback" aria-hidden="true"></div>
-<div class="ui st-title"><h1>踊り続ける空っぽのおじさん</h1><span>毒の棟 P-09 · HOLLOW</span></div>
+<div class="ui st-title"><h1>踊り続ける<wbr>空っぽの<wbr>おじさん</h1><span>毒の棟 P-09 · HOLLOW</span></div>
 <nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
-<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">踊り続ける空っぽのおじさん</h2><p>この展示には、不穏・不気味な演出があります（表情のない顔、黒い穴のような目、人の体がありえない形に伸びたり曲がったりする場面、影が頭を抱えて苦しむ場面など）。急に驚かせる場面はありません。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">踊り続ける<wbr>空っぽの<wbr>おじさん</h2><p>この展示には、不穏・不気味な演出があります（表情のない顔、黒い穴のような目、人の体がありえない形に伸びたり曲がったりする場面、影が頭を抱えて苦しむ場面など）。急に驚かせる場面はありません。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="ctrl" class="ui">
@@ -37,7 +37,7 @@
   <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
   <button id="restart" type="button">最初から</button>
-  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
   <button id="immerse" type="button">鑑賞モード</button>
 </div>
 <button id="restore" type="button">操作を表示</button>
@@ -66,6 +66,7 @@
   <li><b>じっと見る</b>ときどき針のない腕時計を見ます。ときどき、ありえない形で固まります。それでも、長い影だけは踊りつづけています。ときどき、踊っている誰かの影だけが起きあがり、頭を抱えて苦しみます。ときどき、鞄を持った誰かが書類をばらまいて、逃げていきます。</li>
 </ul></section>
 
+<script src="../museum-quality.js"></script>
 <script src="hollow-dancer.js"></script>
 <script src="../museum-bgm.js" data-preset="hollow"></script>
 <script src="../museum-ui.js"></script>

@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#06040a">
-  <title>Little Alien Planet | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas</title>
+  <title>Little Alien Planet | Yoshioka Museum | Tomoshibi Atlas</title>
   <meta name="description" content="A small planet floating in space: blue seas and green land, drifting clouds, city lights on its night side.">
   <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tomoshibi Atlas">
-  <meta property="og:title" content="Little Alien Planet | Yoshioka Museum — Poison and Stillness | Tomoshibi Atlas">
+  <meta property="og:title" content="Little Alien Planet | Yoshioka Museum | Tomoshibi Atlas">
   <meta property="og:description" content="A small planet floating in space: blue seas and green land, drifting clouds, city lights on its night side.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -35,7 +35,7 @@
   <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
   <button id="restart" type="button">Restart</button>
-  <select id="quality" aria-label="Picture quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <select id="quality" aria-label="Picture quality"><option value="eco">Quality: Light</option><option value="auto" selected>Quality: Normal</option><option value="high">Quality: Fine</option></select>
   <button id="immerse" type="button">Viewing mode</button>
 </div>
 <button id="restore" type="button">Show controls</button>
@@ -50,6 +50,7 @@
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the planet</b>A house or tree appears and one more person arrives; city lights grow on the night side</li><li><b>Touch the night sky</b>A shooting star crosses it</li><li><b>“Erase the lines”</b>The lines vanish, but are soon drawn again</li><li><b>Watch to the end</b>The planet breaks, and its pieces gather into the next planet (it repeats)</li><li><b>Sound: off</b>Press it to play a bright, bouncy tune</li></ul></section>
 
+<script src="../museum-quality.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="exhibit.js"></script>
 <script src="bgm.js" data-preset="planet"></script>

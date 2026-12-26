@@ -6,6 +6,7 @@ import { revealResults } from './reveal.js';
 import { showPaged } from './pager.js';
 import { sourceName } from './source-name.js';
 import { keepTail } from './tail.js';
+import { isOver } from './until.js';
 
 const isEn = document.documentElement.lang === 'en';
 const NAMES = isEn
@@ -13,9 +14,10 @@ const NAMES = isEn
   : { research: '研究と対策', care: 'こころと福祉', crime: '防犯', disaster: '防災', prevent: '予防と医療の備え', programs: '新しい支援の制度', observances: '国際デー・啓発の日', volunteer: '助け合い・ボランティア' };
 const SUB = isEn ? { mental: 'Mental health', welfare: 'Welfare' } : { mental: 'こころ', welfare: '福祉' };
 const T = isEn
-  ? { all: 'All', count: (n, total) => `${n} of ${total} items`, none: 'No items match.', published: 'Published', checked: 'Source checked', open: 'Open the original', error: 'The archive could not be loaded. Please reload the page later.', jaOnly: '(Japanese only)' }
-  : { all: 'すべて', count: (n, total) => `${total}件中 ${n}件`, none: '条件に合う記録はありません。', published: '公表', checked: '原典確認', open: '原典を開く', error: '記録を読み込めませんでした。時間をおいて再読み込みしてください。', jaOnly: '' };
+  ? { all: 'All', count: (n, total) => `${n} of ${total} items`, none: 'No items match.', published: 'Published', checked: 'Source checked', open: 'Open the original', error: 'The archive could not be loaded. Please reload the page later.', jaOnly: '(Japanese only)', until: (d, over) => (over ? `This notice has ended (it ran until ${d}, Japan time)` : `In effect until ${d}, Japan time`) }
+  : { all: 'すべて', count: (n, total) => `${total}件中 ${n}件`, none: '条件に合う記録はありません。', published: '公表', checked: '原典確認', open: '原典を開く', error: '記録を読み込めませんでした。時間をおいて再読み込みしてください。', jaOnly: '', until: (d, over) => (over ? `この呼びかけの期間は終わりました（${d}まで）` : `期間は${d}まで`) };
 const fmt = (iso) => (iso ? new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)) : '—');
+const fmtTime = (iso) => new Intl.DateTimeFormat(isEn ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -59,14 +61,15 @@ async function start() {
       if (v && [...sel.options].some((o) => o.value === v)) sel.value = v;
     }
 
+    const key = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60)); // 全角・半角・ひらがな・カタカナの違いをそろえて探す
     const filtered = () => {
-      const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const words = key(q.value).trim().split(/\s+/).filter(Boolean);
       return items.filter((it) => {
         if (layerSel.value && it.layer !== layerSel.value) return false;
         if (yearSel.value && !it.publishedAt.startsWith(yearSel.value)) return false;
         if (countrySel.value && !it.countries.includes(countrySel.value)) return false;
         if (!words.length) return true;
-        const hay = [it.title?.ja, it.title?.en, it.summary?.ja, it.summary?.en, it.source?.name, ...it.countries.map((c) => cname.get(c) || c)].join(' ').toLowerCase();
+        const hay = [it.title?.ja, it.title?.en, it.summary?.ja, it.summary?.en, it.source?.name, ...it.countries.map((c) => cname.get(c) || c)].map(key).join(' ');
         return words.every((w) => hay.includes(w));
       });
     };
@@ -80,6 +83,7 @@ async function start() {
           const meta = el('p', 'archive-meta', `${NAMES[it.layer] || it.layer}${it.sub ? `（${SUB[it.sub]}）` : ''}　${T.published} ${fmt(it.publishedAt)}　${it.countries.map((c) => cname.get(c) || c).join('・')}`);
           const title = pick(it.title);
           art.append(meta, keepTail(el('h3', null, title)), el('p', 'entry-flags archive-flags').appendChild(natureBadge(it, isEn ? 'en' : 'ja')).parentNode);
+          if (it.until) art.append(el('p', 'archive-until', T.until(fmtTime(it.until), isOver(it))));
           const sum = pick(it.summary);
           if (it.attribution) art.append(el('p', 'archive-attr', pick(it.attribution)));
           if (sum) art.append(keepTail(el('p', null, sum)));

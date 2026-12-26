@@ -16,6 +16,11 @@
 (function () {
   'use strict';
   if (window.TomoshibiDialog) return;
+  // アプリのように置いて開いたときは、窓の題名を短い名前にする（トップは main.js が同じことをする）
+  if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) {
+    const short = document.querySelector('meta[name="application-name"]');
+    if (short && short.content) document.title = short.content;
+  }
   // このサイトのフォルダ（このファイルは js/ の中にあるので、その1つ上）
   const HOME = new URL('../', document.currentScript ? document.currentScript.src : location.href).pathname;
   const isEn = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
@@ -75,6 +80,7 @@
         lb.hidden = !!opt.oneLang; // 2つの言葉がそろっていない窓では出さない
         lb.setAttribute('aria-pressed', String(isEn() ? mode !== 'en' : mode === 'en'));
         head.lang = body.lang = mode === 'en' ? 'en' : 'ja';
+        d.classList.toggle('dlg-kn', mode === 'kana'); // ひらがなは、ことばの途中で折り返さない（CSS）
       };
       const redo = () => {
         for (const [el, ja, kn, en, attr] of texts) {
@@ -315,30 +321,145 @@
   window.addEventListener('click', onClick, true);
   window.addEventListener('auxclick', onClick, true);
 
-  // 4. スマホの画面では、どのページでも上の帯の右上に「メニュー」（≡）を出し、トップの地球儀と同じ並びの案内を開く（2026-12-19 運用者の依頼）。
-  //    広い画面では CSS で隠す。吉岡美術館の展示のように上の帯がないページには付けない。リンクはこのサイトの中だけ。
-  const MENU = [
-    { ja: 'いま必要なものから探す（全ページ）', kn: 'いま ひつような ものから さがす（ぜん ページ）', en: 'What do you need now? (all pages)', page: 'start', main: true },
-    { ja: '今日の世界（できごと・天気・時刻）', kn: 'きょうの せかい（できごと・てんき・じこく）', en: 'Today in the world (events, weather, time)', page: 'today', main: true, gold: true },
-    { ja: '今週のともしび（新着まとめ）', kn: 'こんしゅうの ともしび（しんちゃく まとめ）', en: "This week's lights (new items)", page: 'weekly', main: true },
-    { group: ['困ったとき', 'こまった とき', 'When you need help'] },
-    { ja: '暮らしの困りごとの案内', kn: 'くらしの こまりごとの あんない', en: 'Daily-life troubles guide', page: 'life-support' },
-    { ja: '安全・防犯・災害の案内', kn: 'あんぜん・ぼうはん・さいがいの あんない', en: 'Safety & disasters guide', page: 'safety' },
-    { ja: '防災・携帯版（文字だけ・すぐ見る）', kn: 'ぼうさい・けいたいばん（もじだけ・すぐ みる）', en: 'Disaster quick guide (text only)', page: 'bousai-pocket' },
-    { group: ['世界を知る', 'せかいを しる', 'Learn about the world'] },
-    { ja: '地球儀へ戻る', kn: 'ちきゅうぎへ もどる', en: 'Back to the globe', href: './#return' },
-    { ja: '世界をくらべる（表・3D）', kn: 'せかいを くらべる（ひょう・3D）', en: 'Compare the world (table / 3D)', page: 'compare' },
-    { ja: 'テーマで読む', kn: 'テーマで よむ', en: 'Read by theme', page: 'connections' },
-    { group: ['学ぶ・はたらく', 'まなぶ・はたらく', 'Learning & work'] },
-    { ja: '学び直し・仕事の準備', kn: 'まなびなおし・しごとの じゅんび', en: 'Learning & getting ready for work', page: 'learning' },
-    { group: ['ほっとする', 'ほっと する', 'Take a breather'] },
-    { ja: '世界遺産を旅する', kn: 'せかい いさんを たびする', en: 'World Heritage', page: 'world-heritage' },
-    { ja: '吉岡美術館', kn: 'よしおか びじゅつかん', en: 'Yoshioka Museum', href: 'museum/index' },
-    { note: ['吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。', 'よしおか びじゅつかんには、こころが やすまる てんじの ほかに、すこし どくの ある てんじも あります。おきを つけて どうぞ。', 'The Yoshioka Museum has calming works, and also some with a little poison in them. Please take care.'] },
-    { group: ['サイトについて', 'サイトに ついて', 'About & settings'] },
-    { ja: '目的と使い方', kn: 'もくてきと つかいかた', en: 'Purpose & how to use', href: './?open=guide#return' },
-    { ja: 'このサイトについて', kn: 'この サイトに ついて', en: 'About this site', page: 'about' },
-  ];
+  // 4. スマホの画面では、どのページでも上の帯の右上に「メニュー」（≡）を出す（広い画面では CSS で隠す）。
+  //    中身の順は、どのページも同じ：ひらがな・English → 地球儀に戻る → いま必要なもの → そのページに関係するリンク → 目的と使い方・このサイトについて（2026-12-26 運用者の依頼）。
+  //    吉岡美術館の展示のように上の帯がないページには付けない。リンクはこのサイトの中だけ。
+  // ページの短い名前（日本語・ひらがな・英語）
+  const NAMES = {
+    'troubles': ['困りごとの逆引き', 'こまりごとの ぎゃくびき', 'Where to get help, by situation'],
+    'life-support': ['暮らしの相談', 'くらしの そうだん', 'Everyday life support'],
+    'welfare-guide': ['福祉・暮らしの相談先をさがす', 'ふくし・くらしの そうだんさきを さがす', 'Finding welfare support in Japan'],
+    'welfare-pref': ['都道府県ごとの相談先', 'とどうふけん ごとの そうだんさき', 'Help by prefecture'],
+    'country-help': ['国ごとの緊急の番号', 'くにごとの きんきゅうの ばんごう', 'Emergency numbers by country'],
+    'japan-guide': ['日本に来た人・暮らし始めた人へ', 'にほんに きた ひと・くらしはじめた ひとへ', 'Visiting or new to Japan'],
+    'emergency-care': ['急な病気・けがのとき', 'きゅうな びょうき・けがの とき', 'Sudden illness or injury'],
+    'kokoro-care': ['こころの応急手当', 'こころの おうきゅう てあて', 'Emotional first aid'],
+    'disability-services': ['障がいのある人の福祉サービス', 'しょうがいの ある ひとの ふくし サービス', 'Disability services'],
+    'family-support': ['ひとり親家庭の支援', 'ひとりおや かていの しえん', 'Single-parent families'],
+    'own-pace': ['社会との距離を取りながら生きる', 'しゃかいとの きょりを とりながら いきる', 'Living at your own pace'],
+    'caregivers': ['支える人を支える', 'ささえる ひとを ささえる', 'Supporting the caregivers'],
+    'after-loss': ['大切なものを失ったあと', 'たいせつな ものを うしなった あと', 'Living after loss'],
+    'bousai-pocket': ['防災・携帯版（すぐ見る）', 'ぼうさい・けいたいばん', 'Disaster pocket guide'],
+    'safety': ['安全に暮らす（防災・防犯）', 'あんぜんに くらす', 'Staying safe'],
+    'offline-survival': ['電気もネットもない日の知識', 'でんきも ネットも ない ひの ちしき', 'A day without power or internet'],
+    'crime-prevention': ['防犯対策', 'ぼうはん たいさく', 'Crime prevention'],
+    'data-leak': ['情報漏えいのとき', 'じょうほう ろうえいの とき', 'If your data was leaked'],
+    'security-basics': ['個人でできるセキュリティ対策', 'こじんで できる セキュリティ たいさく', 'Security steps you can take'],
+    'disaster-diversity': ['災害と多様な人々', 'さいがいと たような ひとびと', 'Disaster preparedness for everyone'],
+    'manipulation': ['人を操る仕組みを知る', 'ひとを あやつる しくみを しる', 'Understanding manipulation'],
+    'info-check': ['情報の真偽を見分ける', 'じょうほうの しんぎを みわける', 'Telling true from false'],
+    'life-restart': ['人生の再建ノート', 'じんせいの さいけん ノート', 'Life Restart Notes'],
+    'hidden-support': ['知らないと受けられない支援', 'しらないと うけられない しえん', 'Support you may not know about'],
+    'learning': ['学び直し・仕事の準備', 'まなびなおし・しごとの じゅんび', 'Learning, and getting ready for work'],
+    'food-safety': ['食の安全（日常編）', 'しょくの あんぜん', 'Food safety at home'],
+    'restart-notes': ['文明リスタート・ノート', 'ぶんめい リスタート・ノート', 'Restart Notebook'],
+    'behind-civilization': ['文明の裏側', 'ぶんめいの うらがわ', 'Behind civilization'],
+    'knowledge-archive': ['人類の知識保管庫', 'じんるいの ちしき ほかんこ', 'Human Knowledge Archive'],
+    'if-world-stopped': ['もしも世界が止まったら', 'もしも せかいが とまったら', 'If the world stopped'],
+    'why-mistakes': ['人はなぜ間違えるのか', 'ひとは なぜ まちがえるのか', 'Why humans make mistakes'],
+    'ai-and-life': ['AIと人間の暮らし', 'AIと にんげんの くらし', 'Humans and AI'],
+    'cycles-of-harm': ['加害と被害の連鎖を考える', 'かがいと ひがいの れんさを かんがえる', 'Understanding cycles of harm'],
+    'psychology-words': ['心理学のことば', 'しんりがくの ことば', 'Words of psychology'],
+    'it-words': ['情報・セキュリティのことば', 'じょうほう・セキュリティの ことば', 'Words of IT and security'],
+    'english-words': ['ことばの深呼吸（英単語）', 'ことばの しんこきゅう（えいたんご）', 'Breathing Words (English vocabulary)'],
+    'connections': ['テーマで読む', 'テーマで よむ', 'Read by theme'],
+    'compare': ['世界をくらべる', 'せかいを くらべる', 'Compare the world'],
+    'today': ['今日の世界', 'きょうの せかい', 'Today in the World'],
+    'weekly': ['今週のともしび', 'こんしゅうの ともしび', 'This week\'s lights'],
+    'archive': ['過去の記録の一覧', 'かこの きろくの いちらん', 'Archive of past items'],
+    'invisible-inequalities': ['世界の見えない格差', 'せかいの みえない かくさ', 'The invisible inequalities'],
+    'human-rights-history': ['人権の歴史', 'じんけんの れきし', 'History of human rights'],
+    'unfinished-problems': ['人類が残した課題', 'じんるいが のこした かだい', 'Unfinished problems of humanity'],
+    'everyday-life-world': ['世界の普通の暮らし', 'せかいの ふつうの くらし', 'Everyday life around the world'],
+    'midnight-harbor': ['夜の港', 'よるの みなと', 'Midnight Harbor'],
+    'world-heritage': ['世界遺産を旅する', 'せかい いさんを たびする', 'Journey through World Heritage'],
+    'earth-history': ['地球46億年の記録', 'ちきゅう 46おくねんの きろく', 'Memory of the Earth'],
+    'updates': ['このサイトの更新', 'この サイトの こうしん', 'Site updates'],
+    'site-security': ['このサイトの安全対策', 'この サイトの あんぜん たいさく', 'How this site stays safe'],
+    'not-listed': ['探したが載せていないもの', 'さがしたが のせて いない もの', 'Pages we have not listed'],
+    'toolkit': ['ともしび道具箱', 'ともしび どうぐばこ', 'Tomoshibi Toolkit'],
+    'world3d': ['3Dで見る世界（統計）', '3Dで みる せかい（とうけい）', 'The world in 3D (statistics)'],
+    'museum': ['吉岡美術館', 'よしおか びじゅつかん', 'Yoshioka Museum'],
+    'space': ['宇宙へ', 'うちゅうへ', 'To space'],
+  };
+  // それぞれのページに関係するページ（表にないページは other。都道府県ごとのページは welfare-pref）
+  const RELATED = {
+    'after-loss': 'kokoro-care midnight-harbor life-restart hidden-support own-pace troubles',
+    'ai-and-life': 'info-check it-words security-basics why-mistakes learning',
+    'archive': 'weekly today updates connections',
+    'behind-civilization': 'restart-notes if-world-stopped offline-survival knowledge-archive earth-history',
+    'bousai-pocket': 'emergency-care safety offline-survival welfare-pref disaster-diversity toolkit today',
+    'caregivers': 'disability-services hidden-support family-support welfare-guide kokoro-care emergency-care',
+    'compare': 'world3d connections everyday-life-world invisible-inequalities unfinished-problems world-heritage',
+    'world3d': 'compare connections everyday-life-world invisible-inequalities world-heritage',
+    'connections': 'compare weekly invisible-inequalities unfinished-problems human-rights-history learning',
+    'country-help': 'japan-guide emergency-care safety troubles bousai-pocket kokoro-care',
+    'crime-prevention': 'safety data-leak security-basics manipulation info-check troubles',
+    'cycles-of-harm': 'kokoro-care troubles manipulation human-rights-history psychology-words life-support',
+    'data-leak': 'security-basics crime-prevention it-words info-check troubles',
+    'disability-services': 'welfare-guide welfare-pref family-support caregivers hidden-support emergency-care own-pace',
+    'disaster-diversity': 'bousai-pocket offline-survival safety disability-services japan-guide toolkit',
+    'earth-history': 'world-heritage behind-civilization knowledge-archive space unfinished-problems',
+    'emergency-care': 'bousai-pocket kokoro-care food-safety country-help japan-guide disability-services welfare-pref',
+    'english-words': 'learning it-words psychology-words knowledge-archive toolkit',
+    'everyday-life-world': 'compare world-heritage invisible-inequalities country-help human-rights-history',
+    'family-support': 'welfare-guide welfare-pref hidden-support disability-services life-support troubles',
+    'food-safety': 'emergency-care offline-survival bousai-pocket restart-notes toolkit',
+    'hidden-support': 'welfare-guide life-restart family-support disability-services troubles welfare-pref',
+    'human-rights-history': 'invisible-inequalities cycles-of-harm disability-services unfinished-problems troubles',
+    'if-world-stopped': 'behind-civilization offline-survival restart-notes bousai-pocket toolkit',
+    'info-check': 'manipulation why-mistakes ai-and-life crime-prevention security-basics it-words',
+    'invisible-inequalities': 'compare unfinished-problems human-rights-history everyday-life-world connections',
+    'it-words': 'security-basics learning english-words psychology-words ai-and-life',
+    'japan-guide': 'country-help emergency-care bousai-pocket troubles welfare-guide today',
+    'knowledge-archive': 'learning restart-notes info-check world-heritage english-words',
+    'kokoro-care': 'midnight-harbor own-pace life-support after-loss welfare-guide emergency-care museum',
+    'learning': 'toolkit english-words it-words psychology-words knowledge-archive own-pace',
+    'life-restart': 'hidden-support troubles life-support kokoro-care welfare-guide toolkit',
+    'life-support': 'troubles welfare-guide welfare-pref hidden-support family-support disability-services emergency-care kokoro-care',
+    'manipulation': 'crime-prevention info-check why-mistakes psychology-words troubles cycles-of-harm',
+    'not-listed': 'updates site-security archive',
+    'offline-survival': 'bousai-pocket emergency-care safety food-safety if-world-stopped restart-notes toolkit',
+    'own-pace': 'midnight-harbor kokoro-care learning disability-services life-restart museum',
+    'psychology-words': 'learning kokoro-care why-mistakes manipulation english-words it-words',
+    'restart-notes': 'offline-survival if-world-stopped behind-civilization emergency-care knowledge-archive',
+    'safety': 'bousai-pocket crime-prevention data-leak security-basics offline-survival disaster-diversity country-help',
+    'security-basics': 'data-leak crime-prevention info-check it-words ai-and-life safety',
+    'site-security': 'updates not-listed security-basics',
+    'start': 'today bousai-pocket emergency-care life-support safety learning midnight-harbor',
+    'today': 'weekly bousai-pocket learning midnight-harbor world-heritage space museum',
+    'toolkit': 'learning life-restart caregivers offline-survival bousai-pocket security-basics',
+    'troubles': 'life-support welfare-guide hidden-support crime-prevention japan-guide family-support country-help',
+    'unfinished-problems': 'invisible-inequalities food-safety compare earth-history human-rights-history',
+    'updates': 'weekly archive site-security not-listed',
+    'weekly': 'today archive connections compare learning',
+    'welfare-guide': 'welfare-pref disability-services family-support hidden-support caregivers troubles life-support',
+    'welfare-pref': 'welfare-guide disability-services family-support emergency-care bousai-pocket troubles',
+    'why-mistakes': 'psychology-words info-check manipulation offline-survival ai-and-life',
+    'world-heritage': 'earth-history compare everyday-life-world museum knowledge-archive space',
+    'about': 'updates site-security not-listed weekly',
+    'museum': 'midnight-harbor space world-heritage today kokoro-care',
+    'other': 'today bousai-pocket emergency-care life-support learning midnight-harbor',
+  };
+  const PATHS = { museum: 'museum/index', space: './?open=space' };
+  function menuItems() {
+    const file = location.pathname.split('/').pop().replace(/(\.en)?\.html$/, '').replace(/^welfare-pref-.*/, 'welfare-pref');
+    const here = /\/museum\//.test(location.pathname) ? 'museum' : file;
+    const rel = (Object.hasOwn(RELATED, here) ? RELATED[here] : RELATED.other).split(' ');
+    return [
+      { ja: '地球儀に戻る', kn: 'ちきゅうぎに もどる', en: 'Back to the globe', href: './', main: true },
+      { ja: 'いま必要なものから探す（全ページ）', kn: 'いま ひつような ものから さがす（ぜん ページ）', en: 'What do you need now? (all pages)', page: 'start', main: true },
+      { group: ['このページに関係するもの', 'この ページに かんけい する もの', 'Related to this page'] },
+      ...rel.flatMap((k) => {
+        const [ja, kn, en] = NAMES[k];
+        const item = PATHS[k] ? { ja, kn, en, href: PATHS[k] } : { ja, kn, en, page: k };
+        return k === 'museum' ? [item, { note: ['吉岡美術館には、心が休まる展示のほかに、少し毒のある展示もあります。お気をつけてどうぞ。', 'よしおか びじゅつかんには、こころが やすまる てんじの ほかに、すこし どくの ある てんじも あります。おきを つけて どうぞ。', 'The Yoshioka Museum has calming works, and also some with a little poison in them. Please take care.'] }] : [item];
+      }),
+      { group: ['サイトについて', 'サイトに ついて', 'About'] },
+      { ja: '目的と使い方', kn: 'もくてきと つかいかた', en: 'Purpose & how to use', href: './?open=guide' },
+      { ja: 'このサイトについて', kn: 'この サイトに ついて', en: 'About this site', page: 'about' },
+    ];
+  }
   function openMenu(base) {
     const en = isEn();
     return openDialog((d, close, say) => {
@@ -346,7 +467,7 @@
       d.append(say(make('h2'), 'メニュー', 'メニュー', 'Menu'));
       const nav = make('nav', 'site-menu-list');
       say(nav, 'サイトのメニュー', 'サイトの メニュー', 'Site menu', 'aria-label');
-      for (const m of MENU) {
+      for (const m of menuItems()) {
         if (m.group) {
           nav.append(say(make('p', 'site-menu-group'), ...m.group));
           continue;
@@ -355,29 +476,37 @@
           nav.append(say(make('p', 'site-menu-note'), ...m.note));
           continue;
         }
-        let path;
-        if (m.page) path = m.page + (en ? '.en.html' : '.html');
-        else if (m.href.startsWith('museum/')) path = m.href + (en ? '.en.html' : '.html');
-        else {
-          // 地球儀のページ（トップ）：英語のページからは英語で開く。#return で最初のお知らせを出さない
-          const q = new URLSearchParams(m.href.split('#')[0].split('?')[1] || '');
-          if (en) q.set('lang', 'en');
+        // 行き先は、窓の中で選んだ言葉のページにする（日本語・英語を切り替えると、行き先も入れ替わる）
+        const to = (e) => {
+          if (m.page || m.href.startsWith('museum/')) return new URL((m.page || m.href) + (e ? '.en.html' : '.html'), base).href;
+          // 地球儀のページ（トップ）：#return で最初のお知らせを出さない
+          const q = new URLSearchParams(m.href.split('?')[1] || '');
+          if (e) q.set('lang', 'en');
           const s = q.toString();
-          path = './' + (s ? '?' + s : '') + '#return';
-        }
+          return new URL('./' + (s ? '?' + s : '') + '#return', base).href;
+        };
         let url;
         try {
-          url = new URL(path, base);
+          url = new URL(to(en));
         } catch {
           continue;
         }
-        const a = say(make('a', 'site-menu-item' + (m.main ? ' main' : '') + (m.gold ? ' gold' : '')), m.ja, m.kn, m.en);
-        a.href = url.href;
+        const a = say(make('a', 'site-menu-item' + (m.main ? ' main' : '')), m.ja, m.kn, m.en);
+        say(a, to(false), to(false), to(true), 'href');
         if (url.pathname === location.pathname && !url.search) a.setAttribute('aria-current', 'page');
         a.addEventListener('click', () => setTimeout(close, 0)); // 「戻る」で帰ってきたとき、メニューが開いたままにならないように
         nav.append(a);
       }
       d.append(nav);
+      // 下に続きがあるあいだだけ、下の端をうすくして、送れることを見せる（端まで送ると消える）
+      requestAnimationFrame(() => {
+        const box = nav.closest('.dlg-body');
+        if (!box) return;
+        const more = () => box.classList.toggle('has-more', box.scrollHeight - box.scrollTop - box.clientHeight > 8);
+        box.addEventListener('scroll', more, { passive: true });
+        new ResizeObserver(more).observe(box);
+        more();
+      });
     });
   }
   function addMenuButton() {
@@ -436,6 +565,45 @@
     }, { oneLang: true });
     if (opened !== false) e.preventDefault();
   });
+  // 自動の更新が何日も止まっているとき、ページの上に静かに知らせる（組み立てた時刻は、公開のときに build.mjs が <meta name="built-at"> に入れる。通信はしない）
+  const STOP_DAYS = 3;
+  function showStopped() {
+    const at = Date.parse(document.querySelector('meta[name="built-at"]')?.content || '');
+    const main = document.querySelector('main');
+    if (!main || !document.querySelector('.doc-top') || !(Date.now() - at > STOP_DAYS * 864e5)) return;
+    const date = (o) => new Intl.DateTimeFormat(isEn() ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', ...o }).format(at);
+    const box = make('aside', 'stopped-note');
+    box.setAttribute('role', 'note');
+    if (isEn()) box.append(make('p', '', `Automatic updates to this site have been stopped since ${date()}. Phone lines, opening hours and programs may have changed. Please check the official pages.`));
+    else {
+      const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(at).split('-').map(Number);
+      const p = make('p');
+      p.append(
+        make('span', 'kana-std', `このサイトの自動の更新は、${date()}から止まっています。電話番号・受付時間・制度は、変わっているかもしれません。公式のページで確かめてください。`),
+        make('span', 'kana-alt', `この サイトの じどうの こうしんは、${y}ねん ${m}がつ ${d}にちから とまって います。でんわ ばんごう・うけつけの じかん・せいどは、かわって いるかも しれません。こうしきの ページで たしかめて ください。`),
+      );
+      box.append(p);
+    }
+    main.prepend(box); // トップは main.js が上の帯で知らせる
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showStopped);
+  else showStopped();
+  // 端末の言語に日本語がなく、日本語のページを開いたとき：英語版があることを1行だけ出す（勝手に切り替えない。保存も通信もしない）
+  function langHint() {
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    if (isEn() || new URLSearchParams(location.search).get('lang') === 'en' || !langs[0] || langs.some((l) => /^ja\b/i.test(l))) return;
+    const top = document.getElementById('lang-hint'); // トップは、最初のお知らせの中に置いてある
+    if (top) { top.hidden = false; return; }
+    const to = document.querySelector('.doc-top a[hreflang="en"]'), main = document.querySelector('main');
+    if (!to || !main) return;
+    const p = make('p', 'lang-hint', 'This page is in Japanese. '), a = make('a', '', 'Read it in English');
+    a.href = to.getAttribute('href');
+    p.lang = 'en';
+    p.append(a);
+    main.prepend(p);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', langHint);
+  else langHint();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMenuButton);
   else addMenuButton();
 
