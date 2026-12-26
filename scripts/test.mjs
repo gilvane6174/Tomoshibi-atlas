@@ -2384,7 +2384,7 @@ test('公開サイトの見回り：同じなら知らせず、部品・骨組�
     assert.deepEqual((await run()).problems, []);
     assert.match((await run({ 'js/a.js': 'export {}; // x' })).problems[0], /中身が違う部品 1 件/);
     assert.match((await run({ 'js/a.js': null })).problems[0], /読めなかった/);
-    for (const add of ['<script>1</script>', '<script src=//x.example/a.js></script>', '<iframe src="x"></iframe>', '<form></form>', '<p onclick="x">a</p>', '<a href="https://x.example/">a</a>', '<a href="http://www.nih.gov/">a</a>', '<a href="javascript:1">a</a>', '<meta http-equiv="refresh" content="0">', '<base href="/">'])
+    for (const add of ['<script>1</script>', '<!--><script>1</script>-->', '<!--<!-- --><script>1</script>', '<script src=//x.example/a.js></script>', '<iframe src="x"></iframe>', '<form></form>', '<p onclick="x">a</p>', '<a href="https://x.example/">a</a>', '<a href="http://www.nih.gov/">a</a>', '<a href="javascript:1">a</a>', '<meta http-equiv="refresh" content="0">', '<base href="/">'])
       assert.match((await run({ 'index.html': page.replace('</body>', add + '</body>') })).problems[0] || '', /骨組みが違う/, add);
     assert.match((await run({ 'index.html': page.replace(/<meta[^>]*>/, '') })).problems[0], /CSP/);
     assert.deepEqual((await run({ 'index.html': page.replace('</body>', '<a href="https://www.nih.gov/n">新しい見出し</a></body>') })).problems, []);

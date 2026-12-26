@@ -25,9 +25,9 @@ export function staleHours(builtAt, now = Date.now()) {
   return Number.isFinite(t) && t <= now + HOUR ? (now - t) / HOUR : null;
 }
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')) || []).slice(2).find((x) => x !== undefined) ?? null;
-// ページの骨組みだけを取り出す（毎時かわる文字は見ない）
+// ページの骨組みだけを取り出す（毎時かわる文字は見ない）。コメントの中のタグも取り除かずに数える（公開中と main の両方を同じように読むので、違いだけが残る）
 export function pageShape(html) {
-  const tags = [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>/g)].map((m) => [m[1].toLowerCase(), m[0], m[2]]);
+  const tags = [...html.matchAll(/<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>/g)].map((m) => [m[1].toLowerCase(), m[0], m[2]]);
   const load = [], risky = [], hosts = new Set();
   let csp = null;
   for (const [name, tag, rest] of tags) {
