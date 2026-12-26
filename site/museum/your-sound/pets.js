@@ -1,11 +1,12 @@
-// 君の音：最初に選ぶ「君」（犬・猫・うさぎ・ハムスター、種類と毛の色）と、その絵。
-// 細く細かい毛の筆を、何本も重ねて描く（太い線・黒い輪郭は使わない）。
-//   やわらかな下塗り → 光の当たり方 → 毛の流れにそった細い筆（中くらい・細い・光の筆の三層）→ ふちの柔らかな毛 → 光のふち。
-//   色は、影の側に澄んだ青やばら色、光の側にクリーム色を、明るさをそろえて置く（にごらせない）。
-//   目は大きく、うるんだ光を二つ三つ。鼻と口は小さく、上品に。
-// 体と顔の毛並みは、一度描いたものを取っておき（重くしない）、目・鼻・口・呼吸・首のかしげ・まばたきだけを毎回描く。
+// 君の音：最初に選ぶ「君」（犬・猫・うさぎ・ハムスター。種類・毛の色・模様）と、その絵。
+//   からだ・うしろ足・しっぽ・前足・頭を、それぞれ透けない一枚として塗り、奥から順に重ねる。
+//   毛の色は、はじめは全身ひとつの色。ぶち・しま・はちわれなどの模様は、別に選んだときだけのせる。
+//   下塗りも、その上の細い毛も、同じ「毛の色 × 光の当たり方」から色を決めるので、部分ごとに色がずれない。
+//   できあがった一匹を一枚の絵にまとめてから、濃さを変えて画面に置く（あらわれるとき・消えるときも、重なりが透けない）。
+// からだと顔の毛並みは、一度描いたものを取っておき、目・鼻・口・呼吸・首のかしげ・まばたきだけを毎回描く。
 // 選んだものは、このページを開いているあいだだけ覚えておく（保存しない・送らない）。
-// window.YS_PETS = { LIST, draw(ctx, cx, cy, s, t, o), setMaker(fn) }。o = { sp, br, col, look(0〜1 顔を上げてこちらを見る), alpha, detail }
+// window.YS_PETS = { LIST, COLS, PATC, draw(ctx, cx, cy, s, t, o), setMaker(fn) }
+// o = { sp, br, col, pat, pc, look(0〜1 顔を上げてこちらを見る), alpha, detail }
 (function () {
   'use strict';
   const G = typeof window !== 'undefined' ? window : globalThis;
@@ -30,54 +31,52 @@
     return [f(0), f(8), f(4)];
   }
 
-  // ---- 種類と色 ----
+  // ---- 種類・色・模様 ----
   // ears：up（立ち耳）big（大きな立ち耳）small（小さな立ち耳）flop（垂れ耳）long（長い垂れ耳）curl（くるくるの垂れ耳）fold（折れ耳）
   //       bunny（長い立ち耳）bshort（短い立ち耳）lop（垂れたうさぎの耳）round（丸い小さな耳）
-  // iris：目の色（ひとみのまわり）
+  const COLS = [
+    { ja: '白', en: 'White', c: [248, 244, 236] }, { ja: 'クリーム', en: 'Cream', c: [240, 217, 178] }, { ja: 'アプリコット', en: 'Apricot', c: [230, 172, 116] },
+    { ja: '赤茶', en: 'Red-brown', c: [200, 124, 70] }, { ja: 'ゴールド', en: 'Gold', c: [220, 172, 98] }, { ja: '茶', en: 'Brown', c: [160, 112, 78] },
+    { ja: 'こげ茶', en: 'Dark brown', c: [106, 70, 52] }, { ja: 'グレー', en: 'Grey', c: [156, 160, 170] }, { ja: '黒', en: 'Black', c: [54, 49, 56] },
+  ];
+  // 模様の色（0 は「おまかせ」：毛の色に合わせて決める）
+  const PATC = [
+    { ja: 'おまかせ', en: 'Automatic', c: null }, { ja: '白', en: 'White', c: [250, 247, 240] }, { ja: '黒', en: 'Black', c: [54, 49, 56] }, { ja: '茶', en: 'Brown', c: [150, 100, 66] },
+    { ja: 'オレンジ', en: 'Orange', c: [226, 146, 78] }, { ja: 'グレー', en: 'Grey', c: [140, 144, 154] }, { ja: 'クリーム', en: 'Cream', c: [242, 222, 188] },
+  ];
+  const P = (id, ja, en, auto) => ({ id, ja, en, auto: !!auto });
+  const NONE = P('none', 'なし（全身ひとつの色）', 'None (one color all over)');
   const LIST = {
     dog: { ja: '犬', en: 'Dog', br: [
-      { id: 'shiba', ja: '柴犬', en: 'Shiba Inu', ears: 'up', muzzle: 0.22, tail: 'curl', pat: 'urajiro', def: 0 },
-      { id: 'poodle', ja: 'トイプードル', en: 'Toy Poodle', ears: 'curl', muzzle: 0.18, fluff: 1, tail: 'pom', def: 4 },
-      { id: 'chihuahua', ja: 'チワワ', en: 'Chihuahua', ears: 'big', muzzle: 0.1, small: 1, bigeye: 1, def: 3 },
-      { id: 'golden', ja: 'ゴールデン・レトリーバー', en: 'Golden Retriever', ears: 'flop', muzzle: 0.26, fluff: 0.5, def: 5 },
-      { id: 'dachs', ja: 'ミニチュア・ダックスフンド', en: 'Miniature Dachshund', ears: 'long', muzzle: 0.26, long: 1, def: 6 },
-      { id: 'pome', ja: 'ポメラニアン', en: 'Pomeranian', ears: 'small', muzzle: 0.08, fluff: 1.2, small: 1, def: 4 },
-    ], cols: [
-      { ja: '赤茶', en: 'Red', c: [204, 122, 64] }, { ja: '黒', en: 'Black', c: [50, 44, 50], tan: 1 }, { ja: '白', en: 'White', c: [246, 242, 234] },
-      { ja: 'クリーム', en: 'Cream', c: [240, 214, 172] }, { ja: 'アプリコット', en: 'Apricot', c: [232, 168, 108] }, { ja: 'ゴールド', en: 'Gold', c: [222, 170, 90] },
-      { ja: 'チョコ', en: 'Chocolate', c: [118, 74, 52] },
-    ] },
+      { id: 'shiba', ja: '柴犬', en: 'Shiba Inu', ears: 'shiba', muzzle: 0.2, tail: 'curl', def: 3 },
+      { id: 'poodle', ja: 'トイプードル', en: 'Toy Poodle', ears: 'curl', muzzle: 0.16, fluff: 1, tail: 'pom', curly: 1, def: 2 },
+      { id: 'chihuahua', ja: 'チワワ', en: 'Chihuahua', ears: 'big', muzzle: 0.1, small: 1, bigeye: 1, tail: 'thin', def: 1 },
+      { id: 'golden', ja: 'ゴールデン・レトリーバー', en: 'Golden Retriever', ears: 'flop', muzzle: 0.24, fluff: 0.6, tail: 'plume', def: 4 },
+      { id: 'dachs', ja: 'ミニチュア・ダックスフンド', en: 'Miniature Dachshund', ears: 'long', muzzle: 0.24, long: 1, tail: 'thin', def: 6 },
+      { id: 'pome', ja: 'ポメラニアン', en: 'Pomeranian', ears: 'small', muzzle: 0.08, fluff: 1.3, small: 1, tail: 'plume', def: 2 },
+      { id: 'mixdog', ja: 'ミックス', en: 'Mixed breed', ears: 'flop', muzzle: 0.18, fluff: 0.2, tail: 'plume', def: 5 },
+    ], pats: [NONE, P('ura', '口もと・おなかが白', 'Pale muzzle and belly'), P('buchi', 'ぶち', 'Patches'), P('hachi', 'はちわれ', 'Split face'), P('socks', 'くつした', 'Socks'), P('tan', 'まゆと口もと', 'Eyebrow marks')] },
     cat: { ja: '猫', en: 'Cat', br: [
       { id: 'mix', ja: 'ミックス（日本猫）', en: 'Mixed (Japanese cat)', ears: 'up', def: 0 },
-      { id: 'scottish', ja: 'スコティッシュフォールド', en: 'Scottish Fold', ears: 'fold', round: 1, def: 3 },
-      { id: 'amesho', ja: 'アメリカンショートヘア', en: 'American Shorthair', ears: 'up', def: 6 },
-      { id: 'munchkin', ja: 'マンチカン', en: 'Munchkin', ears: 'up', short: 1, def: 1 },
-      { id: 'persian', ja: 'ペルシャ', en: 'Persian', ears: 'small', fluff: 1.2, round: 1, def: 4 },
-      { id: 'russian', ja: 'ロシアンブルー', en: 'Russian Blue', ears: 'big', iris: [96, 168, 92], def: 5 },
-    ], cols: [
-      { ja: '茶トラ', en: 'Orange tabby', c: [232, 156, 86], tabby: 1 }, { ja: 'キジトラ', en: 'Brown tabby', c: [172, 132, 92], tabby: 1 }, { ja: '黒', en: 'Black', c: [44, 40, 48] },
-      { ja: '白', en: 'White', c: [248, 244, 238], iris: [96, 150, 214] }, { ja: '三毛', en: 'Calico', c: [248, 242, 232], calico: 1 }, { ja: 'グレー', en: 'Grey', c: [154, 162, 176] },
-      { ja: 'サバトラ', en: 'Silver tabby', c: [186, 186, 190], tabby: 1 },
-    ] },
+      { id: 'scottish', ja: 'スコティッシュフォールド', en: 'Scottish Fold', ears: 'fold', round: 1, def: 1 },
+      { id: 'amesho', ja: 'アメリカンショートヘア', en: 'American Shorthair', ears: 'up', def: 7 },
+      { id: 'munchkin', ja: 'マンチカン', en: 'Munchkin', ears: 'up', short: 1, def: 2 },
+      { id: 'persian', ja: 'ペルシャ', en: 'Persian', ears: 'small', fluff: 1.2, round: 1, def: 0 },
+      { id: 'russian', ja: 'ロシアンブルー', en: 'Russian Blue', ears: 'big', iris: [96, 168, 92], def: 7 },
+    ], pats: [NONE, P('tabby', 'しま（トラ）', 'Tabby stripes'), P('buchi', 'ぶち', 'Patches'), P('hachi', 'はちわれ', 'Split face'), P('calico', '三毛', 'Calico', 1), P('socks', 'くつした', 'Socks'), P('point', '顔・耳・足先が濃い', 'Dark points')] },
     rabbit: { ja: 'うさぎ', en: 'Rabbit', br: [
-      { id: 'nd', ja: 'ネザーランドドワーフ', en: 'Netherland Dwarf', ears: 'bshort', round: 1, def: 2 },
-      { id: 'hl', ja: 'ホーランドロップ', en: 'Holland Lop', ears: 'lop', round: 1, def: 4 },
-      { id: 'lion', ja: 'ライオンラビット', en: 'Lionhead', ears: 'bshort', mane: 1, def: 0 },
-      { id: 'rex', ja: 'ミニレッキス', en: 'Mini Rex', ears: 'bunny', def: 3 },
-      { id: 'hotot', ja: 'ドワーフホト', en: 'Dwarf Hotot', ears: 'bshort', eyering: 1, def: 0 },
-    ], cols: [
-      { ja: '白', en: 'White', c: [248, 246, 240] }, { ja: '黒', en: 'Black', c: [50, 46, 52] }, { ja: '茶', en: 'Brown', c: [178, 126, 84] },
-      { ja: 'グレー', en: 'Grey', c: [158, 156, 162] }, { ja: '白黒', en: 'Black and white', c: [248, 246, 240], patch: [50, 46, 52] }, { ja: 'オレンジ', en: 'Orange', c: [230, 158, 96] },
-    ] },
+      { id: 'nd', ja: 'ネザーランドドワーフ', en: 'Netherland Dwarf', ears: 'bshort', round: 1, def: 5 },
+      { id: 'hl', ja: 'ホーランドロップ', en: 'Holland Lop', ears: 'lop', round: 1, def: 1 },
+      { id: 'lion', ja: 'ライオンラビット', en: 'Lionhead', ears: 'bshort', mane: 1, def: 2 },
+      { id: 'rex', ja: 'ミニレッキス', en: 'Mini Rex', ears: 'bunny', def: 7 },
+      { id: 'hotot', ja: 'ドワーフホト', en: 'Dwarf Hotot', ears: 'bshort', def: 0 },
+    ], pats: [NONE, P('buchi', 'ぶち', 'Patches'), P('hachi', 'パンダ（顔とおしり）', 'Dutch markings'), P('ring', '目のまわり', 'Eye rings'), P('ura', '口もと・おなかが白', 'Pale muzzle and belly')] },
     hamster: { ja: 'ハムスター', en: 'Hamster', br: [
-      { id: 'golden', ja: 'ゴールデンハムスター', en: 'Golden hamster', ears: 'round', def: 0 },
-      { id: 'jangarian', ja: 'ジャンガリアン', en: 'Djungarian', ears: 'round', stripe: 1, def: 3 },
-      { id: 'robo', ja: 'ロボロフスキー', en: 'Roborovski', ears: 'round', small: 1, brow: 1, def: 4 },
-      { id: 'kinkuma', ja: 'キンクマ', en: 'Kinkuma (long-haired golden)', ears: 'round', fluff: 1, def: 4 },
-    ], cols: [
-      { ja: 'ゴールデン', en: 'Golden', c: [230, 164, 96], belly: 1 }, { ja: 'パールホワイト', en: 'Pearl white', c: [248, 244, 236] }, { ja: 'ブルーサファイア', en: 'Blue sapphire', c: [166, 176, 194], belly: 1 },
-      { ja: 'ノーマル', en: 'Normal (grey-brown)', c: [156, 134, 114], belly: 1 }, { ja: 'クリーム', en: 'Cream', c: [242, 216, 176], belly: 1 },
-    ] },
+      { id: 'golden', ja: 'ゴールデンハムスター', en: 'Golden hamster', ears: 'round', def: 2 },
+      { id: 'jangarian', ja: 'ジャンガリアン', en: 'Djungarian', ears: 'round', small: 1, def: 7 },
+      { id: 'robo', ja: 'ロボロフスキー', en: 'Roborovski', ears: 'round', small: 1, def: 4 },
+      { id: 'kinkuma', ja: 'キンクマ', en: 'Kinkuma (long-haired golden)', ears: 'round', fluff: 0.7, def: 1 },
+    ], pats: [NONE, P('ura', '口もと・おなかが白', 'Pale muzzle and belly'), P('line', '背中の線', 'Line along the back'), P('buchi', 'ぶち', 'Patches')] },
   };
 
   // ---- 取っておく絵のための、まっさらな画布 ----
@@ -89,101 +88,68 @@
   }
 
   // =====================================================================
-  // 形（楕円か多角形）
+  // 形：なめらかな一本の線で囲んだ面
   // =====================================================================
-  function ell(cx, cy, rx, ry, rot) { return { e: 1, cx, cy, rx, ry, rot: rot || 0 }; }
-  function polyS(pts) {
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
-    return { e: 0, pts, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, rx: (x1 - x0) / 2, ry: (y1 - y0) / 2, rot: 0 };
-  }
-  // 先のとがった耳：根元の二点と先端を、ふくらんだ曲線でつなぐ
-  function earPoly(b1, tip, b2, bulge, bend) {
-    const pts = [], N = 10;
-    const q = (a, b, c, t) => [mix(mix(a[0], c[0], t), mix(c[0], b[0], t), t), mix(mix(a[1], c[1], t), mix(c[1], b[1], t), t)];
-    const side = (a, b, k) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; return [mx - dy * k, my + dx * k]; };
-    const c1 = side(b1, tip, -bulge + (bend || 0)), c2 = side(tip, b2, -bulge - (bend || 0));
-    for (let i = 0; i <= N; i++) pts.push(q(b1, tip, c1, i / N));
-    for (let i = 1; i <= N; i++) pts.push(q(tip, b2, c2, i / N));
-    // 根元はまるく
-    pts.push([(b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2 + Math.hypot(b2[0] - b1[0], b2[1] - b1[1]) * 0.18]);
-    const S = polyS(pts); S.tip = tip; S.base = [(b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2]; return S;
-  }
-  function local(S, x, y) {
-    const c = Math.cos(-S.rot), s = Math.sin(-S.rot), dx = x - S.cx, dy = y - S.cy;
-    return [(dx * c - dy * s) / S.rx, (dx * s + dy * c) / S.ry];
-  }
-  function inside(S, x, y) {
-    if (S.e) { const l = local(S, x, y); return l[0] * l[0] + l[1] * l[1] <= 1; }
-    let ins = false; const P = S.pts;
-    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
-      if (((P[i][1] > y) !== (P[j][1] > y)) && x < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) ins = !ins;
+  function shape(ctrl, per) {
+    const n = ctrl.length, pts = []; per = per || 10;
+    for (let i = 0; i < n; i++) {
+      const a = ctrl[(i + n - 1) % n], b = ctrl[i], c = ctrl[(i + 1) % n], d = ctrl[(i + 2) % n];
+      for (let k = 0; k < per; k++) {
+        const t = k / per, t2 = t * t, t3 = t2 * t, f = (j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3);
+        pts.push([f(0), f(1)]);
+      }
     }
+    return poly(pts);
+  }
+  function poly(pts) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, A = 0;
+    pts.forEach((p, i) => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); const q = pts[(i + 1) % pts.length]; A += p[0] * q[1] - q[0] * p[1]; });
+    if (A < 0) pts.reverse(); // 外向きの向きをそろえる
+    return { pts, x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, rx: (x1 - x0) / 2, ry: (y1 - y0) / 2, area: Math.abs(A) / 2 };
+  }
+  function oval(cx, cy, rx, ry, rot) {
+    const pts = [], c = Math.cos(rot || 0), s = Math.sin(rot || 0);
+    for (let i = 0; i < 48; i++) { const a = (i / 48) * TAU, x = Math.cos(a) * rx, y = Math.sin(a) * ry; pts.push([cx + x * c - y * s, cy + x * s + y * c]); }
+    return poly(pts);
+  }
+  // 太さの変わる筒（しっぽ・腕）
+  function limb(line, rad) {
+    const n = 20, up = [], dn = [], L = line.length - 1;
+    const at = (u) => { const f = u * L, i = Math.min(L - 1, f | 0), t = f - i, a = line[Math.max(0, i - 1)], b = line[i], c = line[i + 1], d = line[Math.min(L, i + 2)]; const g = (j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t); return [g(0), g(1)]; };
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, p = at(u), q = at(Math.min(1, u + 0.02)), o = at(Math.max(0, u - 0.02)), a = Math.atan2(q[1] - o[1], q[0] - o[0]), r = rad(u);
+      up.push([p[0] - Math.sin(a) * r, p[1] + Math.cos(a) * r]); dn.push([p[0] + Math.sin(a) * r, p[1] - Math.cos(a) * r]);
+      if (i === n) for (let k = 1; k < 8; k++) { const b = a + Math.PI / 2 - (k / 8) * Math.PI; up.push([p[0] + Math.cos(b) * r, p[1] + Math.sin(b) * r]); }
+    }
+    // 根元もまるく
+    const p0 = at(0), q0 = at(0.03), a0 = Math.atan2(q0[1] - p0[1], q0[0] - p0[0]), r0 = rad(0);
+    for (let k = 1; k < 8; k++) { const b = a0 - Math.PI / 2 - (k / 8) * Math.PI; dn.unshift([p0[0] + Math.cos(b) * r0, p0[1] + Math.sin(b) * r0]); }
+    const S = poly(up.concat(dn.reverse())); S.at = at; S.line = line; S.rad = rad; return S;
+  }
+  const flip = (S) => poly(S.pts.map((p) => [-p[0], p[1]]));
+  function inside(S, x, y) {
+    if (x < S.x0 || x > S.x1 || y < S.y0 || y > S.y1) return false;
+    let ins = false; const Q = S.pts;
+    for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) if (((Q[i][1] > y) !== (Q[j][1] > y)) && x < ((Q[j][0] - Q[i][0]) * (y - Q[i][1])) / (Q[j][1] - Q[i][1]) + Q[i][0]) ins = !ins;
     return ins;
   }
-  function path(x, S, k) {
-    k = k || 1;
-    x.beginPath();
-    if (S.e) x.ellipse(S.cx, S.cy, S.rx * k, S.ry * k, S.rot, 0, TAU);
-    else { S.pts.forEach((p, i) => { const px = S.cx + (p[0] - S.cx) * k, py = S.cy + (p[1] - S.cy) * k; if (i) x.lineTo(px, py); else x.moveTo(px, py); }); x.closePath(); }
-  }
-  // 外向きの向きと、真ん中からの深さ（0 まんなか 〜 1 ふち）
-  function normalAt(S, x, y) {
-    const l = local(S, x, y), d = Math.hypot(l[0], l[1]) || 1e-6;
-    const c = Math.cos(S.rot), s = Math.sin(S.rot);
-    let nx = l[0] / S.rx, ny = l[1] / S.ry; const k = Math.hypot(nx, ny) || 1; nx /= k; ny /= k;
-    return [nx * c - ny * s, nx * s + ny * c, Math.min(1, d)];
-  }
-  // 形の集まり（いくつかの形を合わせた体）：いちばん内側にある形で、向きと深さを決める
-  function partAt(parts, x, y) {
-    let best = null, bd = 9;
-    for (const S of parts) {
-      if (!inside(S, x, y)) continue;
-      const l = local(S, x, y), d = S.e ? Math.hypot(l[0], l[1]) : Math.min(0.98, Math.hypot(l[0], l[1]) * 0.85);
-      if (d < bd) { bd = d; best = S; }
-    }
-    return best;
-  }
+  function trace(x, S) { x.beginPath(); S.pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.closePath(); }
 
   // =====================================================================
-  // 色（澄んだ色のまま、明るさで塗り分ける）
+  // 色：毛の色 × 光の当たり方（左上からの、午後のやわらかな光）
   // =====================================================================
-  const LITE = [255, 244, 224];
-  function palette(base) {
-    const L = lum(base), h = toHsl(base);
-    let shade, lit, sheen;
-    if (L > 210) { // 白・クリーム：影は澄んだ青むらさき、光はあたたかなクリーム
-      shade = fromHsl(0.66, 0.42, 0.72); lit = [255, 250, 240]; sheen = [255, 236, 206];
-    } else if (L < 80) { // 黒：影は深い藍、光は青みのつや
-      shade = fromHsl(0.7, 0.36, 0.08); lit = fromHsl(0.64, 0.22, 0.5); sheen = fromHsl(0.6, 0.35, 0.62);
-    } else { // 茶・橙・灰：影は色相を赤むらさきの側へ少しずらして暗く、光はクリームへ
-      const lowSat = h[1] < 0.16;
-      shade = lowSat ? fromHsl(0.64, 0.28, h[2] * 0.52) : fromHsl(h[0] - 0.045, Math.min(1, h[1] * 1.08 + 0.08), h[2] * 0.5);
-      lit = mixc(base, LITE, 0.62); sheen = lowSat ? [236, 240, 250] : [255, 232, 190];
-    }
-    return { base, shade, lit, sheen, dark: L < 80, light: L > 210 };
+  function tones(c) {
+    const L = lum(c), h = toHsl(c);
+    if (L > 205) return { lo: mixc(c, [176, 164, 190], 0.62), hi: mixc(c, [255, 253, 246], 0.8) };
+    if (L < 90) return { lo: mixc(c, [16, 12, 24], 0.6), hi: mixc(c, [150, 142, 160], 0.36) };
+    return { lo: fromHsl(h[0] - 0.02, Math.min(0.75, h[1] * 1.02), h[2] * 0.6), hi: mixc(c, [255, 240, 212], 0.42) };
   }
-  // 色のアクセント（明るさはそろえたまま、色味だけ借りる）。影：青・すみれ、なかほど：ばら色・橙、光：金・水色
-  const ACC = { lo: [[0.6, 0.62], [0.72, 0.45]], mid: [[0.98, 0.6], [0.06, 0.7]], hi: [[0.12, 0.75], [0.53, 0.45]] };
-  function hairColor(P, lam, r1, r2, acc) {
-    let c = lam < 0.5 ? mixc(P.shade, P.base, ss(0, 1, lam / 0.5)) : mixc(P.base, P.lit, ss(0, 1, (lam - 0.5) / 0.5));
-    const hs = toHsl(c);
-    if (r1 < acc && !P.dark) {
-      const g = lam < 0.38 ? ACC.lo : lam < 0.7 ? ACC.mid : ACC.hi, a = g[r2 < 0.5 ? 0 : 1];
-      return fromHsl(a[0], Math.min(a[1], 0.25 + hs[1] * 0.6 + 0.2), clamp(hs[2] + (lam < 0.38 ? 0.04 : 0), 0.06, 0.96));
-    }
-    if (r1 < acc && P.dark) return fromHsl(r2 < 0.5 ? 0.62 : 0.76, 0.3, clamp(hs[2] + 0.05, 0.05, 0.5));
-    return fromHsl(hs[0] + (r2 - 0.5) * 0.03, hs[1], clamp(hs[2] + (r2 - 0.5) * 0.05, 0, 1));
-  }
-  // 光の向き（左上の手前から）
-  const LX = -0.5, LY = -0.62, LZ = 0.6;
-  function lambert(nx, ny, d, y, yBot) {
-    const nz = Math.sqrt(Math.max(0, 1 - d * d)), k = d;
-    const vx = nx * k, vy = ny * k;
-    let l = vx * LX + vy * LY + nz * LZ;
-    l = 0.18 + 0.82 * clamp(l, 0, 1);
-    if (yBot != null) l *= 1 - 0.28 * ss(yBot - 0.35, yBot, y); // 床に近いところは少し暗く
-    return clamp(l, 0, 1);
+  // l：0 影 〜 0.6 そのままの色 〜 1 光
+  const TK = new Map();
+  function lit(c, l) {
+    const k = (c[0] | 0) * 65536 + (c[1] | 0) * 256 + (c[2] | 0); let T = TK.get(k);
+    if (!T) { if (TK.size > 4000) TK.clear(); T = tones(c); TK.set(k, T); }
+    return l < 0.6 ? mixc(T.lo, c, ss(-0.1, 0.6, l)) : mixc(c, T.hi, ss(0.6, 1.1, l));
   }
 
   let FA = 1; // 目・鼻・口を描くときの、全体の濃さ（消えていくとき）
@@ -200,349 +166,336 @@
     x.fill();
   }
 
-  // 形の集まりを、下塗りと毛の筆で塗る
-  // o: { coat(x,y)→色, flow(x,y,S)→向き, n(毛の数), len, w, seed, fluff(ふちの毛 0〜), yBot, acc, rim }
-  function paintFur(x, parts, o) {
-    const r = rng(o.seed), det = o.detail == null ? 1 : o.detail;
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (const S of parts) { const R = Math.max(S.rx, S.ry); x0 = Math.min(x0, S.cx - R); x1 = Math.max(x1, S.cx + R); y0 = Math.min(y0, S.cy - R); y1 = Math.max(y1, S.cy + R); }
-    const yBot = o.yBot == null ? y1 : o.yBot;
-    // 1) 下塗り：ふちをやわらかく（大きさを少しずつ変えて、薄く重ねる）
-    for (const S of parts) {
-      const c0 = o.coat(S.cx, S.cy);
-      for (const [k, a] of [[1.0, 0.35], [0.96, 0.5], [0.9, 1]]) { x.globalAlpha = a; x.fillStyle = rgb(c0); path(x, S, k); x.fill(); }
-    }
-    // 模様の下塗り（ぶち・お腹の色・しま）：小さなやわらかい点を、毛の色で敷きつめる
-    const sp0 = o.dab || 0.045;
-    for (let gy = y0; gy <= y1; gy += sp0) for (let gx = x0 + ((Math.round(gy / sp0) & 1) ? sp0 / 2 : 0); gx <= x1; gx += sp0) {
-      const S = partAt(parts, gx, gy); if (!S || normalAt(S, gx, gy)[2] > 0.9) continue;
-      x.globalAlpha = 1; x.fillStyle = rgb(o.coat(gx, gy)); x.beginPath(); x.arc(gx, gy, sp0 * 0.74, 0, TAU); x.fill(); // 不透明で敷きつめる（重なりが網目に見えないように）
-    }
-    if (o.under) o.under(x);
-    // 2) 光の当たり方（下塗りの上だけに）
-    x.save();
-    x.beginPath();
-    for (const S of parts) { if (S.e) { x.moveTo(S.cx + S.rx, S.cy); x.ellipse(S.cx, S.cy, S.rx * 1.02, S.ry * 1.02, S.rot, 0, TAU); } else { S.pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.closePath(); } }
+  // 透けない一枚として、毛のある面を塗る
+  // o: { coat(x,y)→色, light(x,y,nx,ny,d)→明るさ, flow(x,y)→毛の向き, len, w, den(毛の密度), fringe(ふちの毛の長さ), seed, curly, noFringe(x,y) }
+  function paint(x, S, o) {
+    const r = rng(o.seed), det = o.detail || 1;
+    const norm = (px, py) => { const a = (px - S.cx) / S.rx, b = (py - S.cy) / S.ry, d = Math.hypot(a, b) || 1e-6; return [a / d, b / d, Math.min(1, d)]; };
+    const colAt = (px, py, dl) => { const n = norm(px, py); return lit(o.coat(px, py), o.light(px, py, n[0], n[1], n[2]) + (dl || 0)); };
+    // 1) すき間のない下塗り（形の内側だけ）。小さなます目ごとに、毛の色と光から色を決める
+    x.save(); x.globalAlpha = 1;
+    trace(x, S); x.fillStyle = rgb(colAt(S.cx, S.cy)); x.fill();
     x.clip();
-    x.globalCompositeOperation = 'source-atop';
-    const P0 = palette(o.coat((x0 + x1) / 2, (y0 + y1) / 2));
-    const cx0 = (x0 + x1) / 2, cy0 = (y0 + y1) / 2, R0 = Math.max(x1 - x0, y1 - y0) * 0.75;
-    let g = x.createRadialGradient(cx0 + LX * R0 * 0.55, cy0 + LY * R0 * 0.55, 0, cx0, cy0, R0 * 1.15);
-    g.addColorStop(0, rgba(P0.lit, 0.5)); g.addColorStop(0.45, rgba(P0.lit, 0)); g.addColorStop(0.75, rgba(P0.shade, 0.18)); g.addColorStop(1, rgba(P0.shade, 0.55));
-    x.globalAlpha = 1; x.fillStyle = g; x.fillRect(x0 - 0.1, y0 - 0.1, x1 - x0 + 0.2, y1 - y0 + 0.2);
-    g = x.createLinearGradient(0, yBot - 0.45, 0, yBot);
-    g.addColorStop(0, rgba(P0.shade, 0)); g.addColorStop(1, rgba(P0.shade, 0.45));
-    x.fillStyle = g; x.fillRect(x0 - 0.1, y0 - 0.1, x1 - x0 + 0.2, y1 - y0 + 0.2);
+    const g = o.cell || 0.02;
+    for (let y = S.y0 - g; y < S.y1 + g; y += g) for (let q = S.x0 - g; q < S.x1 + g; q += g) { x.fillStyle = rgb(colAt(q + g / 2, y + g / 2)); x.fillRect(q, y, g * 1.25, g * 1.25); }
     x.restore();
-    // 3) 毛の筆（中くらい → 細い → 光の筆）
-    const passes = [
-      { n: 0.38, len: 1.25, w: 1.55, a: [0.4, 0.25], jit: 0.5 },
-      { n: 0.82, len: 1.0, w: 0.95, a: [0.62, 0.3], jit: 0.32 },
-      { n: 0.3, len: 0.85, w: 0.6, a: [0.55, 0.35], jit: 0.25, hi: 1 },
-    ];
-    for (const ps of passes) {
-      const n = Math.round(o.n * ps.n * det);
-      let made = 0, tries = 0;
-      while (made < n && tries < n * 8) {
-        tries++;
-        const px = mix(x0, x1, r()), py = mix(y0, y1, r());
-        const k1 = r(), k2 = r(), k3 = r(), k4 = r();
-        const S = partAt(parts, px, py); if (!S) continue;
-        const nm = normalAt(S, px, py), d = nm[2];
-        const lam = lambert(nm[0], nm[1], d, py, yBot);
-        if (ps.hi && lam < 0.62) continue;
-        made++;
-        const P = palette(o.coat(px, py));
-        let col = hairColor(P, ps.hi ? Math.min(1, lam + 0.18) : clamp(lam + (k3 - 0.5) * 0.22, 0, 1), k1, k2, o.acc == null ? 0.1 : o.acc);
-        if (ps.hi) col = mixc(col, P.sheen, 0.35);
-        const ang = o.flow(px, py, S, nm) + (k4 - 0.5) * ps.jit;
-        const len = o.len * ps.len * (0.65 + k2 * 0.7);
-        hair(x, px, py, ang, len, o.w * ps.w * (0.6 + k3 * 0.6), (k1 - 0.5) * 0.25, col, ps.a[0] + k4 * ps.a[1]);
-      }
+    // 2) ふちの毛（根元は面の中。外へ少しだけ出る）
+    const N = S.pts.length; let per = 0; for (let i = 0; i < N; i++) { const a = S.pts[i], b = S.pts[(i + 1) % N]; per += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+    const fr = o.fringe == null ? 0.04 : o.fringe, nf = fr > 0 ? Math.round(per * 210 * det) : 0;
+    for (let i = 0; i < nf; i++) {
+      const j = (r() * N) | 0, a = S.pts[j], b = S.pts[(j + 1) % N], t = r(), px = mix(a[0], b[0], t), py = mix(a[1], b[1], t), k1 = r(), k2 = r(), k3 = r();
+      if (o.noFringe && o.noFringe(px, py)) continue;
+      const oa = Math.atan2(-(b[0] - a[0]), b[1] - a[1]), fa = o.flow(px, py); // 外向き
+      let dA = fa - oa; while (dA > Math.PI) dA -= TAU; while (dA < -Math.PI) dA += TAU;
+      const ang = oa + clamp(dA, -1.25, 1.25) * 0.82 + (k1 - 0.5) * 0.4, L = fr * (0.55 + k2 * 0.8);
+      const ix = px - Math.cos(oa) * 0.02, iy = py - Math.sin(oa) * 0.02;
+      hair(x, px + Math.cos(ang) * L * 0.16, py + Math.sin(ang) * L * 0.16, ang, L, o.w * (0.8 + k3 * 0.5), (k1 - 0.5) * 0.4, colAt(ix, iy, (k3 - 0.5) * 0.14), 0.95);
     }
-    // 4) ふちの柔らかな毛（外へ少しだけはみ出す）と、光のふち
-    const fl = o.fluff == null ? 0.5 : o.fluff;
-    for (const S of parts) {
-      const per = S.e ? Math.PI * (S.rx + S.ry) : Math.PI * (S.rx + S.ry) * 1.1;
-      const n = Math.round(per * 120 * det * (0.6 + fl * 0.6));
-      for (let i = 0; i < n; i++) {
-        const th = r() * TAU, k2 = r(), k3 = r(), k4 = r();
-        let px, py;
-        if (S.e) { const c = Math.cos(S.rot), s = Math.sin(S.rot), ex = Math.cos(th) * S.rx * 0.99, ey = Math.sin(th) * S.ry * 0.99; px = S.cx + ex * c - ey * s; py = S.cy + ex * s + ey * c; }
-        else { const P2 = S.pts, j = (r() * P2.length) | 0, q = P2[j], q2 = P2[(j + 1) % P2.length], tt = r(); px = mix(q[0], q2[0], tt); py = mix(q[1], q2[1], tt); }
-        // ほかの形の内側に隠れるふちは描かない
-        let hid = false; for (const T of parts) if (T !== S && inside(T, px, py)) { hid = true; break; }
-        if (hid) continue;
-        const nm = normalAt(S, px, py);
-        if (o.noFringe && o.noFringe(px, py, nm)) continue;
-        const lam = lambert(nm[0], nm[1], 0.96, py, yBot);
-        const P = palette(o.coat(px, py));
-        const col = hairColor(P, lam, k3, k2, (o.acc == null ? 0.1 : o.acc) * 0.6);
-        const out = Math.atan2(nm[1], nm[0]), fa = o.flow(px, py, S, nm);
-        let dA = fa - out; while (dA > Math.PI) dA -= TAU; while (dA < -Math.PI) dA += TAU;
-        const ang = out + dA * 0.7 + (k4 - 0.5) * 0.35;
-        const len = o.len * (0.45 + fl * 0.4) * (0.55 + k2 * 0.7);
-        hair(x, px + Math.cos(ang) * len * 0.12, py + Math.sin(ang) * len * 0.12, ang, len, o.w * (0.45 + k3 * 0.4), (k4 - 0.5) * 0.7, col, 0.34 + k4 * 0.36);
-        // 光の側のふち：細いクリーム色の毛
-        if (lam > 0.62 && k3 < 0.55) hair(x, px + Math.cos(ang) * len * 0.12, py + Math.sin(ang) * len * 0.12, ang + (k2 - 0.5) * 0.2, len * 0.8, o.w * 0.38, 0.1, mixc(P.sheen, [255, 252, 244], 0.5), 0.38 + k4 * 0.3);
-      }
+    // 3) 内側の細い毛（形からはみ出さない場所にだけ置く）
+    const n = Math.round(S.area * (o.den || 5200) * det);
+    for (let i = 0, tr = 0; i < n && tr < n * 5; tr++) {
+      const px = mix(S.x0, S.x1, r()), py = mix(S.y0, S.y1, r()), k1 = r(), k2 = r(), k3 = r();
+      if (!inside(S, px, py)) continue;
+      const fa = o.flow(px, py) + (k1 - 0.5) * (o.curly ? 2.2 : 0.42), L = o.len * (0.6 + k2 * 0.75);
+      const ex = Math.cos(fa) * L * 0.5, ey = Math.sin(fa) * L * 0.5;
+      if (!inside(S, px + ex, py + ey) || !inside(S, px - ex, py - ey)) { if (k3 > 0.25) continue; }
+      i++;
+      hair(x, px, py, fa, L, o.w * (0.6 + k3 * 0.7), o.curly ? (k2 < 0.5 ? 0.9 : -0.9) : (k1 - 0.5) * 0.35, colAt(px, py, (k3 - 0.5) * 0.3), 0.5 + k2 * 0.4);
     }
     x.globalAlpha = 1;
   }
+  // 足など：根元のほうを、下の毛になじませながら重ねる（別の紙に描いてから、根元だけをやわらかく消す）
+  function blendIn(x, S, root, fn) {
+    const m = x.getTransform(), k = Math.abs(m.a), pad = 0.12, w = Math.ceil((S.rx * 2 + pad * 2) * k), h = Math.ceil((S.ry * 2 + pad * 2) * k), c = mkCanvas(w, h), y = c.getContext('2d');
+    y.setTransform(k, 0, 0, k, -(S.x0 - pad) * k, -(S.y0 - pad) * k);
+    fn(y);
+    y.setTransform(k, 0, 0, k, -(S.x0 - pad) * k, -(S.y0 - pad) * k); y.globalCompositeOperation = 'destination-out'; y.globalAlpha = 1;
+    const g = y.createRadialGradient(root[0], root[1], 0, root[0], root[1], root[2]);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.42, 'rgba(0,0,0,0.92)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    y.fillStyle = g; y.fillRect(S.x0 - pad, S.y0 - pad, w / k, h / k);
+    x.globalAlpha = 1; x.drawImage(c, S.x0 - pad, S.y0 - pad, w / k, h / k);
+  }
+  // 重なりの下にできる、やわらかな影（すでに描いた絵の上だけに落とす）
+  function drop(x, cx, cy, rx, ry, a, c) {
+    x.save(); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 1; x.translate(cx, cy); x.scale(1, ry / rx);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); c = c || [54, 30, 50];
+    g.addColorStop(0, rgba(c, a)); g.addColorStop(0.55, rgba(c, a * 0.62)); g.addColorStop(1, rgba(c, 0));
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, rx, 0, TAU); x.fill(); x.restore();
+  }
 
   // =====================================================================
-  // 1匹ぶんの絵（体の層・顔の層）を作って、取っておく
+  // 1匹ぶんの形と模様
   // =====================================================================
   function spec(o) {
-    const sp = LIST[o.sp] || LIST.dog, br = sp.br.find((b) => b.id === o.br) || sp.br[0], cc = sp.cols[o.col == null ? br.def : o.col] || sp.cols[0];
-    return { sp, br, cc, key: o.sp + '|' + br.id + '|' + (o.col == null ? br.def : o.col) };
+    const sp = LIST[o.sp] || LIST.dog, br = sp.br.find((b) => b.id === o.br) || sp.br[0], ci = o.col == null || !COLS[o.col] ? br.def : o.col;
+    const pat = sp.pats.find((p) => p.id === o.pat) || NONE, pc = (PATC[o.pc || 0] || PATC[0]).c;
+    return { sp, br, cc: COLS[ci], pat: pat.id, pc, key: [o.sp, br.id, ci, pat.id, o.pc || 0].join('|') };
   }
-  // しま模様の色：同じ色味のまま、少しだけ深く（灰色やにごった茶色にしない）
-  function stripeCol(c) { const h = toHsl(c); return fromHsl(h[0] - 0.015, Math.min(0.8, h[1] * 1.2 + 0.08), h[2] * 0.66); }
-  const BODY_BOX = [-1.15, -0.95, 1.85, 0.72]; // x0, y0, x1, y1（体の座標）
-  const HEAD_BOX = [-0.9, -1.32, 0.9, 0.85];
+  function deeper(c) { const h = toHsl(c), L = lum(c); return L < 90 ? mixc(c, [168, 158, 166], 0.4) : L > 215 ? [206, 184, 158] : fromHsl(h[0] - 0.015, Math.min(0.72, h[1] * 1.15 + 0.03), h[2] * 0.6); }
+  // ゆがんだ丸（ぶちの形）。1 が内側、0 が外側
+  function blob(px, py, cx, cy, rx, ry, w) {
+    const a = Math.atan2(py - cy, px - cx), k = 1 + 0.13 * Math.sin(a * 3 + w) + 0.08 * Math.sin(a * 5 + w * 2.3);
+    return ss(1.05, 0.93, Math.hypot((px - cx) / rx, (py - cy) / ry) / k);
+  }
 
   function geometry(o, Sx) {
-    const { br, cc } = Sx, ham = o.sp === 'hamster', bun = o.sp === 'rabbit', cat = o.sp === 'cat';
-    const fluff = br.fluff || 0;
-    const col = cc.c, white = [252, 249, 242], cream = [252, 242, 224];
-    const hr = (ham ? 0.44 : bun ? 0.41 : cat ? 0.41 : 0.42) * (br.round ? 1.06 : 1) * (1 + fluff * 0.07);
-    // 体の形
-    let body;
-    if (ham) body = [ell(0.12, 0.02, 0.74 + fluff * 0.04, 0.52 + fluff * 0.04, 0), ell(0.55, 0.02, 0.4, 0.46, 0)];
-    else if (bun) body = [ell(0.18, 0.08, 0.82, 0.4, 0), ell(0.72, -0.04, 0.46, 0.48, 0), ell(-0.3, 0.14, 0.34, 0.3, 0)];
-    else {
-      const L = br.long ? 1.22 : 1.0, F = 1 + fluff * 0.06;
-      body = [ell(0.22, 0.06, 0.95 * L * F, 0.41 * F, 0), ell(0.22 + 0.68 * L, -0.0, 0.42 * F, 0.44 * F, 0), ell(-0.32, 0.12, 0.36 * F, 0.31 * F, 0)];
-    }
-    const bodyBot = Math.max(...body.map((S) => S.cy + S.ry));
-    function bodyCoat(px, py) {
-      let c = col;
-      if (cc.tabby) { const k = Math.sin((px - 0.25) * 22 + Math.sin(py * 6 + px * 3) * 1.4); if (k > 0.5) c = mixc(c, stripeCol(c), 0.78 * ss(0.5, 0.85, k)); }
-      if (cc.calico) { c = mixc(c, [232, 146, 72], ss(1.08, 0.9, Math.hypot((px - 0.62) / 0.42, (py + 0.12) / 0.32))); c = mixc(c, [52, 46, 50], ss(1.08, 0.88, Math.hypot((px + 0.02) / 0.3, (py + 0.24) / 0.2))); }
-      if (cc.patch) c = mixc(c, cc.patch, ss(1.08, 0.88, Math.hypot((px - 0.66) / 0.46, (py + 0.1) / 0.34)));
-      if (br.stripe && Math.abs(py - (-0.44 + (px - 0.3) * 0.1 + Math.pow(px - 0.3, 2) * 0.2)) < 0.05) c = [84, 78, 86];
-      if (cc.belly || cc.tan || br.pat === 'urajiro') c = mixc(c, cc.tan ? [228, 178, 122] : cream, (cc.tan ? 0.75 : 1) * ss(cc.tan ? 0.24 : 0.14, cc.tan ? 0.4 : 0.34, py + Math.sin(px * 9) * 0.03));
-      return c;
-    }
-    const muzzle = br.muzzle || 0;
-    const mS = { cx: 0, cy: hr * 0.4, rx: hr * (0.4 + muzzle), ry: hr * (0.32 + muzzle * 0.55) };
-    function headCoat(px, py) {
-      let c = col;
-      if (cc.tabby && py < -hr * 0.3) c = mixc(c, stripeCol(c), 0.7 * ss(0.62, 0.9, Math.abs(Math.sin(px * 34))) * ss(-hr * 0.3, -hr * 0.6, py));
-      if (cc.calico) { c = mixc(c, [232, 146, 72], ss(1.1, 0.85, Math.hypot((px + 0.17) / 0.22, (py + 0.2) / 0.18))); c = mixc(c, [52, 46, 50], ss(1.1, 0.85, Math.hypot((px - 0.2) / 0.16, (py + 0.26) / 0.12))); }
-      // 白黒：頭は黒く、まんなかに白い筋（鼻すじ）
-      if (cc.patch) c = mixc(cc.patch, c, ss(hr * 0.2, hr * 0.1, Math.abs(px) - Math.max(0, py + hr * 0.1) * 0.35) * ss(-hr * 0.75, -hr * 0.45, py));
-      const inM = Math.hypot((px - mS.cx) / mS.rx, (py - mS.cy) / mS.ry);
-      const tanM = br.pat === 'urajiro' ? cream : [214, 150, 88];
-      if (inM < 1.1 && (muzzle || cc.tan || br.pat === 'urajiro' || ham || cc.belly)) c = mixc(c, cc.tan ? tanM : mixc(white, col, 0.1), ss(1.1, 0.75, inM));
-      if ((br.pat === 'urajiro' || cc.tan) && Math.hypot((Math.abs(px) - hr * 0.36) / (hr * 0.11), (py + hr * 0.36) / (hr * 0.08)) < 1) c = cc.tan ? tanM : cream; // 眉のような点
-      if (ham && Math.hypot((Math.abs(px) - hr * 0.66) / (hr * 0.36), (py - hr * 0.32) / (hr * 0.3)) < 1) c = mixc(c, cream, 0.55);
-      return c;
-    }
-    return { hr, body, bodyBot, bodyCoat, headCoat, mS, col, cream, white, ham, bun, cat, fluff };
-  }
+    const { br, cc, pat } = Sx, ham = o.sp === 'hamster', bun = o.sp === 'rabbit', cat = o.sp === 'cat', dog = o.sp === 'dog', fl = br.fluff || 0;
+    const col = cc.c, L = lum(col), WH = [250, 247, 240], BK = [54, 49, 56];
+    const hr = (ham ? 0.44 : bun ? 0.41 : cat ? 0.43 : 0.42) * (br.round ? 1.05 : 1) * (1 + fl * 0.07);
+    // 模様の色
+    let pc = Sx.pc;
+    if (!pc) pc = pat === 'tabby' || pat === 'line' ? deeper(col) : pat === 'ring' ? BK : pat === 'point' ? (L < 90 ? deeper(col) : [92, 68, 60]) : pat === 'tan' ? (L < 130 ? [206, 146, 88] : WH) : pat === 'buchi' ? (L > 150 ? BK : WH) : L > 236 ? [226, 178, 126] : WH;
+    // はちわれ・パンダは、明るいほうを顔のまんなかとおなかに
+    let main = col, pale = pc;
+    if (pat === 'hachi') { if (L > 200 && !Sx.pc) { main = BK; pale = col; } else if (lum(pc) < L) { main = pc; pale = col; } }
+    const OR = [226, 146, 78];
+    const G2 = { hr, ham, bun, cat, dog, fl, col, pc, main, pale };
 
-  function earShape(br, hr) {
-    const k = hr / 0.42;
-    const sc = (S) => S; // 頭の大きさに合わせる（下で k をかける）
-    let S;
-    switch (br.ears) {
-      case 'up': S = earPoly([0.08, -0.22], [0.3, -0.66], [0.4, -0.12], 0.16, 0.05); break;
-      case 'big': S = earPoly([0.05, -0.22], [0.42, -0.78], [0.44, -0.04], 0.18, 0.06); break;
-      case 'small': S = earPoly([0.13, -0.3], [0.28, -0.54], [0.37, -0.2], 0.2, 0.03); break;
-      case 'fold': S = earPoly([0.1, -0.3], [0.34, -0.42], [0.36, -0.22], 0.25, -0.05); break;
-      case 'flop': S = ell(0.39, -0.02, 0.15, 0.3, -0.28); break;
-      case 'long': S = ell(0.41, 0.1, 0.15, 0.38, -0.16); break;
-      case 'curl': S = ell(0.41, 0.04, 0.2, 0.33, -0.2); break;
-      case 'bunny': S = ell(0.16, -0.76, 0.11, 0.42, 0.14); break;
-      case 'bshort': S = ell(0.15, -0.58, 0.105, 0.27, 0.16); break;
-      case 'lop': S = ell(0.43, 0.1, 0.135, 0.42, -0.14); break;
-      default: S = ell(0.27, -0.36, 0.14, 0.13, 0);
+    // --- からだの形（左を向いて伏せる。床は y = 0.5 のあたり）---
+    const lg = br.long ? 0.3 : 0, F = fl * 0.045;
+    if (ham) {
+      G2.torso = shape([[-0.6, 0.3], [-0.6, -0.02], [-0.32, -0.36 - F], [0.1, -0.5 - F], [0.52, -0.44 - F], [0.84 + F, -0.12], [0.9 + F, 0.22], [0.68, 0.48], [0.1, 0.53], [-0.4, 0.5]]);
+      G2.hip = null; G2.hind = oval(0.5, 0.5, 0.13, 0.05, 0);
+      G2.arms = [limb([[-0.42, 0.28], [-0.5, 0.36], [-0.53, 0.43]], (u) => 0.07 - u * 0.012), limb([[-0.14, 0.32], [-0.18, 0.4], [-0.2, 0.46]], (u) => 0.072 - u * 0.012)];
+    } else if (bun) {
+      G2.torso = shape([[-0.6, 0.36], [-0.64, 0.08], [-0.46, -0.16], [-0.1, -0.3], [0.34, -0.48], [0.78, -0.44], [1.08, -0.14], [1.12, 0.2], [0.92, 0.47], [0.3, 0.52], [-0.4, 0.5]]);
+      G2.hip = shape([[0.36, 0.16], [0.52, -0.12], [0.8, -0.18], [1.04, 0.02], [1.06, 0.28], [0.86, 0.47], [0.5, 0.46]]);
+      G2.hind = limb([[0.82, 0.45], [0.55, 0.47], [0.3, 0.475]], (u) => 0.065 + u * 0.008);
+      G2.arms = [limb([[-0.3, 0.3], [-0.5, 0.42], [-0.6, 0.455]], (u) => 0.1 - u * 0.018), limb([[-0.02, 0.32], [-0.2, 0.44], [-0.31, 0.475]], (u) => 0.105 - u * 0.018)];
+    } else {
+      const sh = br.short ? 0.06 : 0;
+      G2.torso = shape([[-0.7, 0.36], [-0.72 - F, 0.06], [-0.55, -0.18 - F], [-0.16, -0.3 - F], [0.34 + lg * 0.5, -0.3 - F], [0.82 + lg, -0.34 - F], [1.16 + lg + F, -0.12], [1.22 + lg + F, 0.2], [1.04 + lg, 0.46], [0.4, 0.51 + F * 0.3], [-0.45, 0.5]]);
+      G2.hip = shape([[0.52 + lg, 0.2], [0.64 + lg, -0.08], [0.9 + lg, -0.18], [1.12 + lg, 0], [1.16 + lg, 0.26], [0.98 + lg, 0.45], [0.66 + lg, 0.45]]);
+      G2.hind = limb([[0.94 + lg, 0.44], [0.7 + lg, 0.465], [0.46 + lg + sh, 0.47]], (u) => 0.07 + u * 0.012);
+      G2.arms = [limb([[-0.3, 0.26], [-0.55, 0.4], [-0.8 + sh * 1.6, 0.445]], (u) => 0.12 - u * 0.03 + F * 0.4), limb([[0.06, 0.3], [-0.2, 0.44], [-0.48 + sh * 1.6, 0.475]], (u) => 0.125 - u * 0.03 + F * 0.4)];
     }
-    sc(S);
-    if (k !== 1) {
-      if (S.e) { S.cx *= k; S.cy *= k; S.rx *= k; S.ry *= k; }
-      else { S.pts = S.pts.map((p) => [p[0] * k, p[1] * k]); S.cx *= k; S.cy *= k; S.rx *= k; S.ry *= k; if (S.tip) { S.tip = [S.tip[0] * k, S.tip[1] * k]; S.base = [S.base[0] * k, S.base[1] * k]; } }
-    }
-    return S;
-  }
-  function mirror(S) {
-    if (S.e) return ell(-S.cx, S.cy, S.rx, S.ry, -S.rot);
-    const M = polyS(S.pts.map((p) => [-p[0], p[1]])); if (S.tip) { M.tip = [-S.tip[0], S.tip[1]]; M.base = [-S.base[0], S.base[1]]; } return M;
-  }
+    // しっぽ
+    const tk = br.tail || (cat ? 'cat' : bun ? 'puff' : ham ? '' : 'thin');
+    G2.tailBack = tk === 'curl' || tk === 'pom' || tk === 'plume' || tk === 'puff' || tk === 'thin';
+    G2.tail = tk === 'cat' ? limb([[1.1, 0.34], [1.16, 0.5], [0.8, 0.56], [0.42, 0.53], [0.16, 0.5]], (u) => (0.09 + fl * 0.035) * (1 - u * 0.18))
+      : tk === 'curl' ? limb([[1.02, -0.12], [1.18, -0.32], [1.1, -0.5], [0.92, -0.5], [0.88, -0.38]], (u) => 0.135 * (1 - u * 0.25))
+        : tk === 'pom' ? oval(1.2, -0.34, 0.17, 0.17, 0)
+          : tk === 'plume' ? limb([[1.02, 0.1], [1.3, 0.24], [1.5, 0.42], [1.68, 0.44]], (u) => (0.07 + fl * 0.06) * Math.sin(0.5 + u * 2.2) + 0.03)
+            : tk === 'thin' ? limb([[1.08 + lg, 0.16], [1.3 + lg, 0.34], [1.5 + lg, 0.45], [1.66 + lg, 0.42]], (u) => 0.055 * (1 - u * 0.5))
+              : tk === 'puff' ? oval(1.12, 0.2, 0.14, 0.13, 0) : null;
 
-  // ---- 体の層 ----
-  function paintBody(x, o, Sx, Gm, det, seed) {
-    const { br, cc } = Sx, { col, cream, white, ham, bun, cat, fluff } = Gm;
-    // しっぽ（体のうしろ）
-    if (!ham) {
-      if (bun) {
-        const tc = (px, py) => mixc(Gm.bodyCoat(px, py), cream, 0.12);
-        const B = Gm.body[1];
-        paintFur(x, [ell(B.cx + B.rx * 0.86, B.cy + 0.14, 0.15, 0.13, 0)], { coat: tc, n: 160, len: 0.06, w: 0.012, seed: seed + 5, fluff: 1.2, detail: det, flow: (px, py, S, nm) => Math.atan2(nm[1], nm[0]) });
-      } else if (br.tail === 'curl') {
-        const B = Gm.body[1], cx = B.cx + B.rx * 0.45, cy = B.cy - B.ry * 0.78;
-        const ring = []; for (let i = 0; i <= 14; i++) { const a = -0.4 + (i / 14) * 4.2, rr = 0.2 - i * 0.004; ring.push([cx + Math.cos(a) * rr * 1.1, cy + Math.sin(a) * rr * 0.8]); }
-        tube(x, ring, (u) => 0.1 * (1 - u * 0.4), (px, py) => mixc(col, cc.tan ? col : cream, 0.08 + 0.3 * ss(0.5, 0.9, (py - cy + 0.2) / 0.4)), seed + 6, det, 0.07);
-      } else if (br.tail === 'pom') {
-        const B = Gm.body[1];
-        paintFur(x, [ell(B.cx + B.rx * 0.9, B.cy - B.ry * 0.5, 0.17, 0.16, 0)], { coat: () => col, n: 200, len: 0.06, w: 0.012, seed: seed + 7, fluff: 1.3, detail: det, flow: (px, py, S, nm) => Math.atan2(nm[1], nm[0]) + 0.6 });
-      } else {
-        // 長いしっぽ：うしろから、体の前へ回りこむ
-        const B = Gm.body[1], ex = B.cx + B.rx * 0.9, ey = B.cy + B.ry * 0.55;
-        const pts = []; for (let i = 0; i <= 16; i++) { const u = i / 16; pts.push([mix(ex, -0.05, u) + Math.sin(u * 3) * 0.04, mix(ey, 0.46, u) + Math.sin(u * Math.PI) * 0.1]); }
-        const tcoat = (px, py) => { let c = col; if (cc.tabby) c = mixc(c, stripeCol(c), 0.5 * ss(0.4, 0.8, Math.sin(px * 26))); if (cc.tan) c = col; return c; };
-        tube(x, pts, (u) => (cat ? 0.075 : 0.085) * (1 - u * 0.35) * (1 + fluff * 0.3), tcoat, seed + 8, det, 0.075);
+    // --- 頭の形（頭のまんなかが原点）---
+    const H = cat ? [[0, -0.8], [0.44, -0.75], [0.8, -0.44], [0.98, 0.06], [0.88, 0.5], [0.48, 0.8], [0, 0.87]]
+      : dog ? [[0, -0.84], [0.46, -0.76], [0.8, -0.42], [0.9, 0.08], [0.78, 0.5], [0.46, 0.84], [0, 0.94]]
+        : bun ? [[0, -0.84], [0.42, -0.76], [0.74, -0.42], [0.88, 0.1], [0.82, 0.54], [0.44, 0.84], [0, 0.9]]
+          : [[0, -0.74], [0.48, -0.68], [0.88, -0.38], [1.1, 0.12], [1.02, 0.56], [0.54, 0.82], [0, 0.86]];
+    const wide = 1 + fl * 0.05, all = H.concat(H.slice(1, -1).reverse().map((p) => [-p[0], p[1]]));
+    G2.head = shape(all.map((p) => [p[0] * hr * wide, p[1] * hr * (1 + fl * 0.03)]));
+    const mz = br.muzzle || 0;
+    G2.mS = { cx: 0, cy: hr * (dog ? 0.44 : 0.42), rx: hr * (0.38 + mz * 0.9), ry: hr * (0.28 + mz * 0.7) };
+
+    // --- 模様 ---
+    // 部分：'torso' 'hip' 'hind' 'arm' 'tail' 'ear' 'head'
+    G2.bodyCoat = (part, tip) => (px, py) => {
+      const paw = part === 'arm' ? (tip ? Math.hypot(px - tip[0], py - tip[1]) < (bun ? 0.2 : 0.3) + Math.sin(px * 40 + py * 60) * 0.02 : true) : part === 'hind';
+      switch (pat) {
+        case 'tabby': {
+          if (part === 'arm' || part === 'hind') return mixc(col, pc, 0.62 * ss(0.35, 0.75, Math.sin(px * 34 + 1)));
+          if (part === 'tail') return mixc(col, pc, 0.8 * ss(0.1, 0.6, Math.sin((px + py) * 26)));
+          const k = Math.sin(px * 19 + Math.sin(py * 5 + px * 2.4) * 1.5 + (part === 'hip' ? 1.2 : 0));
+          return mixc(col, pc, 0.8 * ss(0.25, 0.7, k) * ss(0.46, 0.2, py));
+        }
+        case 'ura': return paw || (part !== 'tail' && part !== 'hip' && py + Math.sin(px * 7) * 0.025 > 0.22) ? mixc(col, pc, part === 'arm' || part === 'hind' ? 1 : Math.max(part === 'torso' ? ss(-0.34, -0.46, px) : 0, ss(0.2, 0.36, py + Math.sin(px * 7) * 0.025))) : part === 'torso' && px < -0.5 ? mixc(col, pc, ss(-0.34, -0.46, px)) : col;
+        case 'socks': return paw ? pc : col;
+        case 'tan': return paw ? pc : part === 'torso' ? mixc(col, pc, 0.9 * blob(px, py, -0.62, 0.2, 0.14, 0.16, 2)) : col;
+        case 'point': return part === 'tail' ? pc : part === 'arm' ? mixc(col, pc, tip ? ss(0.62, 0.2, Math.hypot(px - tip[0], py - tip[1])) : 1) : part === 'hind' ? pc : col;
+        case 'line': return part === 'torso' ? mixc(col, pc, 0.85 * ss(0.075, 0.035, Math.abs(py - backY(px) - 0.07))) : col;
+        case 'hachi':
+          if (bun) return part === 'arm' || part === 'hind' ? pale : part === 'tail' ? main : mixc(pale, main, ss(0.22, 0.3, px + Math.sin(py * 9) * 0.03));
+          return paw ? pale : part === 'torso' ? mixc(main, pale, Math.max(ss(0.24, 0.36, py + Math.sin(px * 6) * 0.03), ss(-0.42, -0.56, px))) : main;
+        case 'buchi': {
+          if (part === 'arm' || part === 'hind') return col;
+          if (part === 'tail') return bun || ham ? col : pc;
+          return mixc(col, pc, Math.max(blob(px, py, ham ? 0.42 : 0.86 + lg, ham ? -0.22 : -0.12, 0.34, 0.26, 1), blob(px, py, ham ? -0.1 : 0.12, ham ? -0.4 : -0.24, 0.24, 0.19, 3)));
+        }
+        case 'calico': {
+          if (part === 'arm' || part === 'hind') return col; if (part === 'tail') return mixc(OR, BK, ss(-0.2, 0.5, Math.sin(px * 9)));
+          const c = mixc(col, OR, blob(px, py, 0.78, -0.14, 0.4, 0.28, 1)); return mixc(c, BK, blob(px, py, 0.12, -0.24, 0.27, 0.2, 3));
+        }
+        default: return col;
       }
-    }
-    // 体
-    const under = (cx) => {
-      // 模様をやわらかく下塗りしておく
-      cx.globalAlpha = 0.85;
-      if (cc.calico) { cx.fillStyle = rgb([232, 146, 72]); cx.beginPath(); cx.ellipse(0.62, -0.12, 0.38, 0.28, 0, 0, TAU); cx.fill(); cx.fillStyle = rgb([52, 46, 50]); cx.beginPath(); cx.ellipse(-0.02, -0.24, 0.26, 0.17, 0, 0, TAU); cx.fill(); }
-      if (cc.patch) { cx.fillStyle = rgb(cc.patch); cx.beginPath(); cx.ellipse(0.66, -0.1, 0.42, 0.3, 0, 0, TAU); cx.fill(); }
-      cx.globalAlpha = 1;
     };
-    const flow = (px, py, S) => { const v = clamp((py - S.cy) / S.ry, -1, 1); return 0.12 + v * 0.55 + (px < -0.2 ? 0.5 * clamp((-0.2 - px) / 0.4, 0, 1) : 0); };
-    paintFur(x, Gm.body, { coat: Gm.bodyCoat, n: 1500 + fluff * 300, len: 0.085 + fluff * 0.025, w: 0.0105, seed: seed + 11, fluff: 0.45 + fluff * 0.5, detail: det, yBot: Gm.bodyBot, flow, under, acc: 0.085 });
-    // 前足（小さく、まるく）
-    const shortLeg = br.short ? 0.75 : 1;
-    const pawCol = cc.tan || br.pat === 'urajiro' ? white : cc.belly ? cream : col;
-    const paws = ham ? [[-0.36, 0.46], [-0.08, 0.5]] : bun ? [[-0.44, 0.42], [-0.16, 0.45]] : [[-0.5, 0.41], [-0.17, 0.44]];
-    paws.forEach((p, i) => {
-      const S = ell(p[0], p[1], ham ? 0.1 : 0.14, (ham ? 0.07 : 0.085) * shortLeg + 0.02, 0);
-      paintFur(x, [S], { coat: () => pawCol, n: 150, len: 0.045, w: 0.009, seed: seed + 20 + i, fluff: 0.3, detail: det, yBot: S.cy + S.ry, flow: () => 0.2 });
-      // 指のあいだの、ごく細い影
-      const P = palette(pawCol);
-      for (let k = 0; k < 2; k++) hair(x, S.cx - S.rx * 0.25 + k * S.rx * 0.42, S.cy + S.ry * 0.25, 1.35, S.ry * 0.9, 0.004, 0.1, P.shade, 0.35);
-    });
+    const T = G2.torso.pts;
+    function backY(px) { let y = 9; for (const p of T) if (Math.abs(p[0] - px) < 0.06 && p[1] < y) y = p[1]; return y; }
+    G2.headCoat = (px, py) => {
+      const m = G2.mS, inM = Math.hypot((px - m.cx) / (m.rx * 1.12), (py - m.cy) / (m.ry * 1.15)), ax = Math.abs(px);
+      switch (pat) {
+        case 'tabby': {
+          const top = ss(-hr * 0.28, -hr * 0.42, py) * ss(0.3, 0.75, Math.cos(px / hr * 15)) * ss(hr * 0.62, hr * 0.4, ax);
+          const chk = ss(hr * 0.56, hr * 0.68, ax) * ss(0.2, 0.7, Math.sin(py / hr * 13 + ax / hr * 3)) * ss(-hr * 0.25, -hr * 0.1, py);
+          return mixc(col, pc, 0.82 * Math.max(top, chk));
+        }
+        case 'ura': return mixc(col, pc, Math.max(ss(1.12, 0.86, inM), ss(hr * 0.42, hr * 0.62, py + ax * 0.1)));
+        case 'tan': { const eb = Math.hypot((ax - hr * 0.34) / (hr * 0.13), (py + hr * 0.42) / (hr * 0.09)); return mixc(col, pc, Math.max(ss(1.08, 0.82, inM), ss(1.1, 0.7, eb))); }
+        case 'point': return mixc(col, pc, 0.9 * ss(1.5, 0.55, Math.hypot(px / (hr * 0.62), (py - hr * 0.2) / (hr * 0.62))));
+        case 'hachi': { const k = ax - Math.max(0, py + hr * 0.42) * (bun ? 0.42 : 0.62) - hr * 0.045; return mixc(pale, main, ss(-hr * 0.03, hr * 0.05, k)); }
+        case 'buchi': return mixc(col, pc, blob(px, py, hr * 0.46, -hr * 0.26, hr * 0.46, hr * 0.46, 2));
+        case 'calico': { const c = mixc(col, OR, blob(px, py, -hr * 0.52, -hr * 0.44, hr * 0.5, hr * 0.44, 2)); return mixc(c, BK, blob(px, py, hr * 0.5, -hr * 0.52, hr * 0.42, hr * 0.36, 4)); }
+        default: return col;
+      }
+    };
+    G2.earCol = (sd) => (pat === 'hachi' ? main : pat === 'point' ? pc : pat === 'buchi' ? (sd > 0 ? pc : col) : pat === 'calico' ? (sd > 0 ? BK : OR) : col);
+    G2.faceCol = G2.headCoat(0, hr * 0.42);
+    return G2;
   }
-  // 筒のような形（しっぽ）を、毛の筆で描く
-  function tube(x, pts, rad, coat, seed, det, len) {
-    const r = rng(seed);
-    // 下塗り
-    x.lineCap = 'round'; x.lineJoin = 'round';
-    for (let i = 1; i < pts.length; i++) {
-      const u = i / (pts.length - 1), c = coat(pts[i][0], pts[i][1]);
-      x.globalAlpha = 0.9; x.strokeStyle = rgb(c); x.lineWidth = rad(u) * 1.6;
-      x.beginPath(); x.moveTo(pts[i - 1][0], pts[i - 1][1]); x.lineTo(pts[i][0], pts[i][1]); x.stroke();
+
+  // ---- からだの層 ----
+  const BODY_BOX = [-1.2, -0.95, 2.1, 0.8];
+  const HEAD_BOX = [-0.95, -1.4, 0.95, 0.85];
+  function paintBody(x, Sx, G2, det, seed) {
+    const { br } = Sx, { fl, ham, bun } = G2, T = G2.torso;
+    // からだ全体で、光の向きをそろえる
+    const gl = (py) => 0.74 - 0.42 * ss(-0.2, 0.56, py);
+    const light = (k) => (px, py, nx, ny, d) => gl(py) + (k == null ? 0.2 : k) * (-(nx * 0.5 + ny * 0.8)) * d;
+    const len = 0.075 + fl * 0.03, w = 0.0085, base = { detail: det, len, w, curly: br.curly };
+    const P1 = (S, part, q) => paint(x, S, Object.assign({}, base, { coat: G2.bodyCoat(part), light: light(), fringe: 0.045 + fl * 0.035 }, q));
+    const P2 = (y, S, part, q) => paint(y, S, Object.assign({}, base, { coat: G2.bodyCoat(part, S.at && S.at(1)), light: light(), fringe: 0.045 + fl * 0.035 }, q));
+    const sideF = (px, py) => 0.1 + clamp((py - 0.05) / 0.45, -0.6, 1) * 0.5;
+    if (G2.tail && G2.tailBack) P1(G2.tail, 'tail', { seed: seed + 5, fringe: 0.06 + fl * 0.03, flow: G2.tail.at ? tailFlow(G2.tail) : (px, py) => Math.atan2(py - G2.tail.cy, px - G2.tail.cx) });
+    P1(T, 'torso', { seed: seed + 11, flow: sideF });
+    if (G2.hip) {
+      drop(x, G2.hip.cx - 0.06, G2.hip.cy + 0.02, G2.hip.rx * 1.2, G2.hip.ry * 1.15, 0.2);
+      P1(G2.hip, 'hip', { seed: seed + 12, fringe: 0.05, light: light(0.22), flow: (px, py) => 0.35 + (py - 0.1) * 1.2 });
+    } else drop(x, 0.5, 0.52, 0.24, 0.1, 0.26);
+    drop(x, G2.hind.cx, G2.hind.y0 + 0.02, G2.hind.rx * 1.05, 0.08, 0.28);
+    if (ham) skinPaw(x, G2.hind); else blendIn(x, G2.hind, G2.hind.at(0).concat(G2.hind.rx * 0.95), (y) => P2(y, G2.hind, 'hind', { seed: seed + 13, len: 0.045, fringe: 0.02, light: (px, py, nx, ny, d) => 0.62 - ny * d * 0.24, flow: () => Math.PI - 0.05 }));
+    if (!ham) toes(x, G2.hind, G2.bodyCoat('hind'), 1);
+    if (G2.tail && !G2.tailBack) {
+      drop(x, 0.66, 0.5, 0.6, 0.1, 0.24);
+      P1(G2.tail, 'tail', { seed: seed + 8, fringe: 0.04 + fl * 0.05, light: (px, py, nx, ny) => 0.66 - clamp((py - 0.52) / 0.09, -1, 1) * 0.26, flow: tailFlow(G2.tail) });
     }
-    const N = Math.round(300 * det);
-    for (let i = 0; i < N; i++) {
-      const u = r(), f = u * (pts.length - 1), j = Math.min(pts.length - 2, f | 0), tt = f - j;
-      const p = [mix(pts[j][0], pts[j + 1][0], tt), mix(pts[j][1], pts[j + 1][1], tt)];
-      const ta = Math.atan2(pts[j + 1][1] - pts[j][1], pts[j + 1][0] - pts[j][0]);
-      const off = (r() * 2 - 1) * rad(u);
-      const px = p[0] - Math.sin(ta) * off, py = p[1] + Math.cos(ta) * off;
-      const side = off / rad(u);
-      const lam = clamp(0.62 - side * 0.35 + (r() - 0.5) * 0.15, 0, 1);
-      const P = palette(coat(px, py));
-      hair(x, px, py, ta + side * 0.35 + (r() - 0.5) * 0.3, len * (0.6 + r() * 0.8), 0.009 * (0.6 + r() * 0.6), (r() - 0.5) * 0.3, hairColor(P, lam, r(), r(), 0.1), 0.55 + r() * 0.4);
+    // 前足（奥・手前）
+    G2.arms.forEach((A, i) => {
+      drop(x, A.cx + 0.04, A.cy + 0.02, A.rx * 1.25, A.ry * 1.2, 0.2);
+      blendIn(x, A, A.at(0).concat(A.rx * (ham ? 1.1 : 1.15)), (y) => P2(y, A, 'arm', { seed: seed + 20 + i, len: 0.05, fringe: ham ? 0.02 : 0.022 + fl * 0.02, light: (px, py, nx, ny, d) => (i ? 0.7 : 0.6) - ny * d * 0.24 - 0.06 * nx * d, flow: () => (ham ? 1.9 : 2.75) }));
+      if (ham) { const e = A.at(1); skinPaw(x, oval(e[0] - 0.012, e[1] + 0.03, 0.062, 0.036, 0)); }
+      if (!ham) toes(x, A, G2.bodyCoat('arm'), 1);
+    });
+    // 胸もとの毛（ふわふわの子は多め）
+    if (!ham && !bun) for (let i = 0, r = rng(seed + 30); i < 90 * det * (1 + fl); i++) {
+      const px = -0.62 + r() * 0.26, py = 0 + r() * 0.24, c = G2.bodyCoat('torso')(px, py);
+      hair(x, px, py, 1.75 + (r() - 0.5) * 0.6, len * (0.9 + r() * 0.5), w, (r() - 0.5) * 0.4, lit(c, 0.5 + r() * 0.35), 0.8);
     }
     x.globalAlpha = 1;
+  }
+  function tailFlow(S) {
+    const q = []; for (let i = 0; i <= 16; i++) { const a = S.at(Math.max(0, i / 16 - 0.03)), b = S.at(Math.min(1, i / 16 + 0.03)), p = S.at(i / 16); q.push([p[0], p[1], Math.atan2(b[1] - a[1], b[0] - a[0])]); }
+    return (px, py) => { let m = 9, a = 0; for (const p of q) { const d = Math.hypot(p[0] - px, p[1] - py); if (d < m) { m = d; a = p[2]; } } return a; };
+  }
+  // ハムスターの、うすい桃色の小さな足
+  function skinPaw(x, S) { x.globalAlpha = 1; const g = x.createLinearGradient(0, S.y0, 0, S.y1); g.addColorStop(0, 'rgb(244,198,190)'); g.addColorStop(1, 'rgb(212,146,146)'); x.fillStyle = g; trace(x, S); x.fill(); }
+  // 指のあいだの、ごく細い影
+  function toes(x, S, coat, k) {
+    const tx = S.at ? S.at(1) : [S.cx - S.rx * 0.6, S.cy], r = S.rad ? S.rad(1) : S.ry, c = lit(coat(tx[0], tx[1]), -0.1);
+    for (let i = 0; i < 2; i++) hair(x, tx[0] - r * 0.55 + i * r * 0.62, tx[1] + r * 0.28, 1.35 + i * 0.12, r * 0.85, 0.006, 0.12, mixc(c, [60, 36, 50], 0.35), 0.75 * (k || 0.6));
   }
 
   // ---- 顔の層（目・鼻・口は、あとで毎回描く）----
-  function paintHead(x, o, Sx, Gm, det, seed) {
-    const { br, cc } = Sx, { hr, col, ham, cat, fluff } = Gm;
-    const droop = /flop|long|curl|lop/.test(br.ears);
-    const earR = earShape(br, hr), earL = mirror(earR);
-    const earCol = cc.patch ? cc.patch : col;
-    const earFur = (S, sd, s2) => {
-      const tip = S.tip, base = S.base;
-      const flow = droop ? () => 1.5 + sd * 0.25 : (px, py) => (tip ? Math.atan2(tip[1] - py, tip[0] - px) : -1.6);
-      paintFur(x, [S], { coat: () => earCol, n: br.ears === 'bunny' ? 420 : br.ears === 'bshort' ? 280 : droop ? 380 : 200, len: droop ? 0.07 : 0.05, w: 0.0095, seed: s2, fluff: br.ears === 'curl' ? 1.3 : droop ? 0.6 : 0.3, detail: det, flow, acc: 0.08 });
-      if (!droop) {
-        // 耳の内側：やわらかな桃色と、細い白い毛
-        const ic = lum(earCol) < 80 ? [196, 128, 150] : [250, 176, 184];
-        x.save(); path(x, S); x.clip();
-        const ix = S.e ? S.cx : mix(base[0], tip[0], 0.42), iy = S.e ? S.cy : mix(base[1], tip[1], 0.42);
-        const ir = (S.e ? Math.min(S.rx, S.ry) * 1.6 : Math.hypot(tip[0] - base[0], tip[1] - base[1]) * 0.55);
-        const g = x.createRadialGradient(ix + sd * 0.015, iy, 0, ix, iy, ir);
-        g.addColorStop(0, rgba(ic, 0.85)); g.addColorStop(0.55, rgba(ic, 0.45)); g.addColorStop(1, rgba(ic, 0));
-        x.globalAlpha = 1; x.fillStyle = g;
-        x.beginPath(); if (S.e) x.ellipse(S.cx - sd * S.rx * 0.12, S.cy + S.ry * 0.08, S.rx * 0.55, S.ry * 0.78, S.rot, 0, TAU); else x.ellipse(ix, iy, ir * 0.5, ir, Math.atan2(tip[1] - base[1], tip[0] - base[0]) + Math.PI / 2, 0, TAU);
-        x.fill();
-        const r = rng(s2 + 9);
-        for (let i = 0; i < Math.round(30 * det); i++) {
-          const u = 0.15 + r() * 0.6, px = S.e ? S.cx + (r() - 0.5) * S.rx * 0.8 : mix(base[0], tip[0], u) + (r() - 0.5) * 0.06, py = S.e ? S.cy + (r() - 0.3) * S.ry * 1.2 : mix(base[1], tip[1], u);
-          hair(x, px, py, (tip ? Math.atan2(tip[1] - base[1], tip[0] - base[0]) : -1.6) + (r() - 0.5) * 0.5, 0.05 + r() * 0.04, 0.0045, (r() - 0.5) * 0.3, [255, 246, 240], 0.35 + r() * 0.3);
-        }
-        x.restore();
-      }
-    };
-    if (!droop) { earFur(earL, -1, seed + 40); earFur(earR, 1, seed + 41); }
-    // ライオンラビットのたてがみ
-    if (br.mane) paintFur(x, [ell(0, 0.04, hr * 1.36, hr * 1.24, 0)], { coat: () => mixc(col, Gm.cream, 0.18), n: 700, len: 0.11, w: 0.01, seed: seed + 60, fluff: 1.4, detail: det, flow: (px, py, S, nm) => Math.atan2(nm[1], nm[0]) + 0.3 * Math.sin(px * 9) });
-    // 顔：頭と、ほっぺ（猫・ハムスター・ふわふわの子は少し横に広く）
-    const parts = [ell(0, 0, hr * (ham ? 1.12 : 1), hr * (ham ? 0.94 : 0.92), 0)];
-    if (cat || ham || fluff) { parts.push(ell(-hr * 0.5, hr * 0.32, hr * 0.5, hr * 0.42, 0.3)); parts.push(ell(hr * 0.5, hr * 0.32, hr * 0.5, hr * 0.42, -0.3)); }
-    if (Gm.mS.rx > hr * 0.5) parts.push(ell(0, Gm.mS.cy + hr * 0.02, Gm.mS.rx, Gm.mS.ry, 0)); // 犬の鼻すじ
-    const noseY = hr * (0.2 + (br.muzzle || 0) * 0.6);
-    const headFlow = (px, py, S, nm) => {
-      // 鼻のまわりから外へ、ひたいは上へ
-      const a = Math.atan2(py - (noseY - hr * 0.08), px);
-      return a + (py < 0 ? 0.25 * Math.sign(px || 1) : 0);
-    };
-    const under = (cx) => {
-      // 鼻すじ・お腹側の明るい色、ぶち
-      const mS = Gm.mS;
-      if (br.muzzle || cc.tan || br.pat === 'urajiro' || ham || cc.belly) {
-        const mc = Gm.headCoat(mS.cx, mS.cy);
-        const g = cx.createRadialGradient(mS.cx, mS.cy, 0, mS.cx, mS.cy, mS.rx * 1.1);
-        g.addColorStop(0, rgba(mc, 0.95)); g.addColorStop(0.7, rgba(mc, 0.7)); g.addColorStop(1, rgba(mc, 0));
-        cx.fillStyle = g; cx.save(); cx.translate(mS.cx, mS.cy); cx.scale(1, mS.ry / mS.rx); cx.beginPath(); cx.arc(0, 0, mS.rx * 1.1, 0, TAU); cx.fill(); cx.restore();
-      }
-      if (cc.calico) { cx.fillStyle = rgba([232, 146, 72], 0.9); cx.beginPath(); cx.ellipse(-0.17, -0.2, 0.2, 0.16, 0, 0, TAU); cx.fill(); }
-    };
-    paintFur(x, parts, { coat: Gm.headCoat, n: 1250 + fluff * 200, len: 0.05 + fluff * 0.012, w: 0.0085, seed: seed + 61, fluff: 0.35 + fluff * 0.45, detail: det, flow: headFlow, under, acc: 0.07, yBot: hr * 0.95 });
-    // 目のくぼみ（ごくやわらかな影）と、ドワーフホトの目のまわり・ロボの白い眉
-    const E = eyeGeom(o, Sx, Gm);
-    for (const sd of [-1, 1]) {
-      const ex = sd * E.dx, ey = E.y, P = palette(Gm.headCoat(ex, ey));
-      let g = x.createRadialGradient(ex, ey + E.r * 0.1, E.r * 0.6, ex, ey, E.r * 2.1);
-      g.addColorStop(0, rgba(P.shade, P.dark ? 0.2 : 0.3)); g.addColorStop(1, rgba(P.shade, 0));
-      x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.arc(ex, ey, E.r * 2.1, 0, TAU); x.fill();
-      if (br.eyering) {
-        g = x.createRadialGradient(ex, ey, E.r * 0.95, ex, ey, E.r * 1.5);
-        g.addColorStop(0, 'rgba(34,28,40,0.9)'); g.addColorStop(0.4, 'rgba(40,32,48,0.45)'); g.addColorStop(1, 'rgba(40,32,48,0)');
-        x.fillStyle = g; x.beginPath(); x.ellipse(ex, ey, E.r * 1.5, E.r * 1.4, 0, 0, TAU); x.fill();
-      }
-      if (br.brow) {
-        g = x.createRadialGradient(ex, ey - E.r * 1.7, 0, ex, ey - E.r * 1.7, E.r * 1.1);
-        g.addColorStop(0, 'rgba(255,252,244,0.9)'); g.addColorStop(1, 'rgba(255,252,244,0)');
-        x.fillStyle = g; x.beginPath(); x.ellipse(ex, ey - E.r * 1.7, E.r * 1.2, E.r * 0.7, 0, 0, TAU); x.fill();
-      }
+  function earShape(br, hr) {
+    const k = (p) => p.map((q) => [q[0] * hr, q[1] * hr]);
+    switch (br.ears) {
+      case 'up': return shape(k([[0.2, -0.6], [0.4, -1.02], [0.66, -1.36], [0.78, -1.32], [0.9, -0.92], [0.92, -0.3], [0.55, -0.35]]));
+      case 'shiba': return shape(k([[0.24, -0.62], [0.42, -0.98], [0.62, -1.24], [0.74, -1.2], [0.88, -0.86], [0.9, -0.32], [0.55, -0.38]]));
+      case 'big': return shape(k([[0.2, -0.58], [0.5, -1.1], [0.88, -1.5], [1.0, -1.44], [1.06, -0.92], [0.94, -0.22], [0.55, -0.3]]));
+      case 'small': return shape(k([[0.32, -0.66], [0.46, -0.96], [0.64, -1.16], [0.74, -1.12], [0.84, -0.84], [0.82, -0.36], [0.55, -0.4]]));
+      case 'fold': return shape(k([[0.26, -0.72], [0.48, -0.9], [0.74, -0.84], [0.92, -0.62], [0.9, -0.44], [0.68, -0.5], [0.44, -0.56]]));
+      case 'flop': return shape(k([[0.5, -0.66], [0.78, -0.66], [1.06, -0.34], [1.18, 0.16], [1.06, 0.54], [0.86, 0.5], [0.76, 0.1], [0.62, -0.3]]));
+      case 'long': return shape(k([[0.48, -0.62], [0.78, -0.64], [1.1, -0.24], [1.28, 0.36], [1.18, 0.9], [0.92, 0.92], [0.78, 0.4], [0.64, -0.2]]));
+      case 'curl': return shape(k([[0.46, -0.66], [0.82, -0.7], [1.18, -0.3], [1.34, 0.24], [1.2, 0.7], [0.88, 0.74], [0.72, 0.3], [0.6, -0.22]]));
+      case 'bunny': return shape(k([[0.14, -0.6], [0.12, -1.3], [0.3, -2.1], [0.5, -2.24], [0.66, -2.04], [0.68, -1.3], [0.54, -0.55], [0.34, -0.45]]));
+      case 'bshort': return shape(k([[0.12, -0.6], [0.12, -1.1], [0.3, -1.66], [0.48, -1.76], [0.64, -1.58], [0.66, -1.05], [0.54, -0.5], [0.34, -0.42]]));
+      case 'lop': return shape(k([[0.42, -0.7], [0.8, -0.72], [1.12, -0.3], [1.28, 0.36], [1.2, 0.98], [0.94, 1.04], [0.8, 0.5], [0.66, -0.16]]));
+      default: return oval(hr * 0.72, -hr * 0.72, hr * 0.27, hr * 0.27, 0);
     }
-    if (droop) { earFur(earL, -1, seed + 40); earFur(earR, 1, seed + 41); }
+  }
+  function paintHead(x, Sx, G2, det, seed) {
+    const { br } = Sx, { hr, fl, ham, bun, cat, dog } = G2, droop = /flop|long|curl|lop/.test(br.ears);
+    const E1 = earShape(br, hr), w = 0.0072;
+    const ear = (sd) => {
+      const S = sd > 0 ? E1 : flip(E1), c = G2.earCol(sd), curly = br.ears === 'curl';
+      const tip = S.pts.reduce((a, p) => ((droop ? p[1] > a[1] : p[1] < a[1]) ? p : a));
+      paint(x, S, { detail: det, seed: seed + 40 + sd, coat: () => c, len: droop ? 0.075 : 0.045, w, curly, fringe: curly ? 0.06 : droop ? 0.045 + fl * 0.02 : 0.022 + fl * 0.02, den: 5600,
+        light: droop ? (px, py, nx, ny, d) => 0.6 - 0.32 * ss(-hr * 0.3, hr * 1.0, py) - 0.12 * nx * d : (px, py, nx, ny, d) => 0.56 - 0.1 * nx * d + 0.1 * ss(-hr * 0.5, -hr * 1.3, py),
+        flow: droop ? (px) => Math.PI / 2 - sd * 0.12 : (px, py) => Math.atan2(tip[1] - py - 0.02, tip[0] - px) });
+      if (droop || br.ears === 'fold') return;
+      // 耳の内側：ふちを残して、やわらかな桃色。根元から白い毛
+      const dark = lum(c) < 90, ic = dark ? [150, 104, 116] : mixc([240, 178, 172], c, 0.18), k = ham ? 0.66 : bun ? 0.6 : 0.62;
+      const bx = S.cx, by = S.cy + S.ry * (ham ? 0.08 : 0.16), I = poly(S.pts.map((p) => [bx + (p[0] - bx) * k, by + (p[1] - by) * (ham ? k : bun ? 0.82 : 0.74)]));
+      x.save(); trace(x, I); x.clip();
+      const g = x.createLinearGradient(0, I.y0, 0, I.y1); g.addColorStop(0, rgb(mixc(ic, c, 0.35))); g.addColorStop(0.5, rgb(ic)); g.addColorStop(1, rgb(mixc(ic, [150, 84, 92], 0.4)));
+      x.globalAlpha = 1; x.fillStyle = g; x.fillRect(I.x0, I.y0, I.rx * 2, I.ry * 2); x.restore();
+      // 内側のふちをなじませる毛
+      const r = rng(seed + 50 + sd);
+      for (let i = 0; i < 150 * det; i++) { const p = I.pts[(r() * I.pts.length) | 0], a = Math.atan2(by - p[1], bx - p[0]); hair(x, p[0], p[1], a + (r() - 0.5) * 0.8, 0.045 + r() * 0.03, 0.006, (r() - 0.5) * 0.4, lit(c, 0.45 + r() * 0.3), 0.75); }
+      if (!ham) for (let i = 0; i < 46 * det; i++) { const px = mix(I.x0 + I.rx * 0.4, I.x1 - I.rx * 0.4, r()), py = I.y1 - r() * I.ry * 0.7; hair(x, px, py, Math.atan2(tip[1] - py, tip[0] - px) + (r() - 0.5) * 0.7, 0.08 + r() * 0.05, 0.0055, (r() - 0.5) * 0.5, lit(mixc(c, [255, 248, 240], 0.6), 0.75), 0.7); }
+      x.globalAlpha = 1;
+    };
+    if (!droop) { ear(-1); ear(1); }
+    if (br.mane) { // ライオンラビットのたてがみ
+      const M = oval(0, hr * 0.12, hr * 1.22, hr * 1.12, 0);
+      paint(x, M, { detail: det, seed: seed + 60, coat: (px, py) => G2.headCoat(clamp(px, -hr * 0.8, hr * 0.8), Math.min(py, hr * 0.3)), len: 0.12, w: 0.009, fringe: 0.13, light: (px, py) => 0.62 - 0.36 * ss(-hr * 0.6, hr * 1.2, py), flow: (px, py) => Math.atan2(py - hr * 0.1, px) + 0.2 * Math.sin(px * 14) });
+      drop(x, 0, hr * 0.1, hr * 1.14, hr * 1.06, 0.2);
+    }
+    const ny0 = hr * 0.12;
+    const flow = (px, py) => { const a = Math.atan2(py - ny0, px); return py < -hr * 0.1 && Math.abs(px) < hr * 0.5 ? -Math.PI / 2 + px / hr * 1.2 : a + (py > 0 ? 0.25 * Math.sign(px || 1) : 0); };
+    const light = (px, py, nx, ny, d) => 0.72 - 0.3 * ss(-hr * 0.4, hr * 1.0, py) - 0.17 * d * d * (nx * 0.55 + ny * 0.7) - 0.1 * ss(0.8, 1, d);
+    if (droop) drop(x, 0, 0, hr, hr, 0);
+    paint(x, G2.head, { detail: det, seed: seed + 61, coat: G2.headCoat, light, len: 0.046 + fl * 0.016, w, den: 8600, curly: br.curly, cell: 0.013, fringe: 0.035 + fl * 0.04, flow });
+    // 犬の口もと：少し前に出た、まるみ
+    if (dog) {
+      const m = G2.mS, S = oval(0, m.cy, m.rx, m.ry, 0);
+      drop(x, 0, m.cy + m.ry * 0.25, m.rx * 1.25, m.ry * 1.25, 0.13);
+      paint(x, S, { detail: det, seed: seed + 62, coat: G2.headCoat, light: (px, py, nx, ny, d) => light(px, py, 0, 0, 0) + 0.12 - 0.2 * d * ny * ss(0.2, 1, d), len: 0.034, w: 0.006, den: 8000, cell: 0.013, curly: br.curly, fringe: 0.026, flow: (px, py) => Math.atan2(py - m.cy + m.ry * 0.5, px * 1.4) });
+    } else { // 猫・うさぎ・ハムスター：ひげのつけ根の、小さなふくらみ
+      const fy = hr * 0.36; x.save(); x.globalCompositeOperation = 'source-atop';
+      for (const sd of [-1, 1]) { const c = lit(G2.headCoat(sd * hr * 0.14, fy), 1), g = x.createRadialGradient(sd * hr * 0.16, fy - hr * 0.02, 0, sd * hr * 0.16, fy, hr * 0.26); g.addColorStop(0, rgba(c, 0.6)); g.addColorStop(1, rgba(c, 0)); x.fillStyle = g; x.beginPath(); x.arc(sd * hr * 0.16, fy, hr * 0.26, 0, TAU); x.fill(); }
+      x.restore();
+    }
+    // 目のまわり
+    const E = eyeGeom(Sx, G2);
+    x.save(); x.globalCompositeOperation = 'source-atop';
+    for (const sd of [-1, 1]) {
+      const ex = sd * E.dx, c0 = G2.headCoat(ex, E.y), sh = lit(c0, -0.1);
+      const g = x.createRadialGradient(ex, E.y, E.r * 0.7, ex, E.y, E.r * 1.7); g.addColorStop(0, rgba(sh, lum(c0) > 200 ? 0.26 : 0.5)); g.addColorStop(1, rgba(sh, 0)); x.fillStyle = g; x.beginPath(); x.arc(ex, E.y, E.r * 1.7, 0, TAU); x.fill();
+      if (Sx.pat === 'ring') { const q = x.createRadialGradient(ex, E.y, E.r * 0.9, ex, E.y, E.r * 1.55); q.addColorStop(0, rgba(G2.pc, 1)); q.addColorStop(0.55, rgba(G2.pc, 0.92)); q.addColorStop(1, rgba(G2.pc, 0)); x.fillStyle = q; x.beginPath(); x.arc(ex, E.y, E.r * 1.55, 0, TAU); x.fill(); }
+    }
+    x.restore();
+    if (droop) {
+      for (const sd of [-1, 1]) { drop(x, sd * hr * 0.82, hr * 0.1, hr * 0.42, hr * 0.8, 0.26); ear(sd); }
+      // 耳のつけ根を、頭の毛でなじませる
+      const r = rng(seed + 70);
+      for (let i = 0; i < 260 * det; i++) { const sd = r() < 0.5 ? -1 : 1, px = sd * hr * (0.4 + r() * 0.34), py = -hr * (0.74 - r() * 0.24); hair(x, px, py, sd > 0 ? 0.5 + r() * 0.5 : Math.PI - 0.5 - r() * 0.5, 0.07, w, (r() - 0.5) * (br.curly ? 1.8 : 0.4), lit(G2.headCoat(px * 0.9, py), 0.6 + r() * 0.25), 0.85); }
+    }
+    if (br.curly) { // トイプードルの、頭のてっぺんのふくらみ
+      const S = shape([[-0.66, -0.4], [-0.62, -0.86], [-0.3, -1.12], [0.1, -1.14], [0.48, -1.0], [0.7, -0.62], [0.6, -0.36], [0.2, -0.46], [-0.2, -0.46]].map((p) => [p[0] * hr, p[1] * hr]));
+      paint(x, S, { detail: det, seed: seed + 80, coat: (px, py) => G2.headCoat(px, py), light: (px, py, nx, ny, d) => 0.7 - 0.2 * d * (nx * 0.4 + ny * 0.7), len: 0.06, w, curly: 1, fringe: 0.06, flow: (px, py) => Math.atan2(py + hr * 0.5, px) });
+    }
+    x.globalAlpha = 1;
   }
 
-  function eyeGeom(o, Sx, Gm) {
-    const { br } = Sx, { hr, ham, bun, cat } = Gm;
-    const r = hr * (bun ? 0.16 : ham ? 0.155 : cat ? 0.175 : 0.165) * (br.bigeye ? 1.12 : 1) * (br.round ? 1.05 : 1);
-    return { dx: hr * (bun ? 0.4 : ham ? 0.38 : 0.35), y: -hr * (bun ? 0.06 : 0.04), r };
+  function eyeGeom(Sx, G2) {
+    const { br } = Sx, { hr, ham, bun, cat } = G2;
+    const r = hr * (bun ? 0.175 : ham ? 0.165 : cat ? 0.205 : 0.175) * (br.bigeye ? 1.16 : 1) * (br.round ? 1.05 : 1);
+    return { dx: hr * (bun ? 0.46 : ham ? 0.46 : cat ? 0.42 : 0.38), y: -hr * (bun ? 0.06 : ham ? 0.08 : 0.06), r };
   }
 
   const cache = [];
   function layers(o, ps, det) {
-    const Sx = spec(o), q = Math.pow(2, Math.round(Math.log2(Math.max(8, ps)) * 4) / 4), dq = det > 0.8 ? 1 : 0.7;
+    const Sx = spec(o), q = Math.pow(2, Math.round(Math.log2(Math.max(8, Math.min(520, ps * 1.08))) * 4) / 4), dq = det > 0.7 ? 1 : 0.75;
     const key = Sx.key + '|' + q.toFixed(1) + '|' + dq;
     for (const c of cache) if (c.key === key) return c;
-    const Gm = geometry(o, Sx);
-    const seed = (o.sp.length * 131 + Sx.br.id.length * 17 + (o.col || 0) * 7) | 0;
+    const Gm = geometry(o, Sx), seed = (o.sp.length * 131 + Sx.br.id.length * 17 + 5) | 0;
     const mk = (box, fn) => {
-      const w = Math.max(2, Math.ceil((box[2] - box[0]) * q)), h = Math.max(2, Math.ceil((box[3] - box[1]) * q));
-      const c = mkCanvas(w, h); if (!c) return null;
-      const x = c.getContext('2d');
-      x.setTransform(q, 0, 0, q, -box[0] * q, -box[1] * q); x.lineJoin = 'round'; x.lineCap = 'round';
-      fn(x);
-      return c;
+      const c = mkCanvas(Math.max(2, Math.ceil((box[2] - box[0]) * q)), Math.max(2, Math.ceil((box[3] - box[1]) * q))); if (!c) return null;
+      const x = c.getContext('2d'); x.setTransform(q, 0, 0, q, -box[0] * q, -box[1] * q); x.lineJoin = 'round'; x.lineCap = 'round';
+      fn(x); return c;
     };
-    const L = { key, Sx, Gm, q,
-      body: mk(BODY_BOX, (x) => paintBody(x, o, Sx, Gm, dq, seed)),
-      head: mk(HEAD_BOX, (x) => paintHead(x, o, Sx, Gm, dq, seed)),
-    };
+    const L = { key, Sx, Gm, q, body: mk(BODY_BOX, (x) => paintBody(x, Sx, Gm, dq, seed)), head: mk(HEAD_BOX, (x) => paintHead(x, Sx, Gm, dq, seed)), one: mk([-1.45, -1.6, 2.15, 0.85], () => {}) };
     cache.unshift(L); if (cache.length > 3) cache.pop();
     return L;
   }
@@ -604,15 +557,15 @@
   }
 
   function face(x, Sx, Gm, o, look, t, A) {
-    const { br, cc } = Sx, { hr, ham, bun, cat, col } = Gm;
+    const { br } = Sx, { hr, ham, bun, cat } = Gm, col = Gm.faceCol;
     const dog = o.sp === 'dog';
-    const E = eyeGeom(o, Sx, Gm);
+    const E = eyeGeom(Sx, Gm);
     // 目：眠っている → 顔を上げて、ぱちっと見る → うれしそうに目を細める。ときどき、まばたき
     let open = ss(0.22, 0.48, look);
-    const happy = ss(0.74, 0.96, look) * 0.62;
+    const happy = ss(0.74, 0.96, look) * 0.3;
     const bp = ((t % 5.3) + 5.3) % 5.3;
     if (open > 0.5 && bp < 0.24) open *= 0.12 + 0.88 * Math.abs(bp / 0.12 - 1);
-    const iris = cc.iris || br.iris || (cat ? (lum(col) < 80 ? [196, 160, 64] : [164, 156, 70]) : bun ? (lum(col) > 210 && !cc.patch ? [120, 40, 60] : [74, 40, 34]) : ham ? [40, 24, 30] : [104, 60, 34]);
+    const iris = br.iris || (cat ? (lum(Gm.col) < 80 ? [206, 168, 66] : lum(Gm.col) > 225 ? [96, 150, 214] : [158, 160, 76]) : bun ? [78, 44, 38] : ham ? [40, 24, 30] : [112, 66, 38]);
     const ink = [46, 26, 34];
     FA = A; x.globalAlpha = A;
     for (const sd of [-1, 1]) eye(x, sd * E.dx, E.y, E.r, open, happy, iris, ink, sd);
@@ -621,7 +574,7 @@
     for (const sd of [-1, 1]) {
       const bx = sd * hr * 0.56, by = hr * 0.26;
       const g = x.createRadialGradient(bx, by, 0, bx, by, hr * 0.2);
-      const pa = (lum(col) < 80 ? 0.16 : 0.22) + 0.2 * happy;
+      const pa = (lum(col) < 80 ? 0.1 : 0.18) + 0.2 * happy;
       g.addColorStop(0, rgba([255, 140, 150], pa)); g.addColorStop(1, rgba([255, 140, 150], 0));
       x.fillStyle = g; x.beginPath(); x.ellipse(bx, by, hr * 0.22, hr * 0.15, 0, 0, TAU); x.fill();
     }
@@ -650,7 +603,7 @@
       x.fillStyle = 'rgba(255,255,255,0.55)'; x.beginPath(); x.ellipse(-nw * 0.25, ny - nh * 0.45, nw * 0.3, nh * 0.18, -0.2, 0, TAU); x.fill();
     }
     // 口：細く、小さく、ほほえむ線
-    const mc = lum(col) < 80 ? [150, 120, 140] : mixc(palette(col).shade, [70, 36, 44], 0.6);
+    const mc = lum(col) < 80 ? [150, 120, 140] : mixc(lit(col, 0), [70, 36, 44], 0.6);
     const m0 = ny + hr * (dog ? 0.09 : 0.06), mw = hr * (bun ? 0.09 : dog ? 0.14 : 0.11), up = hr * (0.03 + 0.05 * happy);
     hair(x, 0, m0 + hr * 0.02, Math.PI / 2, hr * 0.07, hr * 0.012, 0, mc, 0.7);
     x.globalAlpha = FA;
@@ -673,43 +626,44 @@
 
   // ---- 1匹を描く ----
   // 横になって、こちらを向いている姿。look が上がると、顔を上げてこちらを見て、うれしそうに目を細める
-  function draw(x, cx, cy, s, t, o) {
-    const Sx = spec(o), A = o.alpha == null ? 1 : o.alpha, look = clamp(o.look == null ? 1 : o.look, 0, 1);
+  const ONE = [-1.45, -1.6, 2.15, 0.85];
+  function draw(out, cx, cy, s, t, o) {
+    const Sx = spec(o), A = o.alpha == null ? 1 : clamp(o.alpha, 0, 1), look = clamp(o.look == null ? 1 : o.look, 0, 1);
     if (A <= 0.004 && !o.warm) return;
-    const small = Sx.br.small ? 0.88 : 1, sc = s * small;
-    const m = x.getTransform ? x.getTransform() : null;
-    const ps = sc * (m ? Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) : 1);
-    const L = layers(o, ps, o.detail == null ? 1 : o.detail);
+    const sc = s * (Sx.br.small ? 0.88 : 1), m = out.getTransform ? out.getTransform() : null;
+    const L = layers(o, sc * (m ? Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) : 1), o.detail == null ? 1 : o.detail);
     if (o.warm || A <= 0.004) return; // 絵を用意するだけ
-    if (!L.body || !L.head) return;
-    const Gm = L.Gm;
-    x.save(); x.translate(cx, cy); x.scale(sc, sc);
+    if (!L.body || !L.head || !L.one) return;
+    const Gm = L.Gm, hr = Gm.hr, ham = Gm.ham, q = L.q, breathe = Math.sin(t * 1.25);
+    // まず一匹を、一枚の絵にまとめる（ここでは濃さを変えない）
+    const x = L.one.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, L.one.width, L.one.height);
+    x.setTransform(q, 0, 0, q, -ONE[0] * q, -ONE[1] * q);
     if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
-    const breathe = Math.sin(t * 1.25);
-    // 影（床に落ちる、色のある、やわらかな影）
-    let g = x.createRadialGradient(0.2, 0.5, 0, 0.2, 0.5, 1.5);
-    g.addColorStop(0, rgba([60, 34, 70], 0.32 * A)); g.addColorStop(0.55, rgba([110, 60, 70], 0.12 * A)); g.addColorStop(1, rgba([110, 60, 70], 0));
-    x.save(); x.translate(0, 0.5); x.scale(1, 0.15); x.translate(0, -0.5); x.fillStyle = g; x.beginPath(); x.arc(0.2, 0.5, 1.5, 0, TAU); x.fill(); x.restore();
-    // 体（呼吸で、ほんの少しふくらむ）
-    const by = 1 + 0.018 * breathe, bot = Gm.bodyBot;
-    x.globalAlpha = A;
+    const by = 1 + 0.018 * breathe, bot = 0.52;
     x.drawImage(L.body, BODY_BOX[0], bot - (bot - BODY_BOX[1]) * by, BODY_BOX[2] - BODY_BOX[0], (BODY_BOX[3] - BODY_BOX[1]) * by);
-    // 頭：look が上がるほど持ちあがり、こちらを向いて、ゆっくり首をかしげる
-    const hr = Gm.hr, ham = Gm.ham;
-    const hx = -0.36 + (ham ? 0.04 : 0), hy = 0.06 - look * 0.34 + (ham ? 0.05 : 0) - 0.012 * breathe;
-    const tilt = (1 - look) * 0.42 + Math.sin(t * 0.55) * 0.07 * ss(0.5, 1, look);
+    const hx = ham ? -0.34 : -0.4, hy = (ham ? 0.06 : 0.04) - look * (ham ? 0.2 : 0.32) - 0.012 * breathe;
+    const tilt = (1 - look) * 0.3 + Math.sin(t * 0.55) * 0.07 * ss(0.5, 1, look);
     x.save(); x.translate(hx, hy); x.rotate(tilt);
-    // 頭の下の、やわらかな影（体との重なり）
-    g = x.createRadialGradient(0.05, hr * 0.85, 0, 0.05, hr * 0.85, hr * 1.1);
-    g.addColorStop(0, rgba([50, 26, 50], 0.22 * A)); g.addColorStop(1, rgba([50, 26, 50], 0));
-    x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.ellipse(0.05, hr * 0.85, hr * 1.1, hr * 0.5, 0, 0, TAU); x.fill();
-    x.globalAlpha = A;
+    drop(x, hr * 0.12, hr * 0.5, hr * 1.35, hr * 0.95, 0.42);
     x.drawImage(L.head, HEAD_BOX[0], HEAD_BOX[1], HEAD_BOX[2] - HEAD_BOX[0], HEAD_BOX[3] - HEAD_BOX[1]);
-    face(x, L.Sx, Gm, o, look, t, A);
+    face(x, L.Sx, Gm, o, look, t, 1);
     x.restore();
-    x.restore();
-    x.globalAlpha = 1;
+    if (o.tint) { // 部屋の光の色を、毛にも少しだけうつす
+      x.save(); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 1;
+      const w = x.createLinearGradient(-0.9, -0.9, 0.9, 0.6); w.addColorStop(0, rgba(o.tint, 0.1)); w.addColorStop(1, rgba(mixc(o.tint, [120, 60, 60], 0.55), 0.2));
+      x.fillStyle = w; x.fillRect(ONE[0], ONE[1], ONE[2] - ONE[0], ONE[3] - ONE[1]); x.restore();
+    }
+    // 床の影と、まとめた一枚を置く
+    out.save(); out.translate(cx, cy); out.scale(sc, sc);
+    const g = out.createRadialGradient(0.2, 0, 0, 0.2, 0, 1.5);
+    g.addColorStop(0, rgba([48, 24, 48], 0.5 * A)); g.addColorStop(0.6, rgba([70, 34, 50], 0.24 * A)); g.addColorStop(1, rgba([90, 44, 56], 0));
+    out.save(); out.translate(0, 0.5); out.scale(1, 0.13); out.fillStyle = g; out.beginPath(); out.arc(0.2, 0, 1.5, 0, TAU); out.fill(); out.restore();
+    if ('imageSmoothingQuality' in out) out.imageSmoothingQuality = 'high';
+    out.globalAlpha = A;
+    out.drawImage(L.one, ONE[0], ONE[1], L.one.width / q, L.one.height / q);
+    out.restore(); out.globalAlpha = 1;
   }
 
-  G.YS_PETS = { LIST, draw, setMaker: (f) => { MK = f; cache.length = 0; } };
+  G.YS_PETS = { LIST, COLS, PATC, draw, setMaker: (f) => { MK = f; cache.length = 0; } };
 })();

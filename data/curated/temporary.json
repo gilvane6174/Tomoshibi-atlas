@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-advisory-1219",
+      "until": "2026-12-25T22:00"
+    },
+    {
+      "id": "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221",
+      "until": "2027-01-01T22:00"
+    },
+    {
+      "id": "crime-2026-jpn-year-end-security",
+      "until": "2027-01-05T00:00"
+    },
+    {
+      "id": "disaster-2026-jpn-new-year-heavy-snow",
+      "until": "2027-01-05T00:00"
+    }
+  ]
+}

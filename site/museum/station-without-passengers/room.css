@@ -1,7 +1,6 @@
 /* 誰もいない駅：絵は 2D の canvas */
 body[data-work="station-without-passengers"] { background: #060814; }
 body[data-work="station-without-passengers"] #scene { touch-action: manipulation; cursor: pointer; }
-@media (max-width: 640px) { body[data-work="station-without-passengers"] .st-nav { top: 104px; } }
 
 /* 話を聞いてくれる場所への、控えめな案内。しばらくたってから（動きを減らす設定ではすぐに）静かに出る。鑑賞モードでも消さない */
 .stn-help { position: fixed; z-index: 3; right: 20px; bottom: 74px; max-width: 300px; margin: 0; padding: 9px 12px; border-radius: 10px;
@@ -16,3 +15,9 @@ body.mui.compact .stn-help { right: 72px; left: 14px; bottom: max(16px, env(safe
 
 /* 題名と戻るリンクが、明るい壁や発車標に溶けないように、上だけ少し暗くする */
 body[data-work="station-without-passengers"] .st-title::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto 0; height: 150px; background: linear-gradient(rgba(6, 8, 20, 0.86), rgba(6, 8, 20, 0.6) 62%, transparent); pointer-events: none; }
+
+/* 着いた景色から、駅にもどる */
+#stnBack { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 12; min-height: 44px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(255, 224, 170, .55); background: rgba(12, 12, 28, .72); color: #fdf1d8; font-size: 15px; cursor: pointer; }
+#stnBack[hidden] { display: none; }
+#stnBack:hover, #stnBack:focus-visible { background: rgba(44, 38, 62, .86); border-color: #ffe4b0; }
+body.at-place .stn-help { display: none; }

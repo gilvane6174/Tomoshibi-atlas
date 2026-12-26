@@ -43,6 +43,7 @@
   <button type="button" data-w="storm">Storm / hurricane</button>
   <button type="button" data-w="snow">Snow</button>
   <button type="button" data-w="night">Starry night</button>
+  <button type="button" data-w="sakura">Cherry blossoms</button>
   <button type="button" data-w="auto">Back to auto</button>
 </div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
@@ -53,7 +54,7 @@
   <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
   <button id="restart" type="button">Restart</button>
-  <select id="quality" aria-label="Image quality"><option value="auto">Quality: auto</option><option value="eco">Power saving</option><option value="high">High detail</option></select>
+  <select id="quality" aria-label="Picture quality"><option value="eco">Quality: Light</option><option value="auto" selected>Quality: Normal</option><option value="high">Quality: Fine</option></select>
   <button id="immerse" type="button">Viewing mode</button>
 </div>
 <button id="restore" type="button">Show controls</button>
@@ -74,11 +75,12 @@
   <li><b>Press and hold</b>: breathe in together while you hold. The whale swells a little, and in the white room the forest's trees stretch and blossom. Let go, and everything slowly breathes out and settles.</li>
   <li><b>Breathe with the three rings of light</b>: around the cube in the white room, three amber rings overlap. Breathe in while they widen over four seconds and out while they narrow over six. With each heartbeat a thin wave of light leaves the rings one after another. While you hold, the rings follow the depth of your breath. If it feels uncomfortable, go back to your usual breathing.</li>
   <li><b>Move the mouse</b> (computer): the scene shifts slightly, showing its depth.</li>
-  <li><b>Choose scene</b>: pick clear, rain, heavy rain, storm, snow or a starry night. On a starry night the constellations join up; with snow, a story of a white world begins. Snow and the starry night repeat: soon after the sky clears, the snow (or the night) comes back.</li>
+  <li><b>Choose scene</b>: pick clear, rain, heavy rain, storm, snow, a starry night or cherry blossoms. Cherry blossoms appear only when you pick them here: the trees come into full bloom, and petals keep drifting inside the cube and all around it. On a starry night the constellations join up; with snow, a story of a white world begins. Snow and the starry night repeat: soon after the sky clears, the snow (or the night) comes back.</li>
   <li><b>Lightning, speed, viewing mode</b>: in the storm, now and then the whole screen lights up once and a single bolt of lightning falls (no rapid flashing; it is weaker if your device is set to reduce motion). If it feels too bright, set “Lightning” to off. Viewing mode hides the controls so only the scene remains.</li>
   <li><b>Skip the opening, restart, read as text</b>: skip the sea and whale, watch from the beginning, or read the current scene as text.</li>
 </ul></section>
 
+<script src="../museum-quality.js"></script>
 <script src="breathing-room.js"></script>
 <script src="bgm.js" data-preset="breath"></script>
 <script src="../museum-ui.js"></script>

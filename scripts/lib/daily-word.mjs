@@ -25,3 +25,19 @@ export function dailyWord(date, words) {
   const [, en, ja] = pickOfDay(wordOrder(words), date);
   return { date, en, ja };
 }
+
+// 「今日の心理学のことば」「今日のITのことば」：用語カードのデータから、日付だけで1語ずつ選ぶ
+//   心理学は、病名や症状ではなく、学び・ものの見方・人との関わりの分野から。ITは、基礎の分野から（攻撃や事故の語は避ける）
+const TERM_SETS = { ps: { dir: 'SW_PS', files: ['02', '03', '04'] }, it: { dir: 'SW_IT', files: ['01', '02', '03'] } };
+export function readTerms(kind) {
+  const { dir, files } = TERM_SETS[kind];
+  return files.flatMap((n) => {
+    const src = readFileSync(resolve(ROOT, `site/js/sw-${kind}-${n}.js`), 'utf8'), head = `self.${dir}["${n}"] = `, i = src.indexOf(head);
+    if (i < 0) throw new Error(`sw-${kind}-${n}.js: 形が違う`);
+    return JSON.parse(src.slice(i + head.length).trim().replace(/;$/, '').replace(/,\s*\]$/, ']'));
+  });
+}
+export function dailyTerms(date) {
+  const one = (kind) => { const list = readTerms(kind).filter((t) => !SKIP.test(t[1] + t[2]) && t[2].length <= 120); const t = pickOfDay(dailyOrder(list, { salt: kind, nameOf: (x) => x[1] }), date); return { name: t[1], text: t[2] }; };
+  return { ps: one('ps'), it: one('it') };
+}

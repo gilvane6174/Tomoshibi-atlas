@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="site-menu.css">
   <script src="../js/theme.js"></script>
   <script src="../js/site-dialog.js" defer></script>
+  <script src="wings.js" defer></script>
 </head>
 <body class="museum">
   <a class="mu-skip" href="#main">本文へ移動</a>
@@ -51,6 +52,11 @@
         <p>小説やエッセイ、記事も楽しみたい方はこちら<br><a href="https://note.com/yoshiokayutaka" target="_blank" rel="noopener noreferrer">吉岡有隆の note</a></p>
       </div></details>
     </div>
+    <nav class="mu-tabs" id="mu-tabs" aria-label="展示の棟を選ぶ">
+      <a class="mu-tab mu-tab-q" href="#wing-quiet" aria-current="true"><span>静寂の棟</span><small>静かに過ごす</small></a>
+      <a class="mu-tab mu-tab-p" href="#wing-poison" aria-describedby="mu-warn"><span>毒の棟</span><small>不穏な展示</small></a>
+    </nav>
+    <p class="mu-warn" id="mu-warn"><strong>毒の棟を開く前に</strong>：毒の棟には、不穏・不気味な展示があります。心をゆさぶる場面、怖さを感じる場面、暗い画面、気味の悪い絵や音があり、人によっては気分が悪くなる可能性があります。苦手な方や、気分がすぐれないときは、開かずに静寂の棟でお過ごしください。</p>
     <section class="mu-wing mu-wing-quiet" id="wing-quiet" aria-labelledby="wq-h">
       <h2 id="wq-h" class="mu-wing-h">静寂の棟<span lang="en">Wing of Stillness</span></h2>
       <p class="mu-wing-lead">何も達成しなくていい、何者にもならなくていい場所です。得点も、達成も、急に驚かせる演出もありません。</p>
@@ -89,6 +95,24 @@
           <a class="mu-open" href="your-sound/index.html">
           <div class="mu-canvas mu-q2 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
           <p class="mu-plaque"><span class="mu-no">S-06</span><span class="mu-name">君の音</span><span class="mu-soon mu-now">展示を見る（新作MV。いなくなった君を想う歌。歌声なしの楽器の音楽で、歌詞は画面の文字で流れます。犬・猫・うさぎ・ハムスターから「君」を選べます）</span><span class="mu-caution">別れと後悔を歌う、悲しい内容です。入る前に音あり・音なしを選べます。</span></p>
+          </a>
+        </li>
+        <li class="mu-frame">
+          <a class="mu-open" href="station-without-passengers/index.html">
+          <div class="mu-canvas mu-q3 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
+          <p class="mu-plaque"><span class="mu-no">S-07</span><span class="mu-name">誰もいない駅</span><span class="mu-soon mu-now">展示を見る（だれもいない電車が、夜明けの海や夜の都会、観覧車の港など、三十の景色へ連れていってくれる）</span><span class="mu-caution">明るさはゆっくり変わります。「動きを止める」でいつでも止められます。相談先の案内もあります。</span></p>
+          </a>
+        </li>
+        <li class="mu-frame">
+          <a class="mu-open" href="night-companions/index.html">
+          <div class="mu-canvas mu-q1 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
+          <p class="mu-plaque"><span class="mu-no">S-08</span><span class="mu-name">夜更かしの相棒</span><span class="mu-soon mu-now">展示を見る（灯りのともる部屋で、猫と小鳥が眠っている。世話も、ごほうびもない）</span><span class="mu-caution">明るさはゆっくり変わります。「動きを止める」でいつでも止められます。</span></p>
+          </a>
+        </li>
+        <li class="mu-frame">
+          <a class="mu-open" href="starlit-walk/index.html">
+          <div class="mu-canvas mu-q4 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
+          <p class="mu-plaque"><span class="mu-no">S-09</span><span class="mu-name">星空の散歩道</span><span class="mu-soon mu-now">展示を見る（星を選ぶと光の粒が絵になり、宇宙の話や世界の星の物語がひらく。出典つき）</span><span class="mu-caution">明るさはゆっくり変わります。「動きを止める」でいつでも止められます。</span></p>
           </a>
         </li>
       </ul>
@@ -166,7 +190,7 @@
         <li class="mu-frame">
           <a class="mu-open" href="four-seasons-diorama/index.html">
           <div class="mu-canvas mu-cp mu-t1 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">P-12</span><span class="mu-name">四季の箱庭</span><span class="mu-soon mu-now">展示を見る（箱の中の四季に、一年ごとに建物が降ってくる。見ていないあいだだけ、庭は休める）</span><span class="mu-caution">不穏な演出があります。建物が木を押しつぶす場面や、暑さで景色が赤くなる場面があります。入る前に確認します。</span></p>
+          <p class="mu-plaque"><span class="mu-no">P-12</span><span class="mu-name">四季の箱庭</span><span class="mu-soon mu-now">展示を見る（箱の中の四季に、季節の区切りごとに建物が降ってくる。見ていないあいだだけ、庭は休める）</span><span class="mu-caution">不穏な演出があります。建物が木を押しつぶす場面や、暑さで景色が赤くなる場面があります。入る前に確認します。</span></p>
           </a>
         </li>
         <li class="mu-frame">
@@ -178,19 +202,13 @@
         <li class="mu-frame">
           <a class="mu-open" href="loom-of-light/index.html">
           <div class="mu-canvas mu-cp mu-t3 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">P-14</span><span class="mu-name">光を織る部屋</span><span class="mu-soon mu-now">展示を見る（急がせるほど織り手は薄くなり、やがてロボットが代わりに織る）</span><span class="mu-caution">不穏な演出があります。織り手が薄くなって消える、助けを求める文字、布が腐って崩れる表現があります。入る前に確認します。</span></p>
+          <p class="mu-plaque"><span class="mu-no">P-14</span><span class="mu-name">光を織る部屋</span><span class="mu-soon mu-now">展示を見る（一時間の休憩をとる織り手たち。急がせると、薄くなっていく）</span><span class="mu-caution">不穏な演出があります。織り手が薄くなって消える、助けを求める文字、ロボットがこわれる、画面が暗くなる表現があります。入る前に確認します。</span></p>
           </a>
         </li>
         <li class="mu-frame">
           <a class="mu-open" href="little-planet/index.html">
           <div class="mu-canvas mu-cp mu-t4 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
           <p class="mu-plaque"><span class="mu-no">P-15</span><span class="mu-name">小さな惑星</span><span class="mu-soon mu-now">展示を見る（小さな星に線が引かれ、砕け、また生まれる。何度でも）</span><span class="mu-caution">不穏な演出があります。小さな人たちが争い、星が砕ける場面があります。これは何度でもくり返されます。入る前に確認します。</span></p>
-          </a>
-        </li>
-        <li class="mu-frame">
-          <a class="mu-open" href="station-without-passengers/index.html">
-          <div class="mu-canvas mu-cp mu-t1 mu-live mu-hasbox" aria-hidden="true"><span class="mu-glow"></span><span class="mu-box"></span></div>
-          <p class="mu-plaque"><span class="mu-no">P-16</span><span class="mu-name">誰もいない駅</span><span class="mu-soon mu-now">展示を見る（どの電車に乗っても、駅は「ここ」。待つ人の前にだけ、別の電車が止まる）</span><span class="mu-caution">こわい演出はありません。最後に相談先の案内があります。</span></p>
           </a>
         </li>
       </ul>

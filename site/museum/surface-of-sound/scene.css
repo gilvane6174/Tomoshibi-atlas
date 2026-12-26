@@ -3,7 +3,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #06040a; color: var(--ink);
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
-#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: crosshair; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pinch-zoom; cursor: crosshair; }
 #fallback { position: fixed; inset: 0; display: none; background: radial-gradient(circle at 40% 45%, rgba(196, 240, 138, 0.25), rgba(200, 70, 180, 0.18) 40%, #06040a 75%); }
 body.no-gl #fallback { display: block; }
 body.no-gl #scene { display: none; }

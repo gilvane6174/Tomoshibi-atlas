@@ -1,0 +1,101 @@
+/* 夜の港（js/harbor.js）。画面いっぱいの絵の作品。場所の名前と中身の板は絵の上に、案内と説明はメニューの中に入れる。動かないときは、ふつうの文書として読める */
+.mh { margin: 18px 0 26px; }
+.mh #scene, .mh-spots, .mh-bar, .mh #restore, .mh-notice, .mh-next, .mh-set { display: none; } .mh-title h1 { margin: 0; } .mh-title nav a, .mh-out a { margin-right: 16px; }
+.mh-room { margin: 0 0 34px; }
+.mh-room [hidden] { display: none !important; }
+.mh-room h3 { margin: 22px 0 8px; font-size: 16px; }
+.mh-links { list-style: none; margin: 0; padding: 0; } .mh-links li { padding: 10px 0; border-bottom: 1px solid rgba(150, 170, 220, .24); line-height: 1.75; font-size: 14px; } .mh-links a { font-size: 15.5px; }
+.mh-letter + .mh-letter { margin-top: 18px; }
+.mh-write label { display: block; font-size: 13px; } .mh-write textarea { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(150, 170, 220, .5); background: transparent; color: inherit; font: inherit; font-size: 16px; line-height: 1.8; resize: vertical; }
+.mh-list h2 { font-size: 17px; } .mh-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mh-list a { display: block; min-height: 44px; height: 100%; box-sizing: border-box; padding: 12px 16px; border: 1px solid var(--line, rgba(150, 170, 220, .3)); border-radius: 12px; color: inherit; text-decoration: none; }
+.mh-list a:hover, .mh-list a:focus-visible { border-color: #d6aa64; } .mh-list b { display: block; font-weight: 600; } .mh-list a > span { display: block; font-size: 13px; line-height: 1.7; opacity: .85; }
+
+/* 絵が描けるまで（js/harbor-wait.js）：文字を見せず、夜の色のまま待つ。長引いたときだけ、小さな灯りがゆっくりともる */
+@media screen {
+  html.mh-wait, html.mh-wait body { background: #0a1236 !important; }
+  .mh-page { transition: opacity .7s ease; }
+  html.mh-wait .mh-page { opacity: 0; pointer-events: none; transition: none; }
+  html.mh-wait :is(.skip:not(:focus), .stars) { opacity: 0; }
+  html.mh-wait body::after { content: ""; position: fixed; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 232, 190, .75), rgba(255, 196, 120, .22) 34%, rgba(255, 196, 120, 0) 70%); animation: mh-in 2.4s ease .5s both; }
+}
+@media (prefers-reduced-motion: reduce) { .mh-page { transition: none; } html.mh-wait body::after { animation: none; } }
+
+/* ここから、動くとき */
+body:not(.mh-live) .mh-page { max-width: 760px; margin: 0 auto; padding: 24px 18px; }
+body.mh-live { overflow: hidden; background: #0a1236; } body.mh-live .mh-page { max-width: none; margin: 0; padding: 0; }
+.mh.live { position: fixed; inset: 0; width: auto; height: auto; margin: 0; overflow: hidden; background: #0a1236; color: #eef2ff; isolation: isolate; }
+.mh.live .mh-title { position: absolute; z-index: 3; left: max(20px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); pointer-events: none; } .mh.live .mh-title h1 { margin: 0; padding: 0; border: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: 26px; font-weight: 500; letter-spacing: .1em; line-height: 1.3; color: #fff6e4; text-shadow: 0 2px 12px rgba(4, 8, 36, .8); } .mh.live .mh-title h1::before, .mh.live .mh-title h1::after { content: none; }
+.mh.live .mh-title p { margin: 2px 0 8px; font-size: 11.5px; letter-spacing: .16em; color: #d6cff4; text-shadow: 0 1px 8px rgba(4, 8, 36, .9); } .mh-title nav { display: flex; gap: 8px; pointer-events: auto; } .mh.live .mh-title nav a { margin: 0; padding: 5px 12px; border-radius: 999px; background: rgba(12, 14, 46, .5); color: #ece8ff; font-size: 12.5px; text-decoration: none; } .mh.live .mh-title nav a:hover, .mh.live .mh-title nav a:focus-visible { background: rgba(74, 64, 120, .8); }
+.mh.live #scene { display: block; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; }
+.mh.live .mh-spots { display: block; }
+.mh-spot { position: absolute; left: var(--x, 50%); top: var(--y, 50%); transform: translate(-50%, -50%); z-index: 2; min-width: 44px; min-height: 44px; padding: 4px 8px 9px; border: 0; background: none; color: #fff4dc; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: 16px; line-height: 1.3; letter-spacing: .1em; white-space: nowrap; text-shadow: 0 0 5px rgba(6, 8, 36, .95), 0 0 14px rgba(6, 8, 36, .95), 0 0 24px rgba(6, 8, 36, .8); cursor: pointer; transition: opacity .5s ease, color .3s ease; }
+.mh-spot::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffe0a0; box-shadow: 0 0 8px 3px rgba(255, 206, 130, .7); transition: transform .4s ease; }
+.mh-spot:hover, .mh-spot:focus-visible { color: #ffdf9c; } .mh-spot:hover::after, .mh-spot:focus-visible::after { transform: scale(1.7); }
+.mh.live .mh-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: absolute; z-index: 3; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 94%; } .mh-ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
+.mh-bar button, .mh-ctrl button, .mh-ctrl select, .mh #restore { min-height: 44px; padding: 6px 15px; border-radius: 999px; border: 1px solid rgba(206, 194, 255, .36); background: rgba(20, 18, 58, .66); color: #f2eeff; font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer; } .mh-ctrl option { color: #111; background: #fff; }
+.mh-bar button:hover, .mh-ctrl button:hover, .mh-bar button:focus-visible, .mh-ctrl button:focus-visible { background: rgba(84, 72, 140, .85); }
+#mhMenuBtn { display: inline-flex; align-items: center; gap: 9px; } #mhMenuBtn i { width: 16px; height: 11px; border-block: 1.6px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat; }
+.mh-bar button[aria-pressed="true"], .mh-ctrl button[aria-pressed="true"] { border-color: #ffd9a0; color: #ffe6bc; }
+.mh.live .mh-notice { display: block; position: absolute; z-index: 3; left: 50%; bottom: 74px; transform: translateX(-50%); width: max-content; max-width: 84%; margin: 0; padding: 8px 16px; border-radius: 10px; background: rgba(8, 12, 36, .8); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .8s ease; } .mh.live .mh-notice.on { opacity: 1; }
+.mh.live .mh-room { display: none; position: absolute; z-index: 5; right: 18px; top: 18px; bottom: 18px; width: min(460px, 44%); box-sizing: border-box; margin: 0; padding: 24px 26px 18px; overflow: auto; overscroll-behavior: contain; border-radius: 18px; background: rgba(8, 12, 38, .88); border: 1px solid rgba(190, 214, 255, .28); box-shadow: 0 16px 50px rgba(0, 4, 24, .5); }
+.mh.live .mh-room.on { display: block; animation: mh-in 1.1s ease; } @keyframes mh-in { from { opacity: 0; } to { opacity: 1; } }
+.mh.live:focus, .mh.live .mh-room:focus { outline: none; }
+.mh.live .mh-room h2 { margin: 0 44px 4px 0; padding: 0; border: 0; font-family: var(--font-serif, serif); font-size: 23px; font-weight: 600; color: #ffeccb; } .mh.live .mh-room h2::after, .mh.live .mh-room h2::before, .mh.live .mh-room h3::before, .mh.live .mh-room h3::after { content: none; }
+.mh.live .mh-room h3 { margin: 24px 0 8px; padding: 0; border: 0; font-size: 15.5px; font-weight: 600; color: #ffdfae; }
+.mh.live .mh-room p, .mh.live .mh-room li, .mh.live .mh-room time, .mh.live .mh-room span { color: inherit; } .mh.live .mh-room p { margin: 0 0 12px; font-size: 15px; line-height: 1.95; }
+.mh.live .mh-room .mh-lead { color: #ccd8f6; } .mh.live .mh-room .sv-src, .mh.live .mh-room .item-meta { font-size: 12.5px; line-height: 1.75; color: #bccaea; }
+.mh.live .mh-room a { color: #ffd79a; text-underline-offset: 4px; }
+.mh.live .mh-room button { min-height: 44px; padding: 8px 17px; border-radius: 999px; border: 1px solid rgba(255, 224, 170, .5); background: rgba(28, 30, 68, .8); color: #fdf1d8; font: inherit; font-size: 14px; cursor: pointer; } .mh.live .mh-room button:hover, .mh.live .mh-room button:focus-visible, .mh.live .mh-room button[aria-pressed="true"] { background: rgba(84, 62, 80, .9); border-color: #ffe4b0; }
+.mh.live .mh-room .qp-x { position: sticky; top: -10px; z-index: 2; float: right; width: 44px; margin: -12px -12px 0 0; padding: 0; font-size: 20px; line-height: 1; }
+.mh.live .mh-next { display: block; margin: 24px 0 0 !important; }
+.mh.live .mh-letter { padding: 20px 20px 10px; border-radius: 6px; background: linear-gradient(160deg, #fdf3df, #ecdcc0); color: #3c2e2a; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); margin-bottom: 14px; } .mh.live .mh-letter p { font-family: var(--font-serif, serif); line-height: 2.1; }
+.mh-drinks { display: none; flex-wrap: wrap; gap: 8px; } .mh.live .mh-drinks { display: flex; } .mh:not(.live) #cup, .mh:not(.live) #breathBtn, .mh:not(.live) #letterSend, .mh:not(.live) .mh-write, .mh:not(.live) #lightCall, .mh:not(.live) #onlyWaves { display: none; }
+.mh:not(.live) [data-for], .mh:not(.live) #cupSay [hidden] { display: block !important; }
+.mh-cup { display: block; width: 100%; max-width: 330px; height: auto; margin: 8px auto 0; } #cupSay p { text-align: center; }
+.mh-moon { display: flex; align-items: center; gap: 18px; } .mh-moon canvas { width: 120px; height: 120px; border-radius: 50%; flex: none; } .mh:not(.live) .mh-moon canvas { display: none; }
+.mh-breath { text-align: center; } .mh-orb { display: block; width: 120px; height: 120px; margin: 14px auto 22px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 232, 190, .95), rgba(255, 190, 120, .5) 45%, rgba(120, 160, 255, .12) 72%, transparent); transform: scale(.55); transition: transform 6s ease-in-out; } .mh-breath.in .mh-orb { transform: scale(1.12); transition-duration: 4s; }
+@media (min-width: 900px) and (min-aspect-ratio: 19/20) and (min-height: 521px) { .mh.live .mh-room.left { right: auto; left: 18px; } }
+body.mh-live.qp-open :is(.mh-notice, .mh-bar, .mh-title) { visibility: hidden; }
+body.mh-live.qp-open .mh-spot { opacity: 0; pointer-events: none; visibility: hidden; }
+body.immersive :is(.mh-spots, .mh-bar, .mh-notice, .mh-title) { display: none !important; } body.immersive .mh.live .mh-room.on { visibility: hidden; } body.immersive .mh.live #restore { display: block; position: absolute; z-index: 6; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); opacity: .6; }
+/* 淡い紫の板：入口の窓と、メニュー */
+.mh-live :is(.mh-card, .mh-menu) { box-sizing: border-box; color: #37305c; background: radial-gradient(120% 70% at 18% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 60%), radial-gradient(90% 60% at 100% 100%, rgba(255, 214, 236, .85), rgba(255, 214, 236, 0) 70%), linear-gradient(165deg, #f4efff, #e2d8fb 55%, #d5cbf6); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 24px 80px rgba(20, 8, 70, .5), inset 0 0 40px rgba(255, 255, 255, .45); }
+.mh-live .mh-intro { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 14px; overflow: auto; background: radial-gradient(circle at 50% 45%, rgba(120, 96, 200, .28), rgba(8, 8, 40, .55)); } .mh-intro[hidden], .mh-menu[hidden] { display: none !important; }
+.mh-live .mh-card { width: min(430px, 100%); padding: 20px 28px 26px; border-radius: 26px; text-align: center; animation: mh-in 1.2s ease; }
+.mh-live .mh-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .mh-live .mh-card .mh-tools { justify-content: center; }
+.mh-live .mh-tools :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 4px 15px; border-radius: 999px; border: 1px solid rgba(110, 90, 180, .4); background: rgba(255, 255, 255, .6); color: #4a3d82; font-size: 13px; text-decoration: none; } .mh-live .mh-tools [hidden] { display: none; }
+.mh-live .mh-card-en { margin: 0; font-size: 11.5px; letter-spacing: .24em; color: #6a5aa8; }
+.mh-live .mh-card h2 { margin: 6px 0 14px; padding: 0; border: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: 23px; font-weight: 500; letter-spacing: .06em; color: #3c2f74; text-wrap: balance; } .mh-live :is(.mh-card, .mh-menu) :is(h2, h3)::before, .mh-live :is(.mh-card, .mh-menu) :is(h2, h3)::after { content: none; }
+.mh-live .mh-card p:not(.mh-tools, .mh-card-en) { margin: 0 0 10px; font-size: 14.5px; line-height: 1.95; color: #40376a; text-wrap: pretty; } .mh-live .mh-card .mh-ask { margin: 18px 0 8px !important; font-weight: 600; } .mh-live .mh-card .mh-small { margin: 8px 0 18px !important; font-size: 12.5px !important; color: #5c5288 !important; }
+.mh-live .mh-snd { display: flex; flex-wrap: wrap; gap: 8px; } .mh-live .mh-card .mh-snd { justify-content: center; }
+.mh-live .mh-snd button { min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(110, 90, 180, .42); background: rgba(255, 255, 255, .55); color: #45397a; font: inherit; font-size: 14px; cursor: pointer; } .mh-live .mh-snd button[aria-pressed="true"] { border-color: #7d64cc; background: #7d64cc; color: #fff; } .mh-live .mh-snd button:hover { box-shadow: 0 0 0 3px rgba(150, 126, 226, .3); }
+.mh-live #mhEnter { min-height: 50px; padding: 10px 42px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #8a6fdc, #6d56bd); color: #fff; font: inherit; font-size: 16px; letter-spacing: .08em; box-shadow: 0 8px 24px rgba(92, 66, 176, .4); cursor: pointer; } .mh-live #mhEnter:hover { filter: brightness(1.08); }
+.mh-live :is(.mh-card, .mh-menu) :focus-visible { outline: 2px solid #5a3fb4; outline-offset: 3px; }
+.mh-live .mh-menu { position: fixed; z-index: 20; right: 16px; top: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); padding: 22px 24px 28px; border-radius: 24px; overflow: auto; overscroll-behavior: contain; animation: mh-in .5s ease; } .mh-live .mh-menu:focus { outline: none; }
+.mh-live .mh-menu h2 { margin: 24px 0 10px; padding: 0; border: 0; font-size: 16.5px; font-weight: 600; color: #3c2f74; } .mh-live .mh-menu > h2:first-of-type { margin: 4px 48px 14px 0; font-size: 19px; } .mh-live .mh-menu h3 { margin: 18px 0 8px; padding: 0; border: 0; font-size: 14px; font-weight: 600; color: #544690; }
+.mh-live .mh-set { display: block; } .mh-live .mh-menu .mh-ctrl :is(button, select) { border-color: rgba(110, 90, 180, .42); background: rgba(255, 255, 255, .55); color: #45397a; font-size: 14px; min-height: 44px; } .mh-live .mh-menu .mh-ctrl button[aria-pressed="true"] { border-color: #7d64cc; background: #7d64cc; color: #fff; }
+.mh-live .mh-menu .mh-list ul { grid-template-columns: 1fr; gap: 6px; } .mh-live .mh-menu .mh-list a { padding: 9px 14px; border-color: rgba(110, 90, 180, .3); background: rgba(255, 255, 255, .5); color: #37305c; } .mh-live .mh-menu .mh-list a:hover { border-color: #7d64cc; } .mh-live .mh-menu .mh-list a > span { font-size: 12.5px; opacity: 1; color: #534a7e; }
+.mh-live .mh-menu .sv-sec { margin: 0; padding: 0; border: 0; background: none; } .mh-live .mh-menu .sv-sec ul { margin: 0; padding: 0; list-style: none; } .mh-live .mh-menu .sv-sec li { margin: 0; padding: 7px 0; border-bottom: 1px solid rgba(110, 90, 180, .2); background: none; color: #40376a; font-size: 13.5px; line-height: 1.8; } .mh-live .mh-menu .sv-sec li::before { content: none; } .mh-live .mh-menu .sv-sec li span { color: inherit; } .mh-live .mh-menu a { color: #4c35a4; }
+.mh-live .mh-out { display: grid; gap: 6px; margin: 22px 0 0; } .mh-live .mh-out a { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 4px 14px; border-radius: 12px; border: 1px solid rgba(110, 90, 180, .3); background: rgba(255, 255, 255, .5); font-size: 14px; text-decoration: none; }
+.mh-live .mh-menu .qp-x { position: sticky; top: -10px; z-index: 2; float: right; width: 44px; height: 44px; margin: -10px -10px 0 0; border-radius: 50%; border: 1px solid rgba(110, 90, 180, .35); background: rgba(255, 255, 255, .85); color: #45397a; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+@media (max-width: 1024px), (pointer: coarse) {
+  .mh.live .mh-bar { left: auto; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); bottom: auto; transform: none; } .mh.live .mh-title nav { display: none; } .mh.live .mh-notice { bottom: 20px; }
+}
+@media (max-width: 899px), (max-aspect-ratio: 19/20) {
+  .mh.live .mh-title { left: 14px; top: max(14px, env(safe-area-inset-top)); } .mh.live .mh-title h1 { font-size: 21px; } .mh.live .mh-title p { font-size: 9.5px; letter-spacing: .1em; }
+  .mh.live .mh-room { left: 8px; right: 8px; top: auto; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: 62%; padding: 20px 18px 14px; } .mh-spot { font-size: 14.5px; letter-spacing: .06em; }
+  .mh-live .mh-card { padding: 18px 18px 22px; border-radius: 22px; } .mh-live .mh-menu { right: 8px; top: 8px; bottom: 8px; width: min(400px, calc(100vw - 16px)); padding: 20px 18px 24px; }
+}
+@media (max-width: 520px) { html[lang="en"] .mh.live .mh-title p { display: none; } html[lang="en"] .mh.live .mh-title h1 { max-width: 130px; font-size: 18px; letter-spacing: .04em; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .mh.live .mh-room { left: auto; right: 8px; top: 8px; bottom: 8px; width: 52%; height: auto; } .mh.live .mh-room.left { right: auto; left: 8px; } .mh-spot { font-size: 13px; min-height: 40px; } .mh.live .mh-title p { display: none; } .mh-live .mh-card { width: min(620px, 100%); padding: 10px 22px 14px; } .mh-live .mh-card h2 { margin: 2px 0 6px; font-size: 19px; } .mh-live .mh-card p:not(.mh-tools, .mh-card-en) { margin-bottom: 4px; font-size: 13.5px; line-height: 1.6; } .mh-live .mh-card .mh-tools, .mh-live .mh-card .mh-ask, .mh-live .mh-card .mh-small { margin: 6px 0 !important; } .mh-live #mhEnter { min-height: 44px; padding: 6px 36px; } }
+@media (prefers-reduced-motion: reduce) { .mh.live .mh-room.on, .mh-live :is(.mh-card, .mh-menu) { animation: none; } .mh-spot::after { transition: none; } .mh-orb, .mh-breath.in .mh-orb { transition: none; transform: scale(.9); } }
+@media print { body.mh-live { overflow: visible; background: #fff; } .mh.live { position: static; overflow: visible; background: none; color: #000; } .mh.live #scene, .mh.live .mh-spots, .mh.live .mh-bar, .mh.live .mh-notice, .mh.live .mh-drinks, .mh.live .mh-room button, .mh #cup, .mh-write, .mh-live .mh-intro, .mh-live .mh-menu { display: none !important; } .mh.live .mh-title { position: static; } .mh.live .mh-room { display: block !important; position: static; width: auto; height: auto; max-height: none; border: 0; padding: 0 0 12px; background: none; box-shadow: none; } }
+/* 横向きのスマホ：画面の切り欠きに、字の端が隠れないように */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .mh.live .mh-room { right: max(8px, env(safe-area-inset-right)); }
+  .mh.live .mh-room.left { right: auto; left: max(8px, env(safe-area-inset-left)); }
+  .mh-live .mh-menu { right: max(8px, env(safe-area-inset-right)); }
+}
+/* せまい画面のひらがな表示：題名が、右上のボタンに重ならないように */
+@media (max-width: 380px) { .kana-on .mh.live .mh-title h1 { max-width: 72px; font-size: 17px; } }

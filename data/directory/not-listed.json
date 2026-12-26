@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-25",
   "_note": "探したが、いまは載せていないもの。公開の画面には、理由の種類（reason）に応じた決まった文だけを出す（相手のサイトや団体を悪く書かない）。くわしい事情はリポジトリに書かず、運用者の手元（Drive の運用マニュアル）に残す",
   "items": [
     {
@@ -266,6 +266,17 @@
       },
       "reason": "unverified",
       "decidedAt": "2026-12-23"
+    },
+    {
+      "id": "nl-site-world-forecast",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "海外の都市の天気予報（今日の世界）",
+        "en": "Weather forecasts for cities outside Japan (Today in the World)"
+      },
+      "reason": "policy",
+      "decidedAt": "2026-12-25"
     }
   ]
 }

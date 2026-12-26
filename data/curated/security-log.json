@@ -311,6 +311,46 @@
           "name": "JPCERT/CC・IPA の2026年12月の注意喚起（リンクは載せていません）"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "incident",
+      "status": "done",
+      "title": {
+        "ja": "12月の、開発用アカウントの乗っ取りと公共サービスの停止の照合",
+        "en": "Checking December account takeovers and public service outages"
+      },
+      "summary": {
+        "ja": "12月に、プログラムの置き場を持つ会社の自動処理用のアカウントや、開発者のアカウントが乗っ取られ、自動処理に手を加えられる事件が続いた。日本では、行政の電子申請のサービスが不正アクセスを受けて止まった。同じことがこのサイトで起きうるかを確かめた。",
+        "en": "In December, automation and developer accounts at software companies were taken over and used to tamper with automated jobs. In Japan, online services for government applications were suspended after unauthorized access. We checked whether the same could happen to this site."
+      },
+      "impact": {
+        "ja": "このサイトは、見る人の情報を預からず、パスワードや鍵も置いていない。外部の部品を自動で取り込まず、自動処理の変更は公開の前の検査で止まる。確かめた範囲では当てはまるものは見つからず、見る人への影響も見つかっていない。",
+        "en": "The site holds no visitor data, passwords or keys, does not pull in outside components automatically, and stops changes to its automated jobs before publication. As far as we checked, nothing applicable was found and we saw no effect on visitors."
+      },
+      "sources": [
+        {
+          "name": "HashiCorp の発表（2026年12月17日更新）・デジタル庁の発表（2026年12月25日）。リンクは載せていません"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "audit",
+      "status": "done",
+      "title": {
+        "ja": "公開前の全体点検（12月26日）",
+        "en": "Pre-release review (26 December)"
+      },
+      "summary": {
+        "ja": "全ファイルについて、個人情報・秘密情報・隠れた文字・画像に付いた情報・外部への通信・危険な書き方が無いかを調べた。吉岡美術館の全部の部屋も、長い時間動かして、おかしな動きが無いかを確かめた。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "We checked every file for personal data, secrets, hidden characters, image metadata, outside connections and unsafe code, and ran every room of the Yoshioka Museum for a long time to look for faults. The check was done by AI and is not an independent audit."
+      },
+      "impact": {
+        "ja": "見る人に影響する問題は見つからなかった。",
+        "en": "No issue affecting visitors was found."
+      },
+      "sources": []
     }
   ]
 }

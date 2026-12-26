@@ -5,6 +5,7 @@
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readPublished } from './lib/fetch-plan.mjs';
+import { restingHere } from './lib/host.mjs';
 
 export const MIN_GAP_MS = 50 * 60 * 1000;
 
@@ -18,7 +19,7 @@ export function shouldPublish(event, builtAt, now = Date.now()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const event = process.env.GITHUB_EVENT_NAME || '';
   const meta = event === 'schedule' ? await readPublished('data/meta.json') : null;
-  const run = shouldPublish(event, meta?.builtAt);
-  console.log(run ? '公開へ進む' : `前回の公開（${meta.builtAt}）から50分たっていないので、今回は何もしない`);
+  const moved = restingHere('公開'), run = !moved && shouldPublish(event, meta?.builtAt);
+  if (!moved) console.log(run ? '公開へ進む' : `前回の公開（${meta.builtAt}）から50分たっていないので、今回は何もしない`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `publish=${run}\n`);
 }

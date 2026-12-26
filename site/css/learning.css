@@ -396,4 +396,4 @@ html.lp-js body.learn .lp-sec h3.is-in::after { transform: scaleX(1); }
 /* 有料・一部有料の印（2026-12-12 追加。有料の講座の欄だけで使う） */
 .lp-fee { margin: 0; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; color: var(--lp-k-I); }
 /* トップページへのリンクの印（目的のページが見つからず、サイトの入口を載せているもの。2026-12-15） */
-.lp-top { display: inline-block; margin: 0 0 0 8px; padding: 1px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; letter-spacing: .06em; color: var(--lp-faint); vertical-align: 2px; white-space: nowrap; }
+.lp-top { display: inline-block; margin: 0 0 0 8px; padding: 1px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; letter-spacing: .06em; color: var(--lp-faint); vertical-align: 2px; white-space: nowrap; }

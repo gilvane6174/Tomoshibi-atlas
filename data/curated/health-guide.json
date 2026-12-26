@@ -709,6 +709,67 @@
           "url": "https://www.iryou.teikyouseido.mhlw.go.jp/"
         }
       ]
+    },
+    {
+      "id": "flu-covid",
+      "kind": "disease",
+      "audience": [
+        "general",
+        "care"
+      ],
+      "name": "インフルエンザ・新型コロナなど",
+      "kana": "いんふるえんざ・しんがたころななど",
+      "aliases": [
+        "インフルエンザ",
+        "いんふるえんざ",
+        "インフル",
+        "いんふる",
+        "新型コロナ",
+        "コロナ",
+        "ころな",
+        "かぜ",
+        "風邪",
+        "せき",
+        "咳"
+      ],
+      "urgent": false,
+      "links": [
+        {
+          "name": "厚生労働省「今冬の急性呼吸器感染症（ARI）総合対策」",
+          "url": "https://www.mhlw.go.jp/stf/index2026.html"
+        }
+      ]
+    },
+    {
+      "id": "stomach",
+      "kind": "disease",
+      "audience": [
+        "general",
+        "care"
+      ],
+      "name": "吐く・下痢（ノロウイルスなど）",
+      "kana": "はく・げり（のろういるすなど）",
+      "aliases": [
+        "ノロ",
+        "のろ",
+        "ノロウイルス",
+        "のろういるす",
+        "下痢",
+        "げり",
+        "吐く",
+        "はく",
+        "嘔吐",
+        "おうと",
+        "胃腸炎",
+        "いちょうえん"
+      ],
+      "urgent": false,
+      "links": [
+        {
+          "name": "厚生労働省「ノロウイルスに関するQ&A」",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+        }
+      ]
     }
   ]
 }

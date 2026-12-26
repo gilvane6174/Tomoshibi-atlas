@@ -44,13 +44,11 @@
   // シェーダー（白黒の印画紙のような、平らな絵）
   // ---------------------------------------------------------------------
   const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-  const FS_SRC = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
+  const HEAD = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-#define NI __NI__
 #define NL __NL__
 uniform vec2 uR; uniform float uT;
 uniform vec4 uCam;            // f（焦点）, 地平線の高さ, 目の高さ, 1こまの大きさ
@@ -59,7 +57,7 @@ uniform vec4 uS[12];          // 影の関節（少し遅れて踊る）。二�
 uniform vec4 uS2[11];         // 頭を抱えて苦しむ影の関節（ときどき、一人か二人の影だけがこうなる）
 uniform vec4 uHd;             // 頭の向き, うつむき, かしげ, 笑み
 uniform vec4 uBod;            // 体の向き cos, 腕時計, 固まり, 伸び
-uniform vec4 uF[NL]; uniform vec4 uG[NL]; // 並ぶ人（と、扉・オルゴールの描く順番）：F=x,z,大きさ,濃さ  G=左右,見る,扉の子（8=扉、9=オルゴール）,本人
+uniform vec4 uFi; uniform vec4 uGi; uniform float uN; uniform vec4 uF[NL]; uniform vec4 uG[NL]; // 並ぶ人（と、扉・オルゴールの描く順番）：F=x,z,大きさ,濃さ  G=左右,見る,扉の子（8=扉、9=オルゴール）,本人
 uniform vec4 uTube;           // 蛍光灯 x,y,z,明るさ
 uniform vec4 uDoor;           // 扉 x,z,開き,中の白さ
 uniform vec4 uBox;            // オルゴール x,z,ハンドルの角度
@@ -74,9 +72,9 @@ uniform vec4 uPq[14];         // 書類：回り（裏返ると負）,灰色の�
 uniform vec4 uClk;            // 左上の時計：x,y,半径,濃さ
 uniform vec4 uClkA;           // 時計の針：時,分,秒（角度）
 uniform sampler2D uTx;        // 時計の文字盤（英語の文字）
-vec4 JJ[24];                  // いま描いている人の関節
 
-float FF,HY,CHh,PX;
+`;
+  const UTIL = `float FF,HY,CHh,PX;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+1.),f.x),f.y);}
@@ -120,18 +118,8 @@ float hatch(vec2 p,float ang,float fr,float sd){
   ln*=smoothstep(0.,.1,sg)*smoothstep(1.,.82,sg)*step(.22,h1(vec2(id+floor(v)*7.,sd+9.)));
   return ln*pr*(.55+.45*smoothstep(.25,.6,TO));
 }
-// 角から少しはみ出す、手で引いた一辺（l：その物の座標、sc：画面での大きさ、e：はみ出し）
-// いくつもの辺のうち、いちばん近い一辺だけを鉛筆で引く（線ごとに筆圧のたねは違う。重い線の計算は一度だけ）
-float eD,eS,eK;vec2 eN;
-void edge(vec2 l,vec2 a,vec2 b,float e,float sc,float sd,float k){
-  vec2 dv=b-a;float L=max(length(dv),1e-4);dv/=L;vec2 nv=vec2(-dv.y,dv.x);
-  vec2 a2=a-dv*e*(.3+.9*h1(vec2(sd,1.)))+nv*e*.25*(h1(vec2(sd,2.))-.5);
-  vec2 b2=b+dv*e*(.2+.9*h1(vec2(sd,3.)))+nv*e*.25*(h1(vec2(sd,4.))-.5);
-  float d=sdSeg(l,a2,b2)*sc;
-  if(d<eD){eD=d;eS=sd;eK=k;eN=l*(3./max(L,.05));}
-}
-
-// ---- 顔：だ円の頭の中の座標 h（-1..1）。目は底のない穴、口は笑っているようで笑っていない ----
+`;
+  const FACE = `// ---- 顔：だ円の頭の中の座標 h（-1..1）。目は底のない穴、口は笑っているようで笑っていない ----
 float faceTone(vec2 h,float yaw,float pit,float sm,float lk){
   float r=length(h);
   float cy=cos(yaw),sy=sin(yaw);
@@ -177,146 +165,8 @@ float faceTone(vec2 h,float yaw,float pit,float sm,float lk){
   return clamp(t,0.,1.);
 }
 
-// ---- おじさん：部品ごとの形を重ね、いちばん手前の部品で塗る ----
-float bZ,bD,bT,bId,uD;
-void put(float d,float z,float t,float id){uD=min(uD,d);if(d<0.&&z>bZ){bZ=z;bD=d;bT=t;bId=id;}}
-void leg(vec2 q,vec4 hp,vec4 kn,vec4 an,vec4 to,float wob){
-  float d=smin(cap(q,hp.xy,kn.xy,.092,.078),cap(q,kn.xy,an.xy,.076,.094),.06);
-  float z=(hp.z+an.z)*.5;
-  put(cap(q,an.xy+vec2(0.,-.03),to.xy,.05,.038)+wob*.4,z-.05,.06,3.);
-  put(d+wob,z,.21,1.);
-}
-void arm(vec2 q,vec4 sh,vec4 el,vec4 wr,vec4 hd,float wob){
-  float d=smin(cap(q,sh.xy,el.xy,.07,.06),cap(q,el.xy,wr.xy,.058,.072),.045);
-  float z=(sh.z+wr.z)*.5+.04;
-  // 手：丸いだけでなく、先が少しとがる
-  vec2 tip=hd.xy+(hd.xy-wr.xy)*.42;
-  put(smin(cap(q,wr.xy,hd.xy,.024,.033),cap(q,hd.xy,tip,.033,.007),.014)+wob*.3,z-.004,.62,7.);
-  put(d+wob,z,.18,6.);
-}
-// 布のしわ：関節のそばに、短く曲がった線を数本
-float crease(vec2 q,vec2 c,vec2 dir,float w,float n,float sp){
-  vec2 nd=vec2(-dir.y,dir.x);vec2 r=q-c;float a=dot(r,dir),b=dot(r,nd);
-  float m=0.;
-  for(int i=0;i<3;i++){float fi=float(i);if(fi>=n)break;
-    float y=a-.012-fi*sp-.45*b*b/w;
-    m=max(m,smoothstep(.0042,.001,abs(y))*smoothstep(w,w*.25,abs(b+.01*fi))*(1.-fi*.25));}
-  return m;
-}
-// 輪郭の向きを知るための、簡単な形（いま踊っている姿）
-float figD(vec2 q){
-  float d=min(cap(q,JJ[12].xy,JJ[13].xy,.092,.078),cap(q,JJ[13].xy,JJ[14].xy,.076,.094));
-  d=min(d,min(cap(q,JJ[16].xy,JJ[17].xy,.092,.078),cap(q,JJ[17].xy,JJ[18].xy,.076,.094)));
-  d=min(d,quad(q,JJ[4].xy,JJ[8].xy,JJ[21].xy,JJ[20].xy)-.07);
-  d=min(d,min(cap(q,JJ[4].xy,JJ[5].xy,.07,.06),cap(q,JJ[5].xy,JJ[6].xy,.058,.072)));
-  d=min(d,min(cap(q,JJ[8].xy,JJ[9].xy,.07,.06),cap(q,JJ[9].xy,JJ[10].xy,.058,.072)));
-  d=min(d,(length((q-JJ[3].xy)/vec2(.1,.128))-1.)*.1);
-  return d;
-}
-vec3 fig(vec2 q,float pxl,float lk,float isMain,float bag){
-  bZ=-99.;bD=0.;bT=0.;bId=-1.;uD=9.;
-  float wob=(vn(q*26.+7.)-.5)*.0045+(vn(q*120.)-.5)*.002;
-  leg(q,JJ[12],JJ[13],JJ[14],JJ[15],wob);
-  leg(q,JJ[16],JJ[17],JJ[18],JJ[19],wob);
-  vec2 sA=JJ[4].xy,sB=JJ[8].xy,sd=sA-sB;float sl=length(sd);vec2 so=sl>1e-4?sd/sl:vec2(1.,0.);
-  vec2 nb=mix(JJ[1].xy,JJ[2].xy,.18);
-  float dj=pent(q,sA+so*.025-vec2(0.,.015),nb,sB-so*.025-vec2(0.,.015),JJ[21].xy,JJ[20].xy)-.045;
-  put(dj+wob,JJ[1].z+.02,.22,5.);
-  arm(q,JJ[4],JJ[5],JJ[6],JJ[7],wob);
-  arm(q,JJ[8],JJ[9],JJ[10],JJ[11],wob);
-  put(cap(q,mix(JJ[1].xy,JJ[2].xy,.4),JJ[2].xy,.043,.04)+wob*.3,JJ[1].z-.06,.52,8.);
-  put(cap(q,mix(JJ[1].xy,JJ[2].xy,.12),mix(JJ[1].xy,JJ[2].xy,.3),.052,.048)+wob*.3,JJ[1].z-.055,.86,12.);
-  // ビジネス鞄：手に提げる（bag=1）／足もとに置いて口が開いている（bag=2）
-  if(bag>.5){
-    vec2 hh=JJ[7].xy;float hz=JJ[6].z+.09;
-    vec2 bc=bag>1.5?vec2(.34,.11):hh+vec2(.0,-.15);
-    if(bag>1.5)hz=-.2;
-    float bd=sdBox(q-bc,vec2(.17,.11))-.012;
-    put(bd+wob*.5,hz,.1,13.);
-    if(bag<1.5)put(abs(length((q-hh-vec2(0.,-.035))/vec2(1.,.75))-.045)-.009,hz+.01,.08,14.);
-    else put(sdBox(rot(q-bc-vec2(-.05,.15),.5),vec2(.16,.012))-.004,hz+.01,.12,13.);
-  }
-  if(isMain>.5&&uBod.y>.05){vec2 wc=mix(JJ[6].xy,JJ[7].xy,.22);put(length(q-wc)-.04*sqrt(uBod.y),JJ[6].z+.1,.94,11.);}
-  vec2 hq=rot(q-JJ[3].xy,-uHd.z)/vec2(.1,.128);
-  float yaw=mix(uHd.x,0.,lk),pit=mix(uHd.y,.1,lk);
-  put((length(hq)-1.)*.1+wob*.25,50.,.8,9.);
-  for(int k=0;k<2;k++){
-    float sdn=k==0?-1.:1.;float th=yaw+sdn*1.5708;float c=cos(th);
-    vec2 e=(hq-vec2(sin(th)*.96,-.04))/vec2(.1+.08*max(c,0.),.24);
-    put((length(e)-1.)*.01,c>.25?50.5:49.5,.5,10.);
-  }
-  if(bId<0.&&uD>pxl*2.5)return vec3(0.,0.,exp(-uD/.05));
-  float fz=(vn(q*70.)-.5)*.007+(h1(q*900.)-.5)*.004;
-  float aa=smoothstep(pxl*1.6+.004,-pxl*1.4,uD+wob*.3+fz);
-  if(bId<0.)return vec3(.07,aa,1.);
-  float t=bT;
-  float lw=max(.0055,pxl*1.5)*(.8+.4*vn(q*18.));
-  if(bId<7.)t+=.07*(fbm(q*7.+3.)-.5)+.03*(vn(q*40.)-.5);
-  float hv=smoothstep(.008,.0035,pxl);
-  if(bId<7.){
-    // 鉛筆の斜線を重ねて塗った背広（一本ずつ長さと濃さが違う）
-    t+=.08*hv;
-    t-=.15*hatch(q,.78,80.,bId)*hv*(.45+.55*vn(q*3.+1.));
-    t-=.1*hatch(q,-.62,95.,bId+5.)*hv*smoothstep(.4,.7,vn(q*2.2+4.));
-    t+=.06*(vn(rot(q,.3)*vec2(9.,70.))-.5);
-    float cr=0.;
-    if(bId==1.){
-      cr=max(crease(q,JJ[14].xy+vec2(0.,.02),vec2(0.,1.),.075,3.,.032),crease(q,JJ[18].xy+vec2(0.,.02),vec2(0.,1.),.075,3.,.032));
-      cr=max(cr,max(crease(q,JJ[13].xy,normalize(JJ[12].xy-JJ[13].xy+1e-5),.05,2.,.03),crease(q,JJ[17].xy,normalize(JJ[16].xy-JJ[17].xy+1e-5),.05,2.,.03)));
-    }
-    if(bId==6.){
-      cr=max(crease(q,JJ[5].xy,normalize(JJ[4].xy-JJ[5].xy+1e-5),.05,2.,.028),crease(q,JJ[9].xy,normalize(JJ[8].xy-JJ[9].xy+1e-5),.05,2.,.028));
-      cr=max(cr,max(crease(q,JJ[6].xy,normalize(JJ[5].xy-JJ[6].xy+1e-5),.065,2.,.03),crease(q,JJ[10].xy,normalize(JJ[9].xy-JJ[10].xy+1e-5),.065,2.,.03)));
-    }
-    t=mix(t,.05,cr*.55*smoothstep(.012,.004,pxl));
-  }
-  if(bId==5.){
-    float cyB=uBod.x;
-    vec2 cl=JJ[22].xy,bl=JJ[23].xy;
-    float fv=smoothstep(.05,.35,cyB);
-    float tv=(cl.y-q.y)/max(cl.y-bl.y,.05);
-    float cx=mix(cl.x,bl.x,clamp(tv,0.,1.));
-    float w=.088*(1.-tv)*max(cyB,0.);
-    w=max(w,.088*max(cyB,0.)*step(tv,0.));
-    float inV=step(-.6,tv)*step(tv,1.)*smoothstep(.004,-.004,abs(q.x-cx)-w);
-    float tie=smoothstep(.004,-.002,abs(q.x-cx)-(.014+.01*max(tv,0.)+.012*smoothstep(.13,0.,tv))*max(cyB,0.))*step(tv,.93)*step(-.08,tv);
-    float st=mix(.9-.12*smoothstep(-.01,.0,abs(q.x-cx)-w+.012),.07,tie);
-    t=mix(t,st,inV*fv);
-    t=mix(t,.05,fv*smoothstep(lw*1.2,0.,abs(abs(q.x-cx)-w))*step(-.02,tv)*step(tv,1.1)*.8);
-    t=mix(t,.06,fv*smoothstep(.017,.011,length(q-bl-vec2(0.,-.07))));
-    float pk=smoothstep(lw,0.,abs(q.y-(JJ[0].y-.07)))*step(abs(abs(q.x-mix(JJ[20].x,JJ[21].x,.5))-.13*abs(cyB)),.06);
-    t=mix(t,.05,pk*.7);
-    // ボタンの下で前身ごろが左右に開き、ズボンがのぞく
-    vec2 bt=bl+vec2(0.,-.07);
-    float cut=(bt.y-q.y)*.55*max(cyB,0.)+.004;
-    float inCut=fv*step(q.y,bt.y)*smoothstep(.004,-.004,abs(q.x-bt.x)-cut);
-    t=mix(t,.15+.05*(vn(q*30.)-.5),inCut);
-    t=mix(t,.05,fv*step(q.y,bt.y)*smoothstep(lw*1.1,0.,abs(abs(q.x-bt.x)-cut))*.75);
-    // 大きすぎる上着が、脇の下からたるんで落ちる
-    for(int k=0;k<2;k++){float sx=mix(JJ[1].x,JJ[0].x,.5)+(k==0?-1.:1.)*.16*abs(cyB);
-      t-=.05*exp(-sq((q.x-sx-.02*sin(q.y*9.))/.022))*smoothstep(JJ[1].y-.05,JJ[1].y-.25,q.y);}
-    float bv=smoothstep(-.05,-.35,cyB);
-    t=mix(t,.06,bv*smoothstep(lw,0.,abs(q.x-mix(JJ[1].x,JJ[0].x,.6)))*step(q.y,JJ[1].y-.05)*.7);
-  }
-  if(bId==9.)t=faceTone(hq,yaw,pit,uHd.w,lk);
-  if(bId==10.)t=.5-.12*smoothstep(.9,.2,length((hq-vec2(sign(hq.x)*.96,-.04))/vec2(.12,.24)))+.04*(vn(hq*12.)-.5);
-  if(bId==13.){t=.1+.05*(vn(q*40.)-.5)+.04*smoothstep(.3,.5,abs(fract(q.y*30.)-.5));}
-  if(bId==14.)t=.08;
-  if(bId==11.){float wr=length(q-mix(JJ[6].xy,JJ[7].xy,.22));t=mix(.97,.6,smoothstep(.012,.032,wr));t=mix(t,.06,smoothstep(.006,.0,abs(wr-.031))*.9);}
-  // 白い円のほうからの逆光：輪郭の片側だけが、にじむように光る
-  if(pxl<.009||(isMain>.5&&pxl<.02)){
-    float e=.012;float d0=figD(q);
-    vec2 n=vec2(figD(q+vec2(e,0.))-d0,figD(q+vec2(0.,e))-d0);n/=max(length(n),1e-5);
-    float rim=smoothstep(.045,.0,-uD)*smoothstep(-.2,.9,dot(n,normalize(vec2(1.,.35))));
-    t+=(1.-t)*.5*rim*(.6+.4*vn(q*30.));
-  }
-  // 輪郭は鉛筆の線：筆圧の強弱、かすれ、少しずれた二度描き
-  float ink=pen(q*7.,-bD+wob*.4-lw*.75,lw*.8,bId*1.3);
-  t=mix(t,bId>8.5&&bId<10.5?.25:.05,ink*(bId>8.5&&bId<10.5?.6:.78));
-  return vec3(clamp(t,0.,1.),aa,1.);
-}
-
-// ---- 影のための、簡単な形（関節だけ） ----
+`;
+  const MASK = `// ---- 影のための、簡単な形（関節だけ） ----
 // ag=1 のときは、頭を抱えて苦しむ影（本人は踊っているのに）
 float figMask(vec2 q,float ag){
   vec4 SS[11];for(int i=0;i<11;i++)SS[i]=ag>.5?uS2[i]:uS[i];
@@ -332,7 +182,11 @@ float figMask(vec2 q,float ag){
   return d;
 }
 
-// ---- 地面：どこまでも平らな、白っぽい石灰の地面 ----
+`;
+  // 絵は5枚の小さなシェーダーに分けて描く（1枚の大きなシェーダーで画面の全部の点に全員ぶんを計算すると、
+  // パソコンによっては画面ごと固まるため）。地面と空 → 奥の人から順に、その人のいる四角だけ → 最後に光と紙の仕上げ
+  const SRC = {
+    bg: `${HEAD}${UTIL}${MASK}// ---- 地面：どこまでも平らな、白っぽい石灰の地面 ----
 float groundT(vec2 p){
   float dd=HY-p.y;
   float Z=FF*CHh/max(dd,1e-4),X=p.x*Z/FF;
@@ -462,108 +316,6 @@ float skyT(vec2 p){
   return t;
 }
 
-// ---- 扉：平らな地面に一枚だけ立つ。開くと、中はまっ白 ----
-// 鉛筆で描いた扉：枠も板も、斜線を重ねて塗り、輪郭は角から少しはみ出す二度描きの線
-float drawDoor(vec2 p,float t){
-  vec2 b=proj(vec3(uDoor.x,0.,uDoor.y));float sc=FF/uDoor.y;
-  vec2 l=(p-b)/sc;float lw=max(.0017,PX*1.3);
-  float ang=uDoor.z,gw=uDoor.w,ca=cos(ang),sa=sin(ang);
-  float ex=-.45+.9*ca;
-  float op=clamp(ang*1.5,0.,1.);
-  vec2 dd=max(abs(l-vec2((ex+.45)*.5,1.025))-vec2(max((.45-ex)*.5,0.),1.025),0.);
-  t+=(1.-t)*gw*op*(.5*exp(-length(dd)/.3)+.15*exp(-length(dd)/1.2));
-  if(abs(l.x)>.8||l.y<-.12||l.y>2.4)return t;
-  float fD=sdBox(l-vec2(0.,1.065),vec2(.53,1.065));
-  float iD=sdBox(l-vec2(0.,1.025),vec2(.45,1.025));
-  // 枠：二方向の斜線を重ねて塗る（ところどころ紙の白が残る）
-  float fh=.5-.3*hatch(p,.95,140.,11.)-.22*hatch(p,-.55,125.,12.)+.05*(vn(l*14.)-.5);
-  t=mix(t,fh,step(fD,0.));
-  // 中：閉じているときは、鉛筆を何度も重ねた黒。開くと、まっ白
-  float dk=.44-.24*hatch(p,.95,140.,13.)-.2*hatch(p,-.55,140.,14.)-.16*hatch(p,1.5,120.,15.);
-  t=mix(t,mix(dk,.985,gw),step(iD,0.));
-  // 枠の輪郭（外と内）：一辺ずつ、角から少しはみ出して引く
-  eD=9.;eS=0.;eK=1.;eN=vec2(0.);
-  edge(l,vec2(-.53,0.),vec2(.53,0.),.07,sc,21.,1.);
-  edge(l,vec2(.53,0.),vec2(.53,2.13),.07,sc,22.,1.);
-  edge(l,vec2(.53,2.13),vec2(-.53,2.13),.07,sc,23.,1.);
-  edge(l,vec2(-.53,2.13),vec2(-.53,0.),.07,sc,24.,1.);
-  edge(l,vec2(-.45,2.05),vec2(.45,2.05),.05,sc,25.,.8);
-  edge(l,vec2(.45,2.05),vec2(.45,0.),.05,sc,26.,.8);
-  edge(l,vec2(-.45,0.),vec2(-.45,2.05),.05,sc,27.,.8);
-  t=mix(t,.07,pen(eN,eD,lw,eS)*eK*.92);
-  // 扉の板：開いた角度だけ、手前へ振れる
-  float u=(l.x+.45)/max(.9*ca,1e-3);
-  float top=2.05+.16*sa*u,bot=-.04*sa*u;
-  float pD=max(max(-(l.x+.45),l.x-ex),max(l.y-top,bot-l.y));
-  if(ca>.02&&pD<lw*3.){
-    float pt=.56-.24*hatch(p,1.25,130.,16.)-.12*hatch(p,-.3,150.,17.)*smoothstep(.3,.7,vn(l*3.))+.04*(vn(l*13.)-.5);
-    vec2 pu=vec2(u,(l.y-bot)/max(top-bot,.1));
-    float ip=min(abs(sdBox(pu-vec2(.5,.3),vec2(.3,.17))),abs(sdBox(pu-vec2(.5,.72),vec2(.3,.19))));
-    pt=mix(pt,.14,pen(pu*vec2(4.,9.),ip*sc*max(.9*ca,.05),lw*.8,18.)*.75);
-    pt-=.1*hatch(p,-.3,170.,19.)*step(min(sdBox(pu-vec2(.5,.3),vec2(.3,.17)),sdBox(pu-vec2(.5,.72),vec2(.3,.19))),0.);
-    pt=mix(pt,.08,smoothstep(.035,.02,length((pu-vec2(.86,.5))*vec2(max(.9*ca,.05),2.05))));
-    t=mix(t,pt,step(pD,0.));
-    t=mix(t,.06,pen(l*3.,pD*sc,lw,20.)*.9);
-  }
-  // 閉じた扉の下の、すき間からもれる光
-  t=mix(t,.88,(1.-op)*smoothstep(.035,.0,l.y)*step(0.,l.y)*step(abs(l.x),.43)*.55);
-  // 足もとに、こすったような影
-  t-=.08*smoothstep(.12,.0,abs(l.y+.02))*step(abs(l.x),.6)*hatch(p,.2,160.,28.);
-  return t;
-}
-
-// ---- オルゴール：小さな箱と、ひとりでに回るハンドル（鉛筆で描く） ----
-float drawBox(vec2 p,float t){
-  vec2 b=proj(vec3(uBox.x,0.,uBox.y));float sc=FF/uBox.y;
-  vec2 l=(p-b)/sc;float lw=max(.0014,PX*1.15);
-  if(abs(l.x)>.34||l.y>.34||l.y<-.06)return t;
-  float fD=sdBox(l-vec2(0.,.065),vec2(.12,.065));
-  vec2 tl=l-vec2(.0,.13);tl.x-=tl.y*1.1;
-  float tD=sdBox(tl-vec2(0.,.022),vec2(.12,.022));
-  vec2 sl=l-vec2(.12,0.);sl.y-=sl.x*.9;
-  float sD=sdBox(sl-vec2(.0242,.065),vec2(.0242,.065));
-  // 面ごとに、線の向きと重ね方を変えて塗る（横は暗く、上は薄く）
-  t=mix(t,.42-.2*hatch(p,.75,175.,31.)-.16*hatch(p,-.4,175.,32.),step(sD,0.));
-  t=mix(t,.78-.14*hatch(p,1.35,175.,33.),step(tD,0.));
-  t=mix(t,.6-.22*hatch(p,.1,175.,34.)+.05*(vn(l*45.)-.5),step(fD,0.));
-  // 前の飾り枠と、ふたの合わせ目
-  t=mix(t,.18,pen(l*20.,abs(sdBox(l-vec2(0.,.065),vec2(.09,.038)))*sc,lw*.75,35.)*.55);
-  t=mix(t,.2,pen(l*20.,abs(l.y-.118)*sc,lw*.6,36.)*step(abs(l.x),.12)*.5);
-  eD=9.;eS=0.;eK=1.;eN=vec2(0.);
-  edge(l,vec2(-.12,0.),vec2(.12,0.),.02,sc,41.,1.);
-  edge(l,vec2(.12,0.),vec2(.12,.13),.02,sc,42.,1.);
-  edge(l,vec2(-.12,.13),vec2(.12,.13),.02,sc,43.,1.);
-  edge(l,vec2(-.12,.13),vec2(-.12,0.),.02,sc,44.,1.);
-  edge(l,vec2(-.12,.13),vec2(-.0716,.174),.015,sc,45.,1.);
-  edge(l,vec2(-.0716,.174),vec2(.1684,.174),.02,sc,46.,1.);
-  edge(l,vec2(.12,.13),vec2(.1684,.174),.015,sc,47.,1.);
-  edge(l,vec2(.12,0.),vec2(.1684,.0436),.015,sc,48.,1.);
-  edge(l,vec2(.1684,.0436),vec2(.1684,.174),.02,sc,49.,1.);
-  t=mix(t,.06,pen(eN,eD,lw,eS)*eK*.9);
-  // ハンドル
-  vec2 pv=vec2(.17,.075);vec2 en=pv+.065*vec2(cos(uBox.z),sin(uBox.z));
-  t=mix(t,.08,pen(l*25.,sdSeg(l,pv,en)*sc,lw*1.2,50.));
-  t=mix(t,.75,smoothstep(.018,.01,length(l-en)));
-  t=mix(t,.06,pen(l*25.,abs(length(l-en)-.016)*sc,lw,51.));
-  // 箱の下の、こすったような影
-  t-=.1*smoothstep(.03,.0,abs(l.y+.005))*step(-.13,l.x)*step(l.x,.2)*(.5+.5*hatch(p,.15,180.,52.));
-  return t;
-}
-
-// ---- 蛍光灯：空からどこまでも続く二本の吊り線 ----
-float drawTube(vec2 p,float t,vec3 P,float rx,float inten){
-  vec2 c=proj(P);float sc=FF/P.z;float L=.3*sc;
-  float d=sdSeg(p,c-vec2(L,0.),c+vec2(L,0.));
-  vec2 a2=proj(vec3(rx-.27,12.,P.z)),b2=proj(vec3(rx+.27,12.,P.z));
-  float wd=min(sdSeg(p,c+vec2(-L*.9,0.),a2),sdSeg(p,c+vec2(L*.9,0.),b2));
-  t=mix(t,.07,smoothstep(PX*1.2,PX*.2,wd)*.6*min(inten*1.5,1.));
-  t+=(1.-t)*inten*(.32*exp(-d/(.06*sc))+.16*exp(-d/(.45*sc)));
-  float th=.018*sc;
-  t=mix(t,.14,smoothstep(PX,-PX,sdBox(p-c-vec2(0.,th*1.7),vec2(L*1.03,th*.85)))*min(inten*1.5,1.));
-  t=mix(t,.995,smoothstep(th+PX,th-PX,d)*min(inten*1.5,1.));
-  return t;
-}
-
 void main(){
   vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
   FF=uCam.x;HY=uCam.y;CHh=uCam.z;PX=uCam.w;
@@ -579,23 +331,290 @@ void main(){
     float cb=smoothstep(PX*1.5,0.,abs(p.y-b.y-pl.z*sc*.93))*step(abs(p.x-b.x),.45*sc);
     t=mix(t,.2,max(on,cb)*.85);
   }
-  float covZ=1e3;              // この画素を、いちばん手前で覆っている人の奥行き（書類が人の後ろに隠れるように）
-  // 奥から手前の順に描く。扉とオルゴールも、この並びの中の一つとして一度だけ描く（同じ絵を何度も書かない＝軽く）
-  for(int i=0;i<NL;i++){
-    vec4 F=uF[i];vec4 G=uG[i];
-    if(G.z>8.5){t=drawBox(p,t);continue;}
-    if(G.z>7.5){t=drawDoor(p,t);continue;}
-    if(F.w<.01)continue;
-    float fs=abs(F.z);
-    float sc=FF*fs/F.y;
-    // 扉の奥へ歩いていく小さな人は、扉を描いてから、扉の内側だけに描く
-    float inD=0.;
-    if(G.z>1.5){
-      vec2 db=proj(vec3(uDoor.x,0.,uDoor.y));float dsc=FF/uDoor.y;vec2 dl=(p-db)/dsc;
-      inD=step(sdBox(dl-vec2(0.,1.025),vec2(.45,1.025)),0.)*step(-.45+.9*cos(uDoor.z)+.01,dl.x)*clamp(uDoor.z*1.6,0.,1.);
-      if(inD<.5)continue;
+  t+=(h1(gl_FragCoord.xy+.5)-.5)/255.;
+  gl_FragColor=vec4(vec3(clamp(t,0.,1.)),1.);
+}`,
+    fig: `${HEAD}${UTIL}${FACE}// ---- おじさん：部品ごとの形を重ね、いちばん手前の部品で塗る ----
+float bZ,bD,bT,bId,uD;
+void put(float d,float z,float t,float id){uD=min(uD,d);if(d<0.&&z>bZ){bZ=z;bD=d;bT=t;bId=id;}}
+void leg(vec2 q,vec4 hp,vec4 kn,vec4 an,vec4 to,float wob){
+  float d=smin(cap(q,hp.xy,kn.xy,.092,.078),cap(q,kn.xy,an.xy,.076,.094),.06);
+  float z=(hp.z+an.z)*.5;
+  put(cap(q,an.xy+vec2(0.,-.03),to.xy,.05,.038)+wob*.4,z-.05,.06,3.);
+  put(d+wob,z,.21,1.);
+}
+void arm(vec2 q,vec4 sh,vec4 el,vec4 wr,vec4 hd,float wob){
+  float d=smin(cap(q,sh.xy,el.xy,.07,.06),cap(q,el.xy,wr.xy,.058,.072),.045);
+  float z=(sh.z+wr.z)*.5+.04;
+  // 手：丸いだけでなく、先が少しとがる
+  vec2 tip=hd.xy+(hd.xy-wr.xy)*.42;
+  put(smin(cap(q,wr.xy,hd.xy,.024,.033),cap(q,hd.xy,tip,.033,.007),.014)+wob*.3,z-.004,.62,7.);
+  put(d+wob,z,.18,6.);
+}
+// 布のしわ：関節のそばに、短く曲がった線を数本
+float crease(vec2 q,vec2 c,vec2 dir,float w,float n,float sp){
+  vec2 nd=vec2(-dir.y,dir.x);vec2 r=q-c;float a=dot(r,dir),b=dot(r,nd);
+  float m=0.;
+  for(int i=0;i<3;i++){float fi=float(i);if(fi>=n)break;
+    float y=a-.012-fi*sp-.45*b*b/w;
+    m=max(m,smoothstep(.0042,.001,abs(y))*smoothstep(w,w*.25,abs(b+.01*fi))*(1.-fi*.25));}
+  return m;
+}
+// 輪郭の向きを知るための、簡単な形（いま踊っている姿）
+float figD(vec2 q){
+  float d=min(cap(q,uJ[12].xy,uJ[13].xy,.092,.078),cap(q,uJ[13].xy,uJ[14].xy,.076,.094));
+  d=min(d,min(cap(q,uJ[16].xy,uJ[17].xy,.092,.078),cap(q,uJ[17].xy,uJ[18].xy,.076,.094)));
+  d=min(d,quad(q,uJ[4].xy,uJ[8].xy,uJ[21].xy,uJ[20].xy)-.07);
+  d=min(d,min(cap(q,uJ[4].xy,uJ[5].xy,.07,.06),cap(q,uJ[5].xy,uJ[6].xy,.058,.072)));
+  d=min(d,min(cap(q,uJ[8].xy,uJ[9].xy,.07,.06),cap(q,uJ[9].xy,uJ[10].xy,.058,.072)));
+  d=min(d,(length((q-uJ[3].xy)/vec2(.1,.128))-1.)*.1);
+  return d;
+}
+vec3 fig(vec2 q,float pxl,float lk,float isMain,float bag){
+  bZ=-99.;bD=0.;bT=0.;bId=-1.;uD=9.;
+  float wob=(vn(q*26.+7.)-.5)*.0045+(vn(q*120.)-.5)*.002;
+  leg(q,uJ[12],uJ[13],uJ[14],uJ[15],wob);
+  leg(q,uJ[16],uJ[17],uJ[18],uJ[19],wob);
+  vec2 sA=uJ[4].xy,sB=uJ[8].xy,sd=sA-sB;float sl=length(sd);vec2 so=sl>1e-4?sd/sl:vec2(1.,0.);
+  vec2 nb=mix(uJ[1].xy,uJ[2].xy,.18);
+  float dj=pent(q,sA+so*.025-vec2(0.,.015),nb,sB-so*.025-vec2(0.,.015),uJ[21].xy,uJ[20].xy)-.045;
+  put(dj+wob,uJ[1].z+.02,.22,5.);
+  arm(q,uJ[4],uJ[5],uJ[6],uJ[7],wob);
+  arm(q,uJ[8],uJ[9],uJ[10],uJ[11],wob);
+  put(cap(q,mix(uJ[1].xy,uJ[2].xy,.4),uJ[2].xy,.043,.04)+wob*.3,uJ[1].z-.06,.52,8.);
+  put(cap(q,mix(uJ[1].xy,uJ[2].xy,.12),mix(uJ[1].xy,uJ[2].xy,.3),.052,.048)+wob*.3,uJ[1].z-.055,.86,12.);
+  // ビジネス鞄：手に提げる（bag=1）／足もとに置いて口が開いている（bag=2）
+  if(bag>.5){
+    vec2 hh=uJ[7].xy;float hz=uJ[6].z+.09;
+    vec2 bc=bag>1.5?vec2(.34,.11):hh+vec2(.0,-.15);
+    if(bag>1.5)hz=-.2;
+    float bd=sdBox(q-bc,vec2(.17,.11))-.012;
+    put(bd+wob*.5,hz,.1,13.);
+    if(bag<1.5)put(abs(length((q-hh-vec2(0.,-.035))/vec2(1.,.75))-.045)-.009,hz+.01,.08,14.);
+    else put(sdBox(rot(q-bc-vec2(-.05,.15),.5),vec2(.16,.012))-.004,hz+.01,.12,13.);
+  }
+  if(isMain>.5&&uBod.y>.05){vec2 wc=mix(uJ[6].xy,uJ[7].xy,.22);put(length(q-wc)-.04*sqrt(uBod.y),uJ[6].z+.1,.94,11.);}
+  vec2 hq=rot(q-uJ[3].xy,-uHd.z)/vec2(.1,.128);
+  float yaw=mix(uHd.x,0.,lk),pit=mix(uHd.y,.1,lk);
+  put((length(hq)-1.)*.1+wob*.25,50.,.8,9.);
+  for(int k=0;k<2;k++){
+    float sdn=k==0?-1.:1.;float th=yaw+sdn*1.5708;float c=cos(th);
+    vec2 e=(hq-vec2(sin(th)*.96,-.04))/vec2(.1+.08*max(c,0.),.24);
+    put((length(e)-1.)*.01,c>.25?50.5:49.5,.5,10.);
+  }
+  if(bId<0.&&uD>pxl*2.5)return vec3(0.,0.,exp(-uD/.05));
+  float fz=(vn(q*70.)-.5)*.007+(h1(q*900.)-.5)*.004;
+  float aa=smoothstep(pxl*1.6+.004,-pxl*1.4,uD+wob*.3+fz);
+  if(bId<0.)return vec3(.07,aa,1.);
+  float t=bT;
+  float lw=max(.0055,pxl*1.5)*(.8+.4*vn(q*18.));
+  if(bId<7.)t+=.07*(fbm(q*7.+3.)-.5)+.03*(vn(q*40.)-.5);
+  float hv=smoothstep(.008,.0035,pxl);
+  if(bId<7.){
+    // 鉛筆の斜線を重ねて塗った背広（一本ずつ長さと濃さが違う）
+    t+=.08*hv;
+    t-=.15*hatch(q,.78,80.,bId)*hv*(.45+.55*vn(q*3.+1.));
+    t-=.1*hatch(q,-.62,95.,bId+5.)*hv*smoothstep(.4,.7,vn(q*2.2+4.));
+    t+=.06*(vn(rot(q,.3)*vec2(9.,70.))-.5);
+    float cr=0.;
+    if(bId==1.){
+      cr=max(crease(q,uJ[14].xy+vec2(0.,.02),vec2(0.,1.),.075,3.,.032),crease(q,uJ[18].xy+vec2(0.,.02),vec2(0.,1.),.075,3.,.032));
+      cr=max(cr,max(crease(q,uJ[13].xy,normalize(uJ[12].xy-uJ[13].xy+1e-5),.05,2.,.03),crease(q,uJ[17].xy,normalize(uJ[16].xy-uJ[17].xy+1e-5),.05,2.,.03)));
     }
-    if(G.z<.5&&(G.w<.5||abs(G.w-2.)<.5))t=mix(t,drawTube(p,t,vec3(F.x,2.3*fs,F.y-.15),F.x,.75),F.w);
+    if(bId==6.){
+      cr=max(crease(q,uJ[5].xy,normalize(uJ[4].xy-uJ[5].xy+1e-5),.05,2.,.028),crease(q,uJ[9].xy,normalize(uJ[8].xy-uJ[9].xy+1e-5),.05,2.,.028));
+      cr=max(cr,max(crease(q,uJ[6].xy,normalize(uJ[5].xy-uJ[6].xy+1e-5),.065,2.,.03),crease(q,uJ[10].xy,normalize(uJ[9].xy-uJ[10].xy+1e-5),.065,2.,.03)));
+    }
+    t=mix(t,.05,cr*.55*smoothstep(.012,.004,pxl));
+  }
+  if(bId==5.){
+    float cyB=uBod.x;
+    vec2 cl=uJ[22].xy,bl=uJ[23].xy;
+    float fv=smoothstep(.05,.35,cyB);
+    float tv=(cl.y-q.y)/max(cl.y-bl.y,.05);
+    float cx=mix(cl.x,bl.x,clamp(tv,0.,1.));
+    float w=.088*(1.-tv)*max(cyB,0.);
+    w=max(w,.088*max(cyB,0.)*step(tv,0.));
+    float inV=step(-.6,tv)*step(tv,1.)*smoothstep(.004,-.004,abs(q.x-cx)-w);
+    float tie=smoothstep(.004,-.002,abs(q.x-cx)-(.014+.01*max(tv,0.)+.012*smoothstep(.13,0.,tv))*max(cyB,0.))*step(tv,.93)*step(-.08,tv);
+    float st=mix(.9-.12*smoothstep(-.01,.0,abs(q.x-cx)-w+.012),.07,tie);
+    t=mix(t,st,inV*fv);
+    t=mix(t,.05,fv*smoothstep(lw*1.2,0.,abs(abs(q.x-cx)-w))*step(-.02,tv)*step(tv,1.1)*.8);
+    t=mix(t,.06,fv*smoothstep(.017,.011,length(q-bl-vec2(0.,-.07))));
+    float pk=smoothstep(lw,0.,abs(q.y-(uJ[0].y-.07)))*step(abs(abs(q.x-mix(uJ[20].x,uJ[21].x,.5))-.13*abs(cyB)),.06);
+    t=mix(t,.05,pk*.7);
+    // ボタンの下で前身ごろが左右に開き、ズボンがのぞく
+    vec2 bt=bl+vec2(0.,-.07);
+    float cut=(bt.y-q.y)*.55*max(cyB,0.)+.004;
+    float inCut=fv*step(q.y,bt.y)*smoothstep(.004,-.004,abs(q.x-bt.x)-cut);
+    t=mix(t,.15+.05*(vn(q*30.)-.5),inCut);
+    t=mix(t,.05,fv*step(q.y,bt.y)*smoothstep(lw*1.1,0.,abs(abs(q.x-bt.x)-cut))*.75);
+    // 大きすぎる上着が、脇の下からたるんで落ちる
+    for(int k=0;k<2;k++){float sx=mix(uJ[1].x,uJ[0].x,.5)+(k==0?-1.:1.)*.16*abs(cyB);
+      t-=.05*exp(-sq((q.x-sx-.02*sin(q.y*9.))/.022))*smoothstep(uJ[1].y-.05,uJ[1].y-.25,q.y);}
+    float bv=smoothstep(-.05,-.35,cyB);
+    t=mix(t,.06,bv*smoothstep(lw,0.,abs(q.x-mix(uJ[1].x,uJ[0].x,.6)))*step(q.y,uJ[1].y-.05)*.7);
+  }
+  if(bId==9.)t=faceTone(hq,yaw,pit,uHd.w,lk);
+  if(bId==10.)t=.5-.12*smoothstep(.9,.2,length((hq-vec2(sign(hq.x)*.96,-.04))/vec2(.12,.24)))+.04*(vn(hq*12.)-.5);
+  if(bId==13.){t=.1+.05*(vn(q*40.)-.5)+.04*smoothstep(.3,.5,abs(fract(q.y*30.)-.5));}
+  if(bId==14.)t=.08;
+  if(bId==11.){float wr=length(q-mix(uJ[6].xy,uJ[7].xy,.22));t=mix(.97,.6,smoothstep(.012,.032,wr));t=mix(t,.06,smoothstep(.006,.0,abs(wr-.031))*.9);}
+  // 白い円のほうからの逆光：輪郭の片側だけが、にじむように光る
+  if(pxl<.009||(isMain>.5&&pxl<.02)){
+    float e=.012;float d0=figD(q);
+    vec2 n=vec2(figD(q+vec2(e,0.))-d0,figD(q+vec2(0.,e))-d0);n/=max(length(n),1e-5);
+    float rim=smoothstep(.045,.0,-uD)*smoothstep(-.2,.9,dot(n,normalize(vec2(1.,.35))));
+    t+=(1.-t)*.5*rim*(.6+.4*vn(q*30.));
+  }
+  // 輪郭は鉛筆の線：筆圧の強弱、かすれ、少しずれた二度描き
+  float ink=pen(q*7.,-bD+wob*.4-lw*.75,lw*.8,bId*1.3);
+  t=mix(t,bId>8.5&&bId<10.5?.25:.05,ink*(bId>8.5&&bId<10.5?.6:.78));
+  return vec3(clamp(t,0.,1.),aa,1.);
+}
+
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  FF=uCam.x;HY=uCam.y;CHh=uCam.z;PX=uCam.w;
+  PG=gl_FragCoord.xy/max(1.,uR.y/760.);TO=tooth();
+  vec4 F=uFi,G=uGi;float fs=abs(F.z),sc=FF*fs/F.y;
+  if(G.z>1.5){
+    vec2 db=proj(vec3(uDoor.x,0.,uDoor.y));float dsc=FF/uDoor.y;vec2 dl=(p-db)/dsc;
+    float inD=step(sdBox(dl-vec2(0.,1.025),vec2(.45,1.025)),0.)*step(-.45+.9*cos(uDoor.z)+.01,dl.x)*clamp(uDoor.z*1.6,0.,1.);
+    if(inD<.5)discard;
+  }
+  vec2 q=(p-proj(vec3(F.x,0.,F.y)))/sc;q.x*=G.x;
+  float bag=abs(G.w-2.)<.5||abs(G.w-4.)<.5?1.:abs(G.w-5.)<.5?2.:0.;
+  vec3 r=fig(q,PX/sc,G.y,step(abs(G.w-1.),.5),bag);
+  if(G.z>1.5){float wd=clamp(G.z-2.,0.,1.);r.x=mix(r.x,.985,wd*wd);}
+  float al=r.y*F.w,a=(1.-.07*r.z*F.w*(1.-r.y))*(1.-al);
+  gl_FragColor=vec4(vec3(r.x*al),1.-a);
+}`,
+    prop: `${HEAD}${UTIL}vec2 M(vec2 t,float c,float k){return t*(1.-k)+c*k;}
+void put2(vec2 t){float b=t.x,a=t.y-t.x;if(b<0.){a+=b;b=0.;}gl_FragColor=vec4(vec3(b),clamp(1.-a,0.,1.));}
+// 角から少しはみ出す、手で引いた一辺（l：その物の座標、sc：画面での大きさ、e：はみ出し）
+// いくつもの辺のうち、いちばん近い一辺だけを鉛筆で引く（線ごとに筆圧のたねは違う。重い線の計算は一度だけ）
+float eD,eS,eK;vec2 eN;
+void edge(vec2 l,vec2 a,vec2 b,float e,float sc,float sd,float k){
+  vec2 dv=b-a;float L=max(length(dv),1e-4);dv/=L;vec2 nv=vec2(-dv.y,dv.x);
+  vec2 a2=a-dv*e*(.3+.9*h1(vec2(sd,1.)))+nv*e*.25*(h1(vec2(sd,2.))-.5);
+  vec2 b2=b+dv*e*(.2+.9*h1(vec2(sd,3.)))+nv*e*.25*(h1(vec2(sd,4.))-.5);
+  float d=sdSeg(l,a2,b2)*sc;
+  if(d<eD){eD=d;eS=sd;eK=k;eN=l*(3./max(L,.05));}
+}
+
+${MASK}// ---- 扉：平らな地面に一枚だけ立つ。開くと、中はまっ白 ----
+// 鉛筆で描いた扉：枠も板も、斜線を重ねて塗り、輪郭は角から少しはみ出す二度描きの線
+vec2 drawDoor(vec2 p,vec2 t){
+  vec2 b=proj(vec3(uDoor.x,0.,uDoor.y));float sc=FF/uDoor.y;
+  vec2 l=(p-b)/sc;float lw=max(.0017,PX*1.3);
+  float ang=uDoor.z,gw=uDoor.w,ca=cos(ang),sa=sin(ang);
+  float ex=-.45+.9*ca;
+  float op=clamp(ang*1.5,0.,1.);
+  vec2 dd=max(abs(l-vec2((ex+.45)*.5,1.025))-vec2(max((.45-ex)*.5,0.),1.025),0.);
+  t+=(1.-t)*gw*op*(.5*exp(-length(dd)/.3)+.15*exp(-length(dd)/1.2));
+  if(abs(l.x)>.8||l.y<-.12||l.y>2.4)return t;
+  float fD=sdBox(l-vec2(0.,1.065),vec2(.53,1.065));
+  float iD=sdBox(l-vec2(0.,1.025),vec2(.45,1.025));
+  // 枠：二方向の斜線を重ねて塗る（ところどころ紙の白が残る）
+  float fh=.5-.3*hatch(p,.95,140.,11.)-.22*hatch(p,-.55,125.,12.)+.05*(vn(l*14.)-.5);
+  t=M(t,fh,step(fD,0.));
+  // 中：閉じているときは、鉛筆を何度も重ねた黒。開くと、まっ白
+  float dk=.44-.24*hatch(p,.95,140.,13.)-.2*hatch(p,-.55,140.,14.)-.16*hatch(p,1.5,120.,15.);
+  t=M(t,mix(dk,.985,gw),step(iD,0.));
+  // 枠の輪郭（外と内）：一辺ずつ、角から少しはみ出して引く
+  eD=9.;eS=0.;eK=1.;eN=vec2(0.);
+  edge(l,vec2(-.53,0.),vec2(.53,0.),.07,sc,21.,1.);
+  edge(l,vec2(.53,0.),vec2(.53,2.13),.07,sc,22.,1.);
+  edge(l,vec2(.53,2.13),vec2(-.53,2.13),.07,sc,23.,1.);
+  edge(l,vec2(-.53,2.13),vec2(-.53,0.),.07,sc,24.,1.);
+  edge(l,vec2(-.45,2.05),vec2(.45,2.05),.05,sc,25.,.8);
+  edge(l,vec2(.45,2.05),vec2(.45,0.),.05,sc,26.,.8);
+  edge(l,vec2(-.45,0.),vec2(-.45,2.05),.05,sc,27.,.8);
+  t=M(t,.07,pen(eN,eD,lw,eS)*eK*.92);
+  // 扉の板：開いた角度だけ、手前へ振れる
+  float u=(l.x+.45)/max(.9*ca,1e-3);
+  float top=2.05+.16*sa*u,bot=-.04*sa*u;
+  float pD=max(max(-(l.x+.45),l.x-ex),max(l.y-top,bot-l.y));
+  if(ca>.02&&pD<lw*3.){
+    float pt=.56-.24*hatch(p,1.25,130.,16.)-.12*hatch(p,-.3,150.,17.)*smoothstep(.3,.7,vn(l*3.))+.04*(vn(l*13.)-.5);
+    vec2 pu=vec2(u,(l.y-bot)/max(top-bot,.1));
+    float ip=min(abs(sdBox(pu-vec2(.5,.3),vec2(.3,.17))),abs(sdBox(pu-vec2(.5,.72),vec2(.3,.19))));
+    pt=mix(pt,.14,pen(pu*vec2(4.,9.),ip*sc*max(.9*ca,.05),lw*.8,18.)*.75);
+    pt-=.1*hatch(p,-.3,170.,19.)*step(min(sdBox(pu-vec2(.5,.3),vec2(.3,.17)),sdBox(pu-vec2(.5,.72),vec2(.3,.19))),0.);
+    pt=mix(pt,.08,smoothstep(.035,.02,length((pu-vec2(.86,.5))*vec2(max(.9*ca,.05),2.05))));
+    t=M(t,pt,step(pD,0.));
+    t=M(t,.06,pen(l*3.,pD*sc,lw,20.)*.9);
+  }
+  // 閉じた扉の下の、すき間からもれる光
+  t=M(t,.88,(1.-op)*smoothstep(.035,.0,l.y)*step(0.,l.y)*step(abs(l.x),.43)*.55);
+  // 足もとに、こすったような影
+  t-=.08*smoothstep(.12,.0,abs(l.y+.02))*step(abs(l.x),.6)*hatch(p,.2,160.,28.);
+  return t;
+}
+
+// ---- オルゴール：小さな箱と、ひとりでに回るハンドル（鉛筆で描く） ----
+vec2 drawBox(vec2 p,vec2 t){
+  vec2 b=proj(vec3(uBox.x,0.,uBox.y));float sc=FF/uBox.y;
+  vec2 l=(p-b)/sc;float lw=max(.0014,PX*1.15);
+  if(abs(l.x)>.34||l.y>.34||l.y<-.06)return t;
+  float fD=sdBox(l-vec2(0.,.065),vec2(.12,.065));
+  vec2 tl=l-vec2(.0,.13);tl.x-=tl.y*1.1;
+  float tD=sdBox(tl-vec2(0.,.022),vec2(.12,.022));
+  vec2 sl=l-vec2(.12,0.);sl.y-=sl.x*.9;
+  float sD=sdBox(sl-vec2(.0242,.065),vec2(.0242,.065));
+  // 面ごとに、線の向きと重ね方を変えて塗る（横は暗く、上は薄く）
+  t=M(t,.42-.2*hatch(p,.75,175.,31.)-.16*hatch(p,-.4,175.,32.),step(sD,0.));
+  t=M(t,.78-.14*hatch(p,1.35,175.,33.),step(tD,0.));
+  t=M(t,.6-.22*hatch(p,.1,175.,34.)+.05*(vn(l*45.)-.5),step(fD,0.));
+  // 前の飾り枠と、ふたの合わせ目
+  t=M(t,.18,pen(l*20.,abs(sdBox(l-vec2(0.,.065),vec2(.09,.038)))*sc,lw*.75,35.)*.55);
+  t=M(t,.2,pen(l*20.,abs(l.y-.118)*sc,lw*.6,36.)*step(abs(l.x),.12)*.5);
+  eD=9.;eS=0.;eK=1.;eN=vec2(0.);
+  edge(l,vec2(-.12,0.),vec2(.12,0.),.02,sc,41.,1.);
+  edge(l,vec2(.12,0.),vec2(.12,.13),.02,sc,42.,1.);
+  edge(l,vec2(-.12,.13),vec2(.12,.13),.02,sc,43.,1.);
+  edge(l,vec2(-.12,.13),vec2(-.12,0.),.02,sc,44.,1.);
+  edge(l,vec2(-.12,.13),vec2(-.0716,.174),.015,sc,45.,1.);
+  edge(l,vec2(-.0716,.174),vec2(.1684,.174),.02,sc,46.,1.);
+  edge(l,vec2(.12,.13),vec2(.1684,.174),.015,sc,47.,1.);
+  edge(l,vec2(.12,0.),vec2(.1684,.0436),.015,sc,48.,1.);
+  edge(l,vec2(.1684,.0436),vec2(.1684,.174),.02,sc,49.,1.);
+  t=M(t,.06,pen(eN,eD,lw,eS)*eK*.9);
+  // ハンドル
+  vec2 pv=vec2(.17,.075);vec2 en=pv+.065*vec2(cos(uBox.z),sin(uBox.z));
+  t=M(t,.08,pen(l*25.,sdSeg(l,pv,en)*sc,lw*1.2,50.));
+  t=M(t,.75,smoothstep(.018,.01,length(l-en)));
+  t=M(t,.06,pen(l*25.,abs(length(l-en)-.016)*sc,lw,51.));
+  // 箱の下の、こすったような影
+  t-=.1*smoothstep(.03,.0,abs(l.y+.005))*step(-.13,l.x)*step(l.x,.2)*(.5+.5*hatch(p,.15,180.,52.));
+  return t;
+}
+
+// ---- 蛍光灯：空からどこまでも続く二本の吊り線 ----
+vec2 drawTube(vec2 p,vec2 t,vec3 P,float rx,float inten){
+  vec2 c=proj(P);float sc=FF/P.z;float L=.3*sc;
+  float d=sdSeg(p,c-vec2(L,0.),c+vec2(L,0.));
+  vec2 a2=proj(vec3(rx-.27,12.,P.z)),b2=proj(vec3(rx+.27,12.,P.z));
+  float wd=min(sdSeg(p,c+vec2(-L*.9,0.),a2),sdSeg(p,c+vec2(L*.9,0.),b2));
+  t=M(t,.07,smoothstep(PX*1.2,PX*.2,wd)*.6*min(inten*1.5,1.));
+  t+=(1.-t)*inten*(.32*exp(-d/(.06*sc))+.16*exp(-d/(.45*sc)));
+  float th=.018*sc;
+  t=M(t,.14,smoothstep(PX,-PX,sdBox(p-c-vec2(0.,th*1.7),vec2(L*1.03,th*.85)))*min(inten*1.5,1.));
+  t=M(t,.995,smoothstep(th+PX,th-PX,d)*min(inten*1.5,1.));
+  return t;
+}
+
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  FF=uCam.x;HY=uCam.y;CHh=uCam.z;PX=uCam.w;
+  PG=gl_FragCoord.xy/max(1.,uR.y/760.);TO=tooth();
+  vec2 t=vec2(0.,1.);vec4 F=uFi,G=uGi;
+  if(G.z>8.5)t=drawBox(p,t);
+  else if(G.z>7.5)t=drawDoor(p,t);
+  else{
+    float fs=abs(F.z);
+    if(G.z<.5&&(G.w<.5||abs(G.w-2.)<.5)){vec2 u=drawTube(p,t,vec3(F.x,2.3*fs,F.y-.15),F.x,.75);t=mix(t,u,F.w);}
     // 本人は踊っているのに、起きあがった影だけが、頭を抱えて苦しんでいる
     if(F.z<0.&&uMood.z>.01){
       float az=F.y+.5*fs,asc=FF*fs/az;
@@ -605,45 +624,27 @@ void main(){
         float sf=.012+.01*qs.y;
         float ms=smoothstep(sf,-sf,dsm+(vn(qs*vec2(9.,5.)+uT*.3)-.5)*.03);
         float st=.13+.05*(vn(qs*5.)-.5)-.05*hatch(p,.38,150.,7.)+.04*smoothstep(-.06,0.,dsm);
-        t=mix(t,st,ms*.85*uMood.z*F.w*smoothstep(-.1,.15,qs.y+.1));
+        t=M(t,st,ms*.85*uMood.z*F.w*smoothstep(-.1,.15,qs.y+.1));
       }
     }
-    vec2 q=(p-proj(vec3(F.x,0.,F.y)))/sc;q.x*=G.x;
-    if(q.x<-.98||q.x>.98||q.y<-.15||q.y>2.65)continue;
-    float alt=step(2.5,G.w);
-    for(int j=0;j<24;j++)JJ[j]=alt>.5?uK[j]:uJ[j];
-    float bag=abs(G.w-2.)<.5||abs(G.w-4.)<.5?1.:abs(G.w-5.)<.5?2.:0.;
-    vec3 r=fig(q,PX/sc,G.y,step(abs(G.w-1.),.5),bag);
-    if(G.z>1.5){float wd=clamp(G.z-2.,0.,1.);r.x=mix(r.x,.985,wd*wd);}
-    t*=1.-.07*r.z*F.w*(1.-r.y);
-    t=mix(t,r.x,r.y*F.w);
-    if(r.y*F.w>.5)covZ=min(covZ,F.y);
   }
-  // 蛍光灯と、その下のぼんやりした光
-  vec2 tc=proj(uTube.xyz);float tsc=FF/uTube.z;
-  float cy=tc.y-p.y;
-  if(cy>0.){float spr=.3*tsc+cy*.42;t+=(1.-t)*.07*uTube.w*smoothstep(spr,spr*.3,abs(p.x-tc.x))*smoothstep(0.,.06,cy)*exp(-cy*1.6);}
-  t=drawTube(p,t,uTube.xyz,uSh.z+.12,uTube.w);
-  // 光の中の、ゆっくり漂う埃
-  for(int k=0;k<2;k++){
-    vec2 c=p*vec2(46.,46.)+vec2(float(k)*13.1,uT*(.06+.03*float(k)));
-    vec2 id=floor(c);vec2 fc=fract(c)-.5;float hs=h1(id+float(k)*7.);
-    vec2 off=(vec2(h1(id+3.1),h1(id+7.3))-.5)*.6+.12*vec2(sin(uT*.2+hs*30.),cos(uT*.17+hs*20.));
-    float m=step(.94,hs)*smoothstep(.09,.0,length(fc-off));
-    float beam=smoothstep(.3*tsc+max(cy,0.)*.42,0.,abs(p.x-tc.x))*step(0.,cy)*exp(-cy*1.5);
-    t+=(1.-t)*m*beam*.5*uTube.w;
-  }
+  put2(t);
+}`,
+    paper: `${HEAD}${UTIL}vec2 M(vec2 t,float c,float k){return t*(1.-k)+c*k;}
+void put2(vec2 t){float b=t.x,a=t.y-t.x;if(b<0.){a+=b;b=0.;}gl_FragColor=vec4(vec3(b),clamp(1.-a,0.,1.));}
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  FF=uCam.x;HY=uCam.y;CHh=uCam.z;PX=uCam.w;
+  PG=gl_FragCoord.xy/max(1.,uR.y/760.);TO=tooth();
   // 宙にばらまかれた書類：ふつうの紙。少し反って、反りに沿って明るさが変わり、下にうすい影を落とす。
   // うすい罫線と、鉛筆で書いたような、かすれた文字の行（長さはまちまち）。裏返ると、裏から文字がうっすら透ける。
   // 落ちていくうちに、少しずつ灰色にくすんでいく。地面に落ちると、寝て見える
-  for(int k=0;k<14;k++){
-    vec4 P=uPp[k];if(P.w<=0.)continue;
-    vec4 Q=uPq[k];
+  {
+    vec4 P=uFi;vec4 Q=uGi;vec2 t=vec2(0.,1.);
     float pz=floor(Q.w*.5);Q.w-=pz*2.;pz*=.1;
-    if(pz>covZ+.25)continue;     // 手前の人の後ろにある紙は、描かない
     vec2 l=rot(p-P.xy,-P.z)/P.w;
-    if(abs(l.x)>.85||abs(l.y)>1.)continue;
-    float fk=float(k);
+    if(abs(l.x)>.85||abs(l.y)>1.)discard;
+    float fk=uN;
     float sx=max(abs(Q.x),.1);
     float gy=Q.y;
     // 影：宙ではうすく、地面に寝るほど濃く、紙のすぐ下に
@@ -655,7 +656,7 @@ void main(){
     l.y-=Q.z*(l.x*l.x-.12);
     // 角は、ほんの少しだけ丸く、ふちは手でちぎったようにわずかに揺れる
     float pd=sdBox(l,vec2(.405,.565))-.015+.006*(vn(l*vec2(19.,23.)+fk*3.)-.5);
-    if(pd>.05)continue;
+    if(pd>.05){put2(t);return;}
     float lwp=max(.035,PX/P.w*1.2);
     // 紙の地：反りの山は明るく、ふちと谷はわずかに暗い。くすむと、灰色に
     float pt=mix(.96,.6,gy)-.035*(vn(l*6.+fk)-.5)-.02*(vn(l*31.+fk)-.5);
@@ -673,8 +674,44 @@ void main(){
     row*=(.45+.55*vn(vec2(l.x*40.,ri+fk*7.)))*(1.-.55*gy);
     pt=mix(pt,mix(.38,.6,gy),row*mix(.18,.62,fs));
     // 紙のふち：細い鉛筆の線を一本だけ
-    t=mix(t,pt,smoothstep(lwp,-lwp,pd));
-    t=mix(t,.16+.2*gy,pen(l*3.+fk,abs(pd)*P.w*sx,max(.0009,PX*.75),fk+60.)*.7);
+    t=M(t,pt,smoothstep(lwp,-lwp,pd));
+    t=M(t,.16+.2*gy,pen(l*3.+fk,abs(pd)*P.w*sx,max(.0009,PX*.75),fk+60.)*.7);
+      put2(t);
+  }
+}`,
+    fin: `${HEAD}uniform sampler2D uPic;
+${UTIL}${FACE}// ---- 蛍光灯：空からどこまでも続く二本の吊り線 ----
+float drawTube(vec2 p,float t,vec3 P,float rx,float inten){
+  vec2 c=proj(P);float sc=FF/P.z;float L=.3*sc;
+  float d=sdSeg(p,c-vec2(L,0.),c+vec2(L,0.));
+  vec2 a2=proj(vec3(rx-.27,12.,P.z)),b2=proj(vec3(rx+.27,12.,P.z));
+  float wd=min(sdSeg(p,c+vec2(-L*.9,0.),a2),sdSeg(p,c+vec2(L*.9,0.),b2));
+  t=mix(t,.07,smoothstep(PX*1.2,PX*.2,wd)*.6*min(inten*1.5,1.));
+  t+=(1.-t)*inten*(.32*exp(-d/(.06*sc))+.16*exp(-d/(.45*sc)));
+  float th=.018*sc;
+  t=mix(t,.14,smoothstep(PX,-PX,sdBox(p-c-vec2(0.,th*1.7),vec2(L*1.03,th*.85)))*min(inten*1.5,1.));
+  t=mix(t,.995,smoothstep(th+PX,th-PX,d)*min(inten*1.5,1.));
+  return t;
+}
+
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  FF=uCam.x;HY=uCam.y;CHh=uCam.z;PX=uCam.w;
+  PG=gl_FragCoord.xy/max(1.,uR.y/760.);TO=tooth();
+  float t=texture2D(uPic,gl_FragCoord.xy/uR).r;
+  // 蛍光灯と、その下のぼんやりした光
+  vec2 tc=proj(uTube.xyz);float tsc=FF/uTube.z;
+  float cy=tc.y-p.y;
+  if(cy>0.){float spr=.3*tsc+cy*.42;t+=(1.-t)*.07*uTube.w*smoothstep(spr,spr*.3,abs(p.x-tc.x))*smoothstep(0.,.06,cy)*exp(-cy*1.6);}
+  t=drawTube(p,t,uTube.xyz,uSh.z+.12,uTube.w);
+  // 光の中の、ゆっくり漂う埃
+  for(int k=0;k<2;k++){
+    vec2 c=p*vec2(46.,46.)+vec2(float(k)*13.1,uT*(.06+.03*float(k)));
+    vec2 id=floor(c);vec2 fc=fract(c)-.5;float hs=h1(id+float(k)*7.);
+    vec2 off=(vec2(h1(id+3.1),h1(id+7.3))-.5)*.6+.12*vec2(sin(uT*.2+hs*30.),cos(uT*.17+hs*20.));
+    float m=step(.94,hs)*smoothstep(.09,.0,length(fc-off));
+    float beam=smoothstep(.3*tsc+max(cy,0.)*.42,0.,abs(p.x-tc.x))*step(0.,cy)*exp(-cy*1.5);
+    t+=(1.-t)*m*beam*.5*uTube.w;
   }
   // 左上の時計：音楽よりずっと速く、針が回りつづける
   if(uClk.w>.01){
@@ -737,7 +774,8 @@ void main(){
   t=clamp(t,0.,1.);
   vec3 col=vec3(t)*mix(vec3(.95,.975,1.02),vec3(1.035,.99,.905),clamp(smoothstep(.05,.75,t)*(.5+.5*hold)+.15*hold,0.,1.));
   gl_FragColor=vec4(clamp(col,0.,1.),1.);
-}`;
+}`,
+  };
 
   // ---------------------------------------------------------------------
   // WebGL
@@ -775,20 +813,21 @@ void main(){
     if (sum > 9 * 3 * 24) B.classList.add('hd-live');
     else if (++liveChecks >= 6) noGL();
   };
-  const maxFU = gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS) || 64;
-  // 並ぶ人（おじさん・扉から来た二人・遠くに増える同じ人）の数は、使える器の大きさで決める
-  // （影の苦しむ形 11 と、書類の向き 14 の分も、器から引いておく）
-  const NI = clamp(Math.floor((maxFU - 130) / 2), 4, 12);
+  // 並ぶ人（おじさん・扉から来た人・遠くに増える同じ人）の数
+  const NI = 12;
   const CAP = NI - 1;            // おじさんのほかに、画面に入りきる人数
   const NFAR = Math.min(4, CAP); // 遠くに増える、自分の蛍光灯を吊られた人の数
   const NL = NI + 2;            // 並びには、扉とオルゴールも入る
-  const FS = FS_SRC.replace('__NI__', String(NI)).replace('__NL__', String(NL));
   // シェーダーは、組み立てが終わるのを待つあいだ画面を固めないように、できる端末では裏で組み立てる
   // （KHR_parallel_shader_compile）。終わってから、絵を動かしはじめる
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-  const pg = gl.createProgram();
-  gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg);
+  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+  const vs = sh(gl.VERTEX_SHADER, VS), PG = {};
+  for (const n in SRC) {
+    const p = gl.createProgram();
+    gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, SRC[n].replace('__NL__', String(NL)))); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+    PG[n] = p;
+  }
+  const PL = Object.values(PG);
   const pcx = gl.getExtension('KHR_parallel_shader_compile');
   let lost = false;
   cv.addEventListener('webglcontextlost', (e) => {
@@ -798,27 +837,46 @@ void main(){
   });
   const ready = () => {
     if (lost) return;
-    if (!gl.getProgramParameter(pg, gl.LINK_STATUS) || !gl.getShaderParameter(fs, gl.COMPILE_STATUS)) { noGL(); return; }
+    if (PL.some((p) => !gl.getProgramParameter(p, gl.LINK_STATUS))) { noGL(); return; }
     boot();
   };
   if (pcx) {
     const t0 = Date.now();
-    const wait = () => { if (lost) return; if (gl.getProgramParameter(pg, pcx.COMPLETION_STATUS_KHR) || Date.now() - t0 > 60000) ready(); else requestAnimationFrame(wait); };
+    const wait = () => { if (lost) return; if (PL.every((p) => gl.getProgramParameter(p, pcx.COMPLETION_STATUS_KHR)) || Date.now() - t0 > 60000) ready(); else requestAnimationFrame(wait); };
     requestAnimationFrame(wait);
   } else ready();
 
   function boot() {
-  gl.useProgram(pg);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const aLoc = gl.getAttribLocation(pg, 'a');
-  gl.enableVertexAttribArray(aLoc);
-  gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-  const U = {};
-  ['uR', 'uT', 'uCam', 'uJ', 'uS', 'uS2', 'uPq', 'uHd', 'uBod', 'uF', 'uG', 'uTube', 'uDoor', 'uBox', 'uRip', 'uMood', 'uSh', 'uGhost', 'uSky', 'uK', 'uPp', 'uClk', 'uClkA', 'uTx'].forEach((n) => {
-    U[n] = gl.getUniformLocation(pg, n) || gl.getUniformLocation(pg, n + '[0]');
-  });
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  // 同じ値を、それを使うシェーダーだけに渡す
+  const UN = ['uR', 'uT', 'uCam', 'uJ', 'uS', 'uS2', 'uHd', 'uBod', 'uF', 'uG', 'uFi', 'uGi', 'uN', 'uTube', 'uDoor', 'uBox', 'uRip', 'uMood', 'uSh', 'uGhost', 'uSky', 'uClk', 'uClkA', 'uTx', 'uPic'];
+  const UL = {};
+  for (const n in PG) { UL[n] = {}; UN.forEach((u) => { UL[n][u] = gl.getUniformLocation(PG[n], u) || gl.getUniformLocation(PG[n], u + '[0]'); }); }
+  const send = (names, u, fn) => { for (const n of names) if (UL[n][u]) { gl.useProgram(PG[n]); fn(UL[n][u]); } };
+  const ALL = Object.keys(PG);
+  const u4 = (u, a, b, c, d) => send(ALL, u, (l) => gl.uniform4f(l, a, b, c, d));
+  const u4v = (u, v) => send(ALL, u, (l) => gl.uniform4fv(l, v));
+  // 途中の絵を置いておく場所：地面と空の上に、人を重ねた絵
+  const target = () => {
+    const t = gl.createTexture(), b = gl.createFramebuffer();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return { t, b, w: 0, h: 0 };
+  };
+  gl.activeTexture(gl.TEXTURE1);
+  const PIC = target();
+  const sizeTo = (r, w, h) => {
+    if (r.w === w && r.h === h) return;
+    r.w = w; r.h = h;
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, r.t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, r.b);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.t, 0);
+  };
 
   // 時計の文字盤の文字（英語）。この中で一度だけ描いて、絵の具として使う（外から読み込まない）
   (function clockFace() {
@@ -839,7 +897,7 @@ void main(){
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.uniform1i(U.uTx, 0);
+    send(['fin'], 'uTx', (l) => gl.uniform1i(l, 0)); send(['fin'], 'uPic', (l) => gl.uniform1i(l, 1));
   })();
 
   // ---------------------------------------------------------------------
@@ -847,7 +905,7 @@ void main(){
   // ---------------------------------------------------------------------
   const W = () => cv.clientWidth || window.innerWidth;
   const H = () => cv.clientHeight || window.innerHeight;
-  let paused = true, speed = 1, quality = 'auto', scale = (window.devicePixelRatio || 1) > 1.5 ? 0.72 : 1, slow = 0, fast = 0, last = 0;
+  let paused = true, speed = 1, quality = 'auto', scale = 0.5, slow = 0, fast = 0, last = 0, cost = 0, skip = 0; // 小さめから始めて、余裕がある端末だけ細かくする
   let T = 0;
   const S = {};
   function seed() {
@@ -1296,7 +1354,7 @@ void main(){
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cw = Math.max(1, W()), ch = Math.max(1, H());
-    const k = Math.min(dpr, Math.sqrt((PIX[quality] || PIX.auto) / (cw * ch))) * (quality === 'auto' ? scale : 1);
+    const k = Math.min(dpr, Math.sqrt((PIX[quality] || PIX.auto) / (cw * ch))) * (quality === 'auto' ? scale : Math.max(scale, slow > 4 ? 0.5 : 1));
     const w = Math.max(1, Math.round(cw * k)), h = Math.max(1, Math.round(ch * k));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   }
@@ -1311,24 +1369,21 @@ void main(){
     for (let i = 0; i < 24; i++) { JBUF[i * 4] = J[i][0]; JBUF[i * 4 + 1] = J[i][1]; JBUF[i * 4 + 2] = J[i][2]; JBUF[i * 4 + 3] = 0; }
     for (let i = 0; i < 24; i++) { SBUF[i * 2] = PS.J[i][0]; SBUF[i * 2 + 1] = PS.J[i][1]; }
     const mx = ly.mx, mz = ly.mz;
-    gl.viewport(0, 0, cv.width, cv.height);
-    gl.uniform2f(U.uR, cv.width, cv.height);
-    gl.uniform1f(U.uT, T);
-    gl.uniform4f(U.uCam, ly.f, ly.h0, CH, 1 / cv.height);
-    gl.uniform4fv(U.uJ, JBUF);
-    gl.uniform4fv(U.uS, SBUF);
+    send(ALL, 'uR', (l) => gl.uniform2f(l, cv.width, cv.height));
+    send(ALL, 'uT', (l) => gl.uniform1f(l, T));
+    u4('uCam', ly.f, ly.h0, CH, 1 / cv.height);
+    u4v('uS', SBUF);
     // 頭を抱えて苦しむ影：踊る影から、ゆっくり苦しむ形へ移り、また戻る
     const agk = S.ag ? S.ag.k : 0;
     if (agk > 0.001) { const AJ = poseAgony(T - S.ag.t0); for (let i = 0; i < 22; i++) { S2BUF[i * 2] = mix(PS.J[i][0], AJ[i][0], agk); S2BUF[i * 2 + 1] = mix(PS.J[i][1], AJ[i][1], agk); } }
     else for (let i = 0; i < 22; i++) { S2BUF[i * 2] = PS.J[i][0]; S2BUF[i * 2 + 1] = PS.J[i][1]; }
-    gl.uniform4fv(U.uS2, S2BUF);
+    u4v('uS2', S2BUF);
     // 顔は、ときどき、首ごと真横に折れ曲がる（みんな同時に）
     const bc = T / 8.3, bu = (bc - Math.floor(bc)) * 8.3, bsg = Math.floor(bc) % 2 ? 1 : -1;
     const bend = reduce ? 0 : bsg * 1.35 * (bu < 0.3 ? sstep(0, 0.3, bu) : sstep(2.7, 1.7, bu)) * (1 + 0.04 * Math.sin(T * 40));
-    gl.uniform4f(U.uHd, P.yawH, P.pitchH, P.roll + bend, S.smile);
+    u4('uHd', P.yawH, P.pitchH, P.roll + bend, S.smile);
     const KA = S.fz ? poseAlt(S.fz.mode || 'dig', S.fz.mt || 0) : S.fl ? poseAlt('run', S.fl.mt || 0) : P.J;
     for (let i = 0; i < 24; i++) { KBUF[i * 4] = KA[i][0]; KBUF[i * 4 + 1] = KA[i][1]; KBUF[i * 4 + 2] = KA[i][2]; KBUF[i * 4 + 3] = 0; }
-    gl.uniform4fv(U.uK, KBUF);
     PBUF.fill(0); QBUF.fill(0);
     S.papers.slice(-14).forEach((pp, i) => {
       if (pp.Z < 0.5) return;
@@ -1342,13 +1397,11 @@ void main(){
       QBUF[i * 4 + 2] = mix(0.16 * Math.sin(T * 2.3 + (pp.ph || 0) * 3), 0.04, fl);
       QBUF[i * 4 + 3] = Math.round(pp.Z * 10) * 2 + (pp.pin ? 0 : Math.min(fl, 0.999));
     });
-    gl.uniform4fv(U.uPp, PBUF);
-    gl.uniform4fv(U.uPq, QBUF);
     const cr = ly.port ? 0.06 : 0.075;
-    gl.uniform4f(U.uClk, -ly.a / 2 + cr + 0.05, 0.5 - cr - (ly.port ? 0.17 : 0.16), cr, 1);
+    u4('uClk', -ly.a / 2 + cr + 0.05, 0.5 - cr - (ly.port ? 0.17 : 0.16), cr, 1);
     const cm = S.clock * TAU / 1.4;
-    gl.uniform4f(U.uClkA, cm / 12, cm, cm * 7.3, 0);
-    gl.uniform4f(U.uBod, Math.cos(P.Y), S.watch, S.freeze > 0 ? 1 : 0, S.stretch);
+    u4('uClkA', cm / 12, cm, cm * 7.3, 0);
+    u4('uBod', Math.cos(P.Y), S.watch, S.freeze > 0 ? 1 : 0, S.stretch);
     // 並ぶ人（奥から手前の順）
     const items = [];
     const ag = S.ag && S.ag.k > 0.001 ? S.ag : null;
@@ -1368,44 +1421,101 @@ void main(){
     seq.sort((p, q) => q.oz - p.oz);
     FBUF.fill(0); GBUF.fill(0);
     seq.forEach((it, i) => { FBUF[i * 4] = it.x; FBUF[i * 4 + 1] = it.z; FBUF[i * 4 + 2] = it.ag ? -it.s : it.s; FBUF[i * 4 + 3] = it.a; GBUF[i * 4] = it.m; GBUF[i * 4 + 1] = it.lk; GBUF[i * 4 + 2] = it.kid; GBUF[i * 4 + 3] = it.main; });
-    gl.uniform4fv(U.uF, FBUF); gl.uniform4fv(U.uG, GBUF);
+    u4v('uF', FBUF); u4v('uG', GBUF);
     const tubeX = mx + 0.12 + S.tube.x, tubeY = 2.32 + 0.06 * S.stretch, tubeZ = mz - 0.28;
-    gl.uniform4f(U.uTube, tubeX, tubeY, tubeZ, 1 - 0.3 * S.hold);
-    gl.uniform4f(U.uDoor, ly.dx, ly.dz, S.door.ang, S.door.glow);
-    gl.uniform4f(U.uBox, S.box.x, S.box.z, S.box.crank, 0);
+    u4('uTube', tubeX, tubeY, tubeZ, 1 - 0.3 * S.hold);
+    u4('uDoor', ly.dx, ly.dz, S.door.ang, S.door.glow);
+    u4('uBox', S.box.x, S.box.z, S.box.crank, 0);
     RBUF.fill(0);
     S.rip.slice(-6).forEach((r, i) => { RBUF[i * 4] = r[0]; RBUF[i * 4 + 1] = r[1]; RBUF[i * 4 + 2] = r[2]; RBUF[i * 4 + 3] = r[3]; });
-    gl.uniform4fv(U.uRip, RBUF);
-    gl.uniform4f(U.uMood, S.hold, S.stretch, agk, S.look);
+    u4v('uRip', RBUF);
+    u4('uMood', S.hold, S.stretch, agk, S.look);
     // 影：地平線の白い円のほうへ、ありえないほど長く伸びる。長押しで、もっと長く
-    gl.uniform4f(U.uSh, ly.vpX / ly.f, 15 + 12 * S.hold, mx, mz);
+    u4('uSh', ly.vpX / ly.f, 15 + 12 * S.hold, mx, mz);
     const g = S.ghost;
-    if (g.a > 0.004) { const s = toScreen(g.X, g.Y, g.Z); gl.uniform4f(U.uGhost, (s[0] - W() / 2) / H(), (H() / 2 - s[1]) / H(), ly.f / g.Z, g.a); }
-    else gl.uniform4f(U.uGhost, 0, 0, 1, 0);
-    gl.uniform4f(U.uSky, ly.stairs[0], ly.stairs[1], ly.stairs[2], ly.vpX);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (g.a > 0.004) { const s = toScreen(g.X, g.Y, g.Z); u4('uGhost', (s[0] - W() / 2) / H(), (H() / 2 - s[1]) / H(), ly.f / g.Z, g.a); }
+    else u4('uGhost', 0, 0, 1, 0);
+    u4('uSky', ly.stairs[0], ly.stairs[1], ly.stairs[2], ly.vpX);
+    draw(ly, seq);
     checkLive();
   }
 
-  let hugeGap = 0;
+  // 1こまを描く。人・扉・オルゴール・書類は、それがある四角だけを描く
+  const box = (x0, y0, x1, y1) => { // 画面の座標（高さを1とする。まんなかが原点）
+    const h = cv.height, w = cv.width, a = Math.floor(clamp(x0 * h + w / 2, 0, w)), b = Math.floor(clamp(y0 * h + h / 2, 0, h));
+    const c = Math.ceil(clamp(x1 * h + w / 2, 0, w)) - a, d = Math.ceil(clamp(y1 * h + h / 2, 0, h)) - b;
+    if (c < 1 || d < 1) return false;
+    gl.scissor(a, b, c, d); return true;
+  };
+  const tri = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+  let jNow = null;
+  const joints = (b) => { if (jNow === b) return; jNow = b; gl.uniform4fv(UL.fig.uJ, b); };
+  const span = (b) => { let x0 = 9, x1 = -9, y1 = 0; for (let i = 0; i < 24; i++) { x0 = Math.min(x0, b[i * 4]); x1 = Math.max(x1, b[i * 4]); y1 = Math.max(y1, b[i * 4 + 1]); } return [x0 - 0.32, x1 + 0.32, y1 + 0.32]; };
+  function draw(ly, seq) {
+    sizeTo(PIC, cv.width, cv.height);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, PIC.b);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+    gl.useProgram(PG.bg); tri();
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.SCISSOR_TEST);
+    const f = ly.f, py = (Y, Z) => ly.h0 + f * (Y - CH) / Z;
+    // 書類も、奥行きの順に人のあいだへ入れる（手前の人の後ろにある紙は、人に隠れる）
+    const pp = []; for (let k = 0; k < 14; k++) if (PBUF[k * 4 + 3] > 0) pp.push([Math.floor(QBUF[k * 4 + 3] / 2) * 0.1, k]);
+    pp.sort((a, b) => b[0] - a[0]);
+    const paper = (k) => {
+      const x = PBUF[k * 4], y = PBUF[k * 4 + 1], r = PBUF[k * 4 + 3] * 1.35;
+      if (!box(x - r, y - r, x + r, y + r)) return;
+      gl.useProgram(PG.paper);
+      const q = QBUF[k * 4 + 3];
+      gl.uniform4f(UL.paper.uFi, x, y, PBUF[k * 4 + 2], PBUF[k * 4 + 3]); gl.uniform4f(UL.paper.uGi, QBUF[k * 4], QBUF[k * 4 + 1], QBUF[k * 4 + 2], q); gl.uniform1f(UL.paper.uN, k);
+      tri();
+    };
+    const sJ = span(JBUF), sK = span(KBUF);
+    jNow = null;
+    seq.forEach((it, i) => {
+      while (pp.length && pp[0][0] > it.oz + 0.25) paper(pp.shift()[1]);
+      const F = FBUF.subarray(i * 4, i * 4 + 4), G = GBUF.subarray(i * 4, i * 4 + 4);
+      const prop = () => { gl.useProgram(PG.prop); gl.uniform4fv(UL.prop.uFi, F); gl.uniform4fv(UL.prop.uGi, G); tri(); };
+      if (it.kid === 9) { const z = S.box.z, c = f * S.box.x / z, r = f * 0.36 / z; if (box(c - r, py(0, z) - r * 0.3, c + r, py(0, z) + r)) prop(); return; }
+      if (it.kid === 8) { const z = ly.dz, c = f * ly.dx / z, r = f / z; if (box(c - r * 2.6, py(0, z) - r * 1.2, c + r * 2.6, py(0, z) + r * 4)) prop(); return; }
+      if (it.a < 0.01) return;
+      const sc = f * it.s / it.z, cx = f * it.x / it.z, y0 = py(0, it.z);
+      if (it.kid < 0.5 && (it.main < 0.5 || it.main === 2) && box(cx - sc * 1.2, py(1.2 * it.s, it.z), cx + sc * 1.2, 0.5)) prop();
+      else if (it.ag && box(cx - sc * 1.9, y0 - sc * 0.3, cx + sc * 1.9, y0 + sc * 2.9)) prop();
+      const alt = it.main >= 3, sp = alt ? sK : sJ, L0 = it.m < 0 ? -sp[1] : sp[0], R0 = it.m < 0 ? -sp[0] : sp[1];
+      if (!box(cx + sc * L0, y0 - sc * 0.15, cx + sc * R0, y0 + sc * sp[2])) return;
+      gl.useProgram(PG.fig); joints(alt ? KBUF : JBUF);
+      gl.uniform4fv(UL.fig.uFi, F); gl.uniform4fv(UL.fig.uGi, G); tri();
+    });
+    pp.forEach((x) => paper(x[1]));
+    gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, PIC.t);
+    gl.useProgram(PG.fin); tri();
+  }
+
+  // 1こまにかかった時間を、描き終わるまで待って測る。終わる前に次を頼まないので、重い端末でも仕事がたまって固まらない
+  const ONE = new Uint8Array(4);
+  function timed() {
+    const a = performance.now();
+    render();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, ONE);
+    cost = performance.now() - a;
+    if (cost > 250) { scale = Math.max(0.2, scale * 0.6); slow = 9; fast = 0; } // とても重い：すぐに粗くする
+    else if (cost > 26) { if (++slow > 3) { scale = Math.max(0.2, scale * 0.85); slow = quality === 'auto' ? 0 : slow; } fast = 0; }
+    else if (cost < 12) { slow = 0; if (++fast > 24) { scale = Math.min(1, scale * 1.1); fast = 0; } }
+    skip = cost > 60 ? Math.min(12, Math.round(cost / 30)) : cost > 26 ? 1 : 0; // 重いときは、こまを休んでブラウザに手をあける
+  }
+
   function frame(now) {
     if (lost) return;
-    const raw = last ? (now - last) / 1000 : 0.016;
-    const dt0 = Math.min(raw, 0.05);
+    const dt0 = Math.min(last ? (now - last) / 1000 : 0.016, 0.1);
     last = now;
     if (D.hidden) { last = 0; requestAnimationFrame(frame); return; }
     if (!paused) {
-      const dt = dt0 * speed;
-      T += dt;
-      update(dt);
-      render();
-      if (quality === 'auto') {
-        // 重い端末では、すぐに描く画素を減らす（固まったように見えないように）
-        if (raw > 0.2 && raw < 3) { if (++hugeGap >= 2) { scale = Math.max(0.3, scale * 0.72); hugeGap = 0; slow = fast = 0; } } else hugeGap = 0;
-        if (dt0 > 0.034) slow++; else if (dt0 < 0.019) fast++;
-        if (slow > 10) { scale = Math.max(0.3, scale * 0.85); slow = fast = 0; }
-        else if (fast > 300) { scale = Math.min(1, scale * 1.06); slow = fast = 0; }
-      }
+      T += dt0 * speed;
+      update(dt0 * speed);
+      if (skip > 0) skip--; else timed();
     }
     requestAnimationFrame(frame);
   }
@@ -1572,7 +1682,7 @@ void main(){
   };
   if (!entered) {
     // 毒の棟：入る前に、毎回たずねる（保存しないので、毎回）。入口の確認のうしろに、止まった絵を出しておく
-    paused = true; T = 12; warm(); render();
+    paused = true; T = 12; warm(); timed();
     onEnter = () => { go(); if (pauseBtn.focus) pauseBtn.focus(); };
     requestAnimationFrame(frame);
     return;

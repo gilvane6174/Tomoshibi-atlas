@@ -2,6 +2,8 @@
 // 言語は URL の ?lang=en で切り替える（Cookie やブラウザ保存は使わない）。
 // 文言中の <b>…</b> だけは太字として扱い、それ以外のタグは一切解釈しない（すべて文字として表示）。
 
+import { keepTail } from './tail.js';
+
 export const LANGS = ['ja', 'en'];
 let dict = {};
 export let lang = 'ja';
@@ -20,6 +22,7 @@ export async function loadLanguage(code) {
     const res = await fetch(`i18n/${next}.json`, { cache: 'no-cache', signal: ctl.signal });
     if (!res.ok) throw new Error('i18n load failed');
     const words = await res.json();
+    if (!words || typeof words !== 'object' || Object.values(words).some((v) => typeof v !== 'string')) throw new Error('i18n data broken');
     // 全部読めてから、まとめて切り替える（途中や失敗のときに、言語が混ざらないように）
     dict = words;
     lang = next;
@@ -36,7 +39,10 @@ export function t(key, vars = {}) {
 
 // data-i18n / data-i18n-placeholder 属性を持つ要素に文言を入れる
 export function applyStatic(root = document) {
-  for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of root.querySelectorAll('[data-i18n]')) {
+    el.textContent = t(el.dataset.i18n);
+    if (/^H[1-4]$/.test(el.tagName)) keepTail(el); // 見出しは文節の切れ目で折り返す
+  }
   for (const el of root.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
 }
 

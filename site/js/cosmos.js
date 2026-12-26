@@ -439,6 +439,50 @@ const MARIA = [
 ];
 
 // 月の表面の絵。満月（真正面から光が当たる）を前提に、海の濃淡・明るい高地・クレーターと光条を描く
+// 木星：しま模様・大赤斑・渦を、細かい粒だけで描いた絵。光と影は、太陽の向きに合わせてあとから重ねる
+function makeJupiterImage(size) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const c = cv.getContext('2d');
+  const r = rng(516);
+  const R = size / 2;
+  const bell = (v, m, s) => Math.exp(-(((v - m) / s) ** 2));
+  const base = [216, 180, 138];
+  const belt = [150, 100, 70];
+  const pale = [246, 226, 196];
+  const spot = [196, 104, 74];
+  c.fillStyle = 'rgb(200,164,124)';
+  c.beginPath();
+  c.arc(R, R, R * 0.985, 0, Math.PI * 2);
+  c.fill();
+  const n = Math.min(90000, Math.round(size * size * 0.9));
+  const g = Math.max(0.42, size / 520);
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r());
+    const x = Math.cos(a) * d;
+    const y = Math.sin(a) * d;
+    const lon = Math.asin(Math.max(-1, Math.min(1, x / Math.sqrt(Math.max(1e-4, 1 - y * y)))));
+    const v = y + 0.016 * Math.sin(lon * 9 + y * 21) + 0.01 * Math.sin(lon * 23 - y * 34);
+    const b = Math.min(1, bell(v, -0.2, 0.075) + bell(v, 0.17, 0.09) + 0.6 * bell(v, -0.47, 0.035) + 0.55 * bell(v, 0.48, 0.045) + 0.45 * bell(v, 0.7, 0.05) + 0.4 * bell(v, -0.72, 0.06));
+    const w = Math.min(1, 0.8 * bell(v, -0.02, 0.07) + 0.6 * bell(v, 0.33, 0.05) + 0.5 * bell(v, -0.34, 0.04));
+    const e = Math.hypot((lon - 0.42) / 0.2, (y - 0.3) / 0.085);
+    const s = Math.max(0, Math.min(1, (1.08 - e) / 0.25));
+    const rim = e > 1 && e < 1.4 ? 0.55 : 0;
+    const k = 0.84 + 0.32 * r() + (r() > 0.985 ? 0.24 : 0) + 0.05 * Math.sin(e * 9) * s;
+    c.fillStyle = `rgba(${base.map((q, j) => {
+      let u = q + (belt[j] - q) * b * 0.8;
+      u += (pale[j] - u) * Math.max(w, rim) * 0.7;
+      u += (spot[j] - u) * s * 0.85;
+      return Math.min(255, u * k) | 0;
+    }).join(',')},0.92)`;
+    c.beginPath();
+    c.arc(R + x * R * 0.985, R + y * R * 0.985, g * (0.6 + 0.7 * r()), 0, Math.PI * 2);
+    c.fill();
+  }
+  return cv;
+}
+
 function makeMoonImage(size, age) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -1423,7 +1467,20 @@ export class Cosmos {
         ctx.beginPath();
         ctx.arc(px, py, pr, 0, Math.PI * 2);
         ctx.fill();
-        if (pl.bands) {
+        if (pl.id === 'jupiter') {
+          const px2 = Math.min(720, Math.max(96, Math.ceil((pl.r * 2 * (window.devicePixelRatio || 1) * 1.5) / 48) * 48));
+          if (!this.jupiter || this.jupiter.width !== px2) this.jupiter = makeJupiterImage(px2);
+          ctx.drawImage(this.jupiter, px - pr, py - pr, pr * 2, pr * 2);
+          const sh = ctx.createRadialGradient(px + (lx / ll) * pr * 0.5, py + (ly / ll) * pr * 0.5, 0, px + (lx / ll) * pr * 0.12, py + (ly / ll) * pr * 0.12, pr * 1.13);
+          sh.addColorStop(0, 'rgba(255,250,240,0.42)');
+          sh.addColorStop(0.3, 'rgba(255,240,214,0.08)');
+          sh.addColorStop(0.55, 'rgba(14,18,26,0.12)');
+          sh.addColorStop(1, 'rgba(14,18,26,0.94)');
+          ctx.fillStyle = sh;
+          ctx.beginPath();
+          ctx.arc(px, py, pr + 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pl.bands) {
           ctx.save();
           ctx.beginPath();
           ctx.arc(px, py, pr, 0, Math.PI * 2);

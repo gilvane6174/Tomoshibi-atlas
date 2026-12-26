@@ -1,5 +1,5 @@
 // 吉岡美術館 展示ごとの音楽（歌詞なし・その場で合成する環境音楽）。
-// 名前のない庭の専用の写し（preset "garden" だけを、もっと癒しに寄せて書き換えた）。共有の ../museum-bgm.js は変えていない。
+// 名前のない庭の専用の写し（preset "garden" だけを、幻想的で壮大な、癒しの曲に書き換えた）。共有の ../museum-bgm.js は変えていない。
 // ・音は最初は鳴らない。「音：なし」ボタンを押したときだけ鳴る（押すたびに入・切）。
 // ・音はすべてこの場で合成する。音声ファイル・外部の読み込み・保存・通信はない。HTML 文字列の差し込みは使わない。
 // ・ページを隠すと止まり、戻すと続きから鳴る。急に大きな音は出さない。
@@ -51,7 +51,7 @@
     comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
     master.connect(comp); comp.connect(ctx.destination);
     bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
-    verb = ctx.createConvolver(); verb.buffer = makeIR(4.5, 1.1);
+    verb = ctx.createConvolver(); verb.buffer = makeIR(5, 1.6);
     const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
     const dl = ctx.createDelay(2.0); dl.delayTime.value = 0.42;
     const fb = ctx.createGain(); fb.gain.value = 0.38;
@@ -90,6 +90,7 @@
       kalimba: [[1, 1, 1.1], [5.9, 0.12, 0.12], [2, 0.12, 0.4]],
       piano: [[1, 1, 2.2], [2, 0.42, 1.4], [3, 0.2, 0.9], [4, 0.1, 0.6]],
       plip: [[1, 1, 0.09]],
+      harp: [[1, 1, 1.5], [2, 0.36, 0.8], [3.01, 0.12, 0.4]],
       reed: [[1, 1, 0.5], [2, 0.5, 0.45], [3, 0.35, 0.4], [4, 0.2, 0.35]],
     }[kind] || [[1, 1, 1]];
     const wob = o.wob || 0;
@@ -345,73 +346,87 @@
   };
 
   // S-04 名前のない庭：
-  // 結晶の光る洞の中。あたたかい長和音（ニ長調の I・vi・IV・ii・V の柔らかな響き）がゆっくり移り、
-  // 五音音階の、オルゴールとグラスのような音がまばらに落ちる。遠くの水の滴り。低いうなり・不協和はなし。
-  // 花が咲く・花や結晶に触れる・蝶が来る（mu-garden）と、その色にあわせた、和音に溶ける小さな音が鳴る
+  // 幻想的で、壮大で、あたたかい曲（ニ長調、ゆっくりした四拍子）。四つの場面が、息をするようにひとめぐりする。
+  //   一：ハープと、やわらかな和音だけの、静かなはじまり　二：弦がそっと重なり、笛が歌う
+  //   三：合唱のような声・厚い弦・高い旋律がひらく、いちばん大きな山　四：オルゴールがもういちど歌って、静けさへ帰る
+  // 不協和音・うなり・下へずり落ちる音・急な大きい音は使わない。花・結晶・蝶・ときどき訪れる光の出来事（mu-garden）には、いまの和音の音だけを返す
   P.garden = {
-    vol: 0.8,
+    vol: 0.86,
     init() {
-      S.chords = [
-        [38, 45, 54, 57, 64], // D（9度をそえて）
-        [35, 42, 50, 54, 61], // Bm（9度）
-        [43, 50, 54, 59, 62], // Gmaj7
-        [40, 47, 54, 55, 62], // Em9
-        [38, 45, 54, 57, 66], // D
-        [43, 47, 55, 59, 64], // G（6度）
-        [45, 52, 57, 61, 64], // A
-        [42, 49, 54, 57, 64], // F#m7
-      ];
-      S.pad = layerOsc(S.chords[0].map(mf), { type: 'sine', lp: 900, flfo: 0.025, fdepth: 220, gain: 0.11, lfo: 0.05, depth: 0.25, spread: 4 });
-      S.warm = layerOsc(S.chords[0].slice(1, 4).map((m) => mf(m + 12)), { type: 'triangle', lp: 1300, gain: 0.018, lfo: 0.07, depth: 0.5, spread: 6, rv: 0.9 });
-      // 洞の中の、やわらかな空気
-      layerNoise({ type: 'bandpass', freq: 650, q: 0.4, gain: 0.006, lfo: 0.03, depth: 0.6, flfo: 0.02, fdepth: 220, rv: 0.7 });
-      S.drip = 3; S.mel = 5; S.ch = 18; S.ci = 0; S.sh = 9;
-      // 五音音階（ニ長調）：どの和音にも溶けこむ高さだけ
+      const B = 0.8; S.bar = B * 8; S.beat = B; // 和音ひとつ＝八拍（6.4秒）
+      // 和音：[低音, 和音の音…]
+      const A = [[38, 57, 62, 66, 69], [37, 57, 61, 64, 69], [35, 54, 59, 62, 66], [42, 54, 57, 61, 66], [43, 55, 59, 62, 66], [42, 54, 57, 62, 69], [40, 55, 59, 62, 66], [45, 57, 61, 64, 69]];
+      const C = [[43, 55, 59, 62, 66], [45, 57, 61, 64, 69], [42, 57, 61, 66, 69], [35, 54, 59, 62, 66], [40, 55, 59, 62, 67], [45, 57, 61, 64, 67], [38, 57, 62, 66, 69], [38, 57, 62, 64, 69]];
+      // 旋律：和音ごとの [何拍目, 高さ, 長さ（拍）]
+      const m1 = [[[0, 78, 3], [3, 76, 1], [4, 74, 3], [7, 69, 1]], [[0, 76, 4], [4, 73, 2], [6, 76, 2]], [[0, 74, 3], [3, 76, 1], [4, 78, 3], [7, 81, 1]], [[0, 81, 4], [4, 78, 4]], [[0, 83, 3], [3, 81, 1], [4, 79, 2], [6, 78, 2]], [[0, 81, 3], [3, 78, 1], [4, 74, 4]], [[0, 79, 2], [2, 78, 2], [4, 76, 3], [7, 74, 1]], [[0, 76, 6.5]]];
+      const m2 = [[[0, 83, 3], [3, 85, 1], [4, 86, 4]], [[0, 88, 3], [3, 86, 1], [4, 85, 4]], [[0, 81, 2], [2, 85, 2], [4, 90, 4]], [[0, 90, 2], [2, 88, 2], [4, 86, 4]], [[0, 79, 2], [2, 83, 2], [4, 88, 3], [7, 86, 1]], [[0, 85, 4], [4, 88, 2], [6, 85, 2]], [[0, 86, 7]], []];
+      S.score = [{ ch: A, mel: null, str: 0.25, cho: 0, harp: 1, inst: 'none' }, { ch: A, mel: m1, str: 0.7, cho: 0.25, harp: 1, inst: 'flute' }, { ch: C, mel: m2, str: 1.15, cho: 1, harp: 1.25, inst: 'both' }, { ch: A, mel: m1, str: 0.4, cho: 0.35, harp: 0.7, inst: 'box' }];
+      S.sec = 0; S.ci = 0; S.ch = 0.4; S.cur = A[0]; S.now = [];
       S.sc = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86];
+      // 洞の中の、ごくうすい空気の音
+      layerNoise({ type: 'bandpass', freq: 700, q: 0.4, gain: 0.004, lfo: 0.03, depth: 0.5, flfo: 0.02, fdepth: 200, rv: 0.7 });
+      S.drip = 7; S.sh = 11;
       const rel = () => ctx.currentTime - S.t0;
-      const hueNote = (h) => S.sc[Math.max(0, Math.min(S.sc.length - 1, Math.floor((((h % 360) + 360) % 360) / 360 * S.sc.length)))];
-      const idx = (m) => Math.max(0, S.sc.indexOf(m));
+      // いま鳴っている和音の音から、色（0〜360）に合わせてひとつ選ぶ
+      const chordAt = (t) => { let c = S.cur; for (const q of S.now) if (q[0] <= t) c = q[1]; return c.slice(1).map((m) => 72 + (m % 12)).sort((x, y) => x - y); };
+      const hueNote = (h, t) => { const c = chordAt(t); return c[Math.floor((((h % 360) + 360) % 360) / 360 * c.length)]; };
+      const run = (t, n, step, kind, g, up) => { const c = chordAt(t), o = []; for (let k = 0; k < 3; k++) c.forEach((m) => o.push(m - 12 + 12 * k)); if (!up) o.reverse(); for (let i = 0; i < n; i++) note(mf(o[Math.floor(i / n * o.length)]), t + i * step, kind, g * (0.6 + 0.4 * Math.sin(Math.PI * i / n)), { rv: 1.4, ec: 0.22, lp: 4200 }); };
       let lastEv = -9;
       window.addEventListener('mu-garden', (e) => {
         if (!on || !ctx) return;
         const d = e.detail || {}, t = rel() + 0.03;
-        // 自動で咲く花が続いても、音が重なりすぎないように
-        if ((d.t === 'sprout' || d.t === 'bloom') && t - lastEv < 0.9) return;
+        if ((d.t === 'sprout' || d.t === 'bloom') && t - lastEv < 1.1) return; // 花が続けて咲いても、音が重なりすぎないように
         lastEv = t;
-        if (d.t === 'bloom') { const m = hueNote(d.v); note(mf(m), t, 'glass', 0.016, { rv: 1.3, ec: 0.3, lp: 3200 }); note(mf(S.sc[Math.min(S.sc.length - 1, idx(m) + 2)]), t + 0.24, 'glass', 0.009, { rv: 1.3, ec: 0.3, lp: 3200 }); }
-        else if (d.t === 'sprout') note(mf(hueNote(d.v) - 12), t, 'kalimba', 0.016, { rv: 1.1, ec: 0.25, lp: 2400 });
-        else if (d.t === 'touch') { const i = idx(hueNote(d.v)); [0, 2, 4].forEach((k, j) => note(mf(S.sc[Math.min(S.sc.length - 1, i + k)]), t + j * 0.14, j % 2 ? 'glass' : 'box', 0.012, { rv: 1.3, ec: 0.3, lp: 3000 })); }
-        else if (d.t === 'crystal') { const m = hueNote(d.v); note(mf(m + 12), t, 'glass', 0.012, { rv: 1.6, ec: 0.4, lp: 4200 }); note(mf(m), t + 0.05, 'bell', 0.008, { rv: 1.6, ec: 0.3, lp: 2600 }); }
-        else if (d.t === 'butterfly') { note(mf(S.sc[7]), t, 'glass', 0.009, { rv: 1.5, ec: 0.35, lp: 3600 }); note(mf(S.sc[9]), t + 0.3, 'glass', 0.007, { rv: 1.5, ec: 0.35, lp: 3600 }); }
-        else if (d.t === 'wave') { for (let i = 0; i < 7; i++) note(mf(S.sc[1 + i]), t + i * 0.5, 'glass', 0.01, { rv: 1.5, ec: 0.3, lp: 3400 }); }
+        if (d.t === 'bloom') { const m = hueNote(d.v, t); note(mf(m), t, 'glass', 0.014, { rv: 1.4, ec: 0.3, lp: 3400 }); }
+        else if (d.t === 'sprout') note(mf(hueNote(d.v, t) - 12), t, 'kalimba', 0.013, { rv: 1.2, ec: 0.25, lp: 2400 });
+        else if (d.t === 'touch') run(t, 5, 0.12, 'box', 0.012, true);
+        else if (d.t === 'crystal') { const m = hueNote(d.v, t); note(mf(m + 12), t, 'glass', 0.011, { rv: 1.6, ec: 0.35, lp: 4600 }); note(mf(m), t + 0.08, 'box', 0.012, { rv: 1.5, ec: 0.25, lp: 3000 }); }
+        else if (d.t === 'butterfly') { const c = chordAt(t); note(mf(c[1] + 12), t, 'glass', 0.007, { rv: 1.6, ec: 0.3 }); note(mf(c[2] + 12), t + 0.3, 'glass', 0.006, { rv: 1.6, ec: 0.3 }); }
+        else if (d.t === 'wave') run(t, 12, 0.3, 'glass', 0.009, true);
+        else if (d.t === 'heal') { run(t, 18, 0.13, 'harp', 0.02, true); strings(chordAt(t), t + 0.4, 9, 0.007, 1500); }
       });
+      // 音のゆれ（ビブラート）は、全員でひとつを分け合う
+      const vib = ctx.createOscillator(), vg = ctx.createGain(); vib.frequency.value = 4.4; vg.gain.value = 5; vib.connect(vg); vib.start();
+      // 和音をまとめて鳴らす（部品をひと組だけにして、軽くする）。ゆっくり入り、ゆっくり抜ける
+      const group = (ms, t, dur, g, o) => {
+        const t0 = Math.max(ctx.currentTime, t + S.t0), sum = ctx.createGain(), e = ctx.createGain(), p = e.gain; p.setValueAtTime(0, t0); p.linearRampToValueAtTime(g, t0 + o.a); p.setValueAtTime(g, t0 + dur - o.r); p.linearRampToValueAtTime(0, t0 + dur);
+        for (const m of ms) for (const k of o.det) { const os = ctx.createOscillator(); os.type = o.type; os.frequency.value = mf(m); os.detune.value = k; if (o.vib) vg.connect(os.detune); os.connect(sum); os.start(t0); os.stop(t0 + dur + 0.05); if (o.vib) os.onended = () => { try { vg.disconnect(os.detune); } catch (er) { } }; }
+        for (const [type, f0, q0, g0] of o.f) { const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = f0; f.Q.value = q0; sum.connect(f); if (g0 === 1) f.connect(e); else { const h = ctx.createGain(); h.gain.value = g0; f.connect(h); h.connect(e); } }
+        out(e, { rv: o.rv });
+      };
+      // 弦：高さをほんの少しずらした二つの音
+      const strings = S.strings = (ms, t, dur, g, lp) => group(ms, t, dur, g, { type: 'sawtooth', det: [-6, 6], vib: 1, a: 2.4, r: 3.4, rv: 1.1, f: [['lowpass', lp || 1400, 0.3, 1]] });
+      S.pad = (ms, t, dur, g) => group(ms, t, dur, g, { type: 'triangle', det: [0], a: 2, r: 3, rv: 1, f: [['lowpass', 1100, 0.5, 1]] });
+      // 合唱のような、「あー」に近い声
+      S.choir = (ms, t, dur, g) => group(ms, t, dur, g, { type: 'sawtooth', det: [-9, 8], vib: 1, a: 2.6, r: 3.2, rv: 1.5, f: [['bandpass', 640, 3.2, 1], ['bandpass', 1080, 5, 0.5], ['bandpass', 2600, 7, 0.12]] });
+      // 笛：息のまじった、まるい音
+      S.flute = (m, t, dur, g) => { tone(mf(m), t, dur, g, { type: 'sine', a: 0.22, r: 0.5, vib: 9, vibHz: 4.8, rv: 1.3, ec: 0.16 }); tone(mf(m + 12), t, dur, g * 0.16, { type: 'sine', a: 0.3, r: 0.5, rv: 1.3 }); };
     },
     step(t, u) {
-      while (S.drip < u) {
-        // 洞の天井から落ちる水（遠くで、やわらかく響く）
-        note(rr(1000, 1500), S.drip, 'plip', rr(0.01, 0.022), { rv: 1.5, ec: 0.45 });
-        S.drip += rr(3, 9);
-      }
-      while (S.mel < u) {
-        // 子守歌のような、ゆっくりした短い旋律（となりの音へ、そっと動く）
-        const n = Math.floor(rr(3, 6)); let i = Math.floor(rr(3, 7)); let tt = S.mel;
-        for (let k = 0; k < n; k++) {
-          i = Math.max(1, Math.min(S.sc.length - 2, i + pick([-1, -1, 1, 1, 2, -2, 0])));
-          note(mf(S.sc[i]), tt, k % 3 === 2 ? 'glass' : 'kalimba', 0.014, { rv: 1.3, ec: 0.3, lp: 2800 });
-          tt += pick([0.9, 1.1, 1.3, 1.8]);
-        }
-        S.mel = tt + rr(6, 12);
-      }
-      while (S.sh < u) {
-        // 結晶のきらめきのような、高く小さな音（ごくまばら）
-        note(mf(pick([86, 88, 90, 93])), S.sh, 'glass', 0.006, { rv: 1.8, ec: 0.45, lp: 5200 });
-        S.sh += rr(5, 11);
-      }
       while (S.ch < u) {
-        S.ci = (S.ci + 1) % S.chords.length; const ch = S.chords[S.ci];
-        S.pad.to(ch.map(mf), S.ch, 4);
-        S.warm.to(ch.slice(1, 4).map((m) => mf(m + 12)), S.ch, 5);
-        S.ch += 18;
+        const sc = S.score[S.sec], c = sc.ch[S.ci], t0 = S.ch, B = S.beat, len = S.bar, k = S.ci / 7;
+        S.cur = c; S.now.push([t0, c]); if (S.now.length > 6) S.now.shift();
+        // 場面の中でも、少しずつふくらみ、三つめの山の終わりで、ゆるやかに引く
+        const sw = S.sec === 0 ? 0.6 + 0.4 * k : S.sec === 1 ? 0.7 + 0.45 * k : S.sec === 2 ? 0.95 + 0.25 * Math.sin(Math.PI * k) : 1 - 0.45 * k;
+        // 低音と、あたたかい土台
+        tone(mf(c[0]), t0, len + 1.6, 0.075 * sw, { type: 'sine', a: 1.2, r: 2.4, rv: 0.3 }); tone(mf(c[0] + 12), t0, len + 1.6, 0.022 * sw, { type: 'triangle', lp: 500, a: 1.6, r: 2.6, rv: 0.6 });
+        const up = c.slice(1); S.pad(up, t0, len + 2.6, 0.017); S.strings(up, t0, len + 2.8, 0.0085 * sc.str * sw, 1000 + 500 * sc.str * sw);
+        if (sc.str > 0.6) S.strings([c[3] + 12], t0 + 0.2, len + 2.6, 0.0045 * sc.str * sw, 2000);
+        if (sc.cho > 0) S.choir([c[2], c[3] + (sc.cho > 0.8 ? 12 : 0), c[4]], t0, len + 3, 0.02 * sc.cho * sw);
+        // ハープ：低い所から上がって、折り返す
+        const h = [c[0] + 12, c[1], c[2], c[3], c[4], c[2] + 12, c[3] + 12, c[4] + 12, c[2] + 24, c[4] + 12, c[3] + 12, c[2] + 12, c[4], c[3], c[2], c[1]];
+        for (let i = 0; i < 16; i++) { if (S.sec === 0 && S.ci < 2 && i % 2) continue; note(mf(h[i]), t0 + i * B * 0.5 + rr(-0.012, 0.012), 'harp', 0.03 * sc.harp * (0.72 + 0.28 * Math.sin(Math.PI * i / 15)), { rv: 0.9, ec: 0.14, lp: 3600 }); }
+        // 旋律
+        const ml = sc.mel && sc.mel[S.ci]; if (ml) for (const [b0, m, l] of ml) { const tt = t0 + b0 * B, d = l * B; if (sc.inst !== 'box') S.flute(m, tt, d + 0.35, 0.032 * sw); if (sc.inst === 'both') { tone(mf(m), tt, d + 1.2, 0.0075, { type: 'sawtooth', lp: 1700, q: 0.3, a: 0.5, r: 1.2, rv: 1.2 });  S.flute(m - 12, tt, d + 0.35, 0.02); } if (sc.inst === 'box') { note(mf(m), tt, 'box', 0.04, { rv: 1.2, ec: 0.24 }); note(mf(m - 12), tt, 'harp', 0.016, { rv: 1, lp: 2400 }); } }
+        // 山のはじまりと終わりに、きらきらと上がる鈴
+        if ((S.sec === 2 && (S.ci === 0 || S.ci === 7)) || (S.sec === 1 && S.ci === 7)) for (let i = 0; i < 14; i++) note(mf([c[1], c[2], c[3], c[4]][i % 4] + 12 * (1 + Math.floor(i / 5))), t0 + len * 0.42 + i * 0.22, 'glass', 0.009, { rv: 1.6, ec: 0.3, lp: 5200 });
+        S.ci++; if (S.ci > 7) { S.ci = 0; S.sec = (S.sec + 1) % 4; } S.ch += len;
+      }
+      while (S.drip < u) { // 天井から落ちる水。曲と同じ調の高さで、遠くに
+        note(mf(pick([86, 88, 90, 93])), S.drip, 'plip', rr(0.008, 0.016), { rv: 1.6, ec: 0.4 }); S.drip += rr(5, 13);
+      }
+      while (S.sh < u) { // 結晶のきらめき
+        note(mf(pick([86, 90, 93, 98])), S.sh, 'glass', 0.005, { rv: 1.8, ec: 0.4, lp: 5600 }); S.sh += rr(6, 13);
       }
     },
   };

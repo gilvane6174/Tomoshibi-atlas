@@ -346,26 +346,26 @@
             "en": "Pension steps when you leave a spouse's dependency (Japan Pension Service)"
           },
           "desc": {
-            "ja": "会社員の配偶者の扶養に入っている人（第3号）は、収入が増えて扶養を外れたときなどに、国民年金の切り替えの届出が必要です。遅れたときの対応も載っています。",
+            "ja": "会社員の配偶者の扶養に入っている人（第3号）は、収入が増えて扶養を外れたときなどに、市区町村の窓口で国民年金の切り替えの届出が必要です。",
             "jaKana": "ふように はいって いる ひとは、しゅうにゅうが ふえて ふようを はずれた ときなどに、ねんきんの きりかえの とどけが ひつよう です。",
             "en": "Dependent spouses of employees must switch their pension status when, for example, their income rises above the dependency limit."
           },
-          "url": "https://www.nenkin.go.jp/oshirase/topics/2015/20150216-02.html"
+          "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/syuunyuuzouka.html"
         },
         {
           "id": "jp-w-kabe",
           "cat": "work",
           "name": {
-            "ja": "年収の壁への対応（内閣官房）",
-            "jaKana": "ねんしゅうの かべへの たいおう（ないかく かんぼう）",
-            "en": "The \"annual income walls\" (Cabinet Secretariat)"
+            "ja": "パートなどの社会保険の加入条件（日本年金機構）",
+            "jaKana": "パート などの しゃかい ほけんの かにゅう じょうけん（にほん ねんきん きこう）",
+            "en": "Social insurance rules for part-time workers (Japan Pension Service)"
           },
           "desc": {
-            "ja": "扶養内で働く人が気にする社会保険の「106万円」「130万円」の目安と、収入が一時的に増えたときの扱いなどの説明です。税の扶養とは基準が別で、見直しが続いているため最新の内容を確かめてください。",
-            "jaKana": "しゃかい ほけんの「106まんえん」「130まんえん」の めやすの せつめい です。ぜいきんの ふようとは きじゅんが べつ です。",
-            "en": "Explains the social insurance income thresholds for part-time workers and temporary income increases. Tax thresholds are separate and rules keep changing."
+            "ja": "「106万円の壁」のもとになった賃金の条件は、2026年10月になくなりました。いまは、従業員51人以上の会社などで週20時間以上働く人（学生は原則のぞく）は、社会保険に入ります。扶養の「130万円」の目安は別にあり、続いています。",
+            "jaKana": "「106まんえんの かべ」の もとに なった ちんぎんの じょうけんは、2026ねん 10がつに なくなりました。じゅうぎょういん 51にん いじょうの かいしゃ などで しゅう 20じかん いじょう はたらく ひとは、しゃかい ほけんに はいります。ふようの「130まんえん」の めやすは つづいて います。",
+            "en": "The wage condition ended in October 2026. Most part-timers (not students) working 20+ hours a week at firms with 51+ staff now join."
           },
-          "url": "https://www.kantei.go.jp/jp/headline/nennsyuunokabe/index.html"
+          "url": "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html"
         },
         {
           "id": "jp-w-shogai-koyou",

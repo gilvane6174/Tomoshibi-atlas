@@ -8,15 +8,16 @@
 // 自動アクセスを拒否するだけの公的サイトで毎週失敗し、本当に危ないリンクの通知が埋もれていたため）。
 // 週替わりの分担（2026-11-19 追加）：全部で800件を超え、1回では時間の上限（40分）に収まらないおそれがあるため、4つのまとまりに分けて
 // 1週に1つずつ調べる（5週で一巡。2026-12 変更）。LINK_GROUP=auto（既定）で週番号から決め、1〜6 で指定、all で全部（手動実行用）。
-// 最後の取り込み（コミット）からの日数は結果の画面に書くだけ。45日を過ぎたときの知らせは scripts/check-keepalive.mjs が行う。
+// 最後の取り込み（コミット）からの日数は結果の画面に書くだけ。45日を過ぎたときの知らせは scripts/check-monthly.mjs が行う。
 // 転送は最大5回まで実際にたどり、最終的な行き先のページも同じ基準で調べる。
 // アクセスは1件ずつ、間隔をあけて行う（相手のサーバーに負担をかけない）。秘密情報は使わない。
 // 対象：リンク集・都道府県の窓口リンク（どちらもサイトに表示しているものだけ）・手動掲載の原典とリンク・今日の動物たちの原典・説明ページなどの HTML 内のリンク。
 //       自動取得の WHO・CISA・NVD の個別ページは、許可リストの公的機関のドメインで毎日作られるため対象外。
 //       X（旧Twitter）は自動アクセスを受け付けないため対象外（各機関の公式サイトの掲載で確認する）。
 import './lib/node-guard.mjs';
-import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { emergencyUrls, readHealthChecks, humanDue, EMERGENCY_PAGE, EMERGENCY_PAGE_EN } from './lib/health-checks.mjs';
+import { onElsewhere, restingHere } from './lib/host.mjs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { isShownLink } from './lib/link-shown.mjs';
@@ -100,6 +101,18 @@ export function isJapanese(url, where) {
   }
 }
 
+// 「国ごとの緊急の番号」：表の番号が、出典のページにまだ書かれているかを見る（無ければ「要確認」。番号が変わったことに気づくため）
+export function emergencyNumbers(html = readFileSync(resolve(CODE_ROOT, 'site/country-help.html'), 'utf8')) {
+  const out = new Map();
+  for (const m of html.matchAll(/<th scope="row"><a href="(https:\/\/[^"]+)"[\s\S]*?<\/th>((?:<td>[^<]*<\/td>)+)/g)) out.set(m[1], [...new Set(m[2].match(/\d{2,4}/g) || [])]);
+  return out;
+}
+export function missingNumbers(html, numbers) {
+  const { text } = pageSignals(html, 'https://example.jp/');
+  const t = text.normalize('NFKC');
+  return numbers.filter((n) => !new RegExp(`(?<!\\d)${n}(?!\\d)`).test(t));
+}
+
 export function collectUrls() {
   const urls = new Map();
   const add = (url, where) => typeof url === 'string' && url.startsWith('https://') && !/^https:\/\/(x|twitter)\.com\//.test(url) && (urls.has(url) || urls.set(url, where));
@@ -139,6 +152,11 @@ export function collectUrls() {
   for (const name of readdirSync(resolve(CODE_ROOT, 'site')).filter((n) => n.endsWith('.html') && n !== EMERGENCY_PAGE && n !== EMERGENCY_PAGE_EN)) {
     const html = readFileSync(resolve(CODE_ROOT, 'site', name), 'utf8');
     for (const m of html.matchAll(/href="(https:\/\/[^"]+)"/g)) add(m[1].replace(/&amp;/g, '&'), `site/${name}`);
+  }
+  // 美術館の部屋（出典のリンクがあるのは星空の散歩道だけ）も調べる
+  for (const d of readdirSync(resolve(CODE_ROOT, 'site/museum'), { withFileTypes: true }).filter((x) => x.isDirectory())) for (const n of ['index.html', 'index.en.html']) {
+    const f = resolve(CODE_ROOT, 'site/museum', d.name, n);
+    if (existsSync(f)) for (const m of readFileSync(f, 'utf8').matchAll(/href="(https:\/\/[^"]+)"/g)) add(m[1].replace(/&amp;/g, '&'), `site/museum/${d.name}/${n}`);
   }
   return { urls, ev };
 }
@@ -244,7 +262,7 @@ async function readLimited(res) {
 }
 
 // 転送は全体で最大5回まで（別ドメインへの転送も同じ回数に数える）。同じURLへ戻る転送はその時点で止める。
-async function inspect(url) {
+async function inspect(url, numbers = []) {
   let current = url;
   let crossDomain = '';
   const visited = new Set([url]);
@@ -276,6 +294,8 @@ async function inspect(url) {
     if (sign === 'spam') return ['danger', '改ざん・不正な埋め込みの疑い' + (crossDomain ? `（転送先 ${crossDomain}）` : '')];
     if (sign === 'parked') return ['danger', 'メンテナンス中・停止の疑い' + (crossDomain ? `（転送先 ${crossDomain}）` : '')];
     if (visibleLength(text) < 200) return ['review', '中身がほとんど空（JavaScript でしか表示されない、または停止の可能性）'];
+    const gone = missingNumbers(text, numbers);
+    if (gone.length) return ['review', `載せている緊急の番号（${gone.join('・')}）が、出典のページに見つからない。番号が変わっていないか確かめる`];
     // 別ドメインへの転送は、行き先が問題なくても「要確認」（掲載URLを新しい公式URLに直すべきか人が判断する）
     if (crossDomain) return ['review', `別ドメインへ転送（${crossDomain}）。正しい公式の移転なら掲載URLを書き換える`];
     return ['ok', hop ? `同じサイト内で${hop}回転送` : ''];
@@ -319,9 +339,10 @@ async function run() {
   const all = collectUrls();
   const ev = all.ev;
   const groups = selectGroups(process.env.LINK_GROUP);
+  const phones = emergencyNumbers();
   const urls = new Map([...all.urls].filter(([, where]) => groups.includes(groupOfWhere(where))));
   const failOnReview = process.env.FAIL_ON_REVIEW === '1';
-  const idle = daysSinceLastCommit();
+  const idle = onElsewhere() ? null : daysSinceLastCommit(); // 60日で止まるのは GitHub だけの決まり
 // 確認済みの「自動アクセスだけを拒否するサイト」（evidence.json の autoCheck が "blocked-ok"。AIの照合を運用者が認めたもの。期限つき）は、
 // 拒否（403/429）・中身が空のときに失敗にせず「既知」として一覧に出す（毎週の通知が当たり前にならないように）。
 // 危険（証明書・404・改ざん・転送など）は、既知でも必ず失敗にする。
@@ -334,7 +355,7 @@ for (const [url, where] of urls) {
     continue;
   }
   try {
-    const [kind, why] = await inspect(url);
+    const [kind, why] = await inspect(url, phones.get(url));
     if (kind === 'ok') ok++;
     else if (kind === 'review' && knownBlocked.has(url) && /拒否|中身がほとんど空/.test(why)) known.push(`${where}: ${why}（${url}）`);
     else (kind === 'danger' ? danger : review).push(`${where}: ${why}（${url}）`);
@@ -348,6 +369,25 @@ for (const [url, where] of urls) {
     else review.push(`${where}: 接続できない・時間切れ（${msg}）（${url}）`);
   }
   await sleep(WAIT_MS);
+}
+
+// 「危険」は、少し時間をおいてもう一度確かめ、2回とも危険だったものだけを危険にする（相手の一時的な不調で知らせない）
+if (danger.length) {
+  await sleep(60000);
+  for (const line of danger.splice(0)) {
+    const url = (line.match(/（(https:\/\/[^（）\s]+)）$/) || [])[1];
+    let again = 'danger';
+    if (url) {
+      try {
+        again = (await inspect(url))[0];
+      } catch (e) {
+        if (/TimeoutError|AbortError|ECONNRESET|UND_ERR_SOCKET/i.test(String(e?.cause?.code || e?.name || e))) again = 'review';
+      }
+      await sleep(WAIT_MS);
+    }
+    if (again === 'danger') danger.push(line);
+    else review.push(line.replace(/（(https:[^（）\s]+)）$/, '・もう一度見たときは危険ではなかった（$1）'));
+  }
 }
 
 const urlOf = (line) => (line.match(/（(https:\/\/[^（）\s]+)）$/) || [])[1] || '';
@@ -379,7 +419,7 @@ const report = [
   idle === null ? '最後の取り込みからの日数：確認できなかった' : `最後の取り込み（コミット）から ${idle} 日${idle >= KEEPALIVE_DAYS ? `（${KEEPALIVE_DAYS}日を過ぎた。60日で GitHub が定時実行を止めるため、何か1件取り込んでください）` : ''}`,
   '',
   `## 急な病気・けがのページ：運用者が中身を確かめるリンク（${due.length}件。自動の検査の結果とは別に数える）`,
-  `毎月最初の週は今月まだ確認していないものすべて、ほかの週は未確認・期限が近いものを出す。失敗にするのは60日を過ぎて放置したときだけ。確認はAIの照合（2体以上を推奨）を運用者が見て判断する。手順は ops/LINK-SAFETY.md の「急な病気・けがのページの月1回の確認」`,
+  `毎月最初の週は今月まだ確認していないものすべて、ほかの週は未確認・期限が近いものを出す。知らせるのは月に1回のまとめ。確認はAIの照合（2体以上を推奨）を運用者が見て判断する。手順は ops/LINK-SAFETY.md の「急な病気・けがのページの月1回の確認」`,
   ...due.map((d) => `- ${d.where}: ${d.reason}／${autoFlag(d.url)}（${d.url}）`),
   ...(due.length ? [`確かめ終えたら node scripts/mark-health-checked.mjs --by ai2 <URL> … のように、確認した人を付けて記録し、取り込む（期限切れでもリンクは消さない。未確認のリンクだけ出さない）`] : []),
   '',
@@ -410,10 +450,10 @@ const report = [
 console.log(report);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report.split('\n').map((l) => (l.startsWith('- ') ? `- ${mdSafe(l.slice(2))}` : l)).join('\n') + '\n');
 if (!failOnReview) for (const p of review) console.log(`::warning::要確認 ${mdSafe(p).slice(0, 300)}`);
-// 取り込み忘れ（45日）の知らせは、別のステップ（scripts/check-keepalive.mjs）で行う。ここでは結果の画面に日数を書くだけ
+// 取り込み忘れ（45日）の知らせは、別のステップ（scripts/check-monthly.mjs）で行う。ここでは結果の画面に日数を書くだけ
 for (const d of due) console.log(`::${d.hard ? 'error' : 'notice'} title=急な病気・けがのページ：確認が必要::${mdSafe(`${d.where} ${d.reason} ${d.url}`).slice(0, 300)}`);
-// 急な病気・けがの確認は、60日（HEALTH_FAIL_DAYS）を過ぎて放置したときだけ失敗にする。未確認・期限が近いものはお知らせだけ（2026-12。未確認のリンクは公開の画面に出ないため）
-process.exit(danger.length || (failOnReview && review.length) || skipped || hardDue.length ? 1 : 0);
+// 時間切れは次の番で調べるので、4分の1を超えたときだけ失敗にする。確認の期限は、月に1回のまとめ（check-monthly.mjs）が知らせる（2026-12-26 運用者の依頼：知らせを最低限に）
+process.exit(danger.length || (failOnReview && review.length) || skipped * 4 > urls.size ? 1 : 0);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && !restingHere('リンクの安全確認')) await run();

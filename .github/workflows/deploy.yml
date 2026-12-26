@@ -66,6 +66,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      ready: ${{ steps.made.outputs.ready }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -89,21 +91,26 @@ jobs:
         run: node scripts/test.mjs
       - name: Validate curated data
         run: node scripts/validate-data.mjs
+      # 定時の回で失敗したら、この回の公開を見送るだけにする（毎時の知らせを出さない。止まり続けたら1日1回の見回りが知らせる）。手動・main の更新は失敗にする
       - name: Fetch, validate and build
-        run: node scripts/build.mjs
+        id: made
+        run: node scripts/publish-run.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL }} # 公開URL（毎時の公開に必須。canonical・sitemap もこれで作る）
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }} # 任意。Search Console の所有確認用の値
           BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }} # 任意
       - name: Check build output (preview-only files, personal or secret data)
+        if: ${{ steps.made.outputs.ready == 'true' }}
         run: node scripts/check-output.mjs
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - if: ${{ steps.made.outputs.ready == 'true' }}
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
           include-hidden-files: true # .well-known/security.txt（脆弱性の連絡先）を含めるため
 
   deploy:
     needs: build
+    if: ${{ needs.build.outputs.ready == 'true' }} # 組み立てと検査が全部成功した回だけ
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

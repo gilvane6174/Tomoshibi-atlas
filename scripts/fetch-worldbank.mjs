@@ -5,6 +5,7 @@
 // 生成AIはこの処理に関与しない。
 import { fetchJson } from './lib/http.mjs';
 import { readJson } from './lib/safety.mjs';
+import { whyOf } from './lib/fetch-plan.mjs';
 import { WORK_INDICATORS, parseIloSdmx, parseEurostat } from './fetch-labour-ai.mjs';
 
 const { fetchEndpoints, enabledFetchers } = readJson('scripts/allowed-sources.json');
@@ -251,7 +252,7 @@ async function fetchOne(ind, countryIds) {
     return { status: 'ok', ...got };
   } catch (e) {
     console.log(`::warning::${ind.key} を取得できなかった（${e.message}）`);
-    return { status: 'failed', values: {}, count: 0 };
+    return { status: 'failed', values: {}, count: 0, why: whyOf(e) };
   }
 }
 
@@ -265,7 +266,7 @@ export async function buildCompare({ countryIds, offline, now }) {
     else if (offline) indicators.push({ ...base, status: 'notFetched', values: {}, count: 0 });
     else {
       const r = await fetchOne(ind, countryIds);
-      indicators.push({ ...base, status: r.status, values: r.values, count: r.count });
+      indicators.push({ ...base, status: r.status, values: r.values, count: r.count, ...(r.why ? { why: r.why } : {}) });
     }
   }
   return { retrievedAt: offline ? null : now.toISOString(), indicators };

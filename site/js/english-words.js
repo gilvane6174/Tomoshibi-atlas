@@ -45,7 +45,7 @@ function readHash() {
 
 // ---- 表示の流れ：最初の語 → 少しして2つ目 → しばらく置いて、ぼんやり消える → 次へ ----
 const word = $('ewWord'), mean = $('ewMean'), count = $('ewCount');
-let paused = false, timers = [];
+let paused = false, swapping = false, timers = [];
 const clearT = () => { timers.forEach(clearTimeout); timers = []; };
 function set(el, cls) { el.classList.remove('on', 'off'); if (cls) el.classList.add(cls); }
 function show() {
@@ -61,7 +61,9 @@ function show() {
   D.body.classList.toggle('dir-ja', jaFirst);
   [word, mean].forEach((e) => set(e, null));
   // 文字を入れ替えてから、ふわっと出す
+  swapping = true;
   timers.push(setTimeout(() => {
+    swapping = false;
     word.textContent = jaFirst ? ja : en; word.lang = jaFirst ? 'ja' : 'en';
     mean.textContent = jaFirst ? en : ja; mean.lang = jaFirst ? 'en' : 'ja';
     count.textContent = (EN ? 'Word ' : '') + ((idx % list.length) + 1) + ' / ' + list.length + (EN ? '' : ' 語目');
@@ -72,9 +74,18 @@ function show() {
     if (!paused) timers.push(setTimeout(fadeOut, sec));
   }, 120));
 }
+// 自動で流すときは、つらい意味の語（自殺・性暴力・虐殺など）を飛ばす。単語の一覧からは消さず、「前へ」「次へ」や番号で進めば出る
+const QUIET = new Set(('suicide suicidal rape rapist molestation pornography pornographic murder murderer killer killing kill homicide manslaughter '
+  + 'genocide holocaust massacre slaughter slayer assassin assassination decapitation behead dismemberment mutilation strangulation strangle suffocation asphyxiation asphyxiate '
+  + 'electrocution execution hanging torture torturous abuse mistreatment mistreat cruelty atrocity sadism bestiality enslavement slavery slave '
+  + 'corpse morgue autopsy coroner coffin casket cremation bereavement abortion miscarry starvation starve drown fatality death dead die dying deceased persecution persecute decimate ghoul choke extermination exterminate castration stab lethal grenade '
+  + 'hopelessness hopeless despair despairing desperation kidnap abduction overdose gook pervert necropolitics terrorism terrorist gunshot '
+  + 'assault deflower harassment harass bully bullying trauma traumatic beheading infanticide patricide lynch lynching crucify crucifixion genocidal').split(' '));
+const isQuiet = (i) => QUIET.has(String(list[i % list.length]?.[1] || '').toLowerCase());
+function skipQuiet() { for (let n = 0; n < list.length && isQuiet(idx); n++) idx++; }
 function fadeOut() {
   [word, mean].forEach((e) => set(e, 'off'));
-  timers.push(setTimeout(() => { idx++; show(); }, 2300));
+  timers.push(setTimeout(() => { idx++; skipQuiet(); show(); }, 2300));
 }
 function go(d) { idx = (idx + d + list.length) % Math.max(1, list.length); show(); }
 
@@ -87,20 +98,22 @@ function setPause(v) {
   pauseBtn.textContent = v ? (EN ? 'Resume' : '再開') : (EN ? 'Pause' : '一時停止');
   // 止めているあいだは、いまの単語をはっきり見せたまま、読み上げソフトにも伝える
   $('ewCard').setAttribute('aria-live', v ? 'polite' : 'off');
-  if (v) { clearT(); [word, mean].forEach((e) => set(e, 'on')); } else show();
+  if (v && !swapping) { clearT(); [word, mean].forEach((e) => set(e, 'on')); } else show();
 }
 pauseBtn.addEventListener('click', () => setPause(!paused));
-for (const id of ['ewLevel', 'ewOrder']) $(id).addEventListener('change', () => { build(); show(); });
+for (const id of ['ewLevel', 'ewOrder']) $(id).addEventListener('change', () => { build(); skipQuiet(); show(); });
 for (const id of ['ewSpeed', 'ewDir']) $(id).addEventListener('change', () => show());
 const goNum = () => jump(parseInt($('ewNum').value, 10));
 $('ewGo').addEventListener('click', goNum);
 $('ewNum').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goNum(); } });
 D.addEventListener('keydown', (e) => {
-  if (e.target.closest('select, input, textarea, button, a, dialog')) return;
-  if (e.key === ' ') { e.preventDefault(); setPause(!paused); }
+  if (e.target.closest('select, input, textarea, dialog')) return;
+  if (e.key === ' ') { if (e.target.closest('button, a')) return; e.preventDefault(); setPause(!paused); }
   else if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
 });
+// 見ていない間（別のタブ・画面を消したとき）は進めない。戻ったら、今の語から続ける
+D.addEventListener('visibilitychange', () => { if (paused) return; if (D.hidden) clearT(); else show(); });
 
 // ---- 背景：細かな光の粒が集まった、やわらかな塊が漂う。塊はゆっくり呼吸し、鼓動にあわせて粒の輪が広がる ----
 // 明るい表示（html.light）のときは白い背景に淡い青緑の粒。単語・見出し・操作の上では粒を薄くして、文字にかぶらないようにする
@@ -226,7 +239,8 @@ if (x) requestAnimationFrame(frame); // 絵を描けないブラウザでは、�
 
 const startAt = readHash();
 build();
-if (startAt) idx = Math.min(list.length, startAt) - 1;
+if (startAt) { idx = Math.min(list.length, startAt) - 1; skipQuiet(); } // 番号つきのしおりから自動で始まるときも、つらい意味の語は飛ばす
+else skipQuiet();
 // 動きを減らす設定の人には、自動で次へ進まず一時停止から始める
 if (reduce.matches) setPause(true);
 show();

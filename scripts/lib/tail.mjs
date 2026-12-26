@@ -1,6 +1,7 @@
 // 日本語の改行を、言葉の途中で折れないようにする（文字は変えない）。文節の分け方は site/js/tail.js と同じものを使う。
 // ・見出しと、開く部分の題名：文節の切れ目だけで折り返す（<span class="ph"> の中に <wbr> を入れる）
-// ・段落・一覧の項目・リンク：文の終わりのひとまとまり（4〜7文字）を分けない（<span class="nb">）
+// ・段落・一覧の項目・リンク：文の終わりのひとまとまり（4・5文字）を分けない（<span class="nb">）
+// ・短い言葉だけのリンク：途中で折り返さない（<span class="nb">）
 // Safari は日本語の改行の調整が合わず、ふつうの折り返しにしているため、組み立てのときに付ける。
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +24,9 @@ const isParts = (html, at) => {
   return a > html.lastIndexOf('</a>', at) && /^<a [^>]*href="(?:tel:|#)/.test(html.slice(a, at + 1));
 };
 const isKana = (html, at) => /<span class="kana-alt"[^>]*>$/.test(html.slice(Math.max(0, at - 60), at));
-const breakTail = (html) => html.replace(TAIL, (all, text, at) => {
+// 短い言葉だけのリンク（「介護保険」「社会福祉協議会」など。7文字まで。長いものは、前の行が大きく余るので付けない）は、途中で折り返さない
+const SHORT = new RegExp(`(<a (?![^>]*href="(?:tel:|#(?!term-)))[^>]*>)([${JA}A-Za-z0-9・ー]{2,7})(?=</a>)`, 'g');
+const breakTail = (html) => html.replace(SHORT, '$1<span class="nb">$2</span>').replace(TAIL, (all, text, at) => {
   const t = isParts(html, at) || isKana(html, at) ? '' : tailOf(text);
   return t && text.trimStart().length >= t.length + 3 ? `${text.slice(0, -t.length)}<span class="nb">${t}</span>` : all;
 });

@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { fetchBytes } from './lib/http.mjs';
 import { readJson, cleanText, stripTags, isAllowedUrl } from './lib/safety.mjs';
 import { parseFeedDate } from './lib/feed.mjs';
+import { eachBody, firstBody, openCdata } from './lib/xml-read.mjs';
 import { decodeFeed } from './fetch-feeds.mjs';
 import { withinDays } from './importance-rules.mjs';
 
@@ -63,14 +64,14 @@ export const JMA_KINDS = [
 ];
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const decode = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+const decode = (s) => openCdata(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
   if (e[0] === '#') {
     const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
     return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '';
   }
   return ENT[e.toLowerCase()] ?? m;
 });
-const tag = (b, name) => decode(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i').exec(b)?.[1] || '').trim();
+const tag = (b, name) => decode(firstBody(b, name) || '').trim();
 
 // Atom の entry から、種類名・見出し本文・更新日時・発表した気象台だけを取り出す。
 // 全体の形を先に調べる：DOCTYPE・ENTITY は拒否、<feed> で始まり </feed> で閉じていること（途中で切れた応答を使わない）
@@ -79,15 +80,14 @@ export function readJmaAtom(xml) {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('JMA feed: DOCTYPE/ENTITY is not allowed');
   if (!/<feed[\s>]/i.test(xml) || !/<\/feed>\s*$/i.test(xml)) throw new Error('JMA feed: malformed');
   const out = [];
-  for (const m of xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)) {
+  for (const { body: b } of eachBody(xml, 'entry')) {
     if (out.length >= MAX_ENTRIES) break;
-    const b = m[1];
     const title = tag(b, 'title');
     if (!JMA_KINDS.some((k) => k.title.test(title))) continue; // 対象外の電文は読み飛ばす（数が多いため）
     out.push({
       title,
       content: cleanText(stripTags(tag(b, 'content')), 400),
-      office: cleanText(stripTags(tag(/<author[\s>][\s\S]*?<\/author>/i.exec(b)?.[0] || '', 'name')), 40),
+      office: cleanText(stripTags(tag(firstBody(b, 'author') || '', 'name')), 40),
       date: parseFeedDate(tag(b, 'updated')),
     });
   }

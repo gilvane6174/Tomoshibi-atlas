@@ -33,6 +33,7 @@
     const d = read('st-days', 1, 30);
     const water = p * d * 3;
     put('st-water', water);
+    const gal = document.querySelector('[data-gal]'); if (gal) gal.textContent = Number.isFinite(water) ? String(Math.round(water * 2.64172) / 10) : DASH; // 米ガロン（英語版だけ。1リットル＝0.264172米ガロン）
     put('st-bottles', Math.ceil(water / 2));
     put('st-meals', p * d * 3);
   });

@@ -37,7 +37,7 @@
   <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
   <button id="restart" type="button">最初から</button>
-  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
   <button id="immerse" type="button">鑑賞モード</button>
 </div>
 <button id="restore" type="button">操作を表示</button>
@@ -51,8 +51,10 @@
   <p>三年たつと、箱は暗闇に沈みます。右上から青白い手が何本も伸びてきて、大小のサイコロを振ります。出た目の合計が偶数なら、「箱を作る」か「作らない」かを選べます。作れば、やわらかな光の中で真ん中から新しい箱が現れ、また最初の春から始まります。作らなければ、サイコロは腐ってはじけ、腐りが画面を覆っていき、「自然を大切に」という言葉が残ります。合計が奇数なら、選ぶことはできません。手がサイコロを持ち去り、新しい箱は勝手に作られます。</p>
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　考えごとで手が止まらないときに。一年だけ、何もしないでみてください。</p><p><b>用量</b>　木は一本ずつ植えられます。建物も、一つずつ建ちます。サイコロの目は、毎回ちがいます。</p><p><b>注意</b>　見ていないあいだに休めるのは、庭だけではありません。</p></div>
 </section>
-<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>箱の中に触れる</b>そこに木が一本生えて、ゆっくり育つ</li><li><b>「一季節すすめる」</b>季節を一つ早送りする。三年（十二の季節）で箱の交換へ</li><li><b>一年、何もしない</b>一度触れたあとなら、建物は下りてこず、芽が出る</li><li><b>箱の交換</b>サイコロの合計が偶数なら「箱を作る」「作らない」を選べる</li></ul></section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>スマホで画面をタップする</b>次の季節へすすむ</li><li><b>箱の中に触れる</b>そこに木が一本生えて、ゆっくり育つ</li><li><b>「一季節すすめる」</b>季節を一つ早送りする。三年（十二の季節）で箱の交換へ</li><li><b>一年、何もしない</b>一度触れたあとなら、建物は下りてこず、芽が出る</li><li><b>箱の交換</b>サイコロの合計が偶数なら「箱を作る」「作らない」を選べる</li></ul></section>
 
+<script src="../museum-quality.js"></script>
+<script src="../museum-grain.js"></script>
 <script src="exhibit.js"></script>
 <script src="bgm.js" data-preset="diorama"></script>
 <script src="../museum-ui.js"></script>

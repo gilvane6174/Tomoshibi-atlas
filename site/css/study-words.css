@@ -7,10 +7,10 @@ body.sw-ps { background: #120c22; color: #f3ecf6; --sw-acc: #e7c8ff; --sw-acc2: 
 body.sw .doc-top { position: sticky; z-index: 5; }
 .sw-main { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 8px 20px 64px; }
 .sw-head { text-align: center; padding: 18px 0 4px; }
-.sw-eyebrow { margin: 0; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--sw-acc); opacity: .8; }
+.sw-eyebrow { margin: 0; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--sw-acc); opacity: .8; } html.light .sw-eyebrow { opacity: 1; }
 .sw-head h1 { margin: 10px 0 6px; font-family: var(--sw-font); font-weight: 500; font-size: clamp(26px, 4.6vw, 40px); letter-spacing: .1em; }
-.sw-h1sub { display: block; margin-top: 6px; font-size: .42em; letter-spacing: .32em; opacity: .82; }
-.sw-lead { max-width: 46em; text-wrap: var(--wrap-head, balance); margin: 8px auto 0; font-size: 14.5px; line-height: 1.9; opacity: .9; }
+.sw-h1sub { display: block; margin-top: 6px; font-size: max(.42em, 12px); letter-spacing: .32em; opacity: .82; }
+.sw-lead { max-width: 46em; text-wrap: var(--wrap-text, pretty); margin: 8px auto 0; font-size: 14.5px; line-height: 1.9; opacity: .9; }
 .sw-note { position: relative; text-align: left; max-width: 40em; margin: 12px auto 0; padding: 10px 40px 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.8; background: var(--sw-panel); border: 1px solid var(--sw-line); }
 .sw-note a { color: var(--sw-acc); }
 
@@ -53,7 +53,7 @@ body.sw button:focus-visible, body.sw select:focus-visible, body.sw input:focus-
 .sw-items { list-style: none; margin: 0; padding: 0; }
 .sw-items li { padding: 10px 2px; border-bottom: 1px solid var(--sw-line); }
 .sw-li-t { margin: 0; font-family: var(--sw-font); font-size: 16px; }
-.sw-li-k { margin-left: 10px; font-family: inherit; font-size: 11px; letter-spacing: .08em; color: var(--sw-acc); }
+.sw-li-k { margin-left: 10px; font-family: inherit; font-size: 12px; letter-spacing: .08em; color: var(--sw-acc); }
 .sw-li-d { margin: 4px 0 0; font-size: 14px; line-height: 1.75; opacity: .92; }
 .sw-list #swMore { display: block; margin: 12px auto 0; }
 

@@ -352,7 +352,7 @@
       },
       "summary": {
         "ja": "厚生労働省によれば、自殺予防週間（9月10日〜16日）に電話・SNS相談の体制を拡充し、主にこども・若者に向けて相談を呼びかける啓発を行うとした。相談窓口は「まもろうよ こころ」で紹介している。",
-        "en": "MHLW said it would expand phone and SNS counselling in Suicide Prevention Week (10–16 Sept) and run campaigns urging mainly children and youth to seek help. Contacts are on its Mamorouyo Kokoro site."
+        "en": "MHLW said it would expand phone and social media counselling in Suicide Prevention Week (10–16 Sept) and run campaigns urging mainly children and youth to seek help. See its Mamorouyo Kokoro site."
       },
       "attribution": {
         "ja": "厚生労働省の発表（2026年9月）によれば",
@@ -2335,11 +2335,11 @@
       "layer": "research",
       "title": {
         "ja": "7府省庁、SNS事業者になりすまし詐欺広告対策の強化を合同要請",
-        "en": "Seven Japanese ministries jointly ask SNS firms to curb impersonation scam ads"
+        "en": "Seven ministries ask social media firms to curb impersonation scam ads"
       },
       "summary": {
         "ja": "消費者庁・警察庁・金融庁・デジタル庁・総務省・法務省・経済産業省が、SNS等を提供する大規模事業者に対し、なりすまし詐欺広告への対策強化を文書で要請した。",
-        "en": "The CAA, NPA, FSA, Digital Agency, MIC, MOJ and METI sent a written request to large SNS and similar service providers to strengthen measures against impersonation scam ads."
+        "en": "The CAA, NPA, FSA, Digital Agency, MIC, MOJ and METI sent a written request to large social media and similar service providers to strengthen measures against impersonation scam ads."
       },
       "attribution": {
         "ja": "消費者庁の発表（2026年8月）によれば",
@@ -2438,7 +2438,7 @@
       },
       "summary": {
         "ja": "令和8年8月末までの特殊詐欺の認知件数は29,687件、被害額は2,360.7億円で前年同期より588.4億円増えた。SNS型投資詐欺の被害額は937.4億円で、不安な時は#9110や188への相談を呼びかけている。",
-        "en": "By end-August 2026, 29,687 fraud cases and ¥236.07bn in losses (+¥58.84bn YoY) were recorded; SNS investment fraud losses were ¥93.74bn. People in doubt are urged to call #9110 or 188."
+        "en": "By end-August 2026, 29,687 fraud cases and ¥236.07bn in losses (+¥58.84bn YoY) were recorded; social media investment fraud losses were ¥93.74bn. People in doubt are urged to call #9110 or 188."
       },
       "attribution": {
         "ja": "警察庁の発表（2026年10月）によれば",
@@ -4368,7 +4368,7 @@
       },
       "summary": {
         "ja": "警察庁によれば、2026年9月末の特殊詐欺の認知件数は33,329件、被害額は約2,610.4億円（暫定値）で、前年同期より件数・額とも増えた。被害額はSNS型投資詐欺が991.0億円で最も多く、ニセ警察詐欺が842.8億円で続く。2026年からSNS型投資詐欺・ロマンス詐欺も含む集計。不安なときは #9110 へ。",
-        "en": "33,329 cases and about 261.04 billion yen by end of September 2026 (preliminary), both up. From 2026 the count includes SNS investment and romance scams. Advice: #9110."
+        "en": "33,329 cases and about 261.04 billion yen by end of September 2026 (preliminary), both up. From 2026 the count includes social media investment and romance scams. Advice: #9110."
       },
       "attribution": {
         "ja": "警察庁の発表（2026年11月）によれば",
@@ -4401,7 +4401,7 @@
       },
       "summary": {
         "ja": "警察庁によれば、2026年10月末の特殊詐欺の認知件数は36,931件、被害額は約2,864.2億円（暫定値）で、前年同期より件数・額とも増えた。被害額はSNS型投資詐欺が1,041.5億円で最も多く、ニセ警察詐欺が970.8億円で続く。2026年からSNS型投資詐欺・ロマンス詐欺も含む集計。不安なときは #9110 へ。",
-        "en": "36,931 cases and about 286.42 billion yen by end of October 2026 (preliminary), both up. From 2026 the count includes SNS investment and romance scams. Advice: #9110."
+        "en": "36,931 cases and about 286.42 billion yen by end of October 2026 (preliminary), both up. From 2026 the count includes social media investment and romance scams. Advice: #9110."
       },
       "attribution": {
         "ja": "警察庁の発表（2026年12月）によれば",
@@ -6013,8 +6013,8 @@
         "en": "Japan’s National Cybersecurity Office and IPA publish year-end security guidance"
       },
       "summary": {
-        "ja": "長い休みの前に、緊急時の連絡体制、外部に公開しているシステムや使っていない機器の確認、ソフトの更新、保有するデータの最小化などを確かめるよう呼びかけた。主に企業・組織向け。IPAの相談窓口は年末年始に対応を休止する（期間は各窓口の案内で確認）。",
-        "en": "Organisations are urged to check emergency contacts, public-facing systems, unused devices and updates, and keep stored data minimal before the holiday. IPA help desks close over the break."
+        "ja": "長い休みの前に、緊急時の連絡体制、外部に公開しているシステムや使っていない機器の確認、ソフトの更新、保有するデータの最小化などを確かめるよう呼びかけた。主に企業・組織向け。IPAの2つの相談窓口（サイバーセキュリティ・不正アクセス）は、12月29日から1月3日まで休む。",
+        "en": "Organisations are urged to check emergency contacts, public-facing systems, unused devices and updates, and keep stored data minimal before the holiday. IPA help desks close 29 Dec-3 Jan."
       },
       "attribution": {
         "ja": "内閣官房 国家サイバー統括室とIPAの公表によれば",
@@ -6030,7 +6030,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-12-17",
-      "checkedAt": "2026-12-17",
+      "checkedAt": "2026-12-27",
       "source": {
         "name": "情報処理推進機構 / Information-technology Promotion Agency (IPA)",
         "url": "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html"
@@ -6079,7 +6079,7 @@
         "en": "JMA issues Hokkaido/Sanriku subsequent-quake advisory (12:15 AM, 19 Dec 2026)"
       },
       "summary": {
-        "ja": "12月18日21時54分ごろの北海道東方沖の地震（最大震度5強）が発表の基準を満たした。大きな地震が必ず起きるという知らせではないが、北海道から千葉県の対象地域では、しばらくの間、すぐに逃げられる備えなどを確かめる。呼びかけの期間や最新の状況は気象庁・防災庁の発表で確かめてください。",
+        "ja": "12月18日21時54分ごろの北海道東方沖の地震（最大震度5強）が発表の基準を満たした。大きな地震が必ず起きるという知らせではないが、北海道から千葉県の対象地域に、12月25日22時まで、すぐ逃げられる備えを呼びかけた。期間のあとも、日頃の備えは続ける。最新の状況は気象庁・防災庁の発表で確かめてください。",
         "en": "The quake off eastern Hokkaido at about 9:54 PM on 18 Dec (max intensity 5+) met the criteria. It is not a forecast; areas from Hokkaido to Chiba should check they can flee fast. See JMA for updates."
       },
       "attribution": {
@@ -6142,16 +6142,16 @@
       "id": "disaster-2026-jpn-hokkaido-sanriku-subsequent-quake-1221",
       "layer": "disaster",
       "title": {
-        "ja": "北海道・三陸沖後発地震注意情報：「特別な備え」の呼びかけは12月25日22時まで",
-        "en": "Hokkaido/Sanriku advisory: extra readiness call runs to 10 PM JST, 25 Dec 2026"
+        "ja": "北海道・三陸沖後発地震注意情報：「特別な備え」の呼びかけは12月25日22時に終了",
+        "en": "Hokkaido/Sanriku advisory: extra readiness call ended at 10 PM JST, 25 Dec 2026"
       },
       "summary": {
-        "ja": "政府は、12月18日の北海道東方沖の地震（M7.4・暫定値）から1週間、北海道から千葉県の太平洋側を中心とする対象地域に、すぐ逃げられる備えを呼びかけた。期間は12月25日22時までの予定。大きな地震が必ず起きるという知らせではなく、期間が終わったあとも日頃の備えは続ける。最新の状況は気象庁・防災庁の発表で確かめてください。",
-        "en": "After the M7.4 (preliminary) quake of 18 Dec, areas from Hokkaido to Chiba were asked to be ready to flee at once, until 10 PM JST on 25 Dec. Everyday preparedness should continue after that. See JMA."
+        "ja": "12月18日の北海道東方沖の地震を受けた、すぐ逃げられる備えの呼びかけは、12月25日22時に終わった。大きな地震の心配がなくなったという意味ではない。千島海溝・日本海溝沿いは、ふだんから大きな地震と津波が迫っていると考えられている地域。家具の固定や、避難場所と道の確認など、日頃の備えは続ける。",
+        "en": "The call for extra readiness after the 18 Dec quake ended at 10 PM JST on 25 Dec. The risk is not gone: a major quake and tsunami remain a threat here. Secure furniture and check evacuation routes."
       },
       "attribution": {
-        "ja": "気象庁の資料（2026年12月21日）によれば",
-        "en": "According to the JMA (21 December 2026)"
+        "ja": "防災庁の発表（2026年12月25日）によれば",
+        "en": "According to Japan's National Disaster Management Agency (25 December 2026)"
       },
       "tags": [
         "disaster"
@@ -6162,11 +6162,11 @@
       ],
       "placeBasis": "reported_country",
       "importance": "major",
-      "publishedAt": "2026-12-21",
-      "checkedAt": "2026-12-23",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
       "source": {
-        "name": "気象庁 / Japan Meteorological Agency",
-        "url": "https://www.jma.go.jp/jma/press/2612/21a/kaisetsu202612211600.pdf"
+        "name": "防災庁 / National Disaster Management Agency",
+        "url": "https://www.bousai.go.jp/pdf/261225_2200.pdf"
       },
       "sourceType": "public_agency",
       "nature": "official"
@@ -6513,7 +6513,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-12-18",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-26",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
         "url": "https://www.mhlw.go.jp/stf/newpage_78152.html"
@@ -6745,6 +6745,537 @@
         "url": "https://www.mhlw.go.jp/content/001781849.pdf"
       },
       "sourceType": "public_agency"
+    },
+    {
+      "id": "prevent-2026-jpn-influenza-week51",
+      "layer": "prevent",
+      "title": {
+        "ja": "インフルエンザ、全国の定点当たり19.81人（2026年第51週）",
+        "en": "Japan: influenza at 19.81 per sentinel site in week 51 of 2026"
+      },
+      "summary": {
+        "ja": "12月14日〜20日の全国の報告数は73,904人、1定点当たり19.81人で、前の週（22.41人）より減った。都道府県別では宮城県（34.11人）と岩手県（31.86人）が多い。次の発表は2027年1月7日の予定。最新の数字は厚生労働省のページで確かめてください。",
+        "en": "73,904 cases were reported for 14–20 December, 19.81 per sentinel site, down from 22.41 the week before. Miyagi (34.11) and Iwate (31.86) were highest. The next release is due on 7 January 2027."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表（2026年12月）によれば",
+        "en": "According to MHLW (December 2026)"
+      },
+      "tags": [
+        "statistics"
+      ],
+      "topic": "jpn-influenza-weekly-2026",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/content/001785679.pdf"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-covid-week51",
+      "layer": "prevent",
+      "title": {
+        "ja": "新型コロナ、全国の定点当たり1.17人（2026年第51週）",
+        "en": "Japan: COVID-19 at 1.17 per sentinel site in week 51 of 2026"
+      },
+      "summary": {
+        "ja": "厚生労働省によれば、12月14日〜20日の全国の報告は4,365人、1定点当たり1.17人で、前の週（1.07人）より少し増えた。都道府県別では、北海道（5.34人）と青森県（5.10人）が多い。次の発表は2027年1月7日の予定。最新の数字は、厚生労働省のページで確かめてください。",
+        "en": "4,365 cases were reported for 14-20 December, 1.17 per sentinel site (1.07 the week before). Hokkaido (5.34) and Aomori (5.10) were highest. The next release is due on 7 January 2027."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表（2026年12月）によれば",
+        "en": "According to the Ministry of Health, Labour and Welfare (December 2026)"
+      },
+      "tags": [
+        "statistics"
+      ],
+      "topic": "jpn-covid-weekly-2026",
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/content/001785870.pdf"
+      },
+      "sourceType": "public_agency"
+    },
+    {
+      "id": "welfare-2026-jpn-myna-portal-suspended",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：マイナポータルの電子申請に不正アクセス、約30万人分の情報が漏れたおそれ　申請は停止中",
+        "en": "Japan: Myna Portal breach may affect 300,000 people; applications down"
+      },
+      "summary": {
+        "ja": "デジタル庁は、約30万人分の氏名・住所などが漏れたおそれがあると発表した（一部はマイナンバーや口座番号も。数は変わることがある）。年金・雇用保険・引っ越しなどの電子申請は停止中で、急ぐときは窓口か郵送で。同庁などを名乗る連絡のリンクは開かない。12月29日0時〜1月4日8時30分は全体が使えない予定。マイナ保険証は使える。",
+        "en": "Data of about 300,000 people may have leaked. Online applications are down: apply in person or by post. Beware of messages posing as the agency. Off 29 Dec-4 Jan. Health insurance cards still work."
+      },
+      "attribution": {
+        "ja": "厚生労働省とデジタル庁の案内（2026年12月25日）によれば",
+        "en": "According to the MHLW and the Digital Agency (25 December 2026)"
+      },
+      "tags": [
+        "support",
+        "security"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78404.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official",
+      "links": [
+        {
+          "label": "デジタル庁の発表（2026年12月25日） / Digital Agency",
+          "url": "https://www.digital.go.jp/press/20261225_01"
+        }
+      ]
+    },
+    {
+      "id": "prevent-2026-jpn-refrigerator-ice-maker-recall",
+      "layer": "prevent",
+      "title": {
+        "ja": "冷蔵庫の自動製氷機の部品を自主回収　冷蔵庫としては使い続けられる",
+        "en": "Japan: recall of ice-maker parts in home refrigerators"
+      },
+      "summary": {
+        "ja": "6社の家庭用冷蔵庫の一部で、自動製氷機の給水ポンプの部品が国の材質の基準に合わないおそれがあり、材質の検査では基準を超えた値も出ている。水に溶け出すかの検査は、終わった分では検出されていない。心配なときは製氷皿で氷を作る方法もある。対象の機種は、厚生労働省のページから確かめられる。",
+        "en": "Ice-maker pump parts from six companies may fail a material standard; some tests exceeded it. Tests finished so far found nothing leaching into water. Ice trays are an option."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表（2026年12月25日・第2報）によれば",
+        "en": "According to the MHLW (second report, 25 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78339.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-snow-escalator",
+      "layer": "prevent",
+      "title": {
+        "ja": "スキー場の「スノーエスカレーター」、降り口で子どもが巻き込まれる事故に注意",
+        "en": "Japan: children caught at the exit of ski-area conveyor lifts"
+      },
+      "summary": {
+        "ja": "ベルトの上に立って雪の上を移動する設備の降り口で、子どもの服や腕が巻き込まれ、亡くなった事故も起きている。立ったまま乗る。マフラーや長いひもは身につけない。大人は、子どもが座ったり寝転んだりしないよう目を離さない。",
+        "en": "Clothing and arms have been caught at the exits of belt conveyors at ski areas, with one death. Stay standing, avoid scarves and loose cords, and keep watching children so they do not sit or lie down."
+      },
+      "attribution": {
+        "ja": "消費者庁の案内（2026年12月25日）によれば",
+        "en": "According to the Consumer Affairs Agency (25 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "消費者庁 / Consumer Affairs Agency, Japan",
+        "url": "https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20261225/"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-kokusen-esta-agents",
+      "layer": "crime",
+      "title": {
+        "ja": "ESTAなどの申請代行サイトに注意　検索の上位が公式とは限らない",
+        "en": "Japan: travel authorization agency sites mistaken for official ones"
+      },
+      "summary": {
+        "ja": "海外旅行の電子渡航認証で、検索の上に出たサイトを政府の公式と思って申し込み、約2万8,000円を請求されたという相談がある。申し込みのあとは取り消しにくい。先に公式のアドレスかを確かめる。困ったら188へ。",
+        "en": "Some travellers applied through agency sites ranked high in search results; one was charged about 28,000 yen. Check that the address is official first. In Japan, call 188 for advice."
+      },
+      "attribution": {
+        "ja": "国民生活センターの発表（2026年12月15日）によれば",
+        "en": "According to the National Consumer Affairs Center of Japan (15 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "国民生活センター / National Consumer Affairs Center of Japan",
+        "url": "https://www.kokusen.go.jp/news/data/n-20261215_1.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-squeeze-toy-burns",
+      "layer": "prevent",
+      "title": {
+        "ja": "やわらかいおもちゃ「スクイーズ」、電子レンジで温めないで",
+        "en": "Japan: do not microwave soft squeeze toys"
+      },
+      "summary": {
+        "ja": "子どものやけどや飲み込みの事故が、約5年間で9件登録されている。テストでは30秒の加熱でも表面が最大100℃ほどになり、熱い中身がもれた。温めない、暖房のそばに置かない、小さい子の手の届かない所にしまう。",
+        "en": "Nine accidents to young children (burns or swallowing) in about five years. In tests, 30 seconds of microwaving brought surfaces to about 100°C. Do not heat them or leave them near heaters."
+      },
+      "attribution": {
+        "ja": "国民生活センターの発表（2026年12月10日）によれば",
+        "en": "According to the National Consumer Affairs Center of Japan (10 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "国民生活センター / National Consumer Affairs Center of Japan",
+        "url": "https://www.kokusen.go.jp/news/data/n-20261210_1.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-senior-housing-search-offline",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：サービス付き高齢者向け住宅を探す国のサイトが停止中",
+        "en": "Japan: national search site for serviced senior housing is offline"
+      },
+      "summary": {
+        "ja": "運営する協会のシステムが不正アクセスを受け、登録している事業者と自治体の情報が漏れたため、全部の機能を止めている。入居者の情報は、もともと扱っていない。住まいを探すときは、市区町村の窓口や地域包括支援センターへ。",
+        "en": "The site was shut down after unauthorized access exposed data on registered operators and local governments. It does not hold residents’ data. To look for housing, ask your municipal office."
+      },
+      "attribution": {
+        "ja": "国土交通省の発表（2026年12月25日）によれば",
+        "en": "According to the MLIT (25 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism",
+        "url": "https://www.mlit.go.jp/report/press/house07_hh_000322.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "research-2026-drc-ebola-december",
+      "layer": "research",
+      "title": {
+        "ja": "エボラ出血熱、コンゴ民主共和国で確定した患者は1万2,550人（12月2日時点）",
+        "en": "Ebola in DR Congo: 12,550 confirmed cases as of 2 December 2026"
+      },
+      "summary": {
+        "ja": "コンゴ民主共和国では、12月2日時点で6,209人が亡くなった。ケニアで9人、ナイジェリアで1人の患者も確認された。ウガンダの流行は8月27日に終息。WHOは11月18日にも、国際的な緊急事態にあたるとした。国内で一般の人に広がる可能性は極めて低いと評価されている。渡航の前に、外務省の危険情報を確かめてください。",
+        "en": "6,209 people have died there. Kenya has reported 9 cases and Nigeria 1. Uganda’s outbreak ended on 27 Aug. JIHS rates the chance of spread in Japan as extremely low. Check travel advice before you go."
+      },
+      "attribution": {
+        "ja": "国立健康危機管理研究機構の資料（2026年12月7日）によれば",
+        "en": "According to the Japan Institute for Health Security (7 December 2026)"
+      },
+      "tags": [
+        "statistics"
+      ],
+      "topic": "bundibugyo-ebola-outbreak",
+      "countries": [
+        "COD",
+        "UGA",
+        "KEN",
+        "NGA"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-07",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "国立健康危機管理研究機構 / Japan Institute for Health Security (JIHS)",
+        "url": "https://id-info.jihs.go.jp/risk-assessment/ebola-virus-disease/20261207/index.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "research-2026-chn-mers-urumqi",
+      "layer": "research",
+      "title": {
+        "ja": "中国・ウルムチ市でMERS（中東呼吸器症候群）の患者3人を確認",
+        "en": "MERS: three confirmed cases in Urumqi, China"
+      },
+      "summary": {
+        "ja": "12月18日、中国の当局が患者3人（うち1人死亡）をWHOに報告した。12月16日時点で、二次感染の報告はない。日本への影響は、いまの情報では限られると評価されているが、続報に注意が必要。海外では、ラクダに触れたり、生の乳や加熱が足りない肉を口にしたりしない。",
+        "en": "China reported 3 cases (1 death) to WHO on 18 Dec. No onward spread was reported as of 16 Dec. JIHS sees limited impact on Japan for now. Abroad, avoid camels, raw milk and undercooked meat."
+      },
+      "attribution": {
+        "ja": "国立健康危機管理研究機構の資料（2026年12月22日）によれば",
+        "en": "According to the Japan Institute for Health Security (22 December 2026)"
+      },
+      "tags": [
+        "statistics"
+      ],
+      "topic": "mers-china-2026",
+      "countries": [
+        "CHN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "国立健康危機管理研究機構 / Japan Institute for Health Security (JIHS)",
+        "url": "https://id-info.jihs.go.jp/risk-assessment/middle-east-respiratory-syndrome-coronavirus/20261222/index.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "programs-2027-jpn-otc-like-drugs",
+      "layer": "programs",
+      "title": {
+        "ja": "日本：市販薬に似た処方薬の一部で、2027年3月から負担が増える",
+        "en": "Japan: extra charge for some prescription drugs from March 2027"
+      },
+      "summary": {
+        "ja": "市販薬と成分などが同じ一部の処方薬は、2027年3月1日から、薬の値段の4分の1を別に払う。残りの4分の3には、いままでどおりの割合（3割など）がかかる。18歳になったあとの最初の3月31日までの子どもや、がん・指定難病などの治療で使う人などは対象外。薬をやめる前に、医師や薬剤師に相談を。",
+        "en": "From 1 March 2027, patients pay a quarter of the price of some prescription drugs like those sold over the counter, plus the usual share of the rest. Children and people treated for cancer are exempt."
+      },
+      "attribution": {
+        "ja": "厚生労働省の特設サイト（2026年12月）によれば",
+        "en": "According to the MHLW (December 2026)"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/iryouhoken_otc/index.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-caa-sns-affiliate",
+      "layer": "crime",
+      "title": {
+        "ja": "SNSの「PRスタッフ募集」から、月額の会員契約に誘う事業者に注意（消費者庁）",
+        "en": "Japan: “PR staff wanted” messages that lead to paid memberships"
+      },
+      "summary": {
+        "ja": "SNSで「商品のPRや販売のスタッフ募集」などと誘い、毎月の会費がかかる会員契約を結ばせる事業者がいる。実際の作業は新しい会員を誘うことだけで、報酬は支払われなかった。契約の前に、家族や消費者ホットライン188へ相談を。",
+        "en": "Some sellers recruit “PR staff” on social media, then sign people up to a paid membership whose only task is to recruit others, and no reward was paid. In Japan, call 188 before you sign."
+      },
+      "attribution": {
+        "ja": "消費者庁の発表（2026年12月24日）によれば",
+        "en": "According to the Consumer Affairs Agency (24 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "消費者庁 / Consumer Affairs Agency, Japan",
+        "url": "https://www.caa.go.jp/notice/entry/048620/"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-caa-overseas-property",
+      "layer": "crime",
+      "title": {
+        "ja": "「海外アパートの運用で利益が出る」と出資を誘い、返金に応じない事業者に注意（消費者庁）",
+        "en": "Japan: overseas-apartment investment offers that were never repaid"
+      },
+      "summary": {
+        "ja": "海外アパートの運用などに出資すれば、元のお金に家賃などの利益を足して返すと誘い、期日を過ぎても返さない事業者があると、消費者庁が注意を呼びかけた。「必ず利益が出る」と言い切る投資の話は、お金を払う前に、家族や消費者ホットライン188へ相談を。",
+        "en": "Sellers promised to pay back the money plus rent from overseas apartments, then missed the due date. Be careful with “sure” profit. In Japan, call 188 before you pay."
+      },
+      "attribution": {
+        "ja": "消費者庁の発表（2026年12月25日）によれば",
+        "en": "According to the Consumer Affairs Agency (25 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "消費者庁 / Consumer Affairs Agency, Japan",
+        "url": "https://www.caa.go.jp/notice/entry/048630"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-caa-early-warning",
+      "layer": "crime",
+      "title": {
+        "ja": "「高い配当」「元本保証」をうたう投資の勧誘に注意（消費者庁の早期警戒情報）",
+        "en": "Japan: early warning on offers of high-return investments"
+      },
+      "summary": {
+        "ja": "AIが自動で運用する暗号資産、不動産の小口の出資、会員権や金の購入など、過去の大きな被害と似た勧誘の相談が寄せられているとして、消費者庁が注意を呼びかけた。契約書が無い、「出金には追加の入金が必要」と言われたら払わない。迷ったら、払う前に消費者ホットライン188へ。",
+        "en": "Offers resemble past mass scams: AI-run crypto, small real-estate stakes, memberships or gold with promised returns. Do not pay more “to withdraw”. In Japan, call 188 before you pay."
+      },
+      "attribution": {
+        "ja": "消費者庁の発表（2026年12月25日）によれば",
+        "en": "According to the Consumer Affairs Agency (25 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
+      "source": {
+        "name": "消費者庁 / Consumer Affairs Agency, Japan",
+        "url": "https://www.caa.go.jp/policies/policy/consumer_policy/measures/"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-power-bank-fire",
+      "layer": "prevent",
+      "title": {
+        "ja": "モバイルバッテリーの発火を防ぐ：ふくらみ・変なにおいがあれば使わない",
+        "en": "Japan: preventing power bank fires"
+      },
+      "summary": {
+        "ja": "買うときはPSEマークと会社名を確かめる。暑い所に置かず、強い衝撃を与えない。目の届く所で充電し、リコールの対象でないかも調べる。ふくらみや変なにおいがあれば、すぐ使うのをやめる。火が出たら、身の安全を守り、消火器や大量の水で消して119番へ。",
+        "en": "Look for the PSE mark. Keep power banks away from heat and knocks. Charge them where you can see them. Stop using one that swells or smells. If it catches fire, get safe, use lots of water, call 119."
+      },
+      "attribution": {
+        "ja": "国民生活センターの案内（2026年12月3日）によれば",
+        "en": "According to the National Consumer Affairs Center of Japan (3 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-03",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "国民生活センター / National Consumer Affairs Center of Japan",
+        "url": "https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen559.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-public-assistance-car",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：生活保護を受けるひとり親世帯などの、通勤と送迎の車の扱いを明確に",
+        "en": "Japan: clearer rules on cars for some households on public assistance"
+      },
+      "summary": {
+        "ja": "働きながら未就学の子を育てるひとり親世帯などが、通勤と子どもの送迎の両方に車を使う場合に、車を持つことが認められるケースを、厚生労働省が明確にした。すべての世帯で認められるわけではない。自分の場合は、処分する前に福祉事務所に確かめてください。",
+        "en": "MHLW clarified when working single parents of preschool children and similar households may keep a car for both commuting and childcare runs. Not automatic: ask the welfare office first."
+      },
+      "attribution": {
+        "ja": "厚生労働省の発表（2026年12月24日）によれば",
+        "en": "According to the MHLW (24 December 2026)"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78299.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
     }
   ]
 }

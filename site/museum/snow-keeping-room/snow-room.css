@@ -7,4 +7,5 @@ body[data-work="snowroom2"] .st-title h1 { color: #fff7ea; }
 body[data-work="snowroom2"] .st-nav a { color: #fff1dc; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
 body[data-work="snowroom2"] .st-hint { color: #fff1dc; text-shadow: 0 1px 8px rgba(0, 0, 0, .95); }
 body[data-work="snowroom2"] #lightBtn[aria-pressed="true"] { border-color: #f2d79a; }
-@media (max-width: 640px) { body[data-work="snowroom2"] .st-nav { top: 104px; } }
+/* 操作のボタンが2段になる幅では、左下の説明を上へよける */
+@media (min-width: 1025px) and (max-width: 1400px) { body[data-work="snowroom2"] .st-note { bottom: 112px; } }

@@ -1,0 +1,241 @@
+/* ともしび道具箱だけの見た目（入力欄・一覧・タイマー・大きなことば・表・カード作り・印刷）。外部の読み込み・画像なし */
+.survival [hidden] { display: none !important; }
+.survival .tk-toc .tk-tocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 14px 26px; }
+.survival .tk-toc-g { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; }
+body.survival .doc-wrap .tk-toc ul { list-style: none; margin: 0; padding: 0; }
+body.survival .doc-wrap .tk-toc li { margin: 0; }
+.survival .tk-toc li a { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; min-height: 32px; }
+.survival .tk-keep { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 10px; }
+.survival .tk-keep p { margin: 0 0 6px; }
+.survival.tools .sv-sec h3 { margin-top: 22px; }
+
+/* 開いて使う、くわしい使い方 */
+.survival .tk-more { margin: 14px 0; border: 1px solid var(--line-strong); border-radius: 10px; padding: 0 14px; }
+.survival .tk-more > summary { padding: 12px 0; cursor: pointer; font-weight: 600; color: var(--accent); }
+.survival .tk-more[open] { padding-bottom: 10px; }
+
+/* 入力欄 */
+.survival.tools .tk-form input:not([type="checkbox"], [type="color"], [type="file"]), .survival.tools .tk-form select, .survival .tk-row input, .survival .tk-row select, .survival .pc-panel input:not([type="checkbox"], [type="color"]), .survival .pc-panel select, .survival .tk-cset input:not([type="checkbox"], [type="color"]), .survival .tk-cset select, .survival .tk-wide textarea {
+  font: inherit; font-size: 16px; color: var(--text); background: var(--bg, #101a24); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 10px; min-height: 44px; width: 100%; min-width: 0; box-sizing: border-box;
+}
+body.survival .tk-form input:not([type="checkbox"], [type="color"]), body.survival .tk-form select, .survival .tk-row input, .survival .tk-row select, .survival .pc-panel .tk-f > input, .survival .pc-panel select, .survival .tk-cset .tk-f > input, .survival .tk-cset select { height: 46px; }
+.survival .tk-form input[type="date"], .survival .tk-form input[type="datetime-local"], .survival .tk-row input[type="date"] { -webkit-appearance: none; appearance: none; color-scheme: dark; }
+html.light .survival .tk-form input, html.light .survival .tk-row input { color-scheme: light; }
+.survival.tools select:focus-visible, .survival.tools input:focus-visible, .survival.tools textarea:focus-visible, .survival.tools button:focus-visible, .survival.tools summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.survival .tk-wide { display: block; margin: 12px 0; font-size: 14px; color: var(--text-dim); }
+.survival .tk-wide textarea { display: block; margin-top: 4px; line-height: 1.7; resize: vertical; }
+.survival .tk-rows { display: grid; gap: 10px; margin: 12px 0; }
+.survival .tk-row { display: grid; gap: 8px 12px; align-items: end; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; }
+.survival .tk-row label { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; font-size: 13px; color: var(--text-dim); min-width: 0; }
+.survival .tk-row2 { grid-template-columns: 3fr 2fr; }
+.survival .tk-row3 { grid-template-columns: 2fr 1fr 1fr; }
+.survival .tk-row5 { grid-template-columns: 1.6fr 1fr 1fr 1.2fr 1.6fr; }
+.survival .tk-add { margin: 0 0 12px; }
+.survival .tk-left { margin: 10px 0; }
+.survival .tk-left .is-now { font-weight: 600; color: var(--accent); }
+body.survival .doc-wrap .tk-bars { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.survival .tk-bar-l { font-size: 14px; }
+.survival .tk-bar { display: block; height: 10px; margin-top: 3px; border-radius: 5px; background: var(--accent); }
+.survival .pc-tabs, .survival .pc-bar, .survival .pc-acts, .survival .pc-scope, .survival .pc-themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+.survival .pc-tab, .survival .pc-act, .survival .pc-theme { font: inherit; font-size: 14px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; text-align: left; }
+.survival .pc-act { border-radius: 8px; }
+.survival .pc-theme { border-width: 2px; border-radius: 8px; }
+.survival .pc-tab[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+
+/* 色・大きさを選ぶ欄 */
+.survival .tk-f { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 14px; color: var(--text-dim); min-width: 0; }
+.survival .tk-fl { overflow-wrap: anywhere; min-width: 0; }
+.survival .tk-fc { grid-column: 1 / -1; }
+.survival .tk-sw { display: flex; flex-wrap: wrap; gap: 6px; }
+.survival .tk-chip { width: 36px; height: 36px; padding: 0; border: 1px solid #77818a; border-radius: 8px; cursor: pointer; }
+.survival .tk-chip[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.survival .tk-sw input.tk-pick { width: 56px; height: 36px; padding: 2px; border: 1px solid #77818a; border-radius: 8px; background: transparent; cursor: pointer; }
+.survival .tk-ck, .survival.tools .tk-form .tk-ck, .survival .tk-card label.tk-ck { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; color: var(--text); }
+.survival .tk-ck input, .survival .tk-card .tk-ck input { width: 22px !important; height: 22px; min-height: 0 !important; flex: none; margin: 0; padding: 0; accent-color: var(--accent); }
+
+/* 大きく見せることば */
+.survival .tk-say { position: relative; height: 15rem; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--say-bg, #fff); color: var(--say-fg, #222); display: grid; place-items: center; overflow: hidden; }
+.survival #say-out { width: 100%; min-width: 0; box-sizing: border-box; padding: 0 12px; font-weight: 700; line-height: 1.35; text-align: center; white-space: pre-wrap; overflow-wrap: break-word; }
+.survival #say-out.is-turn { transform: rotate(180deg); }
+.survival .tk-say.is-full { position: fixed; inset: 0; z-index: 9999; height: auto; border: 0; border-radius: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.survival .tk-say-x { position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; background: #fff !important; color: #222 !important; }
+html.tk-say-on, html.tk-say-on body { overflow: hidden; }
+
+/* 見えるタイマー */
+.survival .tk-timer { display: grid; justify-items: center; margin: 12px 0; }
+.survival .tk-timer canvas { width: min(100%, 20rem); height: auto; display: block; }
+body.survival .doc-wrap .tk-tm-left { margin: 8px 0 0; font-size: 2.2rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+body.survival .doc-wrap .tk-tm-say { min-height: 1.8em; margin: 4px 0; font-size: 1.1rem; }
+
+/* 記録・予定の表 */
+.survival .tk-scroll { overflow-x: auto; background: #fff; color: #222; border-radius: 10px; padding: 14px; }
+body.survival .doc-wrap .tk-log { display: table; border-collapse: collapse; width: 100%; table-layout: auto; font-size: 14px; color: #222; margin: 0; }
+.survival .tk-log caption { caption-side: top; font-size: 1.15rem; font-weight: 700; text-align: left; padding: 0 0 8px; color: #222; }
+.survival .tk-log th, .survival .tk-log td { border: 1px solid #666; padding: 3px 5px; color: #222; background: #fff; font-weight: 400; min-width: 1.7em; }
+.survival .tk-log thead th { text-align: center; background: #f1efe6; font-size: 13px; line-height: 1.35; }
+.survival .tk-log thead .is-we { background: #e4e1d2; }
+.survival .tk-log tbody th { text-align: left; min-width: 8em; font-weight: 600; }
+.survival .tk-log tbody tr { height: var(--lg-h, 10mm); }
+.survival .tk-log.is-many { min-width: 46rem; }
+.survival .tk-log.is-many thead th:first-child { width: 7.5em; }
+body.survival .doc-wrap .tk-log.is-many { table-layout: fixed; }
+.survival .tk-log.is-many th, .survival .tk-log.is-many td { min-width: 0; overflow-wrap: anywhere; }
+.survival .tk-log.is-many { font-size: 12px; }
+.survival .tk-log.is-many th, .survival .tk-log.is-many td { padding: 2px 1px; }
+
+/* 財布サイズのカード */
+.survival .tk-cards { align-items: start; }
+.survival .tk-card { break-inside: avoid; min-width: 0; }
+.survival .tk-card.is-off { opacity: .55; }
+.survival .tk-card.is-color { background: var(--tc-bg); color: var(--tc-fg); }
+.survival .tk-card.is-color > label, .survival .tk-card.is-color > p, .survival .tk-card.is-color > input, .survival .tk-card.is-color .sv-card-foot { color: var(--tc-fg); }
+.survival .tk-card.is-color > input { border-bottom-color: currentColor; }
+.survival .tk-card label.tk-conoff { margin-top: 12px; }
+.survival .tk-card.is-color .tk-conoff { color: var(--tc-fg) !important; }
+.survival .tk-cset { margin-top: 6px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg, #101a24); color: var(--text); }
+.survival .tk-cset summary { padding: 10px 12px; cursor: pointer; font-size: 14px; }
+body.survival .tk-cset label { margin-top: 0; }
+.survival .tk-cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 12px 14px; align-items: end; }
+.survival .tk-cgrid .tk-f:first-child, .survival .tk-cgrid .pc-act { grid-column: 1 / -1; }
+
+/* カード作り（画面では白い紙、印刷ではその紙だけ） */
+.survival .pc-count { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
+.survival .pc-count select { font: inherit; font-size: 16px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg, #101a24); color: var(--text); }
+.survival .pc-say { min-height: 1.6em; margin: 4px 0; }
+.survival .pc-warn:empty, .survival .pc-say:empty { display: none; }
+.survival .pc-free .pc-row input.pc-time { width: 4.2em !important; }
+.survival .pc-info { margin: 8px 0 0; }
+.survival .pc-warn { margin: 4px 0 0; color: var(--accent); }
+.survival .pc-panel { margin: 12px 0; border: 1px solid var(--line-strong); border-radius: 10px; }
+.survival .pc-panel > summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+.survival .pc-panel > .pc-bar { margin: 0 16px 14px; }
+.survival .pc-grp { margin: 0 16px 14px; padding: 6px 14px 14px; border: 1px solid var(--line); border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 12px 16px; align-items: end; min-width: 0; }
+.survival .pc-grp legend { padding: 0 6px; font-size: 14px; color: var(--accent); }
+.survival .pc-scope, .survival .pc-acts, .survival .pc-themes { grid-column: 1 / -1; margin: 0; }
+.survival .pc-view { overflow-x: auto; padding: 3px; }
+.survival .pc-sheet { background: #fff; color: #222; border-radius: 10px; padding: 16px; box-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
+.survival .pc-sheet input[type="text"] { font: inherit; color: #222; background: transparent; border: 0; border-bottom: 1px dashed #a9a294; border-radius: 0; width: 100%; box-sizing: border-box; min-height: 40px; padding: 4px 6px; }
+.survival .pc-sheet input::placeholder { color: #6f6a5f; opacity: 1; }
+.survival .pc-sheet :focus-visible, .survival .pc-pic:focus-within { outline: 3px solid #b8740a !important; outline-offset: 1px; }
+.survival .pc-sheet input.pc-title { font-size: 1.35rem; font-weight: 700; }
+.survival .pc-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.survival .pc-sheet.pc-free { box-sizing: content-box; }
+.survival .pc-nohead .pc-head { opacity: .45; }
+body.survival .doc-wrap .pc-rows { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: var(--pc-gap, 3mm); }
+body.survival .doc-wrap .pc-tile .pc-rows { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+body.survival .doc-wrap .pc-big .pc-rows { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+body.survival .doc-wrap .pc-free .pc-rows { display: flex; flex-wrap: wrap; align-items: flex-start; }
+body.survival .doc-wrap .pc-row { position: relative; box-sizing: border-box; margin: 0; padding: 8px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; flex-direction: column; border: var(--pc-lw) var(--pc-ls) var(--pc-ln); border-radius: var(--pc-rad); background: var(--pc-bg); color: var(--pc-fg); font-family: var(--pc-ff); font-size: var(--pc-fs); font-weight: var(--pc-fw); }
+body.survival .doc-wrap .pc-row.pc-p-left, body.survival .doc-wrap .pc-row.pc-p-right, body.survival .doc-wrap .pc-list .pc-row.pc-p-none { flex-direction: row; justify-content: flex-start; }
+body.survival .doc-wrap .pc-row.pc-fix { width: var(--pc-w); flex: none; }
+body.survival .doc-wrap .pc-free .pc-row:not(.pc-fix) { flex: 1 1 45%; }
+body.survival .doc-wrap .pc-row.pc-tall { height: var(--pc-h); overflow: hidden; }
+body.survival .doc-wrap .pc-row.pc-sel { box-shadow: 0 0 0 3px #b8740a; }
+body.survival .doc-wrap .pc-row.pc-over { box-shadow: 0 0 0 3px #c0392b; }
+.survival .pc-cut .pc-row { outline: 1px dashed #999; outline-offset: 1px; }
+.survival .pc-p-none .pc-pic, .survival .pc-nochk .pc-check { display: none; }
+.survival .pc-p-right .pc-pic, .survival .pc-p-bottom .pc-pic { order: 2; }
+.survival .pc-p-right .pc-check, .survival .pc-p-bottom .pc-check { order: 3; }
+.survival .pc-num { font-size: 1.25em; font-weight: 700; min-width: 1.3em; text-align: center; }
+.survival .pc-sheet .pc-row input[type="text"], .survival .pc-sheet .pc-text { color: var(--pc-fg); border-bottom-color: color-mix(in srgb, var(--pc-fg) 45%, transparent); }
+.survival .pc-sheet .pc-row input::placeholder { color: var(--pc-fg); opacity: .75; }
+.survival .pc-sheet input.pc-time { width: 5.2em; flex: none; text-align: center; }
+.survival .pc-sheet input.pc-cap { font-weight: 700; text-align: center; }
+.survival .pc-sheet .pc-text { font: inherit; background: transparent; border: 0; border-bottom: 1px dashed; border-radius: 0; width: 100%; min-width: 0; min-height: 0; box-sizing: border-box; padding: 4px 2px; line-height: 1.45; text-align: var(--pc-al); resize: none; overflow: hidden; display: block; }
+.survival .pc-out { display: none; }
+.survival .pc-pic { position: relative; flex: none; width: 74px; height: 74px; border: 1px dashed #8d8778; border-radius: 8px; overflow: hidden; cursor: pointer; display: grid; place-items: center; background: #fff; }
+.survival .pc-tile .pc-pic { width: 104px; height: 104px; }
+.survival .pc-big .pc-pic { width: min(100%, 200px); height: auto; aspect-ratio: 1; }
+.survival .pc-free .pc-tall .pc-pic { max-height: 62%; width: auto; height: 100%; aspect-ratio: 1; flex: 0 1 auto; min-height: 0; }
+.survival .pc-free .pc-tall.pc-p-left .pc-pic, .survival .pc-free .pc-tall.pc-p-right .pc-pic { max-height: 100%; width: 18mm; height: 18mm; flex: none; }
+.survival .pc-sheet .pc-row.pc-psz .pc-pic { width: var(--pc-ps) !important; height: var(--pc-ps) !important; max-width: none; max-height: none; flex: none; }
+.survival .pc-pic canvas { width: 100%; height: 100%; display: block; object-fit: contain; min-height: 0; }
+.survival .pc-hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; line-height: 1.4; color: #5d584c; text-align: center; font-weight: 400; }
+.survival .pc-pic.has .pc-hint { display: none; }
+.survival .pc-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.survival .pc-check { flex: none; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 6px; }
+.survival .pc-edit { position: absolute; top: 2px; right: 2px; width: 36px; height: 30px; padding: 0; font: 700 18px/1 sans-serif; color: #222; background: rgba(255, 255, 255, .85); border: 1px solid #8d8778; border-radius: 8px; cursor: pointer; }
+.survival .pc-list .pc-row { padding-right: 44px !important; }
+
+@media (max-width: 700px) {
+  .survival .tk-row3 { grid-template-columns: 1fr 1fr; }
+  .survival .tk-row5 { grid-template-columns: 1fr 1fr; }
+  .survival .tk-row3 > :first-child, .survival .tk-row5 > :first-child, .survival .tk-row5 > :last-child { grid-column: 1 / -1; }
+  .survival .pc-grp { margin: 0 8px 12px; padding: 4px 10px 12px; }
+}
+@media (max-width: 480px) {
+  .survival .pc-sheet:not(.pc-free) { padding: 12px 10px; }
+  .survival .pc-sheet:not(.pc-free) .pc-list .pc-row { gap: 6px; }
+  .survival .pc-list:not(.pc-free) .pc-pic { width: 60px; height: 60px; }
+  .survival .pc-sheet input.pc-time { width: 3.9em; padding: 4px 2px; font-size: 14px; }
+  .survival .pc-grp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .survival .tk-cgrid, .survival .tk-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .survival .tk-row2 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .survival .pc-list:not(.pc-free) .pc-check { width: 24px; height: 24px; }
+}
+
+/* 印刷：紙の大きさと向き。紙の側の余白3mm＋本文の側の余白7mm＝10mm（印刷の画面で余白を「なし」にしても7mmは残る） */
+@page tk-a4 { size: A4 portrait; margin: 3mm; }
+@page tk-a4l { size: A4 landscape; margin: 3mm; }
+@page tk-a5 { size: A5 portrait; margin: 3mm; }
+@page tk-a5l { size: A5 landscape; margin: 3mm; }
+@page tk-b5 { size: 182mm 257mm; margin: 3mm; }
+@page tk-b5l { size: 257mm 182mm; margin: 3mm; }
+@page tk-card { size: 100mm 148mm; margin: 3mm; }
+@page tk-cardl { size: 148mm 100mm; margin: 3mm; }
+@media print {
+  html.sv-print-card #cards { page: tk-a4; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="a4"]), html.sv-print-sec #log.sv-print-target[data-paper="a4"] { page: tk-a4; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="a4l"]), html.sv-print-sec #log.sv-print-target[data-paper="a4l"] { page: tk-a4l; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="a5"]) { page: tk-a5; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="a5l"]) { page: tk-a5l; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="b5"]) { page: tk-b5; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="b5l"]) { page: tk-b5l; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="card"]) { page: tk-card; }
+  html.sv-print-sec #plan.sv-print-target:has([data-paper="cardl"]) { page: tk-cardl; }
+  html.sv-print-sec .survival main, html.sv-print-sec .survival .sv-print-target { margin: 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; }
+  html.sv-print-sec .survival #plan.sv-print-target > *:not(#pc-app), html.sv-print-sec .survival #log.sv-print-target > *:not(#lg-table) { display: none !important; }
+  .survival .tk-row, .survival .tk-form label { break-inside: avoid; }
+  .survival.tools .tk-form input, .survival.tools .tk-form select, .survival .tk-row input, .survival .tk-row select { border-color: #555 !important; min-height: 0; padding: 4px 6px; }
+  .survival .tk-row { border-color: #999; padding: 6px 8px; }
+  body.survival .tk-bar { background: #777 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .survival .tk-wide textarea { border: 1px solid #000; }
+  .survival .tk-say, .survival #say-pre, .survival #say-look, .survival #tm-quick, .survival #tm-look, .survival .tk-timer, .survival.tools .pc-bar { display: none !important; }
+  .survival .tk-scroll { overflow: visible; padding: 0; border-radius: 0; }
+  .survival .tk-log { page-break-inside: auto; }
+  .survival .tk-log.is-many { min-width: 0; font-size: 10px; }
+  .survival .tk-log.is-many thead th { font-size: 9px; }
+  .survival .tk-wide { break-inside: avoid; }
+  .survival .pc-view { overflow: visible; padding: 0; }
+  .survival .pc-sheet { box-shadow: none !important; padding: 0 !important; border-radius: 0; zoom: 1 !important; width: auto !important; }
+  .survival .pc-sheet.pc-nohead .pc-head { display: none !important; }
+  .survival .pc-sheet.pc-nohead .pc-rows { margin-top: 0 !important; }
+  .survival .pc-head { opacity: 1; }
+  .survival .pc-sheet .pc-head input[type="text"] { border-bottom-color: #999; }
+  body.survival .doc-wrap .pc-big .pc-rows { grid-template-columns: 1fr 1fr; }
+  body.survival .doc-wrap .pc-tile .pc-rows { grid-template-columns: repeat(3, 1fr); }
+  body.survival #pc-app .pc-row { break-inside: avoid; box-shadow: none !important; background: var(--pc-bg) !important; color: var(--pc-fg) !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body.survival #pc-app .pc-row * { color: var(--pc-fg) !important; }
+  body.survival #pc-app .pc-row .pc-pic { background: #fff !important; }
+  body.survival #pc-app .pc-pic:not(.has) { border-color: #999; }
+  .survival .pc-edit, .survival .pc-hint, .survival .pc-sheet .pc-text, .survival .pc-file { display: none !important; }
+  .survival .pc-list .pc-row { padding-right: 8px !important; }
+  .survival .pc-out { display: block; width: 100%; min-width: 0; min-height: 1.45em; line-height: 1.45; text-align: var(--pc-al); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .survival .pc-out:empty { border-bottom: 1px solid #999; }
+  .survival .pc-sheet .pc-row input::placeholder { color: transparent !important; }
+  .survival .pc-list:not(.pc-free) .pc-pic { width: 24mm; height: 24mm; }
+  .survival .pc-check { width: 9mm; height: 9mm; }
+  .survival .pc-free .pc-tall .pc-check { width: 7mm; height: 7mm; }
+  /* 財布サイズのカード：選んだ大きさで並べ、切り取り線（点線）をつける */
+  html.sv-print-card .survival .tk-cards { display: flex !important; flex-wrap: wrap; align-items: flex-start; gap: 5mm; margin: 0; }
+  html.sv-print-card .survival .tk-card { box-sizing: border-box; flex: none; width: var(--tc-w, 88mm); min-height: var(--tc-h, 0); max-width: 190mm; margin: 0; font-size: var(--tc-fs, 11px); padding: 3mm 4mm !important; }
+  html.sv-print-card .survival .tk-card.is-off { display: none !important; }
+  html.sv-print-card .survival main, html.sv-print-card .survival .doc-wrap, html.sv-print-card .survival .sv-card-sec { margin: 0 !important; padding: 0 !important; min-height: 0 !important; border: 0 !important; }
+  html.sv-print-card .survival .tk-card p { font-size: 1.1em; margin: 0 0 1mm; }
+  html.sv-print-card .survival .tk-card label { font-size: .92em; margin-top: 1mm; }
+  html.sv-print-card .survival .tk-card input[type="text"] { font-size: 1.15em; height: 5.6mm; min-height: 0; padding: 0 2px; }
+  html.sv-print-card .survival .tk-card .sv-card-foot { font-size: .92em; margin: 1.5mm 0 0; }
+  body.survival .tk-cards .tk-card { background: var(--tc-bg, #fff) !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body.survival .tk-cards .tk-card > *, body.survival .tk-cards .tk-card > * * { color: var(--tc-fg, #000) !important; }
+  .survival .tk-card > input[type="text"] { border-bottom-color: currentColor !important; }
+}

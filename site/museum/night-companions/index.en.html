@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06040a">
+  <title>Night Companions | Yoshioka Museum | Tomoshibi Atlas</title>
+  <meta name="description" content="A tabby and three small birds sleep in a lamplit room and simply spend the night with you. No care to give, no rewards. Yoshioka Museum S-08.">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="Night Companions | Yoshioka Museum | Tomoshibi Atlas">
+  <meta property="og:description" content="A tabby and three small birds sleep in a lamplit room and simply spend the night with you. No care to give, no rewards. Yoshioka Museum S-08.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../quiet-kit.css">
+</head>
+<body data-work="night-companions" data-wing="quiet" data-mood="heal" data-paint="off">
+<canvas id="scene" role="img" aria-label="A lamplit room at night. A tabby cat sleeps curled on the bed, and three small birds doze on a perch by the window. Outside is the night sky."></canvas>
+<div class="ui st-title"><h1>Night Companions</h1><span>Wing of Stillness S-08</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">Call softly</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Start over</button>
+  <select id="quality" aria-label="Quality"><option value="eco">Quality: light</option><option value="auto" selected>Quality: normal</option><option value="high">Quality: high</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Stillness S-08 · No care to give, no rewards, no records. Light changes slowly and never flashes. Music (no lyrics) starts only if you press the sound button.</p>
+
+<noscript><p class="st-noscript">This exhibit moves when JavaScript is on. Scene: A lamplit room at night. A tabby cat sleeps curled on the bed, and three small birds doze on a perch by the window. Outside is the night sky.</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>A room at night. A lamp glows on the shelf and blue moonlight comes through the window. On the blanket a tabby sleeps with its paws folded, its side slowly rising and falling.</p><p>On the perch are a white bird, a blue bird and a yellow bird, feathers fluffed, eyes closed.</p><p>Now and then an ear twitches or the tip of the tail lifts. The cat half-opens its eyes, blinks slowly, and goes back to sleep. The birds preen, or move to the window sill, or settle on the cat’s back.</p><p>There is no need to feed them and no promise to come every day. If you stay away they will not go hungry or feel lonely. When you come, they will be here as usual.</p>
+  <div class="rx"><p><b>Prescription note</b></p><p><b>Use</b>　For sleepless nights when you want someone near.</p><p><b>Dose</b>　As long as you like. Doing nothing is fine.</p><p><b>Caution</b>　If you wake them, it is all right. They will soon be asleep again.</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Things to try</h2><ul><li><b>Touch the cat: </b>warm light rises and it purrs</li><li><b>Touch a bird: </b>it chirps, hops, or flies somewhere else</li><li><b>“Call softly”: </b>someone wakes and looks your way, or does not</li><li><b>Do nothing: </b>they stay all the same</li><li><b>The window: </b>clear, snowy or rainy, differently each visit</li><li><b>Sound: </b>quiet music (off at first)</li></ul></section>
+
+<script src="../museum-quality.js"></script>
+<script src="../../js/quiet-kit.js"></script>
+<script src="room.js"></script>
+<script src="../museum-bgm.js" data-preset="sleepcity"></script>
+<script src="../museum-ui.js"></script>
+</body>
+</html>

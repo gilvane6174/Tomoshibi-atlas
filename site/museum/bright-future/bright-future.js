@@ -53,10 +53,13 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var W = 2, H = 2, K = 1, CX = 1, CY = 1, L = -1, R = 1, T = -1, B = 1, qual = 1, PXR = 1;
+  // 画質（../museum-quality.js の #quality）：軽い・ふつう・きれい
+  var qSel = document.getElementById('quality'), QM = qSel ? qSel.value : 'auto';
+  if (qSel) qSel.addEventListener('change', function () { QM = qSel.value; qual = 1; resize(); });
   function resize() {
     var cw = Math.max(1, window.innerWidth), ch = Math.max(1, window.innerHeight);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var maxPix = (Math.min(cw, ch) < 700 ? 0.9e6 : 1.5e6) * qual;
+    var maxPix = (Math.min(cw, ch) < 700 ? 0.9e6 : 1.5e6) * qual * (QM === 'eco' ? 0.42 : QM === 'high' ? 2 : 1);
     var s = dpr;
     if (cw * ch * s * s > maxPix) s = Math.sqrt(maxPix / (cw * ch));
     PXR = s;
@@ -662,30 +665,35 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
   var HP = null;
   function glowHeart(x, y, s, id, t) {
     if (!HP) {
+      // 輪郭：ハートの線の上に、同じ間隔で粒をならべる（くぼみと、下のとがりが分かるように）。中：ひとまわり小さなハートの内側に、細かい粒
+      var hc = function (a) { return [16 * Math.pow(Math.sin(a), 3) / 17, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a) + 2.5) / 17]; };
+      var ln = [0], pt = [], k, NO = 40;
+      for (k = 0; k <= 400; k++) { pt.push(hc(k / 400 * TAU)); if (k) ln.push(ln[k - 1] + Math.hypot(pt[k][0] - pt[k - 1][0], pt[k][1] - pt[k - 1][1])); }
       HP = [];
-      for (var k = 0; k < 64; k++) {
-        var a = h2(k, 31) * TAU, r = Math.sqrt(h2(k, 32)) * (k < 22 ? 1 : 0.85);
-        if (k < 22) { a = k / 22 * TAU; r = 1; }
-        var hx = 16 * Math.pow(Math.sin(a), 3), hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
-        HP.push([hx / 17 * r, (hy - 2.5) / 17 * r, h2(k, 33)]);
-      }
+      for (k = 0; k < NO; k++) { var want = ln[400] * k / NO, m = 0; while (ln[m] < want) m++; HP.push([pt[m][0], pt[m][1], h2(k, 33)]); }
+      for (k = 0; k < 46; k++) { var c0 = hc(h2(k, 31) * TAU), r = 0.78 * Math.sqrt(h2(k, 32)); HP.push([c0[0] * r, c0[1] * r - 0.03, h2(k, 34)]); }
+      HP.no = NO; HP.path = pt.filter(function (_, q0) { return q0 % 10 === 0; });
     }
-    var n = Math.min(64, Math.round(26 + s * 1.6)), sz = Math.max(0.8, s * 0.072);
+    var sz = Math.max(0.75, s * 0.066), step = s < 11 ? 2 : 1;
     // やわらかな赤い光は背景の粒として、粒のハートそのものは線の絵の側でくっきり見せる
-    glow(x, y, s * 1.9, 'rgba(255,40,48,0.30)');
+    glow(x, y, s * 1.9, 'rgba(255,40,48,0.26)');
     if (NOFIG) return;
+    // 粒の下に、ハートの形をうすく敷く
+    g.fillStyle = 'rgba(176,14,30,0.5)'; g.beginPath(); HP.path.forEach(function (p0, q0) { if (q0) g.lineTo(x + p0[0] * s * 0.98, y + p0[1] * s * 0.98); else g.moveTo(x + p0[0] * s * 0.98, y + p0[1] * s * 0.98); }); g.closePath(); g.fill();
     var op = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter';
-    g.fillStyle = 'rgba(235,28,36,0.9)'; g.beginPath();
-    for (var k2 = 0; k2 < n; k2++) {
-      var q = HP[k2], tw = 0.75 + 0.25 * Math.sin(t * 1.3 + q[2] * 20 + id);
-      var px = x + q[0] * s + Math.sin(t * 0.9 + q[2] * 9) * s * 0.03, py = y + q[1] * s;
-      var rr = sz * tw * (k2 < 22 ? 1 : 0.8);
+    g.fillStyle = 'rgba(240,34,46,0.95)'; g.beginPath();
+    for (var k2 = 0; k2 < HP.length; k2 += step) {
+      var q = HP[k2], edge = k2 < HP.no, tw = 0.8 + 0.2 * Math.sin(t * 1.3 + q[2] * 20 + id);
+      var px = x + q[0] * s + (edge ? 0 : Math.sin(t * 0.9 + q[2] * 9) * s * 0.03), py = y + q[1] * s;
+      var rr = sz * tw * (edge ? 1.12 : 0.66);
       g.moveTo(px + rr, py); g.arc(px, py, rr, 0, TAU);
     }
     g.fill();
-    g.fillStyle = 'rgba(255,150,140,0.85)'; g.beginPath();
-    for (k2 = 0; k2 < n; k2 += 3) { var q2 = HP[k2], rr2 = sz * 0.45; g.moveTo(x + q2[0] * s + rr2, y + q2[1] * s); g.arc(x + q2[0] * s, y + q2[1] * s, rr2, 0, TAU); }
+    g.fillStyle = 'rgba(255,172,164,0.9)'; g.beginPath();
+    for (k2 = 0; k2 < HP.no; k2 += step) { var q2 = HP[k2], rr2 = sz * 0.5; g.moveTo(x + q2[0] * s + rr2, y + q2[1] * s); g.arc(x + q2[0] * s, y + q2[1] * s, rr2, 0, TAU); }
     g.fill();
+    // 左上に、小さなつや
+    g.fillStyle = 'rgba(255,214,206,0.55)'; g.beginPath(); g.ellipse(x - s * 0.42, y - s * 0.4, s * 0.15, s * 0.09, -0.7, 0, TAU); g.fill();
     g.globalCompositeOperation = op;
   }
   function tooth(x, y, s, rot) {

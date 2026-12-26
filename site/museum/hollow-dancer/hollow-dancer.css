@@ -13,3 +13,5 @@ body[data-work="hollow"].no-gl #scene { display: none; }
 
 /* 箱を指で動かす仕掛けがあるので、絵の上では画面の送りにしない */
 #scene { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* 題名は、言葉の切れ目（wbr）でだけ折り返す（「おじさ／ん」のように切れないように。2026-12-25） */
+body[data-work="hollow"] :is(.st-title h1, #gate-h) { word-break: keep-all; overflow-wrap: anywhere; }

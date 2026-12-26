@@ -35,7 +35,7 @@
   <button id="speed" type="button" aria-pressed="false">速さ：ふつう</button>
   <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">文字で見る</button>
   <button id="restart" type="button">最初から</button>
-  <select id="quality" aria-label="映像品質"><option value="auto">品質：自動</option><option value="eco">省電力</option><option value="high">高精細</option></select>
+  <select id="quality" aria-label="画質"><option value="eco">画質：軽い</option><option value="auto" selected>画質：ふつう</option><option value="high">画質：きれい</option></select>
   <button id="immerse" type="button">鑑賞モード</button>
 </div>
 <button id="restore" type="button">操作を表示</button>
@@ -49,6 +49,7 @@
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>飛ぶ言葉に触れる</b>つかまえて、障子の桟に針でとめる（色が抜ける）</li><li><b>「言葉を放つ」</b>新しい言葉の蝶が一匹飛びたつ</li><li><b>「いいね」をつかまえる</b>二匹に増える</li><li><b>「ただいま」を追わずに待つ</b>窓の明かりへ帰っていく</li><li><b>十二の標本をそろえる</b>障子の向こうから、何かが来る</li></ul></section>
 
+<script src="../museum-quality.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="exhibit.js"></script>
 <script src="../museum-bgm.js" data-preset="demo"></script>

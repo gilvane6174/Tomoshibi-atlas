@@ -65,12 +65,24 @@ body.compact #help{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px);max
 @keyframes helpIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#help{animation:none}}
 
-/* 文字の見やすさ：歌詞の透明な画面と、紙の上の題名・戻るリンク（白い文字が紙に溶けないように墨色に） */
+/* 文字の見やすさ：歌詞の透明な画面と、左上の題名・戻るリンク。左上はいつも暗めなので、生成りの文字を静かに置く。文字の白いふちと、リンクの白い枠は付けない（2026-12-25 運用者の依頼） */
 #lyrc{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;pointer-events:none;z-index:1}
-body[data-paint="ink"] .st-title h1{color:#1d1410;text-shadow:0 0 10px rgba(246,240,226,.95),0 0 3px rgba(246,240,226,.95)}
-body[data-paint="ink"] .st-title span{color:#7a2416;opacity:1;text-shadow:0 0 6px rgba(246,240,226,.95)}
-body[data-paint="ink"] .st-nav a{color:#1d1410;text-shadow:0 0 6px rgba(246,240,226,.95),0 0 2px rgba(246,240,226,.95)}
+body[data-paint="ink"] .st-title h1{color:rgba(239,232,218,.86);text-shadow:0 1px 6px rgba(20,12,8,.55)}
+body[data-paint="ink"] .st-title span{color:rgba(239,232,218,.78);opacity:1;text-shadow:0 1px 5px rgba(20,12,8,.6)}
+body[data-paint="ink"] .st-nav a{color:#efe8da;border-color:transparent;text-shadow:none}
 /* 英語のページ：歌詞の英訳（2026-12-18）。原文の連のすぐ下に、少し小さく */
 #text .sc-lyrics-tr p[lang="ja"]{margin-bottom:4px}
 #text .sc-lyrics-tr p.sc-tr{font-family:inherit;font-style:italic;font-size:13px;line-height:1.7;opacity:.85;margin:0 0 14px}
 .gl-lost { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 50; margin: 0; padding: 14px 18px; max-width: 86vw; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; background: rgba(8, 8, 14, 0.9); color: #f3ecf7; font-size: 14px; line-height: 1.8; }
+/* スマートフォンの幅では、題名のうしろまで明るい紙がかかるので、文字の影だけを少し濃くして読めるようにする（色と大きさは同じ） */
+@media (max-width:640px){body[data-paint="ink"] .st-title h1{text-shadow:0 1px 3px rgba(20,12,8,.8),0 0 12px rgba(20,12,8,.7)}body[data-paint="ink"] .st-title span{color:rgba(239,232,218,.92);text-shadow:0 1px 2px rgba(20,12,8,.9),0 0 8px rgba(20,12,8,.8)}}
+/* 画質を選ぶところ：生成りの紙に合わせた墨の色（../museum-quality.js） */
+#gate .mu-q .mu-q-h, #gate .mu-q .mu-q-n { color: #3a2a22; }
+#gate .mu-q-row button { border-color: rgba(58, 42, 34, 0.45); background: rgba(255, 252, 244, 0.7); color: #2a1c16; }
+#gate .mu-q-row button[aria-pressed="true"] { border-color: #a92a1c; background: rgba(169, 42, 28, 0.12); color: #7c1a10; box-shadow: inset 0 0 0 1px #a92a1c; }
+#gate:not([hidden]) { place-items: start center; }
+#gate .gate-wing { color: #7a2416; }
+#gate .gate-en { color: rgba(29, 20, 16, .72); }
+
+/* 明るい紙の色の上でも題名が読めるように、うすい地を敷く */
+body[data-paint="ink"] .st-title{padding:6px 12px 8px;margin:-6px 0 0 -12px;border-radius:10px;background:rgba(34,22,14,.5)}

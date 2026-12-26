@@ -2,30 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#07090d">
+  <meta name="theme-color" content="#06040a">
   <title>[Exhibit title] | Yoshioka Museum | Tomoshibi Atlas</title>
   <meta name="description" content="[One-sentence description]">
+  <meta name="author" content="Yutaka Yoshioka（吉岡有隆）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomoshibi Atlas">
+  <meta property="og:title" content="[Exhibit title]">
+  <meta property="og:description" content="[One-sentence description]">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="ja" href="index.html">
-  <link rel="stylesheet" href="../museum.css">
-  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../stillness.css">
+  <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../quiet-kit.css">
   <link rel="stylesheet" href="exhibit.css">
-  <script src="exhibit.js" defer></script>
 </head>
-<body class="museum">
-  <header class="mu-top">
-    <a class="mu-brand" href="../index.en.html"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="logo-flame" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff6e2"/><stop offset=".45" stop-color="#f6cf8e"/><stop offset="1" stop-color="#e9a75a"/></radialGradient><radialGradient id="logo-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f2c27a" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="14" r="12" fill="url(#logo-glow)"/><path d="M5.5 19.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#6f8db3" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 24.2a10.5 4 0 0 0 13 0" fill="none" stroke="#3f5778" stroke-width="1.1" stroke-linecap="round"/><path d="M16 5.2c3.2 3.9 4.7 6.6 4.7 9.1a4.7 4.7 0 0 1-9.4 0c0-2.5 1.5-5.2 4.7-9.1z" fill="url(#logo-flame)"/><circle cx="16" cy="14.6" r="1.6" fill="#fffaf0"/></svg><span class="mu-brand-name">Tomoshibi Atlas</span><span class="mu-brand-sub">Museum entrance</span></a>
-    <a class="mu-lang" href="index.html" hreflang="ja" lang="ja">日本語</a>
-  </header>
-  <main id="main" class="mu-hall">
-    <h1 class="mu-title"><span class="mu-title-main">[Exhibit title]</span></h1>
-    <div class="ex-stage" aria-hidden="true"></div>
-    <p><button type="button" class="ex-pause" id="ex-pause" aria-pressed="false">Stop the motion</button></p>
-    <p class="mu-lead">[Text-only description of the exhibit]</p>
-  </main>
+<body data-work="exhibit-name" data-wing="quiet" data-mood="heal" data-paint="off">
+<canvas id="scene" role="img" aria-label="[Description of the picture]"></canvas>
+<div class="ui st-title"><h1>[Exhibit title]</h1><span>Wing of Stillness S-00</span></div>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<div id="notice" class="ui" role="status" aria-live="polite"></div>
+
+<div id="ctrl" class="ui">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+  <button id="add" type="button">[Special action]</button>
+  <button id="speed" type="button" aria-pressed="false">Speed: normal</button>
+  <button id="textBtn" type="button" aria-expanded="false" aria-controls="text">Read as text</button>
+  <button id="restart" type="button">Start over</button>
+  <select id="quality" aria-label="Quality"><option value="eco">Quality: light</option><option value="auto" selected>Quality: normal</option><option value="high">Quality: high</option></select>
+  <button id="immerse" type="button">Viewing mode</button>
+</div>
+<button id="restore" type="button">Show controls</button>
+<p class="ui st-note">Yoshioka Museum, Wing of Stillness S-00 · Light changes slowly and never flashes. Nothing is recorded.</p>
+
+<noscript><p class="st-noscript">[Description of the picture]</p></noscript>
+<section id="text" class="ui" aria-labelledby="text-h">
+  <h2 id="text-h">Read as text</h2>
+  <p>[Text-only description of the exhibit]</p>
+  <div class="rx"><p><b>Prescription note</b></p><p>[Use, dose, caution]</p></div>
+</section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Things to try</h2><ul><li><b>[Action]</b>[What happens]</li></ul></section>
+
+<script src="../museum-quality.js"></script>
+<script src="../../js/quiet-kit.js"></script>
+<script src="exhibit.js"></script>
+<script src="../museum-bgm.js" data-preset="breath"></script>
+<script src="../museum-ui.js"></script>
 </body>
 </html>

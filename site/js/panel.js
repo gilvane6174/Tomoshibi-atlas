@@ -282,6 +282,11 @@ export function directorySection(country, layerId, dir, { kana = false, onToggle
     g.href = lang === 'en' ? 'welfare-guide.en.html' : 'welfare-guide.html';
     wrap.append(el('p', 'dir-guide').appendChild(g).parentNode);
   }
+  if (country.id !== 'JPN' && ['welfare', 'mental', 'safety'].includes(layerId)) {
+    const g = el('a', 'text-link guide-link', tk('drawer.abroad'));
+    g.href = `country-help${lang === 'en' ? '.en' : ''}.html#c-${country.id}`;
+    wrap.append(el('p', 'dir-guide').appendChild(g).parentNode);
+  }
   if (own.length && layerId === 'welfare') {
     wrap.append(el('p', 'dir-lead', tk('dir.lead.welfare')), el('h4', 'dir-sub', tk('dir.forPeople')));
     for (const c of dir.categories) {
@@ -538,7 +543,16 @@ export function renderList(body, { layerId, data, onPick }) {
 
 export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
   body.replaceChildren();
-  body.append(el('p', 'guide-lead', t('purpose.body')), el('p', null, t('purpose.relation')));
+  body.append(el('p', 'guide-lead', t('purpose.body')));
+  // 上のほうに、使い方のおすすめ（困ったとき・毎日・調べもの・支える仕事・ひと休み）
+  {
+    const tp = el('section', 'guide-tips'), ul = el('ul', 'guide-list plain');
+    tp.append(el('h3', null, t('guide.tips')));
+    for (let i = 1; i <= 5; i++) ul.append(el('li', null, t('guide.tips.' + i)));
+    tp.append(ul);
+    body.append(tp);
+  }
+  body.append(el('p', null, t('purpose.relation')));
 
   body.append(el('h3', null, t('guide.tabs')));
   const tabs = el('ul', 'guide-list');
@@ -619,6 +633,14 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
     a.href = lang === 'en' ? 'world-heritage.en.html' : 'world-heritage.html';
     wh.append(el('p', null).appendChild(a).parentNode);
     body.append(wh);
+  }
+  // ホーム画面に置く：iPhone・Android・パソコンでの置き方
+  {
+    const hs = el('section', 'addendum'), ol = el('ul');
+    hs.append(el('h3', null, t('guide.home')), el('p', null, t('guide.homeBody')));
+    for (const k of ['guide.homeIos', 'guide.homeAndroid', 'guide.homePc']) ol.append(el('li', null, t(k)));
+    hs.append(ol, el('p', null, t('guide.homeNote')));
+    body.append(hs);
   }
   // 吉岡美術館：静寂の棟と毒の棟があること、毒の棟は入る前に確認があることを短く添える
   {

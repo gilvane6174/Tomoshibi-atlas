@@ -46,7 +46,7 @@ export function renderPrefPageEn(p, prefs, isOkUrl, er) {
   for (const c of erCentersOf(p.code, er)) out.push(`      <li><span lang="ja">${esc(c.name)}</span>${HOURS_EN[c.hours] ? `: ${esc(HOURS_EN[c.hours])}` : ''}</li>`);
   out.push('      <li><strong>#8000</strong> (sudden illness of a child): Available, mainly at night and on holidays. Hours differ by prefecture.</li>');
   out.push(`      <li><strong>Hospitals and clinics</strong>: search in ${esc(prefNameEn(p))} by place, department and opening hours on ${a('https://www.iryou.teikyouseido.mhlw.go.jp/', 'Navii, the medical information network (MHLW)')}</li>`, '    </ul>');
-  out.push(`    <p class="item-meta">Source: ${a(ER_SOURCE.url, 'FDMA list of areas where #7119 is available (Japanese)')} (checked ${esc(ER_SOURCE.checkedAt)}). Most of these lines are in Japanese. If you cannot reach #7119, check the number for your area in that list. If you think a life is in danger, call 119 at once. See also <a href="emergency-care.en.html">Sudden illness or injury</a>.</p>`);
+  out.push(`    <p class="item-meta">Source: ${a(ER_SOURCE.url, 'FDMA list of areas where #7119 is available (Japanese)')} (checked ${esc(new Date(ER_SOURCE.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}). Most of these lines are in Japanese. If you cannot reach #7119, check the number for your area in that list. If you think a life is in danger, call 119 at once. See also <a href="emergency-care.en.html">Sudden illness or injury</a>.</p>`);
   out.push('    <h2>Guides for all of Japan (on this site)</h2>', '    <ul>');
   for (const [href, text] of [
     ['welfare-guide.en.html', 'Finding welfare support by topic'],

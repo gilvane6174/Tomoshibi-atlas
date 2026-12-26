@@ -1,6 +1,6 @@
-// 吉岡美術館 毒の棟 P-16 誰もいない駅
+// 吉岡美術館 静寂の棟 S-07 誰もいない駅
 // 駅名が「ここ」の、夜のホーム。屋根の灯り、濡れた床に映る光、雨と夜気、駅名標、発車標、電光掲示板、ベンチ、自動販売機、忘れ物。
-// だれも乗っていない電車が静かに来て、扉を開ける。乗っても、電車はまた「ここ」に着く。
+// だれも乗っていない電車が静かに来て、扉を開ける。乗ると、海や夜の街、観覧車の港など、三十の景色のどれかへ連れていってくれる（places.js・places-more.js）。帰りの電車は、いつでも「ここ」へ戻る。
 // 何もしないで待っている人の前にだけ、灯りをつけた別の電車が止まり、窓の中のだれかが手をふって、ホームの灯りをひとつ増やしていく。
 // この展示は「立ち止まる」「待っていい」「行き先は決めなくていい」「今夜はここにいていい」ためのもの。こわがらせる演出はしない。
 // 2D の canvas だけで描く。外部の読み込み・保存・通信はない。HTML の文字列は差しこまない。点滅はしない
@@ -13,7 +13,7 @@
   const cv = $('scene');
   if (!cv || !cv.getContext) return;
   const cx = cv.getContext('2d');
-  if (!cx) return;
+  if (!cx || !G.MuGrain || !G.StnPlaces) return;
   const reduce = !!(G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const TAU = Math.PI * 2;
   const R = (a, b) => a + (b - a) * Math.random();
@@ -28,12 +28,14 @@
   function say(ja, en, ms) { const n = $('notice'); if (!n) return; n.textContent = L(ja, en); n.classList.add('on'); clearTimeout(noticeT); noticeT = setTimeout(() => n.classList.remove('on'), ms || 7000); }
   const SERIF = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
   const SANS = '"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif';
+  const MG = G.MuGrain;
   const mk = (w, h) => { const c = D.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   const S = { W: 1, H: 1, T: 0, idle: 0, dpr: 1 };
 
   // ---------------- 言葉 ----------------
   const HERE = L('ここ', 'Here');
-  const DEST = EN ? ['Tomorrow', 'Yesterday', 'Somewhere', 'A moment ago', 'Someday', 'Here'] : ['あした', 'きのう', 'どこか', 'さっき', 'いつか', 'ここ'];
+  const PL = G.StnPlaces, IDS = PL ? PL.LIST : [], NAME = (id) => PL.P[id].name[EN ? 1 : 0];
+  const DEST = IDS.map(NAME);
   // 発車標の行き先は、少しずつ、やわらかな言葉に変わっていく
   const GENTLE = EN ? ['Slowly', 'Decide later', 'No need to choose', 'When you feel sleepy', 'When morning comes', 'Here, tonight', 'Whenever you like']
     : ['ゆっくり', 'あとで決める', 'まだ決めなくていい', 'ねむくなったら', '朝が来たら', '今夜はここ', 'いつでもいい'];
@@ -43,6 +45,7 @@
   const LED = EN ? [
     'Thank you for waiting with us tonight.',
     'The next train leaves whenever you decide.',
+    'To the sea, to the city. Whenever you feel like it.',
     'You don’t have to choose a destination yet.',
     'You are welcome to stay out of the rain here.',
     'Tonight, you can stay right here.',
@@ -50,6 +53,7 @@
   ] : [
     '本日も　ご利用いただき　ありがとうございます',
     'つぎの電車は、あなたが決めたときに　出ます',
+    '海へも、街へも。気が向いたら、どうぞ',
     '行き先は、まだ　決めなくていい',
     '雨やどりしていっても、いいですよ',
     '今夜は、ここにいていい',
@@ -76,10 +80,10 @@
     const yP = mob ? H * 0.56 : H * 0.64, yC = mob ? H * 0.07 : H * 0.11;
     const fy = (f) => yP + f * (H - yP);
     const th = k * 2.0, tTop = yP - k * 0.05 - th, CL = k * 6.4;
-    const Lo = { mob, k, yP, yC, fy, th, tTop, CL };
-    Lo.board = mob ? { x: W * 0.5 - k * 2.1, y: yC + k * 0.32, w: k * 4.2, h: k * 1.3 } : { x: W * 0.3 - k * 2.1, y: yC + k * 0.22, w: k * 4.2, h: k * 1.3 };
-    Lo.led = mob ? { x: W * 0.04, y: yC + k * 1.85, w: W * 0.92, h: k * 0.5 } : { x: W * 0.73 - k * 2.4, y: yC + k * 0.4, w: k * 4.8, h: k * 0.55 };
-    Lo.sign = mob ? { x: W * 0.5 - k * 1.6, y: yC + k * 2.75, w: k * 3.2, h: k * 1.3, hang: true } : { x: Math.max(14, W * 0.115 - k * 1.55), y: fy(0.42) - k * 2.45, w: k * 3.1, h: k * 1.3, hang: false };
+    const Lo = { mob, k, yP, yC, fy, th, tTop, CL }, dy = mob ? Math.max(0, (W > 500 ? 130 : 114) - (yC + k * 0.32)) : 0; // 縦長の画面では、題名と戻るリンクの下から
+    Lo.board = mob ? { x: W * 0.5 - k * 2.1, y: yC + k * 0.32 + dy, w: k * 4.2, h: k * 1.3 } : { x: W * 0.3 - k * 2.1, y: yC + k * 0.22, w: k * 4.2, h: k * 1.3 };
+    Lo.led = mob ? { x: W * 0.04, y: yC + k * 1.85 + dy, w: W * 0.92, h: k * 0.5 } : { x: W * 0.73 - k * 2.4, y: yC + k * 0.4, w: k * 4.8, h: k * 0.55 };
+    Lo.sign = mob ? { x: W * 0.5 - k * 1.6, y: yC + k * 2.62 + dy, w: k * 3.2, h: k * 1.3, hang: true } : { x: Math.max(14, W * 0.115 - k * 1.55), y: fy(0.42) - k * 2.45, w: k * 3.1, h: k * 1.3, hang: false };
     Lo.bench = mob ? { cx: W * 0.4, y: fy(0.46), w: Math.min(k * 4.2, W * 0.66) } : { cx: W * 0.47, y: fy(0.6), w: k * 3.8 };
     Lo.vend = mob ? { cx: W * 0.86, base: fy(0.34), w: Math.min(k * 1.25, W * 0.2), h: k * 2.5 } : { cx: W * 0.85, base: fy(0.56), w: k * 1.55, h: k * 2.75 };
     Lo.pillars = mob ? [W * 0.05, W * 0.97] : [W * 0.215, W * 0.655];
@@ -90,20 +94,32 @@
   }
 
   // ---------------- 状態 ----------------
+  const SEEN = new Set(); let lastPlace = '';
   function init() {
     S.T = 0; S.idle = 0; S.rides = 0; S.ride = 0; S.wx = 1; S.wxT = 0; S.lit = 3; S.sits = 0; S.seat = 0;
     S.tr = null; S.gap = 2.5; S.special = 0; S.lastSpecial = -99; S.memo = null; S.cans = []; S.drop = null;
     S.signI = 0; S.signT = 0; S.cat = 0; S.flipT = 20; S.gi = 0; S.ledI = 0; S.ledX = null; S.helpOn = false;
-    S.board = [[KIND, DEST[0], '23:41', 1], [KIND, DEST[3], '23:58', 1], [KIND, DEST[4], '0:12', 1]];
+    S.board = [[KIND, DEST[0], '23:41', 1], [KIND, DEST[2], '23:58', 1], [KIND, DEST[3], '0:12', 1]];
+    S.place = null; S.auto = false; S.want = ''; S.lastShown = ''; const ds = $('dest'); if (ds) ds.value = ''; showBack(false);
     S.rip = []; S.motes = []; S.itemI = {};
     setHelp(false);
   }
+  function showBack(on) { const b = $('stnBack'); if (b) b.hidden = !on; B.classList.toggle('at-place', !!on); }
+  // 行き先：選んでいればそこへ。おまかせなら、まだ降りていない所からひとつ。三十ぜんぶに降りたら、また最初から（つづけて同じ所にはならない）
+  // SEEN＝このページを開いているあいだに降りた所（どこにも保存しない）。乗らずに見送った電車の行き先は、降りたことにしない
+  function nextPlace(not) {
+    if (S.want) return S.want;
+    let a = IDS.filter((id) => !SEEN.has(id)); if (!a.length) { SEEN.clear(); a = IDS.slice(); }
+    const b = a.filter((id) => id !== lastPlace && id !== not && id !== S.lastShown); if (b.length) a = b; else if (a.length > 1) a = a.filter((id) => id !== lastPlace);
+    const id = a[Math.floor(Math.random() * a.length)]; S.lastShown = id; return id;
+  }
+  function goBack() { if (S.place && !S.place.out) { S.place.out = 0.001; emit('tick'); if (paused) { S.place = null; S.tr = { st: 'stop', t: 0, dx: 0, dest: HERE, sp: false, open: 0, back: 1 }; showBack(false); } } }
   function setHelp(on) { S.helpOn = on; const h = $('stnHelp'); if (h) h.classList.toggle('on', !!on); }
 
   function newTrain() {
-    const sp = S.idle > 24 && S.T - S.lastSpecial > 60;
+    const sp = !S.auto && S.idle > 24 && S.T - S.lastSpecial > 60, id = sp ? '' : nextPlace();
     if (sp) { S.lastSpecial = S.T; S.special++; emit('heal'); }
-    S.tr = { st: 'come', t: 0, dx: -1, dest: sp ? L('ゆっくりで いい', 'Take your time') : pick(DEST), sp, open: 0, wave: 0 };
+    S.tr = { st: 'come', t: 0, dx: -1, id, dest: sp ? L('ゆっくりで いい', 'Take your time') : NAME(id), sp, open: 0, wave: 0 };
   }
   function flipRow(i, dest, time) { const r = S.board[i]; r[4] = r[1]; r[5] = r[2]; r[1] = dest; if (time) r[2] = time; r[3] = 0; }
 
@@ -143,21 +159,26 @@
     // 乗っている間
     if (S.ride) {
       S.ride += dt;
-      if (S.ride > 9) { S.ride = 0; S.tr = { st: 'stop', t: 0, dx: 0, dest: HERE, sp: false, open: 0, back: 1 }; emit('loop'); say(`また「${HERE}」に着いた。${S.rides}回目。`, `Arrived at “${HERE}” again. Ride no. ${S.rides}.`, 5000); }
+      if (S.ride > 8.2) arrive();
+      return;
+    }
+    // 行き先の景色の中にいる間。帰りの電車は、いつでも出る
+    if (S.place) {
+      const p = S.place; p.t += dt; if (p.out) { p.out += dt; if (p.out > 1.6) { S.place = null; S.tr = { st: 'stop', t: 0, dx: 0, dest: HERE, sp: false, open: 0, back: 1 }; showBack(false); emit('loop'); say(`「${HERE}」に帰ってきました。`, `Back at “${HERE}”.`, 5000); } }
       return;
     }
     // 電車
     if (!S.tr) { S.gap -= dt; if (S.gap < 0) newTrain(); return; }
     const t = S.tr; t.t += dt;
-    const Tc = t.sp ? 9 : 7;
+    const Tc = t.sp ? 9 : S.auto ? 6.5 : 7; // 呼んだ電車も、窓の明かりが速く流れて点滅のように見えない速さにする
     if (t.st === 'come') { const u = clamp(t.t / Tc, 0, 1); t.dx = -(1 - (1 - Math.pow(1 - u, 3))); if (u >= 1) { t.dx = 0; t.st = 'stop'; t.t = 0; } }
     else if (t.st === 'stop') { if (t.t > 0.8) { t.st = t.sp ? 'wait' : 'open'; t.t = 0; if (!t.sp) emit('tick'); } }
-    else if (t.st === 'open') { t.open = clamp(t.t / 1.3, 0, 1); if (t.t > 10) { t.st = 'close'; t.t = 0; } }
+    else if (t.st === 'open') { t.open = clamp(t.t / 1.3, 0, 1); if (S.auto && t.open > 0.95) board(); if (t.t > 10) { t.st = 'close'; t.t = 0; } }
     else if (t.st === 'close') { t.open = 1 - clamp(t.t / 1.3, 0, 1); if (t.t > 2) { t.st = 'go'; t.t = 0; } }
     else if (t.st === 'wait') { t.wave = t.t; if (t.t > 13) { t.st = 'go'; t.t = 0; } }
     else if (t.st === 'go') {
       const u = t.t / 8; t.dx = Math.pow(u, 2.2);
-      if (u >= 1) { if (t.sp) { if (S.lit < Lo.lamps.length) { S.lit++; S.litT = S.T; } flipRow(2, L('あなたの電車', 'Your train'), ANY); emit('heal'); } S.tr = null; S.gap = R(5, 9); }
+      if (u >= 1) { if (t.sp) { if (S.lit < Lo.lamps.length) { S.lit++; S.litT = S.T; } flipRow(2, L('あなたの電車', 'Your train'), ANY); emit('heal'); } S.tr = null; S.gap = S.auto ? 0.2 : R(5, 9); }
     }
   }
 
@@ -166,13 +187,15 @@
     const hs = S.hits || []; for (let i = hs.length - 1; i >= 0; i--) { const h = hs[i]; if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h.id; }
     return null;
   }
+  function arrive() { const id = S.rideId; S.ride = 0; S.tr = null; lastPlace = id; SEEN.add(id); if (SEEN.size >= IDS.length) SEEN.clear(); S.want = ''; { const ds = $('dest'); if (ds) ds.value = ''; } S.place = { id, t: 0 }; showBack(true); emit('heal'); say(`${NAME(id)}に着きました。${PL.P[id].line[0]}「駅にもどる」で、いつでも帰れます。`, `You have arrived: ${NAME(id)}. ${PL.P[id].line[1]} Press “Back to the station” whenever you like.`, 12000); }
   function board() {
     const t = S.tr; if (!t || t.st !== 'open' || t.open < 0.6 || S.ride) return false;
-    S.ride = 0.01; S.rides++; S.rideDest = t.dest; emit('tap');
+    S.ride = 0.01; S.rides++; S.rideId = S.want || (t.id && !t.back && t.id !== lastPlace && !SEEN.has(t.id) ? t.id : nextPlace()); S.rideDest = NAME(S.rideId); S.auto = false; emit('tap'); if (paused) arrive();
     return true;
   }
   function tap(x, y) {
     if (S.ride) return;
+    if (S.place) { if (!S.place.out) PL.tap(S.place.id, x, y, S.W, S.H, S.T); return; }
     const id = hitTest(x, y);
     if (id && id.startsWith('item:')) {
       const i = +id.slice(5), it = ITEMS[i]; const n = S.itemI[i] || 0; S.itemI[i] = n + 1;
@@ -201,7 +224,7 @@
     const { W, H } = S, Lo = S.Lo, dp = S.dpr, cv0 = mk(W * dp, H * dp), c = cv0.getContext('2d');
     c.setTransform(dp, 0, 0, dp, 0, 0);
     const g = c.createLinearGradient(0, 0, 0, Lo.yP);
-    g.addColorStop(0, '#050816'); g.addColorStop(0.55, '#0e1430'); g.addColorStop(0.85, '#2a2244'); g.addColorStop(1, '#3d2b46');
+    g.addColorStop(0, '#0a1034'); g.addColorStop(0.45, '#1e2464'); g.addColorStop(0.78, '#5a3c86'); g.addColorStop(1, '#c8708a');
     c.fillStyle = g; c.fillRect(0, 0, W, Lo.yP + 2);
     const r = rng(77);
     // 遠い町のにじみ
@@ -212,10 +235,10 @@
       c.beginPath(); c.moveTo(0, Lo.yP);
       const base = Lo.yP - Lo.k * (layer ? 0.9 : 1.5);
       for (let x = 0; x <= W; x += 8) c.lineTo(x, base - Math.sin(x / W * 5 + layer * 2) * Lo.k * 0.25 - Math.sin(x / W * 13 + layer) * Lo.k * 0.08);
-      c.lineTo(W, Lo.yP); c.closePath(); c.fillStyle = layer ? '#151629' : '#1d1d36'; c.fill();
+      c.lineTo(W, Lo.yP); c.closePath(); c.fillStyle = layer ? '#1e2048' : '#35306a'; c.fill();
     }
     // 丘の家の灯
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 190; i++) {
       const x = r() * W, y = Lo.yP - Lo.k * (0.3 + r() * 1.0), s = 0.8 + r() * 1.4;
       glow(c, x, y, s * 5, '255,196,130', 0.25 + r() * 0.2);
       c.fillStyle = `rgba(255,226,170,${(0.6 + r() * 0.4).toFixed(2)})`; c.fillRect(x - s * 0.5, y - s * 0.5, s, s);
@@ -233,7 +256,7 @@
     S.back = cv0;
     // 屋根（梁・天井）
     const rf = mk(W * dp, (Lo.yC + Lo.k * 0.3) * dp), x = rf.getContext('2d'); x.setTransform(dp, 0, 0, dp, 0, 0);
-    const rg = x.createLinearGradient(0, 0, 0, Lo.yC); rg.addColorStop(0, '#07070d'); rg.addColorStop(1, '#1a1826');
+    const rg = x.createLinearGradient(0, 0, 0, Lo.yC); rg.addColorStop(0, '#0e0c20'); rg.addColorStop(1, '#3a2c48');
     x.fillStyle = rg; x.fillRect(0, 0, W, Lo.yC);
     for (let i = 0; i < 14; i++) { const y = Lo.yC * (i / 14); x.fillStyle = `rgba(255,220,180,${(0.012 + i * 0.002).toFixed(3)})`; x.fillRect(0, y, W, 1); }
     const eg = x.createLinearGradient(0, Lo.yC - Lo.k * 0.18, 0, Lo.yC + Lo.k * 0.1); eg.addColorStop(0, '#2b2836'); eg.addColorStop(0.6, '#4a4252'); eg.addColorStop(1, 'rgba(30,26,36,0)');
@@ -241,7 +264,7 @@
     S.roof = rf;
     // 床のタイル（奥へ向かってすぼまる）
     const fl = mk(W * dp, (H - Lo.yP + 2) * dp), f = fl.getContext('2d'); f.setTransform(dp, 0, 0, dp, 0, -Lo.yP * dp);
-    const fg = f.createLinearGradient(0, Lo.yP, 0, H); fg.addColorStop(0, '#2a2a36'); fg.addColorStop(0.3, '#1f1f2b'); fg.addColorStop(1, '#121219');
+    const fg = f.createLinearGradient(0, Lo.yP, 0, H); fg.addColorStop(0, '#4a4070'); fg.addColorStop(0.3, '#332e58'); fg.addColorStop(1, '#1a1838');
     f.fillStyle = fg; f.fillRect(0, Lo.yP, W, H - Lo.yP);
     const vx = W * 0.5, vy = Lo.yP - Lo.k * 4;
     f.strokeStyle = 'rgba(160,160,190,0.07)'; f.lineWidth = 1;
@@ -252,6 +275,11 @@
     f.fillStyle = lg; f.fillRect(0, Lo.yP, W, Lo.k * 0.14);
     for (let i = 0; i < 400; i++) { f.fillStyle = `rgba(255,255,255,${(r() * 0.035).toFixed(3)})`; f.fillRect(r() * W, lerp(Lo.yP, H, r()), 1.5, 1.5); }
     S.floor = fl;
+    // 軒先から垂れる、藤の花
+    const wi = mk(W * dp, Lo.k * 2.2 * dp), v = wi.getContext('2d'); v.setTransform(dp, 0, 0, dp, 0, 0);
+    for (let i = 0, n = Math.ceil(W / (Lo.k * 0.17)); i < n; i++) { const x = (i + r() * 0.8) * W / n, dn = 0.45 + 0.55 * Math.sin(x / Lo.k * 0.9 + 1) * Math.sin(x / Lo.k * 0.37), l = Lo.k * (0.28 + 1.15 * r() * Math.max(0.12, dn)), pk = r() < 0.24; for (let j = 0, m = Math.round(l / Lo.k * 95); j < m; j++) { const t = j / m, w = Lo.k * 0.115 * Math.pow(1 - t, 0.7) + 1; v.globalAlpha = 0.9; v.fillStyle = (pk ? ['#ffd0e4', '#f4a0c8', '#d878b0'] : ['#d8c4ff', '#a484ec', '#7a5cd0', '#f0e4ff'])[Math.floor(r() * (pk ? 3 : 4))]; v.beginPath(); v.ellipse(x + (r() + r() - 1) * w, t * l, Lo.k * (0.014 + 0.018 * r()), Lo.k * (0.012 + 0.014 * r()), r() * 3, 0, TAU); v.fill(); } for (let j = 0; j < 7; j++) { v.fillStyle = ['#6a9a6a', '#8abf7c', '#4a7a5c'][j % 3]; v.beginPath(); v.ellipse(x + (r() - 0.5) * Lo.k * 0.3, r() * Lo.k * 0.1, Lo.k * 0.06, Lo.k * 0.022, r() * 3, 0, TAU); v.fill(); } }
+    v.globalAlpha = 1; S.wis = wi;
+    for (const o of [cv0, rf, fl, wi]) MG.bake(o, { n: 0.8, base: 0.8, amp: 1.3, hue: 0.12, star: 1.2 });
   }
 
   function drawSky(c) {
@@ -283,7 +311,7 @@
     // 屋根の上の灯り（特別な電車だけ）
     const body = c.createLinearGradient(0, y, 0, y + th);
     if (sp) { body.addColorStop(0, '#3a4675'); body.addColorStop(0.4, '#25305a'); body.addColorStop(1, '#121833'); }
-    else { body.addColorStop(0, '#a9aeb8'); body.addColorStop(0.3, '#8f95a1'); body.addColorStop(0.8, '#6c7280'); body.addColorStop(1, '#4c515d'); }
+    else { body.addColorStop(0, '#d9b98e'); body.addColorStop(0.6, '#a87c5a'); body.addColorStop(0.61, '#2f7f8e'); body.addColorStop(0.8, '#1f5a74'); body.addColorStop(1, '#173a56'); }
     const front = ci === ncars - 1, back = ci === 0;
     c.save();
     c.beginPath();
@@ -298,7 +326,7 @@
     const rg = c.createLinearGradient(0, y, 0, y + th * 0.1); rg.addColorStop(0, 'rgba(0,0,0,0.35)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = rg; c.fillRect(x, y, L0, th * 0.1);
     // 帯
     if (sp) { c.fillStyle = 'rgba(232,196,120,0.85)'; c.fillRect(x, y + th * 0.64, L0, Math.max(1, th * 0.012)); c.fillRect(x, y + th * 0.69, L0, Math.max(1, th * 0.006)); }
-    else { const bg = c.createLinearGradient(0, y + th * 0.62, 0, y + th * 0.72); bg.addColorStop(0, '#3aa0a8'); bg.addColorStop(1, '#1f6b78'); c.fillStyle = bg; c.fillRect(x, y + th * 0.62, L0, th * 0.1); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(x, y + th * 0.735, L0, 1); }
+    else { const bg = c.createLinearGradient(0, y + th * 0.62, 0, y + th * 0.72); bg.addColorStop(0, '#e8a860'); bg.addColorStop(0.16, '#e8a860'); bg.addColorStop(0.17, '#3aa0a8'); bg.addColorStop(1, '#2a7f90'); c.fillStyle = bg; c.fillRect(x, y + th * 0.62, L0, th * 0.1); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(x, y + th * 0.735, L0, 1); }
     // 窓と扉
     const doors = [0.17, 0.5, 0.83], dw = k * 0.95, wy = y + th * 0.17, wh = th * 0.38;
     const interior = (ix, iw, iy, ih) => {
@@ -342,7 +370,7 @@
       if (op > 0) interior(dx, dw, y + th * 0.08, th * 0.92);
       for (const sgn of [-1, 1]) {
         const lx = sgn < 0 ? dx - slide : dx + dw / 2 + slide;
-        const dg = c.createLinearGradient(lx, 0, lx + dw / 2, 0); dg.addColorStop(0, sp ? '#2d3866' : '#8a909c'); dg.addColorStop(1, sp ? '#202a50' : '#737985');
+        const dg = c.createLinearGradient(lx, 0, lx + dw / 2, 0); dg.addColorStop(0, sp ? '#2d3866' : '#b88e68'); dg.addColorStop(1, sp ? '#202a50' : '#8f6648');
         c.fillStyle = dg; c.fillRect(lx, y + th * 0.08, dw / 2, th * 0.92);
         c.save(); rr(c, lx + dw * 0.08, y + th * 0.17, dw * 0.34, th * 0.36, k * 0.04); c.clip(); interior(lx + dw * 0.08, dw * 0.34, y + th * 0.17, th * 0.36); c.restore();
         c.strokeStyle = 'rgba(70,74,86,0.6)'; c.strokeRect(lx + 0.5, y + th * 0.08, dw / 2 - 1, th * 0.92);
@@ -412,7 +440,7 @@
     c.drawImage(S.roof, 0, 0, W, Lo.yC + k * 0.3);
     // 柱
     for (const px of Lo.pillars) {
-      const g = c.createLinearGradient(px - k * 0.12, 0, px + k * 0.12, 0); g.addColorStop(0, '#1b1a24'); g.addColorStop(0.45, '#4b4656'); g.addColorStop(1, '#16151d');
+      const g = c.createLinearGradient(px - k * 0.12, 0, px + k * 0.12, 0); g.addColorStop(0, '#2e2844'); g.addColorStop(0.45, '#8a7a94'); g.addColorStop(1, '#241f38');
       c.fillStyle = g; c.fillRect(px - k * 0.1, Lo.yC - 2, k * 0.2, Lo.fy(0.5) - Lo.yC);
       c.fillStyle = 'rgba(255,220,170,0.1)'; c.fillRect(px - k * 0.02, Lo.yC, 1, Lo.fy(0.5) - Lo.yC);
     }
@@ -424,10 +452,10 @@
       if (on) {
         const born = paused || !(i === S.lit - 1 && S.litT != null) ? 1 : clamp((S.T - S.litT) / 2.5, 0, 1);
         // 光の円すい
-        const cg = c.createLinearGradient(0, ly, 0, Lo.yP + k * 0.6); cg.addColorStop(0, `rgba(255,214,160,${(0.07 * born).toFixed(3)})`); cg.addColorStop(1, 'rgba(255,214,160,0)');
+        const cg = c.createLinearGradient(0, ly, 0, Lo.yP + k * 0.6); cg.addColorStop(0, `rgba(255,220,166,${(0.17 * born).toFixed(3)})`); cg.addColorStop(1, 'rgba(255,214,160,0)');
         c.fillStyle = cg; c.beginPath(); c.moveTo(lx - k * 0.2, ly + k * 0.12); c.lineTo(lx + k * 0.2, ly + k * 0.12); c.lineTo(lx + k * 1.5, Lo.yP + k * 0.6); c.lineTo(lx - k * 1.5, Lo.yP + k * 0.6); c.closePath(); c.fill();
         // 床にできる、やわらかな光だまり
-        const py = Lo.fy(0.35), pg = c.createRadialGradient(lx, py, 0, lx, py, k * 2.2); pg.addColorStop(0, `rgba(255,214,160,${(0.13 * born).toFixed(3)})`); pg.addColorStop(1, 'rgba(255,214,160,0)');
+        const py = Lo.fy(0.35), pg = c.createRadialGradient(lx, py, 0, lx, py, k * 2.2); pg.addColorStop(0, `rgba(255,214,160,${(0.26 * born).toFixed(3)})`); pg.addColorStop(1, 'rgba(255,214,160,0)');
         c.save(); c.translate(lx, py); c.scale(1, 0.32); c.translate(-lx, -py); c.fillStyle = pg; c.fillRect(lx - k * 2.2, py - k * 2.2, k * 4.4, k * 4.4); c.restore();
         glow(c, lx, ly + k * 0.14, k * 0.9, '255,216,160', 0.6 * born);
         c.fillStyle = `rgba(255,244,220,${born.toFixed(2)})`; c.beginPath(); c.ellipse(lx, ly + k * 0.13, k * 0.16, k * 0.04, 0, 0, TAU); c.fill();
@@ -492,8 +520,8 @@
     else { const pg = c.createLinearGradient(s.x, 0, s.x + s.w, 0); pg.addColorStop(0, '#2a2832'); pg.addColorStop(1, '#3c3946'); c.fillStyle = pg; c.fillRect(s.x + s.w * 0.12, s.y + s.h, k * 0.1, Lo.fy(0.42) - s.y - s.h); c.fillRect(s.x + s.w * 0.88 - k * 0.1, s.y + s.h, k * 0.1, Lo.fy(0.42) - s.y - s.h); }
     glow(c, s.x + s.w / 2, s.y + s.h / 2, s.w * 0.9, '230,240,255', 0.12);
     c.fillStyle = '#4a4756'; rr(c, s.x - 3, s.y - 3, s.w + 6, s.h + 6, 4); c.fill();
-    const g = c.createLinearGradient(0, s.y, 0, s.y + s.h); g.addColorStop(0, '#fbfbf7'); g.addColorStop(1, '#e4e6e8'); c.fillStyle = g; c.fillRect(s.x, s.y, s.w, s.h);
-    const by = s.y + s.h * 0.72; c.fillStyle = '#23548c'; c.fillRect(s.x, by, s.w, s.h * 0.28);
+    const g = c.createLinearGradient(0, s.y, 0, s.y + s.h); g.addColorStop(0, '#fff6e2'); g.addColorStop(1, '#f0dfc0'); c.fillStyle = g; c.fillRect(s.x, s.y, s.w, s.h);
+    const by = s.y + s.h * 0.72; c.fillStyle = '#2f6f8c'; c.fillRect(s.x, by, s.w, s.h * 0.28);
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#1b1b22';
     c.font = `${Math.round(s.h * (EN ? 0.34 : 0.4))}px ${SERIF}`; c.fillText(HERE, s.x + s.w / 2, s.y + s.h * 0.27);
     const sub = SIGN_SUB[S.signI];
@@ -507,7 +535,7 @@
   function drawVend(c) {
     const Lo = S.Lo, v = Lo.vend, k = Lo.k, x = v.cx - v.w / 2, y = v.base - v.h;
     glow(c, v.cx, y + v.h * 0.4, v.w * 2.2, '210,230,255', 0.16);
-    const fg = c.createLinearGradient(x, 0, x + v.w, 0); fg.addColorStop(0, '#9b2f3a'); fg.addColorStop(0.5, '#c0434d'); fg.addColorStop(1, '#7d2430');
+    const fg = c.createLinearGradient(x, 0, x + v.w, 0); fg.addColorStop(0, '#a83c50'); fg.addColorStop(0.5, '#dc6470'); fg.addColorStop(1, '#8a2c44');
     c.fillStyle = fg; rr(c, x, y, v.w, v.h, k * 0.06); c.fill();
     const wx = x + v.w * 0.08, wy = y + v.h * 0.07, ww = v.w * 0.84, wh = v.h * 0.48;
     const wg = c.createLinearGradient(0, wy, 0, wy + wh); wg.addColorStop(0, '#f4f8ff'); wg.addColorStop(1, '#d6e2f2'); c.fillStyle = wg; c.fillRect(wx, wy, ww, wh);
@@ -603,6 +631,15 @@
     // 床の水たまりの波紋
     for (const p of S.rip) { const a = (1 - p.t / 1.6) * 0.3 * S.wx, rad = k * 0.05 + p.t * k * 0.25; c.strokeStyle = `rgba(210,220,240,${a.toFixed(3)})`; c.beginPath(); c.ellipse(p.x, p.y, rad, rad * 0.3, 0, 0, TAU); c.stroke(); }
   }
+  // 灯のまわりと、濡れた床と、遠い町で、ゆっくり明るさの移ろう光の粒
+  function drawSparkle(c) {
+    const Lo = S.Lo, k = Lo.k, W = S.W, H = S.H, eco = quality === 'eco', d = MG.dot(), Hs = MG.H, T = S.T; c.save(); c.globalCompositeOperation = 'lighter';
+    const put = (x, y, r, a) => { if (a < 0.02) return; c.globalAlpha = Math.min(1, a); c.drawImage(d, x - r, y - r, r * 2, r * 2); };
+    Lo.lamps.forEach((lx, i) => { if (i >= S.lit) return; for (let j = 0, n = eco ? 14 : 46; j < n; j++) { const q = i * 50 + j, v = (Hs[q & 1023] + T * (0.018 + 0.02 * Hs[(q * 3) & 1023])) % 1, sp = (Hs[(q * 7) & 1023] - 0.5) * (0.4 + 2.4 * v); put(lx + sp * k + Math.sin(T * 0.5 + q) * k * 0.05, Lo.yC + k * 0.3 + v * (Lo.yP - Lo.yC + k * 0.4), k * (0.022 + 0.03 * Hs[(q * 11) & 1023]), Math.sin(v * Math.PI) * 0.75 * (0.6 + 0.4 * Math.sin(T * 0.9 + q))); } put(lx, Lo.yC + k * 0.25, k * 0.5, 0.5); });
+    MG.twinkle(c, T, [0, Lo.yP, W, H - Lo.yP], eco ? 40 : 170, { a: 0.55 + 0.3 * S.wx }); c.globalCompositeOperation = 'lighter';
+    MG.twinkle(c, T + 9, [0, Lo.yP - k * 1.5, W, k * 1.3], eco ? 30 : 110, { a: 0.75 }); MG.twinkle(c, T + 23, [0, Lo.yC, W, Lo.yP - Lo.yC - k * 1.6], eco ? 20 : 90, { a: 0.2 + 0.7 * (1 - S.wx) });
+    c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  }
   function drawMotes(c) {
     for (const m of S.motes) {
       const a = Math.sin(Math.PI * m.t / m.life) * 0.7, x = m.x + Math.sin(m.t * 0.5 + m.p) * S.Lo.k * 0.4, y = m.y - m.t * S.Lo.k * 0.08;
@@ -625,9 +662,9 @@
   // 乗っている間：車内から見る夜
   function drawRide(c) {
     const { W, H } = S, k = S.Lo.k, t = S.ride;
-    const a = clamp(t / 1.2, 0, 1) * clamp((9 - t) / 1.2, 0, 1);
+    const a = clamp(t / 1.2, 0, 1) * clamp((8.2 - t) / 1.0, 0, 1);
     c.save(); c.globalAlpha = a;
-    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#f6e3c0'); g.addColorStop(1, '#b98d5e'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d8ac78'); g.addColorStop(0.55, '#9a6a4c'); g.addColorStop(1, '#5a3a34'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     // 天井の灯の帯と、窓の上の小さな掲示
     const cg = c.createLinearGradient(0, 0, 0, H * 0.06); cg.addColorStop(0, 'rgba(255,252,240,0.95)'); cg.addColorStop(1, 'rgba(255,252,240,0)');
     c.fillStyle = cg; c.fillRect(0, 0, W, H * 0.06);
@@ -635,37 +672,54 @@
     // 床（足もとが少し暗い）
     const fg = c.createLinearGradient(0, H * 0.8, 0, H); fg.addColorStop(0, '#7a6a58'); fg.addColorStop(1, '#4a3e34'); c.fillStyle = fg; c.fillRect(0, H * 0.8, W, H * 0.2);
     // 窓の外：ゆっくり流れる町の灯
-    const wy = H * 0.2, wh = H * 0.34;
+    const wy = H * 0.27, wh = H * 0.29;
     for (let i = 0; i < 3; i++) {
       const wx = W * (0.06 + i * 0.32), ww = W * 0.26;
       c.save(); rr(c, wx, wy, ww, wh, k * 0.15); c.clip();
-      const sg = c.createLinearGradient(0, wy, 0, wy + wh); sg.addColorStop(0, '#0b1030'); sg.addColorStop(1, '#2a2040'); c.fillStyle = sg; c.fillRect(wx, wy, ww, wh);
-      const r = rng(11 + i);
-      for (let j = 0; j < 30; j++) { const x = wx + ((r() * ww * 3 - (t * k * 2.4 * (0.5 + r()))) % (ww * 3) + ww * 3) % (ww * 3) - ww, y = wy + wh * (0.45 + r() * 0.5); glow(c, x, y, k * 0.25, '255,200,140', 0.5); }
-      c.fillStyle = 'rgba(255,255,255,0.07)'; c.fillRect(wx, wy, ww, wh * 0.3);
+      const sg = c.createLinearGradient(0, wy, 0, wy + wh); sg.addColorStop(0, '#0e1548'); sg.addColorStop(0.6, '#5a3c8a'); sg.addColorStop(1, '#e08a90'); c.fillStyle = sg; c.fillRect(wx, wy, ww, wh);
+      { // 窓の外：遠い山、町の家なみ、家々の灯。三つの窓は、ひとつづきの同じ景色を映す
+        const by = wy + wh, scroll = t * k; for (let i2 = 0; i2 < 40; i2++) { const r2 = rng(500 + i2), x = r2() * W, y = wy + wh * 0.5 * r2(); glow(c, x, y, k * (0.03 + 0.04 * r2()), '255,246,226', 0.9); }
+        [['#54418c', 0.34, 0.12, 0.3, 900], ['#352b68', 0.22, 0.1, 0.9, 420]].forEach(([col, b0, am, v, wl], q) => { c.fillStyle = col; c.beginPath(); c.moveTo(wx, by); for (let x = wx; x <= wx + ww + 6; x += 6) { const u = (x + scroll * v) / (k * wl / 90); c.lineTo(x, by - wh * (b0 + am * (0.6 * Math.sin(u) + 0.4 * Math.sin(u * 2.3 + q)))); } c.lineTo(wx + ww + 6, by); c.fill(); });
+        const cw0 = k * 0.62, off = scroll * 2.2, n0 = Math.floor((wx + off) / cw0) - 1, n1 = Math.ceil((wx + ww + off) / cw0) + 1; for (let n = n0; n <= n1; n++) { const r2 = rng(n * 77 + 5), x = n * cw0 - off, w2 = cw0 * (0.6 + 0.3 * r2()), h2 = wh * (0.09 + 0.11 * r2()); c.fillStyle = '#1c1a48'; c.fillRect(x, by - h2, w2, h2); c.beginPath(); c.moveTo(x - w2 * 0.1, by - h2 + 1); c.lineTo(x + w2 / 2, by - h2 - w2 * 0.28); c.lineTo(x + w2 * 1.1, by - h2 + 1); c.fill(); for (let q = 0; q < 2; q++) if (r2() < 0.8) { const lx = x + w2 * (0.2 + 0.42 * q), col = r2() < 0.75 ? '255,206,130' : '255,170,170'; c.fillStyle = `rgb(${col})`; c.fillRect(lx, by - h2 * 0.66, w2 * 0.18, h2 * 0.3); glow(c, lx + w2 * 0.09, by - h2 * 0.5, k * 0.2, col, 0.6); } if (r2() < 0.3) { const lx = x + w2 * 1.2; glow(c, lx, by - h2 * 1.5, k * 0.3, '255,226,170', 0.8); glow(c, lx, by - h2 * 1.5, k * 0.08, '255,250,230', 1); } }
+      }
+      { const q = c.createLinearGradient(wx, wy, wx + ww, wy + wh); q.addColorStop(0, 'rgba(255,255,255,.14)'); q.addColorStop(0.4, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(wx, wy, ww, wh); }
       c.restore();
       c.strokeStyle = 'rgba(120,100,80,0.8)'; c.lineWidth = 3; rr(c, wx, wy, ww, wh, k * 0.15); c.stroke();
       // 窓の上の掲示
-      const cw = ww * 0.7, chh = H * 0.045, cx1 = wx + ww / 2 - cw / 2, cy1 = wy - chh - H * 0.012;
-      c.fillStyle = 'rgba(244,230,204,0.85)'; c.fillRect(cx1, cy1, cw, chh);
-      c.strokeStyle = 'rgba(150,120,90,0.5)'; c.lineWidth = 1; c.strokeRect(cx1, cy1, cw, chh);
+      const mob = S.Lo.mob, cw = ww * (mob ? 1 : 0.7), chh = H * (mob ? 0.056 : 0.045), cx1 = wx + ww / 2 - cw / 2, cy1 = wy - chh - H * 0.012;
+      c.fillStyle = 'rgba(250,238,214,0.95)'; rr(c, cx1, cy1, cw, chh, 4); c.fill(); c.strokeStyle = 'rgba(150,120,90,0.6)'; c.lineWidth = 1; c.stroke();
       c.fillStyle = '#3e2818'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      let fz = chh * 0.55; c.font = `${fz}px ${SERIF}`; while (c.measureText(CARDS[i]).width > cw * 0.9 && fz > 6) { fz -= 0.5; c.font = `${fz}px ${SERIF}`; }
-      c.fillText(CARDS[i], wx + ww / 2, cy1 + chh / 2);
+      let fz = mob ? clamp(chh * 0.29, 13, 19) : chh * 0.55; c.font = `${fz}px ${SERIF}`; if (!mob) while (c.measureText(CARDS[i]).width > cw * 0.9 && fz > 6) { fz -= 0.5; c.font = `${fz}px ${SERIF}`; }
+      const cl = !mob ? [CARDS[i]] : EN ? wrap(c, CARDS[i], cw * 0.92) : CARDS[i].replace('今夜は ', '今夜は').split(' '); cl.forEach((q, j) => c.fillText(q, wx + ww / 2, cy1 + chh / 2 + (j - (cl.length - 1) / 2) * fz * 1.25));
     }
     // つり革
     for (let i = 0; i < 9; i++) { const x = W * (i + 0.5) / 9, sw = Math.sin(t * 1.4 + i * 0.6) * 0.08; c.save(); c.translate(x, 0); c.rotate(sw); c.strokeStyle = 'rgba(90,70,50,0.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, H * 0.1); c.stroke(); c.beginPath(); c.arc(0, H * 0.12, k * 0.1, 0, TAU); c.stroke(); c.restore(); }
     // 向かいの座席
-    const sg = c.createLinearGradient(0, H * 0.6, 0, H * 0.8); sg.addColorStop(0, '#3f8590'); sg.addColorStop(1, '#22545c'); c.fillStyle = sg; rr(c, W * 0.03, H * 0.6, W * 0.94, H * 0.17, k * 0.2); c.fill();
-    c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, H * 0.82, W, H * 0.18);
+    { // 背もたれと座面。ひとり分ずつ、やわらかくふくらむ
+      const n = S.Lo.mob ? 4 : 7, x0 = W * 0.03, w1 = W * 0.94 / n, yb = H * 0.6, hb = H * 0.115, ys = yb + hb - H * 0.012, hs = H * 0.062;
+      for (let i = 0; i < n; i++) { const x = x0 + i * w1; let q = c.createLinearGradient(0, yb, 0, yb + hb); q.addColorStop(0, '#d87a84'); q.addColorStop(0.25, '#b8525f'); q.addColorStop(1, '#7c2e40'); c.fillStyle = q; rr(c, x + 1.5, yb, w1 - 3, hb, k * 0.16); c.fill(); q = c.createRadialGradient(x + w1 * 0.42, yb + hb * 0.36, 0, x + w1 / 2, yb + hb * 0.5, w1 * 0.55); q.addColorStop(0, 'rgba(255,214,200,.34)'); q.addColorStop(1, 'rgba(60,10,40,.18)'); c.fillStyle = q; c.fill(); c.fillStyle = 'rgba(80,20,44,.55)'; for (let a2 = 0; a2 < 2; a2++) { c.beginPath(); c.arc(x + w1 * (0.33 + 0.34 * a2), yb + hb * 0.48, k * 0.035, 0, TAU); c.fill(); }
+        q = c.createLinearGradient(0, ys, 0, ys + hs); q.addColorStop(0, '#e08a90'); q.addColorStop(0.3, '#c05c68'); q.addColorStop(1, '#6a2438'); c.fillStyle = q; rr(c, x + 1, ys, w1 - 2, hs, k * 0.14); c.fill(); }
+      c.strokeStyle = '#e8c890'; c.lineWidth = Math.max(2, k * 0.05); c.beginPath(); c.moveTo(x0, yb - k * 0.07); c.lineTo(W - x0, yb - k * 0.07); c.stroke(); c.fillStyle = '#4a2c2c'; c.fillRect(x0, ys + hs, W - x0 * 2, H * 0.022); }
+    { let q = c.createLinearGradient(0, H * 0.8, 0, H); q.addColorStop(0, 'rgba(24,14,24,.35)'); q.addColorStop(0.25, 'rgba(20,12,24,.74)'); q.addColorStop(1, 'rgba(12,8,20,.86)'); c.fillStyle = q; c.fillRect(0, H * 0.8, W, H * 0.2); if (!S.Lo.mob) { c.save(); c.scale(620, 210); q = c.createRadialGradient(0.2, 0, 0, 0.2, 0, 0.8); q.addColorStop(0, 'rgba(24,14,24,.86)'); q.addColorStop(0.55, 'rgba(24,14,24,.7)'); q.addColorStop(1, 'rgba(24,14,24,0)'); c.fillStyle = q; c.fillRect(0, 0, 1, 1); c.restore(); } } // 題名と説明の文字を読みやすく
     // 案内表示
-    const pw = Math.min(W * 0.7, k * 6), ph = k * 0.75, px = W / 2 - pw / 2, py = H * 0.05;
+    const pw = Math.min(W * 0.7, k * 6, S.Lo.mob ? 1e4 : W * 0.34), ph = Math.min(k * 0.75, H * 0.085), px = S.Lo.mob ? W / 2 - pw / 2 : Math.max(W / 2 - pw / 2, Math.min(500, W - pw - 20)), py = S.Lo.mob ? (W > 500 ? 128 : 110) : H * 0.045;
     c.fillStyle = '#0a0a10'; rr(c, px, py, pw, ph, 6); c.fill();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.round(ph * 0.42)}px ${SANS}`;
-    const txt = t < 5 ? L(`${S.rideDest} 行き`, `Bound for ${S.rideDest}`) : L(`つぎは　${HERE}　（${S.rides}回目）`, `Next: ${HERE}  (ride ${S.rides})`);
-    c.fillStyle = '#ffb060'; c.fillText(txt, W / 2, py + ph / 2);
+    const txt = t < 5 ? L(`${S.rideDest} 行き`, `Bound for ${S.rideDest}`) : L(`まもなく　${S.rideDest}`, `Arriving: ${S.rideDest}`);
+    let tz = Math.round(ph * 0.42); while (c.measureText(txt).width > pw * 0.92 && tz > 9) { tz--; c.font = `${tz}px ${SANS}`; } c.fillStyle = '#ffb060'; c.fillText(txt, px + pw / 2, py + ph / 2);
     c.restore();
-    c.fillStyle = `rgba(0,0,0,${(1 - a) * 0.9 * (t < 1.2 || t > 7.8 ? 1 : 0)})`; c.fillRect(0, 0, W, H);
+    c.fillStyle = `rgba(0,0,0,${(1 - a) * 0.9 * (t < 1.2 || t > 7.2 ? 1 : 0)})`; c.fillRect(0, 0, W, H);
+  }
+
+  // 着いた先の景色と、駅名のかわりの、短い言葉
+  const opt = () => ({ dpr: S.dpr, eco: quality === 'eco', still: paused && reduce });
+  function drawPlace(c) {
+    const { W, H } = S, p = S.place, Lo = S.Lo; PL.draw(c, p.id, W, H, S.T, opt());
+    const a = paused ? 1 : ease((p.t - 1) / 1.6) * (1 - ease((p.t - 12) / 2.5)); if (a > 0.01) { const nm = NAME(p.id), ln = PL.P[p.id].line[EN ? 1 : 0], f1 = clamp(Lo.k * 0.4, 25, 40), f2 = clamp(Lo.k * 0.215, 16, 21); c.font = `${f2}px ${SERIF}`; const ls = wrap(c, ln, Math.min(W * 0.86, 640)); let tw = 0; ls.forEach((t) => { tw = Math.max(tw, c.measureText(t).width); }); c.font = `${f1}px ${SERIF}`; tw = Math.max(tw, c.measureText(nm).width); const y = H - (Lo.mob ? 200 : 206) - ls.length * f2 * 1.75, bh = f1 * 1.9 + ls.length * f2 * 1.75, cy = y + bh / 2 - f1 * 0.75;
+      // 文字のうしろ：その景色の色を、にじませてから深くしたもの。ふちは、ふわっと消える
+      const [q0, q1, q2] = PL.tint(cy / H), rx = Math.min(W * 0.72, tw * 0.5 + f1 * 4.2), ry = bh * 1.05 + f1 * 0.6; c.save(); c.translate(W / 2, cy); c.scale(rx, ry); for (const [ox, col, k] of [[-0.24, q0, 0.5], [0.24, q2, 0.5], [0, q1, 0.74]]) { const g = c.createRadialGradient(ox, 0, 0, ox, 0, 1); for (let i = 0; i <= 8; i++) { const u = i / 8; g.addColorStop(u, `rgba(${col},${(k * a * Math.pow(1 - u * u, 2)).toFixed(3)})`); } c.fillStyle = g; c.fillRect(-1.3, -1, 2.6, 2); } c.restore();
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = `rgba(${q1},${(0.9 * a).toFixed(3)})`; c.shadowBlur = f1 * 0.4 * S.dpr; c.fillStyle = `rgba(255,250,238,${a.toFixed(3)})`; for (let n = 0; n < 2; n++) { c.font = `${f1}px ${SERIF}`; c.fillText(nm, W / 2, y); c.font = `${f2}px ${SERIF}`; ls.forEach((t, i) => c.fillText(t, W / 2, y + f1 * 1.35 + i * f2 * 1.75)); } c.shadowBlur = 0; c.shadowColor = 'transparent'; }
+    const dk = Math.max(paused ? 0 : 1 - ease(p.t / 1.8), p.out ? ease(p.out / 1.5) : 0); if (dk > 0.003) { c.fillStyle = `rgba(6,8,20,${dk.toFixed(3)})`; c.fillRect(0, 0, W, H); }
   }
 
   // ---------------- 一枚の絵 ----------------
@@ -673,19 +727,25 @@
     const { W, H } = S, Lo = S.Lo;
     S.hits = [];
     if (!S.back) makeBack();
-    if (S.ride && S.ride > 1.2 && S.ride < 7.8) { drawRide(c); return; }
+    if (S.place) { drawPlace(c); return; }
+    if (S.ride && S.ride > 1.2) { if (S.ride > 1.6) PL.ready(S.rideId, W, H, opt()); drawRide(c); if (S.ride < 7.2) MG.pass(c, S.T, { dark: 0.05, gain: 0.3, eco: quality === 'eco', dpr: S.dpr, bloom: 0.16 }); return; }
     drawSky(c);
     drawTrain(c);
     c.drawImage(S.floor, 0, Lo.yP, W, H - Lo.yP + 2);
+    { // 濡れた床に、電車と空がうっすら映る。横に、ゆっくりゆれる
+      const dp = S.dpr, hh = Math.min(H - Lo.yP, Lo.yP - Lo.yC), n = quality === 'eco' ? 12 : 30; c.save(); for (let i = 0; i < n; i++) { const u = i / n, sy = Lo.yP - hh * (i + 1) / n; c.globalAlpha = (0.44 + 0.16 * S.wx) * Math.pow(1 - u, 0.8); c.drawImage(cv, 0, sy * dp, W * dp, hh / n * dp, Math.sin(S.T * 0.8 + i * 0.8) * (0.5 + 3 * u), Lo.yP + hh * (i + 1) / n, W, -hh / n - 0.5); } c.restore(); }
     drawReflections(c);
     drawRoof(c);
-    drawBoard(c); drawLed(c); drawSign(c);
+    c.drawImage(S.wis, Math.sin(S.T * 0.5) * 1.2, Lo.yC - Lo.k * 0.1, W, Lo.k * 2.2);
     drawVend(c); drawBench(c);
-    drawRain(c); drawMotes(c);
-    drawMemo(c);
+    drawRain(c);
     // 周辺の暗がり
     const vg = c.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.35, W / 2, H * 0.55, Math.max(W, H) * 0.8);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,8,0.5)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    MG.pass(c, S.T, { dark: 0.06, gain: 0.5, eco: quality === 'eco', dpr: S.dpr, bloom: 0.2 });
+    drawSparkle(c);
+    // 文字のあるものは、粒の上に、はっきりと
+    drawBoard(c); drawLed(c); drawSign(c); drawMotes(c); drawMemo(c);
     if (S.ride) drawRide(c);
   }
 
@@ -696,7 +756,12 @@
   const pauseBtn = $('pause');
   const setPaused = (v) => { paused = v; if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.textContent = v ? L('動きを再開する', 'Resume') : L('動きを止める', 'Pause'); } last = 0; dirty = true; };
   if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
-  const addBtn = $('add'); if (addBtn) addBtn.addEventListener('click', () => { S.idle = 0; board(); dirty = true; });
+  const addBtn = $('add'); if (addBtn) addBtn.addEventListener('click', () => {
+    // 「乗る」：扉が開いていればすぐ。まだなら、つぎの電車を呼んで、来たら乗る
+    S.idle = 0; dirty = true; if (S.ride || S.place || board()) return; S.auto = true; const t = S.tr; if (paused) { S.tr = { st: 'open', t: 0, dx: 0, id: nextPlace(), dest: '', sp: false, open: 1 }; board(); return; } if (!t) S.gap = 0; else if (t.sp || t.st === 'close' || t.st === 'go') { if (t.sp && t.st !== 'go') { t.st = 'go'; t.t = 0; } S.gap = 0; }
+  });
+  const ds = $('dest'); if (ds) { for (const id of IDS) { const o = D.createElement('option'); o.value = id; o.textContent = L('行き先：', 'To: ') + NAME(id); ds.appendChild(o); } ds.addEventListener('change', () => { S.want = ds.value; if (S.tr && !S.tr.sp && S.want) { S.tr.id = S.want; S.tr.dest = NAME(S.want); } dirty = true; }); }
+  const bk = $('stnBack'); if (bk) bk.addEventListener('click', () => { goBack(); dirty = true; });
   const speedBtn = $('speed');
   if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const restart = $('restart'); if (restart) restart.addEventListener('click', () => { init(); emit('loop'); dirty = true; });
@@ -712,7 +777,7 @@
     const dev = G.devicePixelRatio || 1;
     S.dpr = quality === 'eco' ? 1 : quality === 'high' ? Math.min(dev, 2.5) : Math.min(dev, 1.6);
     cv.width = Math.round(S.W * S.dpr); cv.height = Math.round(S.H * S.dpr);
-    S.Lo = layout(); S.back = null;
+    S.Lo = layout(); S.back = null; if (PL) PL.clear();
     dirty = true;
   }
   function render() { cx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); draw(cx); dirty = false; }

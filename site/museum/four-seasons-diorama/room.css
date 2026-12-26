@@ -1,7 +1,6 @@
 /* 四季の箱庭：絵は 2D の canvas。箱の交換の選択と、最後の言葉だけ HTML */
 body[data-work="four-seasons-diorama"] { background: #060509; }
 body[data-work="four-seasons-diorama"] #scene { touch-action: manipulation; cursor: pointer; }
-@media (max-width: 640px) { body[data-work="four-seasons-diorama"] .st-nav { top: 104px; } }
 
 /* サイコロの上の「箱を作る」「作らない」（鑑賞モードでも消えないように .ui は付けない） */
 #dicePick { position: fixed; z-index: 6; left: 50%; top: 40%; transform: translate(-50%, -50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px;

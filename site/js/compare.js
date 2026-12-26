@@ -14,8 +14,8 @@ const el = (tag, cls, text) => {
 };
 const pick = (o) => (isEn ? o?.en || o?.ja : o?.ja || o?.en) || '';
 const L = isEn
-  ? { country: 'Country / area', value: 'Value', year: 'Year', noData: 'No data', source: 'Source', withData: (n, all) => `${n} of ${all} countries and areas have data.`, notFetched: 'This preview has not retrieved the figures (they are retrieved when the site is published).', failed: 'The figures could not be retrieved in the latest update. Please check the source page.', retrieved: (d) => `Retrieved: ${d} (JST)`, sortLabel: 'Sort order', sortDesc: 'Highest first', sortAsc: 'Lowest first', sortN: 'By name', loadFail: 'The data could not be loaded. Please try again later.' }
-  : { country: '国・地域', value: '値', year: '年', noData: 'データなし', source: '出典', withData: (n, all) => `${all}の国・地域のうち、${n}に値があります。`, notFetched: 'この確認版では値を取得していません（公開時に取得します）。', failed: '最新の更新で値を取得できませんでした。出典のページでご確認ください。', retrieved: (d) => `取得：${d}（日本時間）`, sortLabel: '並べ方', sortDesc: '値の大きい順', sortAsc: '値の小さい順', sortN: '名前の順', loadFail: 'データを読み込めませんでした。時間をおいて、もう一度お試しください。' };
+  ? { country: 'Country / area', value: 'Value', year: 'Year', noData: 'No data', source: 'Source', withData: (n, all) => `${n} of ${all} countries and areas have data.`, notFetched: 'This preview has not retrieved the figures (they are retrieved when the site is published).', failed: 'The figures could not be retrieved in the latest update. Please check the source page.', retrieved: (d) => `Retrieved: ${d}`, sortLabel: 'Sort order', sortDesc: 'Highest first', sortAsc: 'Lowest first', sortN: 'By name', loadFail: 'The data could not be loaded. Please try again later.' }
+  : { country: '国・地域', value: '値', year: '年', noData: 'データなし', source: '出典', withData: (n, all) => `${all}の国・地域のうち、${n}に値があります。`, notFetched: 'この確認版では値を取得していません（公開時に取得します）。', failed: '最新の更新で値を取得できませんでした。出典のページでご確認ください。', retrieved: (d) => `取得：${d}`, sortLabel: '並べ方', sortDesc: '値の大きい順', sortAsc: '値の小さい順', sortN: '名前の順', loadFail: 'データを読み込めませんでした。時間をおいて、もう一度お試しください。' };
 
 function safeUrl(url) {
   try {
@@ -75,8 +75,9 @@ function render(data, countries) {
   status.textContent =
     ind.status === 'ok' ? `${L.withData(withData, rows.length)}${data.retrievedAt ? ' ' + L.retrieved(fmtDate(data.retrievedAt)) : ''}` : ind.status === 'notFetched' ? L.notFetched : L.failed;
 
-  const q = state.filter.trim().toLowerCase();
-  const shown = rows.filter((r) => !q || r.name.toLowerCase().includes(q) || (r.c.en || []).some((n) => String(n).toLowerCase().includes(q)) || (r.c.ja || '').includes(state.filter.trim()));
+  const key = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60)); // 全角・半角・ひらがな・カタカナの違いをそろえて探す
+  const q = key(state.filter.trim());
+  const shown = rows.filter((r) => !q || key(r.name).includes(q) || (r.c.en || []).some((n) => key(n).includes(q)) || key(r.c.ja).includes(q) || key(r.c.id) === q);
   const byName = (a, b) => a.name.localeCompare(b.name, isEn ? 'en' : 'ja');
   // 値の無い国・地域は、どの並べ方でも最後に（名前の順）
   const byValue = (dir) => (a, b) => (a.v && b.v ? dir * (a.v[0] - b.v[0]) || byName(a, b) : a.v ? -1 : b.v ? 1 : byName(a, b));

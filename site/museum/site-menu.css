@@ -60,3 +60,10 @@ body.museum .site-dialog :focus-visible, body.museum .doc-menu-btn:focus-visible
 }
 /* 窓の中の巻き棒は細くする（×と題名は動かないので、重ならない） */
 body.museum .site-dialog.site-menu .dlg-body { scrollbar-width: thin; scrollbar-color: rgba(168, 200, 214, 0.45) transparent; }
+/* スマホの横向きは2列。下に続きがあるときだけ、下の端をうすくする（説明ページと同じ） */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.museum .welcome.site-dialog.site-menu { width: min(760px, calc(100vw - 32px)); max-width: none; }
+  body.museum .site-menu-list { display: grid; grid-template-columns: 1fr 1fr; }
+  body.museum .site-menu-list :is(.site-menu-group, .site-menu-note) { grid-column: 1 / -1; }
+}
+body.museum .site-dialog.site-menu .dlg-body.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), rgba(0, 0, 0, 0.15)); mask-image: linear-gradient(#000 calc(100% - 44px), rgba(0, 0, 0, 0.15)); }

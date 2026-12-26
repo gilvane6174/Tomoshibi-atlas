@@ -2955,10 +2955,10 @@
           "id": "jp-pref-12-mind",
           "role": "mind",
           "title": {
-            "ja": "千葉県「こころの電話相談（精神保健福祉センター）」",
-            "en": "Chiba Prefecture: mental health phone line (Mental Health and Welfare Center)"
+            "ja": "千葉県「こころの健康、悩みなどの相談窓口」",
+            "en": "Chiba Prefecture: mental health and other advice lines"
           },
-          "url": "https://www.pref.chiba.lg.jp/shoufuku/soudan/index.html"
+          "url": "https://www.pref.chiba.lg.jp/kenzu/kokoro/soudanitiran.html"
         },
         {
           "id": "jp-pref-12-bousai",
@@ -9233,10 +9233,10 @@
           "id": "jp-pref-36-mind",
           "role": "mind",
           "title": {
-            "ja": "徳島県「徳島県精神保健福祉センター」",
-            "en": "Tokushima Prefecture: Mental Health and Welfare Center"
+            "ja": "徳島県「心の相談」（精神保健福祉センター）",
+            "en": "Tokushima Prefecture: mental health advice"
           },
-          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/shogaifukushi/2013061800050"
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kenko/shogaifukushi/2008062500047/"
         },
         {
           "id": "jp-pref-36-bousai",

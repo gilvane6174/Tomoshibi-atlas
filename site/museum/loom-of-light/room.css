@@ -1,6 +1,14 @@
-/* 光を織る部屋：絵は 2D の canvas */
-body[data-work="loom-of-light"] { background: #0c0910; }
+/* 光を織る部屋：絵は 2D の canvas。仕上げの光の粒は ../museum-paint.js（調子は film） */
+body[data-work="loom-of-light"] { background: #07060c; }
 body[data-work="loom-of-light"] #scene { touch-action: manipulation; cursor: pointer; }
-@media (max-width: 640px) { body[data-work="loom-of-light"] .st-nav { top: 104px; } }
-/* 崩れたあとは、展示の仕掛けのボタンが何も動かない（見た目も少し沈める） */
+/* いまは効かないボタン（見た目も少し沈める） */
 body[data-work="loom-of-light"] #ctrl button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+/* まんなかに出るボタンと、最後の言葉 */
+#turn { position: fixed; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; pointer-events: none; animation: turn-in 1.8s ease both; }
+#turn[hidden], #turn [hidden] { display: none; }
+#turn button, #turn a { pointer-events: auto; min-height: 48px; padding: 12px 30px; border: 1px solid rgba(255, 224, 176, 0.6); border-radius: 999px; background: rgba(12, 9, 18, 0.78); color: #fff2dc; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: 17px; letter-spacing: 0.12em; text-decoration: none; cursor: pointer; box-shadow: 0 0 34px rgba(255, 196, 120, 0.22); }
+#turn button:hover, #turn a:hover { background: rgba(40, 28, 34, 0.88); }
+#turn button:focus-visible, #turn a:focus-visible { outline: 2px solid #ffe0b0; outline-offset: 4px; }
+#endLine { margin: 0; padding: 0 20px; color: #fff; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: clamp(24px, 5vw, 42px); letter-spacing: 0.2em; text-align: center; }
+@keyframes turn-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #turn { animation: none; } }
