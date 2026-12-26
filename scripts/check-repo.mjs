@@ -30,12 +30,19 @@ const KNOWN_ACTION_PINS = new Set([
   'github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3', // v4.39.6（同上）
 ]);
 const WF = '.github/workflows';
+// 置いてよいワークフロー（知らない自動処理が紛れ込まないように、名前を決めておく。足すときは、中身を確かめてからここにも足す）
+const KNOWN_WORKFLOWS = new Set(['codeql.yml', 'deploy.yml', 'keepalive.yml', 'link-check.yml', 'patrol.yml', 'scope-guard.yml', 'validate.yml']);
+// 自動の更新を続けるための keepalive.yml だけは actions: write を持つ（2026-12-26 運用者の決定）。
+// その代わり、中身を一字一句（SHA-256）で決めておく。1文字でも違えば止める。変えるときは、中身を確かめてからこの値も直す
+const KEEPALIVE = { name: 'keepalive.yml', sha: 'a9cde02f0ce187bd5d1d032ffa480f90b3c6c467d901b801775986aff844a6fb' };
+const isKeepalive = (name, text) => name === KEEPALIVE.name && createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex') === KEEPALIVE.sha;
 for (const name of readdirSync(resolve(ROOT, WF))) {
   const rel = `${WF}/${name}`;
   if (!/\.ya?ml$/.test(name)) {
     errors.push(`${rel}: ワークフロー以外のファイルは置かない`);
     continue;
   }
+  if (!KNOWN_WORKFLOWS.has(name)) errors.push(`${rel}: 決めていないワークフロー（scripts/check-repo.mjs の KNOWN_WORKFLOWS）`);
   const text = read(rel);
   const lines = text.split('\n');
   if (!/^permissions:\s*\{\}\s*$/m.test(text)) errors.push(`${rel}: 先頭で permissions: {} （既定の権限なし）にする`);
@@ -96,12 +103,14 @@ for (const name of readdirSync(resolve(ROOT, WF))) {
     } else if (/\bpush\b/.test(noComments.split('\njobs:')[0]) && !onLine) errors.push(`${rel}: on: の形を読み取れない（push の起動条件を確かめられない）`);
   }
   if (/\bsecrets\./.test(text)) errors.push(`${rel}: secrets（秘密情報）は使わない設計`);
-  if (/write-all|contents:\s*write|pull-requests:\s*write|actions:\s*write/.test(text)) errors.push(`${rel}: リポジトリへの書き込み権限は与えない`);
+  const keepalive = isKeepalive(name, text);
+  if (name === KEEPALIVE.name && !keepalive) errors.push(`${rel}: 中身が、決めたものと違う（scripts/check-repo.mjs の KEEPALIVE）`);
+  if ((keepalive ? /write-all|contents:\s*write|pull-requests:\s*write/ : /write-all|contents:\s*write|pull-requests:\s*write|actions:\s*write/).test(text)) errors.push(`${rel}: リポジトリへの書き込み権限は与えない`);
   // 書き込みの権限は、決まったワークフローの決まった種類だけを許す（許可する方を書く方式。2026-11 のセキュリティ確認の指摘）
-  //   codeql.yml：security-events（検査結果の登録）／deploy.yml：pages・id-token（GitHub Pages への公開）
+  //   codeql.yml：security-events（検査結果の登録）／deploy.yml：pages・id-token（GitHub Pages への公開）／keepalive.yml：actions（中身が決めたとおりのときだけ）
   // 書き方の抜け道（"packages": write、{ packages: write }、"write" と値を引用符で囲む、\u0077rite のようなエスケープ、アンカー）を通さないよう、
   // write という語が出てくる行は、すべて「種類: write」の1行1つの形で、かつ許可した種類でなければならない（それ以外の書き方は形を問わず止める）
-  const WRITE_OK = { 'codeql.yml': ['security-events'], 'deploy.yml': ['pages', 'id-token'] };
+  const WRITE_OK = { 'codeql.yml': ['security-events'], 'deploy.yml': ['pages', 'id-token'], ...(keepalive ? { 'keepalive.yml': ['actions'] } : {}) };
   const wfName = rel.split('/').pop();
   if (/\\(?:u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{2})/.test(noComments)) errors.push(`${rel}: ワークフローに \\u・\\x などのエスケープを書かない（権限などの検査をすり抜けられるため）`);
   noComments.split('\n').forEach((line, i) => {
