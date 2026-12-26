@@ -2273,6 +2273,11 @@ test('今日の世界：各地のイベントは、自治体の公式のリン�
   assert.equal(readEvent({ ...base, overview: `申込は ${['093', '000', '0000'].join('-')} まで` }, '2026-12-25').about, '');
   const many = Array.from({ length: 40 }, (_, i) => ({ ...e, name: `催し${String.fromCharCode(0x3042 + i)}` }));
   assert.ok(pickEvents(many).length <= 6);
+  // 0件の日（年末年始など）があっても、ほかの日の分は使う。知らない形なら止める
+  const { fetchEvents } = await import('./fetch-events.mjs'), none = { metadata: { api: 'event', selectType: 'DATA', totalCount: 0 } };
+  const day = (u) => new URL(u).searchParams.get('startDate');
+  assert.equal((await fetchEvents({ today: '2026-12-27', get: async (u) => (day(u) === '2026-12-28' ? { metadata: { totalCount: 1 }, resultsets: { features: [{ properties: { ...base, startDate: '2026-12-28' } }] } } : none) })).length, 1);
+  await assert.rejects(fetchEvents({ today: '2026-12-27', get: async () => ({ metadata: {} }) }));
   assert.ok(!readEvent({ ...base, placeName: `会場 ${['093', '000', '0000'].join('-')}` }, '2026-12-25').place.includes('0000')); // 場所の欄に電話番号があれば、場所ごと載せない
   assert.deepEqual(cleanEvents([{ ...e, pref: 99 }, null, { ...e, to: '2020-01-01' }], '2026-12-25'), []);
 });

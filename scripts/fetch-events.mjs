@@ -54,7 +54,7 @@ export async function fetchEvents({ today, get = (u) => fetchJson(u) } = {}) {
   const t0 = Date.parse(today + 'T00:00:00Z'), all = [];
   for (let k = 0; k < EVENTS_DAYS; k++) {
     const d = new Date(t0 + k * dayMs).toISOString().slice(0, 10), j = await get(`${SOURCES.fetchEndpoints.bodikEvents}&startDate=${d}`);
-    if (j === null) continue; // その日の催しが無い
+    if (j === null || j?.metadata?.totalCount === 0) continue; // その日の催しが無い（0件の日は、一覧の無い短い応答が返る）
     const rows = j?.resultsets?.features;
     if (!Array.isArray(rows)) throw new Error('events: 形が違う');
     for (const f of rows.slice(0, 100)) { const e = readEvent(f?.properties, today); if (e) all.push(e); }
