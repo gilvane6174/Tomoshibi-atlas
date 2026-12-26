@@ -32,6 +32,11 @@
       "label": "厚生労働省"
     },
     {
+      "host": "www.digital.go.jp",
+      "path": "^/press/20261225_01$",
+      "label": "デジタル庁（2026-12-25 の報道発表1ページだけ。2026-12-26 運用者の決定）"
+    },
+    {
       "host": "jihs.go.jp",
       "subdomains": true,
       "label": "国立健康危機管理研究機構（JIHS）"
@@ -438,7 +443,7 @@
     },
     {
       "host": "www.healthdirect.gov.au",
-      "path": "^/mental-health-crisis-support$",
+      "path": "^(?:/mental-health-crisis-support|/healthcare-and-services/mental-health/mental-health-crisis-support)$",
       "label": "オーストラリア healthdirect（政府が資金を出す健康情報サービス）。こころの危機のときの相談先のページだけ（2026-12-10 追加。2026-12-17 運用者が承認）"
     },
     {
@@ -3208,11 +3213,15 @@
     "swpcScales": "https://services.swpc.noaa.gov/products/noaa-scales.json",
     "reliefwebDisasters": "https://api.reliefweb.int/v2/disasters",
     "whoNewsPrevent": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60",
-    "whoNewsDays": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60"
+    "whoNewsDays": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60",
+    "jmaRegular": "https://www.data.jma.go.jp/developer/xml/feed/regular_l.xml",
+    "bodikEvents": "https://wapi.bodik.jp/event?select_type=data&maxResults=100",
+    "metNorway": "https://api.met.no/weatherapi/locationforecast/2.0/compact"
   },
-  "_fetchPatternsNote": "fetchEndpoints の決まった URL のほかに、形を決めて取りに行ってよい URL（正規表現。https・? や # なし）。jmaQuakeDetail：気象庁の防災情報XMLの個別の電文のうち「震源・震度に関する情報」（VXSE53）だけ。長期フィード eqvol_l.xml の項目のリンクから取る（scripts/fetch-jma-quake.mjs。2026-12-10 運用者の決定）",
+  "_fetchPatternsNote": "fetchEndpoints の決まった URL のほかに、形を決めて取りに行ってよい URL（正規表現。https・? や # なし）。jmaQuakeDetail：気象庁の防災情報XMLの個別の電文のうち「震源・震度に関する情報」（VXSE53）だけ。長期フィード eqvol_l.xml の項目のリンクから取る（scripts/fetch-jma-quake.mjs。2026-12-10 運用者の決定）。jmaForecastDetail：同じ仕組みの「府県天気予報（Ｒ１）」（VPFD51）と「府県週間天気予報」（VPFW50）だけ。長期フィード regular_l.xml の項目のリンクから取る（scripts/fetch-jma-forecast.mjs。2026-12-25 運用者の依頼）",
   "fetchPatterns": {
-    "jmaQuakeDetail": "^https://www\\.data\\.jma\\.go\\.jp/developer/xml/data/[0-9]{14}_[0-9]+_VXSE53_[0-9]{6}\\.xml$"
+    "jmaQuakeDetail": "^https://www\\.data\\.jma\\.go\\.jp/developer/xml/data/[0-9]{14}_[0-9]+_VXSE53_[0-9]{6}\\.xml$",
+    "jmaForecastDetail": "^https://www\\.data\\.jma\\.go\\.jp/developer/xml/data/[0-9]{14}_[0-9]+_VP(?:FD51|FW50)_[0-9]{6}\\.xml$"
   },
   "enabledFetchers": {
     "whoDon": true,
@@ -3255,7 +3264,10 @@
     "swpcScales": true,
     "reliefwebDisasters": false,
     "whoNewsPrevent": true,
-    "whoNewsDays": true
+    "whoNewsDays": true,
+    "jmaRegular": true,
+    "bodikEvents": true,
+    "metNorway": false
   },
   "_forbiddenNote": "断定・誇大・優劣表現の仕掛け線。日本語は全角半角・見えない文字・空白を除いた形で部分一致、英語は単語境界つきの正規表現。最終確認は運用者のレビュー。",
   "forbiddenPhrases": [
@@ -3957,7 +3969,7 @@
       "label": "学び直し・仕事の準備のページ：東京未来大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://cpa-learning.com/",
+      "url": "https://www.cpa-learning.com/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4149,7 +4161,7 @@
       "label": "学び直し・仕事の準備のページ：基本情報技術者試験ドットコム（個人運営。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://www.hangul.or.jp/",
+      "url": "https://hangul.or.jp/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4253,7 +4265,7 @@
       "label": "学び直し・仕事の準備のページ：銀行業務検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://products.kinzai.or.jp/exam-fp/",
+      "url": "https://www.kinzai.or.jp/exam-fp/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4301,7 +4313,7 @@
       "label": "学び直し・仕事の準備のページ：日本福祉大学 通信教育部（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://www.cord.osaka-geidai.ac.jp/",
+      "url": "https://www.cord.osaka-geidai.ac.jp/geidai/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4317,7 +4329,7 @@
       "label": "学び直し・仕事の準備のページ：放送大学（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://www.sanno.ac.jp/tukyo/",
+      "url": "https://www.sanno.ac.jp/tukyo/index.html",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4477,7 +4489,7 @@
       "label": "学び直しページ：日本看護協会（2026-12-07 AIが公式ページを開いて確認）"
     },
     {
-      "url": "https://www.nurse-center.net/",
+      "url": "https://www.nurse-center.net/nccs/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4613,7 +4625,7 @@
       "label": "学び直し・仕事の準備のページ：web.dev「Learn」（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
     },
     {
-      "url": "https://www.tohoho-web.com/www.htm",
+      "url": "https://www.tohoho-web.com/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4621,7 +4633,7 @@
       "label": "学び直し・仕事の準備のページ：とほほのWWW入門（個人運営。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
     },
     {
-      "url": "https://www.freecodecamp.org/japanese/learn/",
+      "url": "https://www.freecodecamp.org/japanese/learn",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4669,7 +4681,7 @@
       "label": "学び直し・仕事の準備のページ：MIT OpenCourseWare（大学・学会。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
     },
     {
-      "url": "https://mos.odyssey-com.co.jp/about/index.html",
+      "url": "https://mos.odyssey-com.co.jp/about/",
       "pages": [
         "learning.html",
         "learning.en.html"
@@ -4929,7 +4941,7 @@
       "label": "学ぶことの困りごと（学習障害など）の節：AccessReading（東京大学先端科学技術研究センター。読むことに困難のある児童生徒への音声教材）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.doit-japan.org/",
+      "url": "https://doit-japan.org/",
       "pages": [
         "learning.html",
         "learning.en.html",
@@ -4939,7 +4951,7 @@
       "label": "学ぶことの困りごと（学習障害など）の節：DO-IT Japan（東京大学先端科学技術研究センター。障害のある学生の進学・就職の支援）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.npo-edge.jp/",
+      "url": "https://npo-edge.jp/",
       "pages": [
         "learning.html",
         "learning.en.html",
@@ -4973,7 +4985,7 @@
       "label": "学ぶことの困りごと（学習障害など）の節：全国LD親の会（保護者の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.e-club.jp/",
+      "url": "https://e-club.jp/",
       "pages": [
         "disability-services.html",
         "disability-services.en.html"
@@ -4989,7 +5001,7 @@
       "label": "学ぶことの困りごと（学習障害など）の節：日本自閉症協会（民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.sapie.or.jp/",
+      "url": "https://www.sapie.or.jp/cgi-bin/CN1WWW",
       "pages": [
         "disability-services.html",
         "disability-services.en.html"
@@ -5021,7 +5033,7 @@
       "label": "困りごとの逆引き・生活費：全国銀行協会「口座の売買」注意喚起。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.nichibenren.or.jp/legal_advice.html",
+      "url": "https://www.nichibenren.or.jp/legal_advice/",
       "pages": [
         "troubles.html",
         "troubles.en.html"
@@ -5161,7 +5173,7 @@
       "label": "公益財団法人日本武道館「現代武道9種目紹介」（文明リスタート・ノートの「身を守る」。武道の各全国団体への入口。2026-12-17 追加、同日に運用者が承認）"
     },
     {
-      "url": "https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/",
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/",
       "pages": [
         "hidden-support.en.html",
         "hidden-support.html",
@@ -5198,7 +5210,11 @@
       "url": "https://www.aozora.gr.jp/",
       "pages": [
         "knowledge-archive.en.html",
-        "knowledge-archive.html"
+        "knowledge-archive.html",
+        "learning.en.html",
+        "learning.html",
+        "midnight-harbor.en.html",
+        "midnight-harbor.html"
       ],
       "label": "青空文庫（人類の知識保管庫。著作権の切れた作品などをボランティアが入力・公開する民間の電子図書館と明記。LINK-SAFETY.md 7番の例外(4)の考え方で、2026-12-17 に追加。青空文庫の案内で、URLつきの紹介に報告・許諾は不要と確認し、運用者が承認）"
     },
@@ -5279,6 +5295,599 @@
         "learning.en.html"
       ],
       "label": "聴力障害者情報文化センター（手話通訳技能認定試験の実施団体）"
+    },
+    {
+      "url": "https://www.irasutoya.com/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "いらすとや（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.irasutoya.com/p/terms.html",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "いらすとや（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://soco-st.com/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "ソコスト（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://soco-st.com/guide",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "ソコスト（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://loosedrawing.com/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "Loose Drawing（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://loosedrawing.com/terms/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "Loose Drawing（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "デジタル庁（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons/terms_of_use",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "デジタル庁（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.kyoyohin.org/ja/research/japan/jis_t0103.php",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "共用品推進機構（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://droptalk.net/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "ドロップレット・プロジェクト（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://droptalk.net/?page_id=116",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "ドロップレット・プロジェクト（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.my-kokoro.jp/communication-board/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "明治安田こころの健康財団（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.city.hiroshima.lg.jp/living/fukushi-kaigo/1014921/1029773/1039809/1023788.html",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html"
+      ],
+      "label": "広島市（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://gilvane6174.github.io/komorebi-desk/",
+      "pages": [
+        "toolkit.html",
+        "toolkit.en.html",
+        "caregivers.html",
+        "caregivers.en.html",
+        "disability-services.html",
+        "disability-services.en.html",
+        "welfare-guide.html",
+        "welfare-guide.en.html",
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "こもれびデスク（道具箱の案内。2026-12-25 運用者の依頼。公式のページで利用条件を確認）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "日本観光振興協会 JAPAN 47 GO（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.nta.co.jp/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "日本旅行（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.nta.co.jp/cpn/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "日本旅行（割引クーポン）（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.hankyu-travel.com/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "阪急交通社（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.his-j.com/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "HIS（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://travel.rakuten.co.jp/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "楽天トラベル（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://travel.rakuten.co.jp/coupon/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "楽天トラベル（割引クーポン）（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.jalan.net/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "じゃらんnet（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.tour.ne.jp/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "トラベルコ（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://xml.kishou.go.jp/xmlpull.html",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "気象庁 防災情報XML（PULL型）の案内（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.bodik.jp/project/bodik-api/bodik-api-info/",
+      "pages": [
+        "about.en.html",
+        "about.html",
+        "today.en.html",
+        "today.html"
+      ],
+      "label": "BODIK APIのしくみ（九州先端科学技術研究所。取り込むライセンスの案内）（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://www.nao.ac.jp/astro/sky/",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "js/today-extra.js",
+        "midnight-harbor.html",
+        "midnight-harbor.en.html"
+      ],
+      "label": "国立天文台 ほしぞら情報（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://soramame.env.go.jp/",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "js/today-extra.js"
+      ],
+      "label": "環境省 そらまめくん（今日の世界。2026-12-25 運用者の依頼）"
+    },
+    {
+      "url": "https://cpa-learning.com/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：FINACラーニング（旧CPAラーニング）（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.hangul.or.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：ハングル能力検定（民間。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://products.kinzai.or.jp/exam-fp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：FP技能検定（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
+    },
+    {
+      "url": "https://www.cord.osaka-geidai.ac.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：大阪芸術大学（2026-12-15 運用者の承認で、トップページから目的のページへ置き換え。AIが原典を開いて確認）"
+    },
+    {
+      "url": "https://www.sanno.ac.jp/tukyo/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：産業能率大学 通信教育課程（大学・学会。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
+    },
+    {
+      "url": "https://www.nurse-center.net/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直しページ：eナースセンター（ナースセンター）（2026-12-07 AIが公式ページを開いて確認）"
+    },
+    {
+      "url": "https://www.tohoho-web.com/www.htm",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：とほほのWWW入門（個人運営。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.freecodecamp.org/japanese/learn/",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：freeCodeCamp（日本語。民間の非営利団体。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://mos.odyssey-com.co.jp/about/index.html",
+      "pages": [
+        "learning.html",
+        "learning.en.html"
+      ],
+      "label": "学び直し・仕事の準備のページ：MOS「MOSとは」（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
+    },
+    {
+      "url": "https://www.doit-japan.org/",
+      "pages": [
+        "learning.html",
+        "learning.en.html",
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：DO-IT Japan（東京大学先端科学技術研究センター。障害のある学生の進学・就職の支援）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.npo-edge.jp/",
+      "pages": [
+        "learning.html",
+        "learning.en.html",
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：NPO法人エッジ（ディスレクシアの理解と支援の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.e-club.jp/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：NPO法人えじそんくらぶ（ADHDの理解と支援の団体。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.sapie.or.jp/",
+      "pages": [
+        "disability-services.html",
+        "disability-services.en.html"
+      ],
+      "label": "学ぶことの困りごと（学習障害など）の節：サピエ（視覚障害者等情報総合ネットワーク）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.nichibenren.or.jp/legal_advice.html",
+      "pages": [
+        "troubles.html",
+        "troubles.en.html"
+      ],
+      "label": "困りごとの逆引き・差別いじめ：日本弁護士連合会 法律相談のご案内。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/",
+      "pages": [
+        "hidden-support.en.html",
+        "hidden-support.html",
+        "life-restart.en.html",
+        "life-restart.html"
+      ],
+      "label": "全国健康保険協会（協会けんぽ）「傷病手当金」（人生の再建ノート・知らないと受けられない支援。公的な医療保険の保険者。2026-12-17 に追加、同日に運用者が承認）"
+    },
+    {
+      "url": "https://www.tdgc.jp/areainfo/teiden/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "送配電網協議会 各エリアの停電情報（今日の世界。2026-12-26 運用者の依頼）"
+    },
+    {
+      "url": "https://www.jartic.or.jp/",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "日本道路交通情報センター（JARTIC）（今日の世界。2026-12-26 運用者の依頼）"
+    },
+    {
+      "url": "https://www.boj.or.jp/statistics/market/forex/fxdaily/index.htm",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "日本銀行 外国為替市況（日次）（今日の世界。2026-12-26 運用者の依頼）"
+    },
+    {
+      "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FBCB7BDBDC6F3B8F5.html",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国立天文台 暦Wiki 七十二候（今日の世界。2026-12-26 運用者の依頼）"
+    },
+    {
+      "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC0.html",
+      "pages": [
+        "today.html",
+        "today.en.html"
+      ],
+      "label": "国立天文台 暦Wiki 薄明（今日の世界。2026-12-26 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000013/card11.html",
+      "pages": [
+        "js/night.js"
+      ],
+      "label": "青空文庫：八木重吉「秋の瞳」の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000235/card51172.html",
+      "pages": [
+        "js/night.js"
+      ],
+      "label": "青空文庫：上田敏訳「海潮音」の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001475/card54404.html",
+      "pages": [
+        "midnight-harbor.html"
+      ],
+      "label": "青空文庫：小川未明「月夜とめがね」の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000121/card637.html",
+      "pages": [
+        "midnight-harbor.html"
+      ],
+      "label": "青空文庫：新美南吉「手袋を買いに」の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000121/card60573.html",
+      "pages": [
+        "midnight-harbor.en.html"
+      ],
+      "label": "青空文庫：新美南吉「手袋を買いに」の英訳の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
+    },
+    {
+      "url": "https://www.gutenberg.org/",
+      "pages": [
+        "learning.en.html",
+        "learning.html",
+        "midnight-harbor.en.html"
+      ],
+      "label": "Project Gutenberg（米国の民間の非営利の電子図書館。米国外では自分の国の権利の決まりを確かめるよう明記）。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた"
+    },
+    {
+      "url": "https://librivox.org/",
+      "pages": [
+        "learning.en.html",
+        "learning.html",
+        "midnight-harbor.en.html"
+      ],
+      "label": "LibriVox（ボランティアによる、権利の切れた本の朗読。米国外では自分の国の権利の決まりを確かめるよう明記）。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた"
+    },
+    {
+      "url": "https://www.nao.ac.jp/faq/a0309.html",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「織り姫と彦星」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.nao.ac.jp/faq/a0310.html",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「もうひとつの七夕」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://tepapa.govt.nz/discover-collections/read-watch-play/matariki-maori-new-year/what-and-who-matariki/what-matariki",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「一年を始める星、マタリキ」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://blog.tepapa.govt.nz/2022/06/28/stars-of-the-matariki-cluster-waipunarangi/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「同じ星を、それぞれの名で」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.csiro.au/en/news/all/articles/2016/june/five-ways-indigenous-science-is-helping-us-understand-the-world-around-us",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「天の川の、暗い鳥」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.nao.ac.jp/news/topics/2019/20191217-exoworlds.html",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「カムイと、ちゅら」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「北の目じるしは、交代する」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/moon/facts/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「月までの間に、地球が三十個」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「一日が、一年より長い星」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「水より軽い惑星」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/are-we-really-made-of-star-stuff/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「からだの中の、星」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「目で見える、250万光年」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「一日に、十六回の夜明け」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「宇宙へ送った「こんにちは」」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「小さな星の、ひとつまみ」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.nao.ac.jp/faq/a0602.html",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「星の光は、昔からの手紙」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.nao.ac.jp/news/blog/2022/20220809-constellation.html",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「星座が八十八になるまで」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://science.nasa.gov/sun/facts/",
+      "pages": [
+        "museum/starlit-walk/index.en.html",
+        "museum/starlit-walk/index.html"
+      ],
+      "label": "星空の散歩道の出典「じっとしていても、旅の途中」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
     }
   ],
   "_securityLogNote": "このサイトの安全対策の記録（data/curated/security-log.json）の出典に限って使ってよいホスト（完全一致・サブドメインを含めない）。製品の開発元の公式の発表だけ。民間のセキュリティ企業・報道は名前だけを書き、リンクしない。手動掲載（entries.json）やリンク集には使えない。",
