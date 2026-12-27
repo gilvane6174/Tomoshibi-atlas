@@ -6819,8 +6819,8 @@
         "en": "Japan: Myna Portal breach may affect 300,000 people; applications down"
       },
       "summary": {
-        "ja": "デジタル庁は、約30万人分の氏名・住所などが漏れたおそれがあると発表した（一部はマイナンバーや口座番号も。数は変わることがある）。年金・雇用保険・引っ越しなどの電子申請は停止中で、急ぐときは窓口か郵送で。同庁などを名乗る連絡のリンクは開かない。12月29日0時〜1月4日8時30分は全体が使えない予定。マイナ保険証は使える。",
-        "en": "Data of about 300,000 people may have leaked. Online applications are down: apply in person or by post. Beware of messages posing as the agency. Off 29 Dec-4 Jan. Health insurance cards still work."
+        "ja": "デジタル庁は、約30万人分の氏名・住所などが漏れたおそれがあると発表した（一部はマイナンバーや口座番号も。数は変わることがある）。年金・雇用保険・引っ越しなどの電子申請は停止中で、急ぐときは窓口か郵送で。同庁などを名乗る連絡のリンクは開かない。再開は1月のできるだけ早い時期を目指している。マイナ保険証は使える。",
+        "en": "Data of about 300,000 people may have leaked. Online applications are down: apply in person or by post. Beware of messages posing as the agency. Health insurance cards still work."
       },
       "attribution": {
         "ja": "厚生労働省とデジタル庁の案内（2026年12月25日）によれば",
@@ -6838,17 +6838,49 @@
       "publishedAt": "2026-12-25",
       "checkedAt": "2026-12-27",
       "source": {
-        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
-        "url": "https://www.mhlw.go.jp/stf/newpage_78404.html"
+        "name": "デジタル庁 / Digital Agency",
+        "url": "https://www.digital.go.jp/press/20261225_01"
       },
       "sourceType": "public_agency",
       "nature": "official",
       "links": [
         {
-          "label": "デジタル庁の発表（2026年12月25日） / Digital Agency",
-          "url": "https://www.digital.go.jp/press/20261225_01"
+          "label": "厚生労働省の案内 / Ministry of Health, Labour and Welfare",
+          "url": "https://www.mhlw.go.jp/stf/newpage_78404.html"
         }
       ]
+    },
+    {
+      "id": "welfare-2026-jpn-myna-portal-year-end-downtime",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：マイナポータル、年末年始に全体が停止　国家資格の申請は12月28日昼から",
+        "en": "Japan: Myna Portal to go offline over the New Year holidays"
+      },
+      "summary": {
+        "ja": "マイナポータルは、12月29日0時〜1月4日8時30分に全体が使えない予定。国家資格の登録・申請、審査の状況の確認、デジタル証明書の取得は、12月28日12時〜1月5日9時に止まる。資格の手続きは紙でもできる。登録ずみのマイナ保険証は使える（停止中の新しい登録はできない）。",
+        "en": "Offline 29 Dec 0:00 to 4 Jan 8:30 (JST). National qualification procedures stop 28 Dec noon to 5 Jan 9:00; paper is accepted. Registered health insurance cards still work."
+      },
+      "attribution": {
+        "ja": "厚生労働省の案内と、デジタル庁の国家資格の手続きのページ（12月25日更新）によれば",
+        "en": "According to the MHLW and the Digital Agency (25 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78404.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
     },
     {
       "id": "prevent-2026-jpn-refrigerator-ice-maker-recall",
@@ -7273,6 +7305,39 @@
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
         "url": "https://www.mhlw.go.jp/stf/newpage_78299.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-jpki-android-app-update",
+      "layer": "crime",
+      "title": {
+        "ja": "Androidの「JPKI利用者ソフト」に弱点　最新版への更新を",
+        "en": "Update the JPKI app for Android, used with My Number cards"
+      },
+      "summary": {
+        "ja": "マイナンバーカードで本人確認やログインに使うAndroidアプリ「JPKI利用者ソフト」のver2.4.0以前に、意図しないサイトへ移動させられ、大事な情報を取られるおそれのある弱点が見つかった。対応ずみの最新版に更新する。更新は、メールやSMSのリンクからではなく、Google Playの公式のページから行う。",
+        "en": "Versions 2.4.0 and earlier could send users to unintended sites and expose sensitive data. Update to the latest version from Google Play, not from links in emails or texts."
+      },
+      "attribution": {
+        "ja": "JVN（JPCERT/CCとIPAが運営）の2026年12月25日の公表によれば",
+        "en": "According to JVN, run by JPCERT/CC and IPA (25 December 2026)"
+      },
+      "tags": [
+        "crime",
+        "security"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
+      "source": {
+        "name": "JVN（脆弱性対策情報） / Japan Vulnerability Notes",
+        "url": "https://jvn.jp/jp/JVN42431444/"
       },
       "sourceType": "public_agency",
       "nature": "official"

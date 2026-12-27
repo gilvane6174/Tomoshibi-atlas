@@ -230,7 +230,7 @@ export function setupExtra(a) {
     if (off.length) cards.push(card('#days', say(['今日が祝日の国（日本と主な6か国のうち）', 'きょうが しゅくじつの くに（にほんと 6かこくの うち）', 'On holiday today (of 7 countries checked)']), off.length > 1 ? say([`${off.length}か国`, `${off.length}かこく`, `${off.length} countries`]) : off[0], off.join(EN ? ', ' : '・')));
     const mo = a.moon(), sk = abroad ? null : skyNext(today); // 流星群の見ごろは日本での見え方なので、日本のときだけ
     cards.push(card(SKY_URL, say(['今夜の空', 'こんやの そら', 'Night sky']), mo.name[0].toUpperCase() + mo.name.slice(1), sk && sk[0] <= 45 ? say([`${sk[1][1]}：${fromNow(sk[0])}（${md(sk[1][0].slice(5))}）${sk[0] <= 7 ? sk[1][4] : ''}`, `${sk[1][2]}：${fromNow(sk[0])}（${md(sk[1][0].slice(5))}）${sk[0] <= 7 ? sk[1][5] : ''}`, `${sk[1][3]}: ${fromNow(sk[0]).toLowerCase()} (${md(sk[1][0].slice(5))}) ${sk[0] <= 7 ? sk[1][6] : ''}`]) : say([`明るい部分 およそ${mo.pct}%`, `あかるさ およそ ${mo.pct}%`, `About ${mo.pct}% lit`])));
-    if (!abroad) { const s = seasonNo(today), l = SHUN[s], f = l[n % l.length]; cards.push(card(SHUN_URL, say(['今が旬', 'いまが しゅん', 'In season']), say([f[0], f[2] || f[0], f[1]]), say([`${SEASONS[s][0]}の食べもの（農林水産省の例から）`, `${SEASONS[s][1]}の たべもの（のうりん すいさんしょうの れい）`, `A ${SEASONS[s][2]} food (from the agriculture ministry)`]))); }
+    if (!abroad) { const s = seasonNo(today), l = SHUN[s], f = l[n % l.length]; cards.push(card(SHUN_URL, say(['今が旬', 'いまが しゅん', 'In season']), say([f[0], f[2] || f[0], f[1]]), say([`${SEASONS[s][0]}の食べもの（農林水産省の例）`, `${SEASONS[s][1]}の たべもの（のうりん すいさんしょうの れい）`, `A ${SEASONS[s][2]} food (from the agriculture ministry)`]))); }
     $('txGlance').replaceChildren(...cards);
   }
   function drawTerms() {

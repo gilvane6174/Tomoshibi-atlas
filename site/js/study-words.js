@@ -142,7 +142,7 @@ const motionBtn = $('swMotion');
 if (motionBtn) motionBtn.addEventListener('click', () => {
   motionOn = !motionOn;
   motionBtn.setAttribute('aria-pressed', String(!motionOn));
-  motionBtn.textContent = EN ? 'Background motion: ' + (motionOn ? 'on' : 'off') : '背景の動き：' + (motionOn ? 'あり' : 'なし');
+  motionBtn.textContent = EN ? 'Motion: ' + (motionOn ? 'on' : 'off') : '背景の動き：' + (motionOn ? 'あり' : 'なし');
   draw(now);
 });
 // 波と輪の中心：用語のカードのまんなか（スマートフォン・横向きでも、文字のまわりに広がるように）

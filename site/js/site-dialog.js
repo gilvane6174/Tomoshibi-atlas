@@ -322,7 +322,7 @@
   window.addEventListener('auxclick', onClick, true);
 
   // 4. スマホの画面では、どのページでも上の帯の右上に「メニュー」（≡）を出す（広い画面では CSS で隠す）。
-  //    中身の順は、どのページも同じ：ひらがな・English → 地球儀に戻る → いま必要なもの → そのページに関係するリンク → 目的と使い方・このサイトについて（2026-12-26 運用者の依頼）。
+  //    中身の順は、どのページも同じ：ひらがな・English → 地球儀に戻る → いま必要なもの → 急ぐとき（どのページでも同じ）→ そのページに関係するリンク → 目的と使い方・このサイトについて（2026-12-26 運用者の依頼）。
   //    吉岡美術館の展示のように上の帯がないページには付けない。リンクはこのサイトの中だけ。
   // ページの短い名前（日本語・ひらがな・英語）
   const NAMES = {
@@ -441,14 +441,19 @@
     'museum': 'midnight-harbor space world-heritage today kokoro-care',
     'other': 'today bousai-pocket emergency-care life-support learning midnight-harbor',
   };
+  // どのページのメニューにも出す（関係するページの表と重なるときは、こちらだけに出す）
+  const URGENT = ['emergency-care', 'bousai-pocket', 'troubles'];
   const PATHS = { museum: 'museum/index', space: './?open=space' };
   function menuItems() {
     const file = location.pathname.split('/').pop().replace(/(\.en)?\.html$/, '').replace(/^welfare-pref-.*/, 'welfare-pref');
     const here = /\/museum\//.test(location.pathname) ? 'museum' : file;
-    const rel = (Object.hasOwn(RELATED, here) ? RELATED[here] : RELATED.other).split(' ');
+    const rel = (Object.hasOwn(RELATED, here) ? RELATED[here] : RELATED.other).split(' ').filter((k) => !URGENT.includes(k));
+    const urgent = URGENT.filter((k) => k !== here);
     return [
       { ja: '地球儀に戻る', kn: 'ちきゅうぎに もどる', en: 'Back to the globe', href: './', main: true },
       { ja: 'いま必要なものから探す（全ページ）', kn: 'いま ひつような ものから さがす（ぜん ページ）', en: 'What do you need now? (all pages)', page: 'start', main: true },
+      { group: ['急ぐとき・困ったとき', 'いそぐ とき・こまった とき', 'Urgent help'] },
+      ...urgent.map((k) => ({ ja: NAMES[k][0], kn: NAMES[k][1], en: NAMES[k][2], page: k })),
       { group: ['このページに関係するもの', 'この ページに かんけい する もの', 'Related to this page'] },
       ...rel.flatMap((k) => {
         const [ja, kn, en] = NAMES[k];

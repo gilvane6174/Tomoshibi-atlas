@@ -18,6 +18,7 @@ body.heritage {
 }
 .wh-scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
 body.heritage .doc-top { background: #faf7ee; border-bottom-color: var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+body.heritage .doc-top .icon-btn.lang { min-height: 40px; } /* となりの「メニュー」と高さをそろえる */
 body.heritage .brand-name { color: #2c3a26; }
 body.heritage .brand-sub { color: var(--text-dim); }
 body.heritage .icon-btn { color: #3a4a30; border-color: var(--line-strong); background: rgba(255, 255, 255, 0.6); }

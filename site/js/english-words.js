@@ -131,7 +131,7 @@ const motionBtn = $('ewMotion');
 motionBtn.addEventListener('click', () => {
   motionOn = !motionOn;
   motionBtn.setAttribute('aria-pressed', String(!motionOn));
-  motionBtn.textContent = EN ? 'Background motion: ' + (motionOn ? 'on' : 'off') : '背景の動き：' + (motionOn ? 'あり' : 'なし');
+  motionBtn.textContent = EN ? 'Motion: ' + (motionOn ? 'on' : 'off') : '背景の動き：' + (motionOn ? 'あり' : 'なし');
 });
 let calm = []; // 文字のある場所（粒を薄くする四角）
 let focus = null; // 鼓動の中心：単語と意味のまとまりのまんなか（スマートフォン・横向きでも、文字のまわりに輪が広がるように）

@@ -135,3 +135,14 @@ body #gate .gate-box { margin: auto; }
 /* 左上の戻るリンク：明るい絵の上でも読めるように、ほかの部屋と同じ地をつける */
 body:is([data-work="paint"], [data-work="forest"], [data-work="sound"], [data-work="town"], [data-work="constellations"], [data-work="window"]) .st-nav { gap: 8px; }
 body:is([data-work="paint"], [data-work="forest"], [data-work="sound"], [data-work="town"], [data-work="constellations"], [data-work="window"]) .st-nav a { padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(8, 6, 14, 0.58); color: #eee6f2; }
+
+/* 注意の画面がある部屋は、用意がそろうまで題名や入力欄を出さず、注意の画面も一度で出す（作りかけが一瞬見えないように）。
+   読み込みが途中で止まったときは8秒後に、JavaScript が無いときはすぐに出す */
+@media (scripting: enabled) {
+  body:has(#gate[hidden]):not(.mui, .gated) .ui { visibility: hidden; animation: mu-late-v 0s linear 8s forwards; }
+  body:has(#gate[hidden]):not(.mui, .gated) :is(.st-title, .st-nav) { animation-delay: 1.2s; } /* 読み込みが長いときは、題名と戻るリンクだけ先に出す */
+  body[data-work="forest"]:has(#gate[hidden]):not(.mui, .gated) :is(.st-title, .st-nav) { animation-delay: 0s; } /* 森は絵を作る間、画面が止まるので、題名を最初から出しておく */
+  body.gated:not(.mui) #gate .gate-box { opacity: 0; animation: mu-late-o 0s linear 8s forwards; } /* 選んだ印（フォーカス）が外れないように、透明にするだけ */
+}
+@keyframes mu-late-v { to { visibility: visible; } }
+@keyframes mu-late-o { to { opacity: 1; } }

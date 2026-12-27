@@ -35,7 +35,7 @@ async function show() {
     if (!frag.childNodes.length) frag.append(el('p', isEn ? 'Nothing at the moment.' : 'いまはありません。'));
     target.replaceChildren(frag);
   } catch {
-    target.textContent = isEn ? 'The list could not be loaded.' : '一覧を読み込めませんでした。';
+    target.replaceChildren(el('p', isEn ? 'The list could not be loaded.' : '一覧を読み込めませんでした。'));
   }
 }
 show();

@@ -976,7 +976,7 @@ body.care-ui .hub-cards a, body.doc .hub-cards a { display: block; font-size: 17
 @media (prefers-reduced-motion: reduce) and (max-width: 860px), (prefers-reduced-motion: reduce) and (max-width: 1100px) and (max-height: 500px) { .welcome-back, .welcome-back.on { transform: translateX(-50%); } }
 /* テーマで読む：一覧が本文より右にずれていたのと、テーマ名が小さかったのを直す */
 .doc-wrap .conn-list { padding-left: 0; }
-.conn-item h3 .text-btn { font-size: 15px; font-weight: 500; text-align: left; }
+.conn-item h3 .text-btn { font-size: 15px; font-weight: 500; text-align: left; padding-block: 5px; } /* 指で押しやすい高さに */
 .conn-item { padding: 12px 14px; }
 /* 余白の統一：カード・区切り線で並べる一覧は、本文と左端をそろえる（箇条書きの字下げを付けない） */
 body.doc .doc-wrap :is(.log-list, .week-list, .pref-grid, .conn-list, .hub-cards, .hs-results) { padding-left: 0; }
@@ -1763,3 +1763,7 @@ html.light .guide-tips { background: rgba(30, 40, 60, .045); }
 @media (min-width: 980px) and (min-height: 501px) { .qe-calm .qe-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .qe-calm .qe-links .q-museum { grid-column: 1 / -1; } .qe-calm .qe-links .quick-chip { width: auto; min-width: 0; margin: 0; padding-left: 10px; padding-right: 8px; } .quick-panel .qe-calm .qe-links .quick-chip::before { content: none; } }
 /* スマホの横向き：最初のお知らせの「閉じる」を、送らなくてもいつも下に見せる */
 @media (orientation: landscape) and (max-height: 500px) { #welcome #welcome-close { position: sticky; bottom: 0; z-index: 1; min-height: 40px; padding-block: 5px; margin-top: 8px; background: linear-gradient(90deg, #24494a, #203f66); box-shadow: 0 0 0 6px #172b35; } }
+
+.conn-graph-details > summary { min-height: 40px; padding: 8px 0; box-sizing: border-box; } /* 指で押しやすい高さに */
+/* 読み込み中に、下の文が一瞬見えてから押し出されないように、場所を先に取っておく */
+@media (scripting: enabled) { #conn-list:empty, #not-listed:not(:has(*)) { min-height: 100vh; } }

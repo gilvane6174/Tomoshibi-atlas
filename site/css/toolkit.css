@@ -6,7 +6,7 @@ body.survival .doc-wrap .tk-toc ul { list-style: none; margin: 0; padding: 0; }
 body.survival .doc-wrap .tk-toc li { margin: 0; }
 .survival .tk-toc li a { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; min-height: 32px; }
 .survival .tk-keep { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 10px; }
-.survival .tk-keep p { margin: 0 0 6px; }
+.survival .tk-keep p { margin: 0 0 6px; } .survival .tk-keep .pc-bar { margin-bottom: 4px; } .survival .tk-keep #tk-say:empty { min-height: 0; margin: 0; padding: 0; }
 .survival.tools .sv-sec h3 { margin-top: 22px; }
 
 /* 開いて使う、くわしい使い方 */
