@@ -187,6 +187,7 @@ async function start() {
     $('drawer-safety').href = lang === 'en' ? 'safety.en.html' : 'safety.html';
     $('drawer-abroad').href = lang === 'en' ? 'country-help.en.html' : 'country-help.html';
     $('drawer-japan').href = lang === 'en' ? 'japan-guide.en.html' : 'japan-guide.html';
+    for (const [k, page] of [['care', 'emergency-care'], ['pocket', 'bousai-pocket'], ['troubles', 'troubles'], ['toolkit', 'toolkit']]) $('drawer-' + k).href = page + (lang === 'en' ? '.en.html' : '.html');
     $('welcome-text1').href = lang === 'en' ? 'safety.en.html' : 'safety.html'; // 地球儀を使わずに読めるページ（読み込みが遅いときの案内と同じ先）
     $('welcome-text2').href = lang === 'en' ? 'emergency-care.en.html' : 'emergency-care.html';
     for (const id of ['welcome-today', 'quick-today', 'drawer-today', 'status-today']) $(id).href = lang === 'en' ? 'today.en.html' : 'today.html';
@@ -545,7 +546,10 @@ async function start() {
   // ── スマートフォンのメニュー ──
   // メニューの「ひらがなで よむ」：メニューの中の文だけを入れ替える（英語の表示のときは出さない。記録は残さない）
   function markGroups() {
-    for (const p of document.querySelectorAll('.drawer-group:not(.plain)')) p.prepend(groupIcon(['caution', 'calm'].find((g) => p.classList.contains(g)) || 'light'));
+    for (const p of document.querySelectorAll('.drawer-group:not(.plain)')) {
+      for (const old of p.querySelectorAll('.gicon')) old.remove(); // 描き直すたびに増えないように、前の印を外してから1つ付ける
+      p.prepend(groupIcon(['caution', 'calm'].find((g) => p.classList.contains(g)) || 'light'));
+    }
   }
   function drawerKana(on) {
     const b = $('drawer-kana');

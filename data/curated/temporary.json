@@ -16,6 +16,10 @@
     {
       "id": "disaster-2026-jpn-new-year-heavy-snow",
       "until": "2027-01-05T00:00"
+    },
+    {
+      "id": "welfare-2026-jpn-myna-portal-year-end-downtime",
+      "until": "2027-01-05T09:00"
     }
   ]
 }

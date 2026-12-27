@@ -1769,4 +1769,7 @@
   resize();
   drawNow();
   if (!reduce) run(); // 動きを減らす設定なら、始めるまでは止まった絵
+  // 選ぶ所と画質のボタンがそろい、共通の部品も動き終わってから、始まりの画面を出す（your-sound.css）
+  const showStart = () => startBox.classList.add('ready');
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showStart, { once: true }); else showStart();
 })();

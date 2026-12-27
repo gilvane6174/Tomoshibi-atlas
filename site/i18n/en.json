@@ -532,5 +532,12 @@
   "menu.site.kana": "About & settings",
   "purpose.open.kana": "Purpose & how to use",
   "purpose.title.kana": "About this site",
-  "control.locate.kana": "My location"
+  "control.locate.kana": "My location",
+  "menu.urgent": "In a hurry",
+  "menu.troubles": "Where to get help, by situation",
+  "menu.toolkit": "Tomoshibi Toolkit",
+  "menu.urgent.kana": "In a hurry",
+  "menu.troubles.kana": "Where to get help, by situation",
+  "menu.toolkit.kana": "Tomoshibi Toolkit",
+  "quick.emergencyCareShort.kana": "Illness & injury"
 }

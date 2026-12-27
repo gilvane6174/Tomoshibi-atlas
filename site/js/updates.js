@@ -4,6 +4,7 @@
 import { sourceName } from './source-name.js';
 import { revealResults } from './reveal.js';
 import { showPaged } from './pager.js';
+import { keepTail } from './tail.js';
 
 const isEn = document.documentElement.lang === 'en';
 const locale = isEn ? 'en-US' : 'ja-JP';
@@ -82,7 +83,7 @@ async function showSiteLog() {
       const ul = el('ul', 'log-list');
       for (const e of entries) {
         const li = el('li');
-        li.append(el('span', 'log-date', fmt(e.date)), document.createTextNode(pick(e.summary)), el('span', 'item-meta', isEn ? ` (${BY[e.by.split('-')[0]] || e.by})` : `（${BY[e.by.split('-')[0]] || e.by}）`));
+        li.append(el('span', 'log-date', fmt(e.date)), document.createTextNode(pick(e.summary)), el('span', isEn || e.by !== 'operator' ? 'item-meta' : 'item-meta nb', isEn ? ` (${BY[e.by.split('-')[0]] || e.by})` : `（${BY[e.by.split('-')[0]] || e.by}）`));
         ul.append(li);
       }
       return ul;
@@ -96,8 +97,8 @@ export function securityItem(e) {
   const li = el('li');
   const head = el('p', 'item-meta');
   head.append(el('span', 'log-date', fmt(e.date)), el('span', `log-kind k-${e.kind}`, pick(KIND[e.kind]) || e.kind), el('span', 'log-kind', pick(STATUS[e.status]) || e.status));
-  li.append(head, el('h3', null, pick(e.title)), el('p', null, pick(e.summary)));
-  if (e.impact) li.append(el('p', null, (isEn ? 'Impact on this site: ' : 'このサイトへの影響：') + pick(e.impact)));
+  li.append(head, keepTail(el('h3', null, pick(e.title))), keepTail(el('p', null, pick(e.summary))));
+  if (e.impact) li.append(keepTail(el('p', null, (isEn ? 'Impact on this site: ' : 'このサイトへの影響：') + pick(e.impact))));
   if (e.sources?.length) {
     const p = el('p', 'item-meta', isEn ? 'Source: ' : '出典：');
     e.sources.forEach((s, i) => {

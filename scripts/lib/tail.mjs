@@ -5,18 +5,18 @@
 // Safari は日本語の改行の調整が合わず、ふつうの折り返しにしているため、組み立てのときに付ける。
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { phrases, tailOf } from '../../site/js/tail.js';
+import { phrases, stick, tailOf } from '../../site/js/tail.js';
 
 const HEAD = /<(h[1-4]|summary)\b[^>]*>.*?<\/\1>/gs;
 const JA = '\\u3041-\\u3096\\u30a1-\\u30fc\\u3005\\u4e00-\\u9fff、。（）「」！？';
-const END = '\\s*(?:</(?:b|strong|span)>\\s*)*</(?:p|li|dd|a)>';
+const END = '\\s*(?:</(?:b|strong|span)>\\s*)*</(?:p|li|dd|td|a)>';
 const TAIL = new RegExp(`(?<=>)([^<>&]{4,}[${JA}])(?=${END}|</span>\\s*<span class="kana-alt")`, 'g');
 
 // 見出しの中の文字を文節に分ける。部品を横に並べる作りでも分かれないように、文字の続きごとに1つの span で包む
 const breakHead = (html) => html.replace(/(<span class="kana-alt"[^>]*>[^<]*<\/span>)|(?<=>)([^<>]+)(?=<)/g, (all, kana, text) => {
   if (kana || !text || /&/.test(text) || !/[\u3041-\u9fff]/.test(text) || /[ぁ-ゖ] [ぁ-ゖ]/.test(text)) return all;
   const list = phrases(text);
-  return list.length < 2 ? all : `<span class="ph">${list.join('<wbr>')}</span>`;
+  return list.length < 2 ? all : `<span class="ph">${list.map((p) => (stick(p) ? `<span class="nb">${p}</span>` : p)).join('<wbr>')}</span>`;
 });
 // 電話番号のボタンと目次（ページの中へのリンク）は、部品を横に並べる作りなので付けない
 const isParts = (html, at) => {
@@ -26,7 +26,12 @@ const isParts = (html, at) => {
 const isKana = (html, at) => /<span class="kana-alt"[^>]*>$/.test(html.slice(Math.max(0, at - 60), at));
 // 短い言葉だけのリンク（「介護保険」「社会福祉協議会」など。7文字まで。長いものは、前の行が大きく余るので付けない）は、途中で折り返さない
 const SHORT = new RegExp(`(<a (?![^>]*href="(?:tel:|#(?!term-)))[^>]*>)([${JA}A-Za-z0-9・ー]{2,7})(?=</a>)`, 'g');
-const breakTail = (html) => html.replace(SHORT, '$1<span class="nb">$2</span>').replace(TAIL, (all, text, at) => {
+// 外のサイトへの矢印（↗）だけが次の行に残らないように、名前の終わりとまとめる
+const ARROW = /(?<=>)([^<>&]{4,})(\u2060<span class="lp-arrow"[^>]*>[^<]*<\/span>)(?=<\/a>)/g;
+const breakTail = (html) => html.replace(ARROW, (all, text, arrow) => {
+  const t = tailOf(text);
+  return t ? `${text.slice(0, -t.length)}<span class="nb">${t}${arrow}</span>` : all;
+}).replace(SHORT, '$1<span class="nb">$2</span>').replace(TAIL, (all, text, at) => {
   const t = isParts(html, at) || isKana(html, at) ? '' : tailOf(text);
   return t && text.trimStart().length >= t.length + 3 ? `${text.slice(0, -t.length)}<span class="nb">${t}</span>` : all;
 });

@@ -5,6 +5,7 @@
 import { natureBadge } from './nature.js';
 import { revealResults } from './reveal.js';
 import { sourceName } from './source-name.js';
+import { keepTail } from './tail.js';
 
 const isEn = document.documentElement.lang === 'en';
 const lang = isEn ? 'en' : 'ja';
@@ -115,7 +116,7 @@ function render(doc, cname) {
   const head = document.getElementById('conn-head');
   head.replaceChildren();
   if (theme) {
-    head.append(el('h2', null, pick(theme.title)), el('p', null, pick(theme.summary)));
+    head.append(el('h2', null, pick(theme.title)), keepTail(el('p', null, pick(theme.summary))));
     if (theme.note) head.append(el('p', 'note', pick(theme.note)));
     // 地球儀の上で、同じテーマの国どうしを光の線で結んで見る（線は「同じテーマ」という意味だけ）。
     // 国が2つ以上あるテーマだけ（世界全体の報告などで国が無いテーマでは、線が引けないので出さない）
@@ -265,7 +266,7 @@ function render(doc, cname) {
         revealResults('conn-head');
       });
       h.append(b);
-      li.append(h, el('p', null, pick(t.summary)));
+      li.append(h, keepTail(el('p', null, pick(t.summary))));
       list.append(li);
     }
     return;
@@ -282,7 +283,7 @@ function render(doc, cname) {
     li.append(flags);
     const places = (it.countries || []).map((c) => cname.get(c)).filter(Boolean);
     li.append(el('p', null, `${L.published}: ${fmt(it.publishedAt)}${places.length ? (isEn ? ' · ' : '・') + places.join(isEn ? ', ' : '・') : ''}`));
-    if (it.summary) li.append(el('p', null, (it.attribution ? pick(it.attribution) + (isEn ? ', ' : '、') : '') + pick(it.summary)));
+    if (it.summary) li.append(keepTail(el('p', null, (it.attribution ? pick(it.attribution) + (isEn ? ', ' : '、') : '') + pick(it.summary))));
     const href = safeUrl(it.source?.url);
     if (href) {
       const a = el('a', null, `${L.source}: ${sourceName(it.source.name, lang)}`);

@@ -532,5 +532,12 @@
   "menu.site.kana": "サイトに ついて",
   "purpose.open.kana": "もくてきと つかいかた",
   "purpose.title.kana": "この サイトに ついて",
-  "control.locate.kana": "げんざいち"
+  "control.locate.kana": "げんざいち",
+  "menu.urgent": "急ぐとき",
+  "menu.troubles": "困りごとの逆引き",
+  "menu.toolkit": "ともしび道具箱",
+  "menu.urgent.kana": "いそぐ とき",
+  "menu.troubles.kana": "こまりごとの ぎゃくびき",
+  "menu.toolkit.kana": "ともしび どうぐばこ",
+  "quick.emergencyCareShort.kana": "きゅうな びょうき・けが"
 }

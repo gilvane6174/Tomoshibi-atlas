@@ -1084,8 +1084,8 @@
       "date": "2026-12-17",
       "by": "ai-curator",
       "summary": {
-        "ja": "吉岡美術館を第13版にした（雪の保管部屋の描き直しなど）。展示から外部のサイトへの直接のリンクをやめ、このサイトの「困りごとの逆引き」の相談先へ案内する形にした",
-        "en": "Updated the Yoshioka Museum to its 13th edition. Exhibits now point to this site's Where to get help page instead of linking to outside sites"
+        "ja": "吉岡美術館を新しくした（雪の保管部屋の描き直しなど）。展示から外部のサイトへの直接のリンクをやめ、このサイトの「困りごとの逆引き」の相談先へ案内する形にした",
+        "en": "Updated the Yoshioka Museum. Exhibits now point to this site's Where to get help page instead of linking to outside sites"
       },
       "ids": []
     },
@@ -2319,6 +2319,45 @@
         "programs-2027-jpn-otc-like-drugs",
         "welfare-2026-jpn-myna-portal-suspended"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "by": "operator",
+      "summary": {
+        "ja": "「加害と被害の連鎖を考える」に、こども家庭庁の資料と手引きの出典を2つ足し、言い切りすぎていた文を直した。「困りごとの逆引き」のつらい気持ちの項目から、こころの応急手当と夜の港へ行けるようにした。吉岡美術館の毒の棟の案内に、休みたいときの部屋を書いた",
+        "en": "Added two official sources to the page on cycles of harm and softened claims that went too far. The page of everyday troubles now links to Emotional First Aid and Midnight Harbor"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-27",
+      "by": "operator",
+      "summary": {
+        "ja": "どのページのメニューにも「急ぐとき・困ったとき」の組を付け、急な病気・けが、防災・携帯版、困りごとの逆引きへすぐ行けるようにした。文の終わりの1〜2文字だけが次の行に残る所を減らし、ボタンの高さと余白もそろえた",
+        "en": "Every page's menu now has an urgent-help group: sudden illness or injury, the disaster pocket guide, and where to get help. Line breaks, button heights and spacing were also tidied up"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-27",
+      "by": "operator",
+      "summary": {
+        "ja": "マイナポータルの年末年始の停止（国家資格の手続きを含む）の案内を足し、期間が過ぎたら自動で消えるようにした。マイナンバーカードで使うAndroidアプリの更新の呼びかけも足した",
+        "en": "Added notices on the year-end Myna Portal shutdown, which disappear automatically when it ends, and a call to update an Android app used with My Number cards"
+      },
+      "ids": [
+        "welfare-2026-jpn-myna-portal-year-end-downtime",
+        "crime-2026-jpn-jpki-android-app-update"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "by": "operator",
+      "summary": {
+        "ja": "吉岡美術館の「君の音」と毒の棟の部屋で、開いた直後に作りかけの枠や入力欄が一瞬見えて消えるのを直した。トップの「分野を切り替える」で、見出しの印が2つ並んでいたのを1つにした",
+        "en": "Fixed half-built boxes that flashed on opening the Sound of You and the poison-wing rooms in the Yoshioka Museum. Topic list headings on the top page now show one icon instead of two"
+      },
+      "ids": []
     }
   ]
 }

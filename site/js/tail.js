@@ -20,7 +20,9 @@ export function phrases(text) {
       || (KATA.test(w) && KATA.test(prev) && prev.length + w.length <= 8)
       || (/[）」』】]$/u.test(prev) && KANA.test(w) && w.length <= 2)
       || /^（?[おご一-鿿]$/u.test(prev) || CLOSE.test(w) || SMALL.test(w) || /^\s/u.test(w)
-      || (KANA.test(w) && !/[、。・）」』】]$/u.test(prev) && !(w.length > 2 && /[をは]$/u.test(prev)))
+      || (w === '家庭' && /[母父]子$/u.test(prev))
+      || (/^込/u.test(w) && /[きしちみり]$/u.test(prev)) // 「巻き／込まれた」と分けない
+      || (KANA.test(w) && !(w === 'かも' && prev.length > 4) && !/[、。・）」』】]$/u.test(prev) && !(w.length > 2 && /[をは]$/u.test(prev)))
       || (/^[一-鿿々]$/u.test(w) && /[一-鿿々ァ-ヶー0-9０-９]$/u.test(prev))
       || (/^[^ぁ-ゖァ-ヶ一-鿿（「『【]/u.test(w) && /[!-~＃]$/u.test(prev))
       || (/^[一-鿿]/u.test(w) && /[0-9０-９]$/u.test(prev))
@@ -31,15 +33,21 @@ export function phrases(text) {
   return out;
 }
 
-// 文の終わりで、分けずに置くひとまとまり（4・5文字）。長いまとまりは、前の行が大きく余るので付けない。無ければ空
+// 文の終わりで、分けずに置くひとまとまり。4・5文字を先に探し、無ければ3〜7文字（「対策」」「事務所です。」など）。それより長いものは、前の行が大きく余るので付けない。無ければ空
 export function tailOf(text) {
-  for (const list of [phrases(text), words(text)]) {
-    let t = '';
-    for (let i = list.length - 1; i > 0 && t.length < 4; i--) t = list[i] + t;
-    if (t.length >= 4 && t.length <= 5 && !SMALL.test(t) && !CLOSE.test(t)) return t;
+  const lists = [phrases(text), words(text)];
+  for (const [min, max] of [[4, 5], [3, 7]]) {
+    for (const list of lists) {
+      let t = '';
+      for (let i = list.length - 1; i > 0 && t.length < min; i--) t = list[i] + t;
+      if (t.length >= min && t.length <= max && !SMALL.test(t) && !CLOSE.test(t)) return t;
+    }
   }
   return '';
 }
+
+// 「家庭）の」「保証」を」のように、かっこの後の助詞が次の行の頭に来ないように、まとめて置く短い文節
+export const stick = (p) => p.length <= 8 && /[）」』】][ぁ-ゖ]/u.test(p);
 
 const JA_END = /[ぁ-ゖァ-ー々一-鿿、。（）「」！？]$/u;
 export function keepTail(e) {
@@ -50,7 +58,14 @@ export function keepTail(e) {
     if (list.length < 2) return e;
     const s = document.createElement('span');
     s.className = 'ph';
-    list.forEach((p, i) => s.append(...(i ? [document.createElement('wbr'), p] : [p])));
+    list.forEach((p, i) => {
+      if (i) s.append(document.createElement('wbr'));
+      if (!stick(p)) return s.append(p);
+      const b = document.createElement('span');
+      b.className = 'nb';
+      b.textContent = p;
+      s.append(b);
+    });
     e.replaceChildren(s);
     return e;
   }
