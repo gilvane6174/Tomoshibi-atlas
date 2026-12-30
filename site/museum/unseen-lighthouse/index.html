@@ -21,13 +21,16 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="lighthouse.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="lighthouse" data-wing="quiet" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="夜の凪いだ海と、岬の岩場に立つ赤い帯の白い灯台の動く絵。水平線から巨大な木星がのぞき、月のかわりに地球が浮かび、火星や、遠くの土星も見える。空には淡い天の川と、大きさも色もさまざまな星が、数秒かけてゆっくりまたたく。光の帯が霧の中をゆっくり回り、灯のあかりが海面に揺れて映る。岬の岩場は空の光に縁どられ、家から浜へ下る小道に小さな灯が三つ。家と灯台の窓のあかりが、岬の影とともに海に映る。ときどき水平線を、窓の灯った小さな客船がゆっくり通る。海に触れると小さな灯火が浮かんで沖へ流れ、少しすると水色に光る小さな魚がはねる。灯台に触れると灯台守の石の部屋に、下の家に触れると、食事の用意ができたあたたかい居間に入れる。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>誰にも届かない灯台</h1><span>静寂の棟 S-03 · A LIGHTHOUSE NO ONE SEES</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="lines" aria-hidden="true"></div><p id="lineSr" class="sr-only" aria-live="polite"></p><button id="roomBtn" class="skip-btn" type="button">灯台守の部屋に入る</button><button id="roomBack" type="button" hidden>外へ出る</button>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -51,13 +54,17 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　光の帯が何周するか、数えなくて大丈夫です。</p><p><b>用量</b>　誰にも見られていない光にも、光であるという事実は残ります。</p><p><b>注意</b>　船が来なくても、あなたのせいではありません。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>海に触れる</b>小さな灯火が浮かんで、波に揺られながら沖へ流れていきます。「灯火をひとつ」でも浮かべられます。</li><li><b>灯火のそばで、少し待つ</b>海から、水色に光る小さな魚がぴょんとはねて、すぐに海へ帰ります。二匹つづくこともあります。</li><li><b>空に触れる</b>触れた所から、流れ星がひとつ流れます。何もしなくても、ときどき流れます。しばらく待つと、いくつも続けて流れることがあります。</li><li><b>灯台の下の家に触れる</b>あたたかい居間に入れます。「家に入る」ボタンからも入れます。だれもいませんが、できたての食事が待っています。</li><li><b>家の中で、食卓・つり灯・ストーブに触れる</b>食卓に触れると湯気がふくらみ、短い言葉が読めます。つり灯は、落としたり、ともしたりできます。ストーブに触れると、火が少し大きくなります。</li><li><b>灯火が沖に着くのを待つ</b>灯火は空にのぼって星になり、少しずつ、見たことのない星座になります。</li><li><b>船が通るときに灯火を流す</b>遠くの船が一度だけ、ゆっくり光って応えてくれます。</li><li><b>灯台に触れる</b>灯台守の部屋に入れます。「灯台守の部屋に入る」からも入れます。</li><li><b>部屋のランプに触れる</b>芯を下げると、部屋が月あかりの色になって、窓の星がよく見えます。もう一度触れると、元に戻ります。</li><li><b>机の日誌に触れる</b>灯台守の書いた一行を、一日分ずつ読めます。</li><li><b>「外へ出る」を押す</b>夜の海に戻ります。</li><li><b>ランプを下げたまま外へ出る</b>灯台の窓の明かりも落ちて、夜空の星と天の川が、いっそうくっきり見えます。</li><li><b>夜空をしばらく眺める</b>大きさも色もちがう星が、それぞれの速さで、数秒かけてゆっくり明るさと色を変えます。地球や木星も、ゆっくり回っています。光の帯がこちらを向くと、灯のまわりの光がふわりとふくらみます。</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="grain.js"></script>
 <script src="../museum-night.js"></script>
 <script src="home.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
 <script src="fallback.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="lighthouse"></script>
 <script src="../museum-ui.js"></script>
 </body>

@@ -12,6 +12,7 @@ import { groupIcon } from './icons.js';
 import { setupSearch } from './search.js';
 import { statusModel } from './status.js';
 import { refreshQuakes } from './quake-live.js';
+import { dropOver, nextUntil } from './until.js';
 // 地震の分野で USGS から直接読み込むか（2026-12-18。?usgs=0 で最初からオフ。保存しない）
 let usgsOn = new URLSearchParams(location.search).get('usgs') !== '0';
 
@@ -104,8 +105,8 @@ async function start() {
       else if (id === 'list-panel') ins.left = r.right + 8;
       else ins.right = Math.max(ins.right, w - r.left + 8);
     }
-    // 国名の札が、下のボタン（回転を止める・初期表示）や左右の案内の裏に入らないように、場所を渡す
-    ins.avoid = [...document.querySelectorAll('.globe-controls button, .quick-panel, .purpose-card')].map((b) => b.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]);
+    // 国名の札が、下のボタン（回転を止める・初期表示）・左下の文字・左右の案内の裏に入らないように、場所を渡す
+    ins.avoid = [...document.querySelectorAll('.globe-controls button, .quick-panel, .purpose-card, .statusbar > *')].map((b) => b.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]);
     if (!cosmic) earthInsets = { w, h, ins };
     return ins;
   };
@@ -359,6 +360,31 @@ async function start() {
   }
   setInterval(liveQuakes, 60000);
   document.addEventListener('visibilitychange', liveQuakes);
+
+  // 期限のある項目：開いたまま期限を過ぎたら、一覧と件数から外す（データは取りに行かない）
+  let overTimer = 0;
+  function sweepOver() {
+    clearTimeout(overTimer);
+    let changed = false, next = Infinity;
+    for (const l of LAYERS) {
+      const doc = data.layers[l.id], kept = dropOver(doc);
+      if (kept !== doc) {
+        const meta = data.meta.layers[l.id];
+        if (meta && typeof meta.count === 'number') meta.count = Math.max(0, meta.count - (doc.items.length - kept.items.length));
+        data.layers[l.id] = kept;
+        changed = true;
+      }
+      next = Math.min(next, nextUntil(kept.items));
+    }
+    if (changed) {
+      renderChrome();
+      labels.setItems(data.layers[state.current].items, data.countryMap, layerById(state.current));
+      refreshPanels();
+    }
+    if (next < Infinity) overTimer = setTimeout(sweepOver, Math.min(864e5, next - Date.now() + 500));
+  }
+  sweepOver();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sweepOver(); });
 
   function setLayer(id) {
     const changed = state.current !== id;
@@ -821,7 +847,7 @@ async function start() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         if (seq !== locateSeq) return;
-        // 精度を落とす（約10km単位に丸める）。この値は変数に置くだけで、どこにも送らない
+        // 精度を落とす（約10km単位に丸める。ここでは国が分かればよいので粗くする。今日の世界は、市や郡ごとの予報区域を選ぶため約2km）。この値は変数に置くだけで、どこにも送らない
         const lon = Math.round(pos.coords.longitude * 10) / 10;
         const lat = Math.round(pos.coords.latitude * 10) / 10;
         globe.setHere(lon, lat);
@@ -988,14 +1014,14 @@ async function start() {
 // 季節の演出（クリスマス・正月など。ふだんの日は鯨）：端末の日付でその日の絵を選び、本体を読み込んで出す。
 // 「もう見た」の記録は残さないので、トップを開くたびに毎回日付を見て決まる。読めないときは何も出さない
 function playSeasonOfDay(globe, mode) {
-  const asked = performance.now();
+  const asked = performance.now(), id = sceneFor();
   import('./season.js')
     // お知らせをすぐ閉じたときは、地球が元の大きさになってから始める（演出のあいだ地球は休むので、小さいまま止まらないように）
-    .then((m) => globe.settle(900).then(() => m))
+    .then((m) => Promise.all([m, m.loadSeason(id), globe.settle(900)]).then(() => m))
     .then((m) => {
       // 読み込みが遅れたときや、もう別のこと（メニュー・国の欄・宇宙・窓）を始めているときは、邪魔をしない
       const busy = document.hidden || document.body.classList.contains('cosmic') || document.querySelector('dialog[open]') || !$('menu-drawer').hidden || !$('layer-sheet').hidden || PANELS.some((id) => !$(id).hidden);
-      if (!busy && performance.now() - asked < 4000) m.playSeason(sceneFor(), mode);
+      if (!busy && performance.now() - asked < 4000) m.playSeason(id, mode);
     })
     .catch(() => {});
 }
@@ -1094,7 +1120,7 @@ function showWelcome(globe) {
     if (downOutside && e.target === d && outside(e)) close();
     downOutside = false;
   });
-  import('./season.js').catch(() => {}); // お知らせを読んでいるあいだに用意しておく
+  import('./season.js').then((m) => m.loadSeason(sceneFor())).catch(() => {}); // お知らせを読んでいるあいだに、その日の1枚を用意しておく
   try {
     d.showModal();
     // 最初は見出しにフォーカスを置く（閉じるボタンに光る枠が出て、押す前から選ばれて見えるのを防ぐ。Tab で各ボタンへ進める。2026-12-19）

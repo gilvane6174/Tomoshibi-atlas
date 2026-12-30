@@ -19,13 +19,16 @@
   <link rel="alternate" hreflang="en" href="index.en.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="sound" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="低い位置から見た、夜の暗い湖面の動く絵。空には何もないのに、水面には月と星が映る。触れた所から虹色の波紋が広がり、しばらくすると外側から逆向きに戻ってくる。水の下には大きな黒い影が泳いでいて、指やマウスのあとをゆっくりついてくる。水面のすぐ下には黒い魚が少しずつ増えていき、ときどき群れがいっせいにこちらを向いて、目だけが光る。触れた所の水の下から、目がふたつ見上げることがある。湖より大きな、口の裂けた魚が、水の下をゆっくり横切ることもある。遠くの水面には、誰もいないのに人の姿が映っていて、触れると不気味なことがひとつ起こる。手前の左右には葦。音楽（歌詞なし）は「音：なし」ボタンで鳴らせます。最初は鳴りません。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>音の水面</h1><span>毒の棟 P-07 · A SURFACE OF SOUND</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">音の水面</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面、暗い水の下の巨大な生きものや大きな口、水の中からこちらを見る目、近づいてくる人の影や手など）。深い水や海が苦手な方は、ご注意ください。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -48,9 +51,12 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　この展示は、音が出ません。</p><p><b>用量</b>　聞こえない音を、目で聞いてください。</p><p><b>注意</b>　誰も触れていないのに生まれる波紋のことは、気にしないでください。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>水面に触れる</b>音の形の波紋がひろがる。上ほど細かく、下ほどゆったり</li><li><b>「音をひとつ落とす」</b>ボタンからも、波紋をひとつ</li><li><b>少し待つ</b>ひろがったはずの波が、外から逆向きに戻ってくる</li><li><b>水の上でマウスを動かす（指でなぞる）</b>水の下の大きな影が、のっそりついてくる</li><li><b>影の真上に触れる</b>影がずぶりと潜り、波がそこへ吸いこまれていく</li><li><b>地平線のあたりを見る</b>水に人の姿が映っている。でも、岸には誰もいない</li><li><b>その人影に触れる</b>何かが起こる。何が起こるかは、触れるたびにちがう</li><li><b>放っておく</b>誰も触れていないのに、波紋が生まれる</li><li><b>しばらく見ている</b>水の下の魚が、少しずつ増えていく。触れるたびにも増える</li><li><b>魚が増えてきたら</b>ある時、群れがいっせいに、こちらを向く</li><li><b>何度か触れる</b>触れた所の水の下から、何かが見上げることがある</li><li><b>もっと待つ</b>湖より大きな魚が、水の下を横切っていく。遠くから泡の列が近づいてくることも</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="sound"></script>
 <script src="../museum-ui.js"></script>
 </body>

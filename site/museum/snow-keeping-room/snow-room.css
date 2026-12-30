@@ -6,6 +6,8 @@ body[data-work="snowroom2"] .st-title h1, body[data-work="snowroom2"] .st-title 
 body[data-work="snowroom2"] .st-title h1 { color: #fff7ea; }
 body[data-work="snowroom2"] .st-nav a { color: #fff1dc; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
 body[data-work="snowroom2"] .st-hint { color: #fff1dc; text-shadow: 0 1px 8px rgba(0, 0, 0, .95); }
+/* 床の本の押す所は、下の操作のボタンより後ろに（重なる幅で、ボタンを押したのに本が開いてしまわないように） */
+body[data-work="snowroom2"] #bookBtn { z-index: 1; }
 body[data-work="snowroom2"] #lightBtn[aria-pressed="true"] { border-color: #f2d79a; }
 /* 操作のボタンが2段になる幅では、左下の説明を上へよける */
-@media (min-width: 1025px) and (max-width: 1400px) { body[data-work="snowroom2"] .st-note { bottom: 112px; } }
+@media (min-width: 1025px) and (max-width: 1600px) { body[data-work="snowroom2"] .st-note { bottom: 112px; } }

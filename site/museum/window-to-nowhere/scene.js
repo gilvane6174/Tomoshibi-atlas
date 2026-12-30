@@ -2775,7 +2775,6 @@ vec3 scene(vec2 p){
     { ja: 'ユカタン（メキシコ）・チチェン・イッツァ', en: 'Chichén Itzá, Yucatán, Mexico', d(g) { let w = 1.3, y = 0; for (let i = 0; i < 8; i++) { g.R(-w / 2, y, w, .065); y += .065; w -= .13; } g.R(-.12, y, .24, .12); g.cut(() => g.R(-.03, y, .06, .08)); } },
     { ja: 'クスコ（ペルー）・マチュ・ピチュ', en: 'Machu Picchu, Cusco, Peru', d(g) { g.P([[-1.3, 0], [-.6, .2], [-.2, .24], [.2, .3], [.45, .9], [.55, 1.02], [.7, .9], [.95, .4], [1.3, 0]]); for (let i = 0; i < 9; i++) g.R(-.7 + i * .11, .2 + (i % 3) * .015, .07, .05); } },
   ];
-  const CITY = { ja: 'どこかの港町（名前は分かりません）', en: 'A harbor town somewhere (name unknown)', city: true };
   function drawCity(ctx, w, gy, U, seed) {
     let s = seed;
     const rr = () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -2807,21 +2806,41 @@ vec3 scene(vec2 p){
   };
   // 窓の外の人を、毎回ちがう姿で作る（体つき・背・髪・服・持ち物・職業をばらばらに組み合わせる）
   // 郵便屋さん・看護師・料理人・工事の人・学生・お年寄り・会社員・医者・配達の人・農家・買い物帰り・風船の子ども……。人形のような者も、まれに混じる
-  const R5_SKIN = ['#f1d6c2', '#e6c6aa', '#dcb898', '#cfa684', '#b98866', '#9c6c4c', '#7c5238', '#5e3c2a'];
+  const R5_SKIN = ['#ffeadc', '#f8dcc6', '#eecbae', '#e0b898', '#ca9b7c', '#a87a5a', '#865c42', '#644432']; // 絵の影が濃いので、そのぶん明るめの色にしてある（描き方は変えない）
   const R5_HAIR = ['#141012', '#1c1714', '#2a1c16', '#3e2618', '#5a3a22', '#7a5230', '#8c8a88', '#d8d6d4', '#6a2418', '#b89a5a'];
   const R5_JOBS = [
     ['suit', 3], ['mail', 2], ['nurse', 2], ['chef', 2], ['worker', 2], ['student', 2], ['elder', 2], ['police', 1], ['doctor', 2],
     ['delivery', 2], ['farmer', 1.5], ['shopper', 2], ['balloon', 1], ['jogger', 1.5], ['flowers', 1], ['umbrella', 1.5], ['odd', 1.2],
   ];
-  const R5 = { n: 0, keys: [] };
+  const R5 = { n: 0, keys: [], bag: [], tone: -1, last: [], odd: 9 };
+  const r5Tone = (c) => { const i = R5_SKIN.indexOf(c); return i < 3 ? 0 : i < 5 ? 1 : 2; }; // 明るめ・中間・暗め
+  // 肌の色：8色を1回ずつ混ぜて順に出す（どの色も同じ回数。明るめ・中間・暗めの同じ仲間は、続けて出さない）
+  function r5Skin() {
+    if (!R5.bag.length) { let b, ok; do { b = R5_SKIN.slice(); for (let i = 7; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } ok = b.every((c, i) => r5Tone(c) !== (i ? r5Tone(b[i - 1]) : R5.tone)); } while (!ok); R5.bag = b; }
+    const c = R5.bag.shift(); R5.tone = r5Tone(c); return c;
+  }
+  const r5Far = (a, b) => { const p = hexRgb(a), q = hexRgb(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+  // 直前の5人との似かた（0＝どこも似ていない）。仕事・髪型・服の色は5人前まで、体つきと年ごろは1人前とだけ比べる
+  function r5Alike(P) {
+    let n = 0; const p = R5.last[R5.last.length - 1]; for (const q of R5.last) n += (q.job === P.job ? 5 : 0) + (q.hs === P.hs ? 4 : 0) + (r5Far(q.coat, P.coat) < 30 ? 4 : 0);
+    if (p) n += (p.wt === P.wt ? 2 : 0) + (p.age === P.age && P.age !== 1 ? 3 : 0) + (p.hat && p.hat === P.hat ? 1 : 0); return n;
+  }
   const r5Hex = (h, k) => '#' + hexRgb(h).map((v) => Math.round(clamp(k >= 0 ? v + (255 - v) * k : v * (1 + k), 0, 255)).toString(16).padStart(2, '0')).join(''); // 色をすこし変えても #rrggbb のまま
   function r5Pick(a) { return a[Math.floor(R(0, a.length))]; }
   function r5Job() { let t = 0; for (const j of R5_JOBS) t += j[1]; let r = R(0, t); for (const j of R5_JOBS) { r -= j[1]; if (r <= 0) return j[0]; } return 'suit'; }
   function r5Person() {
     const job = r5Job();
-    if (job === 'odd') return r5Pick(['doll', 'sdf', 'hina', 'child', 'woman']); // 前からいる、気味の悪い者たちも、ときどき
-    const key = 'r5_' + (++R5.n);
-    const skin = r5Pick(R5_SKIN), old = job === 'elder' || (job === 'farmer' && Math.random() < 0.5) || (job === 'shopper' && Math.random() < 0.3);
+    if (job === 'odd' && R5.odd > 2) { const o = r5Pick(['doll', 'sdf', 'hina', 'child', 'woman'].filter((t) => t !== R5.oddWas)); R5.odd = 0; R5.oddWas = o; return o; } // 前からいる、気味の悪い者たちも、ときどき（続けては出さない）
+    R5.odd++;
+    const key = 'r5_' + (++R5.n); let best = null, score = 1e9;
+    for (let i = 0; i < 80 && score > 0; i++) { const P = r5Make(i ? r5Job() : job); if (!P) continue; const v = r5Alike(P); if (v < score) { best = P; score = v; } }
+    best.skin = r5Skin(); P3[key] = best; R5.last.push(best); if (R5.last.length > 5) R5.last.shift(); R5.keys.push(key);
+    while (R5.keys.length > 6) { const o = R5.keys.shift(); if (!WN.out || WN.out.type !== o) delete P3[o]; }
+    return key;
+  }
+  function r5Make(job) {
+    if (job === 'odd') return null;
+    const skin = R5_SKIN[0], old = job === 'elder' || (job === 'farmer' && Math.random() < 0.5) || (job === 'shopper' && Math.random() < 0.3);
     const hairC = old ? r5Pick(['#d8d6d4', '#b4b2b0', '#8c8a88', '#eceae6']) : r5Pick(R5_HAIR);
     const kid = job === 'balloon' || (job === 'student' && Math.random() < 0.45);
     const fem = Math.random() < 0.5;
@@ -2848,9 +2867,7 @@ vec3 scene(vec2 p){
     else if (job === 'flowers') { P.coat = C(['#4a3a5a', '#2e323d', '#7a5a3a']); P.pants = '#24272f'; P.bag = 'flowers'; }
     else { P.coat = C(['#2a2a30', '#3a2a30', '#4a3a2a', '#2a3a3a']); P.pants = '#26262a'; P.bag = 'umb'; P.umbC = C(['#1a1a1e', '#7a1a2a', '#2a3a6a', '#dcdcd4']); }
     P.coat = r5Hex(P.coat, R(-0.12, 0.12));
-    P3[key] = P; R5.keys.push(key);
-    while (R5.keys.length > 6) { const o = R5.keys.shift(); if (!WN.out || WN.out.type !== o) delete P3[o]; }
-    return key;
+    P.wt = P.wb < 0.95 ? 0 : P.wb < 1.12 ? 1 : 2; P.age = kid ? 0 : old ? 2 : 1; return P;
   }
   const R3P = { heads: new Map(), hatch: null, sc: null };
   const hsh = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -3154,33 +3171,7 @@ vec3 scene(vec2 p){
     c.save(); if (st.alpha != null) c.globalAlpha = st.alpha; c.drawImage(s, 0, 0, w, hh, x - ox, feet - oy, w, hh); c.restore();
   }
 
-  const r4d_FLOWERS = [
-    // [形, 花びらの数, 付け根, 中ほど, 先, しべ, 縁のフリル]
-    ['round', 6, '#4a0028', '#ff2a8c', '#ffd2ea', '#ffd84a'],
-    ['star', 6, '#7a1400', '#ff6418', '#ffe25a', '#5a1a08'],
-    ['notch', 5, '#160a5a', '#5b3cff', '#d6dcff', '#fff2a0'],
-    ['frill', 8, '#3a0008', '#d8102c', '#fff0f2', '#ffe070'],
-    ['round', 7, '#003a48', '#0fc8be', '#e6fff6', '#fff4b0'],
-    ['star', 5, '#ffb400', '#b23ce6', '#f6ccff', '#ffe866'],
-    ['frill', 9, '#7a1428', '#ff6870', '#ffe0cc', '#ffd040'],
-    ['notch', 6, '#2a4a00', '#d8ec20', '#fffff0', '#ff8a1a'],
-    ['round', 5, '#04205a', '#2a8cff', '#c8f4ff', '#ffffff'],
-    ['star', 8, '#5a0034', '#ff3ab0', '#fff6fb', '#ffcf3a'],
-    ['frill', 7, '#5a2a00', '#ffa21a', '#fff4c8', '#8a2a08'],
-    ['notch', 8, '#3a0a4a', '#ee80ff', '#ffffff', '#ffe060'],
-  ];
-
-  // --- forest: 写実の蛇---
-  // 体は「頭が通った道を、体がそのままなぞる」動き（先頭に続く）。横うねりの S 字は地面に残り、体がその上をすべっていく。
-  // 鱗の帯（背の鱗・腹の大きな板・斑紋）を前もって1画素ずつ作り、光の向き16通りぶんの陰影を焼いておく。
-  // 描くときは、背骨の点ごとに帯を切り取って並べ、なめらかな輪郭で切り抜く。頭も同じように、光の向き12通りぶんを焼いておく。
-  const SNK = { strip: null, ghost: null, head: null, headG: null, NV: 16, NH: 12, LS: 1400, WS: 96, HWp: 320, HHp: 224 };
   const smst = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-
-  const SN_COL = { gd: [0.3, 0.27, 0.165], gf: [0.41, 0.355, 0.235], core: [0.125, 0.078, 0.05], line: [0.03, 0.024, 0.019], rim: [0.56, 0.5, 0.36], spot: [0.1, 0.068, 0.048], ven: [0.62, 0.58, 0.45] };
-
-  // 手前の枝：画面の右上から張り出す太い枝。蛇はここから落ちる。落ちた瞬間、枝が少しはね返る
-  const BR = { kick: -9 };
 
   // =====================================================================
   // 画面の文字
@@ -3440,19 +3431,6 @@ void main(){
   // ---------------- No. 02 星座 ----------------
   const CS = { phase: 'calm', t0: 0, calmFor: R(45, 65), base: [], group: 0, spin: 0 };
 
-  // --- forest：最後に花を食べる大蛇。画面を覆うほど大きく、正面から口を大きく開けて迫ってくる ---
-  // 正面から見た頭は、上あご（頭頂の鱗・唇の板・鼻先の板・眉の板・斑紋）と下あご（腹側の淡い板）を、
-  // 1画素ずつ陰影をつけた絵として一度だけ焼いておく。口が開くと、上あごは上へ、下あごは下へ離れ、そのあいだに
-  // ぬれた口の中（歯ぐき・上あごの二列の歯・のどの奥の闇・舌）と、たたみから起き上がる二本の牙、のびる唾液が見える。
-  const r4d_GP = { up: null, lo: null };
-
-  // ---------------- No. 03 森 ----------------
-  const FL = [];
-  const FS_SPR = [], FS_SICK = [];
-  const FO = { start: 0, next: 1, snake: null, drop: null, dropNext: R(9, 15), skin: null, mx: -1, my: -1, mt: -9 };
-
-  const r4d_GIANT = 2.6, r4d_SPD = 0.085; // 巨体なので、体の長さに比べてゆっくり這う
-
   // --- hooks: 森・ともしびの庭・呼吸する絵画・音の水面の、新しい仕掛けの入口---
   const R3_W = new Set(['forest', 'lamps', 'paint', 'sound']);
   function r3Act(x, y, px, py) {
@@ -3489,10 +3467,6 @@ void main(){
 
   // ---------------- No. 04 海 ----------------
   const boatsEl = $('boats');
-  const AUTO_WORDS = EN
-    ? ['the thank-you I never said', 'a letter left unanswered', 'a notification I never opened', 'read, but never replied', 'a rumour I almost believed', 'the news I scrolled past at 3 a.m.']
-    : ['言えなかったありがとう', '返さなかった手紙', '開かなかった通知', '既読のままの夜', '信じかけたうわさ', '午前三時に流し見たニュース'];
-  const AUTO_AT = [2, 10, 19, 30, 44, 62]; // 自動の言葉は少しずつ間があき、やがて流れてこなくなる
   const SEA = { autoI: 0, man: null, manNext: 13, side: -1, words: 0, userWords: 0, ending: null };
   // 海の帯。hz＝水平線、ne＝波打ちぎわ（SC_SEA の r4eBand と同じ式）。縦長の画面では海を画面の半分より上に収める
   function r4eBand() { const k = smst(0.6, 1.4, asp()), hz = lerp(0.22, -0.06, k), ne = lerp(0, -0.3, k); return { k, hz, ne, dep: hz - ne }; }
@@ -3536,7 +3510,7 @@ void main(){
     }
     updatePlace();
   }
-  const placeEl = $('place'), clockEl = $('clock');
+  const clockEl = $('clock');
   function updatePlace() { /* 場所の名前は画面に出さない */ }
   function updateClock() {
     if (!clockEl) return;
@@ -3758,14 +3732,6 @@ void main(){
   const R3C = { swal: null, spr: {} };
   function r3Hole() { const a = asp(); return [0.22 * a * Math.sin(T * 0.011 + 1), 0.06 + 0.1 * Math.cos(T * 0.017), 0.075 + 0.012 * Math.sin(T * 0.23)]; }
 
-  // 道化の絵（顔はひび割れたおしろい、ぬれた目、ずれた笑い、ひだ襟、衣装のしわ）。ぼかさず、画面の解像度で一度だけ描いておく
-  const R3C_PAL = [
-    { suit: ['#5a1620', '#93303a', '#22080c'], dot: '#d8c890', hair: ['#9a3a16', '#e0823a'], hat: 0 },
-    { suit: ['#173640', '#2f6872', '#071418'], dot: '#e0d8b0', hair: ['#4e5e22', '#a8b060'], hat: 1 },
-    { suit: ['#4a3a10', '#8a742c', '#181204'], dot: '#b02838', hair: ['#6e2652', '#c060a0'], hat: 2 },
-    { suit: ['#2e1a44', '#5c3c7c', '#0c0616'], dot: '#e0c060', hair: ['#a08460', '#e8d0a8'], hat: 0 },
-  ];
-
   // 星のない穴に触れると、星が吸いこまれる
   cv.addEventListener('pointerdown', (ev) => {
     return;
@@ -3895,15 +3861,7 @@ void main(){
 
   // ---- window：ガラスに書かれる言葉・部屋の中で年をとる人・口と白い息 ----
   // ガラスの曇りに書かれる短い言葉（日本語と英語は同じ順に対応させる）。毎回ちがう言葉を選び、少し前に出た言葉は避ける。
-  const R4W_WORDS = [
-    ['みてたよ', 'I SAW YOU'], ['なかにいれて', 'LET ME IN'], ['こっちみて', 'LOOK AT ME'], ['うしろにいる', 'BEHIND YOU'],
-    ['あけて', 'OPEN UP'], ['おかえり', 'WELCOME HOME'], ['まだおきてる？', 'STILL AWAKE?'], ['しってるよ', 'I KNOW'],
-    ['ここ、さむい', 'IT IS COLD HERE'], ['なまえよんで', 'SAY MY NAME'], ['もういっかい', 'ONCE MORE'], ['ずっといっしょ', 'ALWAYS TOGETHER'],
-    ['めがあったね', 'OUR EYES MET'], ['わすれないで', 'DON’T FORGET ME'], ['あしたもくるね', 'SEE YOU TOMORROW'], ['かおみせて', 'SHOW ME YOUR FACE'],
-    ['だれといるの', 'WHO IS WITH YOU'], ['そこにすわって', 'SIT RIGHT THERE'], ['ないてるの？', 'ARE YOU CRYING?'], ['ねえ', 'HEY'],
-    ['へんじして', 'ANSWER ME'], ['わらって', 'SMILE'], ['ひとりたりない', 'ONE IS MISSING'], ['つめたいね', 'SO COLD'],
-    ['まだいるよ', 'STILL HERE'], ['まばたきした', 'YOU BLINKED'], ['あそぼ', 'PLAY WITH ME'], ['おなじかお', 'SAME FACE'],
-  ];
+  const R4W_WORDS = window.MU_WORDS.glass.map((v) => [v.ja, v.en]); // 言葉は words.js
   const R4W = { last: [], el: null, q: null, btn: null, sr: -1, sc: null, shown: 0, foc: false };
   function r4wWord() {
     let k, n = 0;
@@ -4602,23 +4560,85 @@ void main(){
     if (inDoor) x.restore();
     x.restore();
   }
-  // 落ちていく：見下ろした縦穴の壁が、次々にこちらへ迫って後ろへ流れ去る。いっしょに落ちる紙きれと塵
+  // 落ちていく：見下ろした縦穴の壁が、次々にこちらへ迫って後ろへ流れ去る。いっしょに落ちる本と、はがれたページと、塵
+  // 壁も本も、扉の絵と同じ「黒い紙に、白いチョークと木炭」で描く。開いた本は、ページがゆっくりめくれる
+  const R6B = { tex: null };
+  function r6bTex() {
+    if (R6B.tex) return R6B.tex;
+    const mk = (w, h, f) => { const c = D.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); f(x, w, h); return c; };
+    const chalk = (x, w, h, sd, n) => { for (let i = 0; i < n; i++) { const px = hsh(i, sd) * w, py = hsh(i, sd + 1) * h, l = 6 + 20 * hsh(i, sd + 2), a = -0.9 + 0.3 * (hsh(i, sd + 3) - 0.5); x.strokeStyle = hsh(i, sd + 4) < 0.6 ? `rgba(0,0,0,${0.05 + 0.13 * hsh(i, sd + 5)})` : `rgba(255,246,226,${0.04 + 0.1 * hsh(i, sd + 5)})`; x.lineWidth = 0.7 + hsh(i, sd + 6); x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); } };
+    // 黒い紙に、白いチョークと木炭。色はほんの少しだけ残す
+    const LN = (x, a, b, sd, al, w) => { for (let m = 0; m < 2; m++) { x.strokeStyle = `rgba(226,220,208,${al * (m ? 0.4 : 0.9)})`; x.lineWidth = w * (m ? 0.6 : 1); x.beginPath(); for (let i = 0; i <= 7; i++) { const u = i / 7, j = (hsh(i + m * 19, sd) - 0.5) * (m ? 4 : 2), k = (hsh(i + m * 23, sd + 1) - 0.5) * (m ? 4 : 2); x.lineTo(lerp(a[0], b[0], u) + j, lerp(a[1], b[1], u) + k); } x.stroke(); } };
+    const BX = (x, l, t, w, h, sd, al, lw) => { LN(x, [l, t], [l + w, t], sd, al, lw); LN(x, [l + w, t], [l + w, t + h], sd + 3, al, lw); LN(x, [l + w, t + h], [l, t + h], sd + 5, al, lw); LN(x, [l, t + h], [l, t], sd + 7, al, lw); };
+    const rub = (x, w, h, sd, k) => { x.globalAlpha = k; x.fillStyle = x.createPattern(r5DHatch(), 'repeat'); x.fillRect(0, 0, w, h); x.globalAlpha = 1; for (let i = 0; i < 26; i++) { const px = hsh(i, sd) * w, py = hsh(i, sd + 1) * h, r = 14 + 40 * hsh(i, sd + 2), g = x.createRadialGradient(px, py, 0, px, py, r), d = hsh(i, sd + 3) < 0.6; g.addColorStop(0, d ? 'rgba(0,0,0,.2)' : 'rgba(220,212,198,.07)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); } };
+    const cover = (col, sd) => mk(150, 204, (x, w, h) => {
+      x.fillStyle = col; x.fillRect(0, 0, w, h); rub(x, w, h, sd, 1); chalk(x, w, h, sd, 240); LN(x, [w * 0.1, 0], [w * 0.1, h], sd + 11, 0.4, 1.4);
+      BX(x, w * 0.18, 14, w * 0.72, h - 28, sd + 13, 0.5, 1.6); BX(x, w * 0.18 + 6, 20, w * 0.72 - 12, h - 40, sd + 23, 0.28, 1);
+      x.fillStyle = 'rgba(206,198,182,.3)'; x.fillRect(w * 0.31, h * 0.2, w * 0.46, h * 0.1); LN(x, [w * 0.36, h * 0.235], [w * 0.72, h * 0.235], sd + 31, 0.5, 1.4); LN(x, [w * 0.42, h * 0.268], [w * 0.66, h * 0.268], sd + 33, 0.4, 1.2);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, c = [w * 0.54, h * 0.62]; LN(x, [c[0] + Math.cos(a) * 5, c[1] + Math.sin(a) * 5], [c[0] + Math.cos(a) * (i % 2 ? 13 : 23), c[1] + Math.sin(a) * (i % 2 ? 13 : 23)], sd + 41 + i, 0.4, 1.2); }
+    });
+    const spine = (col, sd) => mk(40, 204, (x, w, h) => { x.fillStyle = shade(col, -0.25); x.fillRect(0, 0, w, h); rub(x, w, h, sd, 1); chalk(x, w, h, sd, 80); for (const v of [0.08, 0.12, 0.87, 0.91]) LN(x, [0, h * v], [w, h * v], sd + v * 100, 0.5, 1.4); BX(x, w * 0.2, h * 0.2, w * 0.6, h * 0.17, sd + 5, 0.35, 1); });
+    const edge = mk(40, 204, (x, w, h) => { x.fillStyle = '#7d776b'; x.fillRect(0, 0, w, h); for (let i = 0; i < 22; i++) { x.strokeStyle = hsh(i, 30) < 0.7 ? `rgba(12,10,10,${0.3 + 0.35 * hsh(i, 31)})` : 'rgba(226,220,208,.3)'; x.lineWidth = 0.7 + hsh(i, 34); const u = w * (i + hsh(i, 32)) / 22; x.beginPath(); x.moveTo(u, 0); x.quadraticCurveTo(u + (hsh(i, 33) - 0.5) * 6, h / 2, u + (hsh(i, 35) - 0.5) * 3, h); x.stroke(); } rub(x, w, h, 300, 0.8); });
+    const page = (sd, pic) => mk(150, 204, (x, w, h) => {
+      x.fillStyle = '#8f887a'; x.fillRect(0, 0, w, h); const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(10,8,8,.6)'); g.addColorStop(0.28, 'rgba(10,8,8,0)'); g.addColorStop(1, 'rgba(10,8,8,.14)'); x.fillStyle = g; x.fillRect(0, 0, w, h); rub(x, w, h, sd + 60, 0.9);
+      for (let i = 0; i < 300; i++) { const px = hsh(i, sd + 70) * w, py = hsh(i, sd + 71) * h, l = 8 + 26 * hsh(i, sd + 72); x.strokeStyle = hsh(i, sd + 73) < 0.45 ? `rgba(8,6,8,${0.05 + 0.12 * hsh(i, sd + 74)})` : `rgba(240,234,222,${0.04 + 0.13 * hsh(i, sd + 74)})`; x.lineWidth = 0.8 + 1.4 * hsh(i, sd + 75); x.beginPath(); x.moveTo(px, py); x.lineTo(px + l * 0.58, py - l * 0.8); x.stroke(); }
+      let y = 24; x.lineCap = 'round'; const ink = (al) => `rgba(14,11,12,${al})`; if (pic) { x.strokeStyle = ink(0.6); x.lineWidth = 1.6; for (let m = 0; m < 2; m++) { x.strokeRect(30 + m * 1.6, 24 - m * 1.4, 96, 62); x.beginPath(); x.moveTo(30, 74 + m * 2); x.quadraticCurveTo(58, 44 + m * 3, 78, 70); x.quadraticCurveTo(98, 50, 126, 72 - m * 2); x.stroke(); } y = 102; }
+      for (let i = 0; y < h - 22; i++, y += 12) { let u = 24 + 4 * hsh(i, sd + 3); const end = hsh(i, sd) < 0.2 ? 60 + 50 * hsh(i, sd + 1) : 126 + 6 * hsh(i, sd + 4); while (u < end) { const l = 8 + 18 * hsh(u, sd + i); x.strokeStyle = ink(0.35 + 0.4 * hsh(u, i)); x.lineWidth = 1.2 + 1.2 * hsh(u, i + 3); x.beginPath(); x.moveTo(u, y); for (let v = u + 2; v < Math.min(end, u + l); v += 2.6) x.lineTo(v, y + (hsh(v, sd) - 0.5) * 5); x.stroke(); u += l + 5; } } // 読めない、なぐり書きの字
+    });
+    const C = ['#4a2c26', '#26343f', '#2d3a2e', '#392c40', '#4a3a22', '#44282a'];
+    return (R6B.tex = { cover: C.map((c, i) => cover(c, 40 + i * 11)), spine: C.map((c, i) => spine(c, 140 + i * 11)), edge, page: [page(3, 0), page(17, 1), page(29, 0), page(51, 0)] });
+  }
+  // 面（四角い絵）の集まりを、立体の向きに合わせて、奥から順に描く。f＝{ t: 絵, o: 角, u: 横の辺, v: 縦の辺, s: 絵の一部 }
+  function r6bFaces(x, F, px, py, sc, ax, ay, az, al, ff) {
+    const ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay), cc = Math.cos(az), sc2 = Math.sin(az);
+    const rot = (p) => { const X = p[0] * cb + p[2] * sb, Z = -p[0] * sb + p[2] * cb, Y = p[1] * ca - Z * sa, Z2 = p[1] * sa + Z * ca; return [X * cc - Y * sc2, X * sc2 + Y * cc, Z2]; };
+    const L = []; for (const f of F) { const o = rot(f.o), u = rot(f.u), v = rot(f.v), nz = u[0] * v[1] - u[1] * v[0]; if (f.one && nz < 0) continue; const nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], n = Math.hypot(nx, ny, nz) || 1, g = nz < 0 ? -1 : 1; L.push([o[2] + (u[2] + v[2]) / 2 + (f.side ? (nz * f.side > 0 ? -2 : 2) : 0), f, o, u, v, clamp(0.52 + 0.5 * g * (nz * 0.62 - ny * 0.62 - nx * 0.36) / n, 0.12, 1)]); }
+    L.sort((a, b) => a[0] - b[0]); const T0 = x.getTransform();
+    for (const [, f, o, u, v, li] of L) {
+      const t = f.t, s = f.s || [0, 1]; x.setTransform(T0); x.transform(u[0] * sc, u[1] * sc, v[0] * sc, v[1] * sc, px + o[0] * sc, py + o[1] * sc); x.globalAlpha = al;
+      x.drawImage(t, t.width * s[0], 0, t.width * (s[1] - s[0]), t.height, 0, 0, 1.004, 1.004); x.globalAlpha = al * (1 - li) * 0.85; x.fillStyle = '#0a0608'; x.fillRect(0, 0, 1.004, 1.004);
+      // ふちは、扉と同じ、手で引いた二重の線
+      x.setTransform(T0); x.globalAlpha = al * 0.95; const P = [o, [o[0] + u[0], o[1] + u[1]], [o[0] + u[0] + v[0], o[1] + u[1] + v[1]], [o[0] + v[0], o[1] + v[1]]].map((c) => [px + c[0] * sc, py + c[1] * sc]), ed = f.e || [0, 1, 2, 3];
+      for (const i of ed) { const A = P[i], E = P[(i + 1) % 4], n = Math.hypot(E[0] - A[0], E[1] - A[1]); r5Sketch(x, n > 26 ? r5Seg(A, E, 4, i + 330 + Math.round(f.o[0] * 9), 2.4) : [A, E], i * 13 + 340, 0.75, ff); }
+    }
+    x.setTransform(T0);
+  }
+  // 曲がった紙（w×h）。綴じ目は x=0、角度 a から先へ、曲がり bend で反っていく
+  function r6bSheet(F, t, w, h, a, bend) { const N = 7; let p = 0, z = 0; for (let i = 0; i < N; i++) { const q = a + bend * (i / N - 0.3), dx = Math.cos(q) * w / N, dz = Math.sin(q) * w / N; F.push({ t, o: [p, -h / 2, z], u: [dx, 0, dz], v: [0, h, 0], s: [i / N, (i + 1) / N], e: i === N - 1 ? [0, 1, 2] : [0, 2] }); p += dx; z += dz; } }
+  function r6bBook(x, j, px, py, sz, ff, al) {
+    const X = r6bTex(), n = j % 6, kind = [0, 1, 2, 1, 0, 2, 1, 0, 2][j % 9], F = [], sd = hsh(j, 210), w = 0.72, h = 1, cv = X.cover[n], th = 0.13 + 0.08 * sd;
+    const ax = 0.5 + 0.55 * Math.sin(ff * (0.35 + 0.2 * sd) + j * 2.1), ay = 0.65 * Math.sin(ff * (0.42 + 0.2 * hsh(j, 211)) + j * 1.3) + (kind === 0 ? 0.35 : 0), az = (hsh(j, 212) - 0.5) * 1.6 + ff * (0.22 + 0.25 * hsh(j, 213)) * (j % 2 ? 1 : -1);
+    if (kind === 0) { // 閉じた本
+      const a = -w / 2, b = -h / 2, q = th / 2;
+      F.push({ t: cv, o: [a, b, q], u: [w, 0, 0], v: [0, h, 0], one: 1 }, { t: cv, o: [-a, b, -q], u: [-w, 0, 0], v: [0, h, 0], one: 1 }, { t: X.spine[n], o: [a, b, -q], u: [0, 0, th], v: [0, h, 0], one: 1 }, { t: X.edge, o: [-a - 0.02, b + 0.015, q], u: [0, 0, -th], v: [0, h - 0.03, 0], one: 1 }, { t: X.edge, o: [a, b + 0.015, q], u: [0, 0, -th], v: [w - 0.02, 0, 0] }, { t: X.edge, o: [a, -b - 0.015, -q], u: [0, 0, th], v: [w - 0.02, 0, 0] });
+    } else if (kind === 1) { // 開いた本。ページが一枚ずつ、ゆっくりめくれる
+      const op = 0.34 + 0.14 * Math.sin(ff * 0.8 + j), u = (ff * (0.24 + 0.1 * sd) + sd) % 1, e = u * u * (3 - 2 * u);
+      for (const g of [1, -1]) { const q = g > 0 ? op : Math.PI - op, c = Math.cos(q), s = Math.sin(q); F.push({ t: cv, o: [-s * 0.05 * g, -h / 2 - 0.02, -0.07], u: [c * (w + 0.03), 0, s * (w + 0.03)], v: [0, h + 0.04, 0], side: g }); for (let k = 0; k < 3; k++) r6bSheet(F, X.page[(k + (g > 0 ? 0 : 1)) % 4], w - 0.02 * (2 - k), h - 0.02, g > 0 ? op + 0.05 * k : Math.PI - op - 0.05 * k, g * 0.35); }
+      r6bSheet(F, X.page[2 + (j % 2)], w - 0.03, h - 0.03, lerp(op + 0.2, Math.PI - op - 0.2, e), 1.1 * Math.sin(u * Math.PI) * (u < 0.5 ? 1 : 0.7));
+    } else r6bSheet(F, X.page[j % 4], w, h, 0.2, 1.5 * Math.sin(ff * 1.1 + j)); // はがれたページ
+    x.save(); x.imageSmoothingEnabled = true; r6bFaces(x, F, px, py, sz, ax, ay, az, al, ff); x.restore();
+  }
   function r4wShaft(x, Wd, Hd, f) {
     const a = ease((f - 1.2) / 0.8), cx = Wd / 2, cy = Hd / 2, M = Math.max(Wd, Hd);
     x.save(); x.globalAlpha = a;
     x.fillStyle = '#000'; x.fillRect(0, 0, Wd, Hd);
-    const sp = reduce ? 0 : f * (1.1 + 0.25 * f), dim = 1 - 0.75 * ease((f - 4) / 3);
-    for (let k = 0; k < 16; k++) {
-      const q = ((k + sp) % 16) / 16, r = M * 0.02 * Math.exp(q * 4.4), al = (0.08 + 0.42 * q) * (1 - ease((q - 0.85) / 0.15)) * dim;
-      if (r < 2) continue;
-      const kk = k + Math.floor((k + sp) / 16) * 16;
-      x.strokeStyle = `rgba(170,176,200,${al})`; x.lineWidth = 0.6 + 2.2 * q;
-      x.beginPath();
-      for (let i = 0; i <= 48; i++) { const u = i / 48, m = 1 + 0.08 * (hsh(Math.floor(u * 12) + kk * 13, 93) - 0.5) + 0.03 * Math.sin(u * 40 + kk); x.lineTo(cx + Math.cos(u * TAU) * r * m * 1.15, cy + Math.sin(u * TAU) * r * m); }
-      x.stroke();
-      // 壁の板目（縦のすじ）
-      x.strokeStyle = `rgba(150,150,170,${al * 0.5})`; x.lineWidth = 0.6 + q;
-      for (let i = 0; i < 10; i++) { const an = hsh(i + kk * 10, 94) * TAU, r2 = r * (1.25 + 0.3 * q); x.beginPath(); x.moveTo(cx + Math.cos(an) * r * 1.15, cy + Math.sin(an) * r); x.lineTo(cx + Math.cos(an) * r2 * 1.15, cy + Math.sin(an) * r2); x.stroke(); }
+    const sp = reduce ? 0 : f * (1.1 + 0.25 * f), dim = 1 - 0.75 * ease((f - 4) / 3), b0 = Math.floor(sp), fr = sp - b0;
+    // 壁の輪のゆがみ。整数の波だけで作るので、ひと回りした所で、ぴったりつながる
+    const wob = (u, id) => 1 + 0.03 * Math.sin(3 * u + id * 1.7) + 0.02 * Math.sin(5 * u - id * 2.3) + 0.012 * Math.sin(11 * u + id * 0.9) + 0.006 * Math.sin(23 * u + id * 3.1);
+    const rad = (q) => M * 0.02 * Math.exp(q * 4.4), pt = (u, r) => [cx + Math.cos(u) * r * 1.15, cy + Math.sin(u) * r]; x.lineCap = 'round';
+    for (let k = 0; k < 17; k++) {
+      const q = (k + fr - 1) / 16, id = k - 1 - b0, r = rad(q), rn = rad(q + 1 / 16); if (r < 2) continue;
+      const qq = clamp(q, 0, 1), al = (0.1 + 0.42 * qq) * (1 - ease((q - 0.88) / 0.12)) * dim; if (al < 0.004) continue;
+      // 壁の板目と、木炭でこすったような細い斜線
+      const nb = r > M * 0.05 ? 74 : 26;
+      for (let i = 0; i < nb; i++) {
+        const h1 = hsh(i + id * 31, 74), h2 = hsh(i + id * 31, 75), h3 = hsh(i + id * 31, 76), big = i < 11, u = h1 * TAU, t0 = big ? 0 : h2 * 0.8, t1 = big ? 0.55 + 0.45 * h3 : Math.min(1, t0 + 0.12 + 0.3 * h3), du = big ? 0 : 0.05 + 0.05 * h2, A = pt(u, lerp(r, rn, t0) * wob(u, id)), E = pt(u + du, lerp(r, rn, t1) * wob(u + du, id));
+        x.strokeStyle = big ? `rgba(150,150,170,${al * 0.55})` : `rgba(206,200,190,${al * (0.1 + 0.3 * h3)})`; x.lineWidth = big ? 0.6 + qq : 0.5 + 0.7 * h2; x.beginPath(); x.moveTo(A[0], A[1]); x.lineTo(E[0], E[1]); x.stroke();
+      }
+      for (let g = 0; g < 2; g++) { // 輪のふち：チョークの線を、わずかにずらして二重に
+        x.strokeStyle = `rgba(${g ? '198,190,184' : '176,180,200'},${al * (g ? 0.45 : 0.8)})`; x.lineWidth = (g ? 0.5 : 0.7) + (g ? 0.8 : 1.6) * qq; x.beginPath();
+        for (let i = 0; i <= 96; i++) { const u = (i % 96) / 96 * TAU, p = pt(u, r * (wob(u, id) + (g ? 0.012 + 0.006 * Math.sin(7 * u + id) : 0))); x[i ? 'lineTo' : 'moveTo'](p[0], p[1]); } x.closePath(); x.stroke();
+      }
     }
     // 下から上へすれちがう塵（速く落ちているので、外へ向かって流れる線になる）
     for (let j = 0; j < 90; j++) {
@@ -4626,15 +4646,15 @@ void main(){
       x.strokeStyle = `rgba(210,212,226,${0.5 * u * dim})`; x.lineWidth = 0.5 + 1.2 * u;
       x.beginPath(); x.moveTo(cx + Math.cos(an) * r * 1.15, cy + Math.sin(an) * r); x.lineTo(cx + Math.cos(an) * (r + ln) * 1.15, cy + Math.sin(an) * (r + ln)); x.stroke();
     }
-    // いっしょに落ちていく紙きれ（ほとんど動かず、ゆっくり回る）
-    for (let j = 0; j < 5; j++) {
-      const ff = reduce ? 2 : f, px = cx + (hsh(j, 98) - 0.5) * Wd * 0.7 + Math.sin(ff * 0.7 + j) * 12, py = cy + (hsh(j, 99) - 0.5) * Hd * 0.6 + Math.cos(ff * 0.5 + j) * 10, sz = 10 + 16 * hsh(j, 100), sp2 = ff * (1 + hsh(j, 101)) + j;
-      x.save(); x.translate(px, py); x.rotate(sp2 * 0.6); x.scale(Math.cos(sp2), 1); x.globalAlpha = a * 0.6 * dim;
-      x.fillStyle = '#cfc6b0'; x.fillRect(-sz / 2, -sz * 0.65, sz, sz * 1.3); x.restore();
-    }
     // 真ん中は、底の見えない黒
     const g = x.createRadialGradient(cx, cy, 0, cx, cy, M * 0.12); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = g; x.fillRect(0, 0, Wd, Hd);
+    // いっしょに落ちていく本とページ（ほとんど動かず、ゆっくり回る）。奥のものから描く
+    const ff = reduce ? 2 : f, S = Math.min(Wd, Hd);
+    for (let j = 0; j < 9; j++) {
+      const an = j * 2.4 + 0.5, rr = [0.24, 0.4, 0.27, 0.42, 0.3, 0.42, 0.36, 0.42, 0.4][j], px = cx + Math.cos(an) * rr * Wd * 0.92 + Math.sin(ff * 0.7 + j) * 12, py = cy + Math.sin(an) * rr * Hd * 0.86 + Math.cos(ff * 0.5 + j) * 10;
+      r6bBook(x, j, px, py, S * (0.1 + 0.018 * j) * (j % 9 === 2 || j % 9 === 5 || j % 9 === 8 ? 0.75 : 1), ff, a * (0.62 + 0.04 * j) * dim);
+    }
     x.restore();
   }
   // ---------------- 静寂の棟 ----------------
@@ -4642,29 +4662,6 @@ void main(){
   const NEW_W = new Set(['lamps', 'paint', 'sound', 'town']);
   const QUIET_W = new Set(['snowroom', 'lighthouse', 'garden', 'sleepcity']);
   const QUIET = { birds: [], birdNext: R(20, 40), ship: null, shipNext: R(40, 80), plants: [], flies: [], line: null };
-  const SLEEP_LINES = EN ? [
-    'Someone washing rice for tomorrow.', 'Someone closing a half-read novel.', 'Someone who cannot sleep, drinking a warm coffee.', 'Someone who did nothing today and ended the day anyway.',
-    'Someone ironing a shirt for an interview.', 'Someone listening to the rain they cannot hear from here.', 'Someone folding a child’s small socks.', 'Someone rereading an old message and smiling.',
-    'Someone feeding a cat that came back late.', 'Someone writing a letter they may never send.', 'Someone on a night shift, eating a cold rice ball.', 'Someone watering a plant they forgot this morning.',
-    'Someone deciding to rest tomorrow.', 'Someone counting the ceiling’s stains again.', 'Someone humming a song from long ago.', 'Someone waiting for the kettle to boil.',
-    'Someone practicing a speech in a whisper.', 'Someone who finally cried, and then slept.', 'Someone fixing a broken umbrella.', 'Someone reading the same page for the third time.',
-    'Someone turning off the TV and listening to the quiet.', 'Someone stroking a dog’s ear until it sleeps.', 'Someone putting away the last plate.', 'Someone looking at the same window you are.',
-    'Someone wrapping a present early.', 'Someone stretching a stiff back.', 'Someone writing tomorrow’s to-do list, then crossing out half.', 'Someone who is just breathing, and that is enough.',
-    'Someone peeling a mandarin in the dark.', 'Someone listening to an old radio program.', 'Someone sewing a button back on.', 'Someone who took a long bath and forgot the time.',
-    'Someone checking that the baby is breathing.', 'Someone translating a poem, one word at a time.', 'Someone lying awake, planning a trip they may never take.', 'Someone who said sorry today.',
-    'Someone drawing in a sketchbook nobody will see.', 'Someone eating ice cream straight from the tub.', 'Someone baking bread for the morning.', 'Someone switching off the light at last.',
-  ] : [
-    '明日のために、米を研いでいる人。', '読みかけの小説を閉じた人。', '眠れずに、温かい珈琲を飲んでいる人。', '今日は何もせず、一日を終えた人。',
-    '面接のために、シャツにアイロンをかけている人。', '雨の音を聞きながら、目を閉じている人。', '子どもの小さな靴下をたたんでいる人。', '古いメッセージを読み返して、少し笑った人。',
-    '遅く帰ってきた猫に、ごはんをあげている人。', '出すかどうか分からない手紙を書いている人。', '夜勤の休憩に、冷めたおにぎりを食べている人。', '朝あげ忘れた植木に、水をやっている人。',
-    '明日は休もうと決めた人。', '天井のしみを、また数えている人。', '昔の歌を、小さく口ずさんでいる人。', 'やかんのお湯が沸くのを待っている人。',
-    '小さな声で、あいさつの練習をしている人。', 'やっと泣けて、そのまま眠った人。', '壊れた傘を直している人。', '同じページを三回読んでいる人。',
-    'テレビを消して、静けさを聞いている人。', '犬の耳をなでて、寝かしつけている人。', '最後のお皿をしまった人。', 'あなたと同じ窓を見ている人。',
-    '少し早めに、贈り物を包んでいる人。', 'こわばった背中を伸ばしている人。', '明日のやることを書いて、半分を消した人。', 'ただ息をしているだけの人。それで十分な人。',
-    '暗い部屋で、みかんをむいている人。', '古いラジオの番組を聞いている人。', 'とれたボタンを付け直している人。', '長風呂をして、時間を忘れた人。',
-    '赤ちゃんの寝息を確かめている人。', '詩を一語ずつ訳している人。', '行けるか分からない旅の計画を立てている人。', '今日、ごめんねと言えた人。',
-    '誰にも見せないスケッチを描いている人。', 'アイスを容器のまま食べている人。', '朝のパンを焼いている人。', 'やっと明かりを消した人。',
-  ];
   // --- quiet: 静寂の棟の4展示に共通の小さな道具 ---
   //   uQ（vec4）：各展示が自由に使う4つの値。stepQuiet の最後に送る。曇りの地図などの小さなテクスチャは uTexO を使う。
   const QV = [0, 0, 0, 0];
@@ -4701,8 +4698,6 @@ void main(){
   // ---- 編み目の見えるぬいぐるみ。画面の画素の細かさで作るので、くっきり見える ----
   function snowRng(seed) { let k = (seed * 2654435761) >>> 0 || 1; return () => { k = (Math.imul(k, 1664525) + 1013904223) >>> 0; return k / 4294967296; }; }
   const rgbS = (c, b, a) => `rgba(${Math.round(clamp(c[0] * b, 0, 255))},${Math.round(clamp(c[1] * b, 0, 255))},${Math.round(clamp(c[2] * b, 0, 255))},${a == null ? 1 : a})`;
-  // 光：左手前の暖炉（暖かい）と、うしろの窓（冷たい縁取り）
-  const KEY = (() => { const v = [-0.72, 0.22, 0.65], l = Math.hypot(...v); return v.map((a) => a / l); })();
 
   // ---- 雪だるまは、顔も帽子もない、なめらかな二つの雪の玉と、細い毛糸のマフラーだけにした ----
   //  左の暖炉から暖かい光、うしろの月から冷たいふちの光。表面には細かな雪の粒。
@@ -4751,9 +4746,6 @@ void main(){
     return { img: c, k, w: cw, h: ch, base: by + r1 * 0.97, cheeks: [[-r2 * 0.6, hy - (by + r1 * 0.97)], [-r1 * 0.62, by - r1 * 0.2 - (by + r1 * 0.97)]], r2 };
   }
 
-  // 雪片の位置は時間から決める（止めた絵でも同じ形）。z：奥行き（0 奥〜1 手前）
-  const R4E_FL = (() => { const r = snowRng(7), a = []; for (let i = 0; i < 110; i++) a.push({ x: r(), y: r(), z: Math.pow(r(), 1.6), v: Math.floor(r() * 6), ph: r() * TAU, sw: 0.4 + r() * 0.9, rs: (r() - 0.5) * 0.5, sp: 0.75 + r() * 0.5 }); return a; })();
-
   function makeBook(Wb) {
     const k = dprK(), cw = Math.ceil(Wb * 1.1), ch = Math.ceil(Wb * 0.42);
     const c = D.createElement('canvas'); c.width = Math.ceil(cw * k); c.height = Math.ceil(ch * k); const x = c.getContext('2d'); x.scale(k, k);
@@ -4770,7 +4762,7 @@ void main(){
   function snowSprites() {
     const k = dprK(), key = Math.round(H()) + 'x' + Math.round(W()) + 'k' + k.toFixed(2);
     if (SNOW.sprites && SNOW.sprites.key === key) return SNOW.sprites;
-    const g = snowGeom(), hh = H(), Hb = hh * 0.2;
+    const g = snowGeom(), hh = H();
     const Hs = Math.min(hh * g.hh * 0.95, hh * g.hw * 0.85); // 窓の高さに合わせた大きさ
     SNOW.sprites = { key, big: r4eSnowman(Hs, [138, 36, 42], 11), small: r4eSnowman(Hs * 0.7, [54, 84, 96], 23), book: makeBook(Math.min(W() * 0.16, hh * 0.2)), g };
     return SNOW.sprites;
@@ -4802,35 +4794,9 @@ void main(){
   // --- garden: 名前のない庭。植物は一本ずつ絵にして持っておき、伸びるときは下から起き上がるように描く ---
   const GD = { puffs: [], showerT: -1, showerNext: 90, dusk: 0, duskOn: false, drops: [], wet: 0, bow: 0, lastSay: -99 };
 
-  // --- R4d garden: 花は、内側から光る（花びらは薄く透けて、芯から燐光がにじむ。光はゆっくり脈打つ。点滅はしない）---
-  const R4D_GHUE = [188, 168, 282, 312, 46, 212, 148, 330, 258, 24]; // 燐光の色（青緑・翡翠・菫・桃・琥珀…）
-
   // ---------------- S-03 灯台：流した灯が星座に／灯台守の部屋 ----------------
   // --- lighthouse: 岬の寸法と部屋の寸法は SC_LIGHT の lhX / landTop / room と同じ式 ---
   const LH = { stars: [], ans: 0, ansT: -99, room: false, roomT: -99, leaveT: -99, lampOff: false, lamp: 1, logI: -1, logT: -99, line: null, motes: [] };
-  const LH_LOG = EN ? [
-    'Nov 3. Calm sea. A bright moon; two ships passed in the light.',
-    'Wind from the west. At dusk a gull rested on the rail for a while.',
-    'Topped up the oil and wiped the glass. A good night for stars.',
-    'A ship far out flashed its light back at me, once.',
-    'No one came today. I lit the lamp all the same.',
-    'Fog. In fog the beam turns slowly, as if it were walking.',
-    'Made tea. The steam clouded a corner of the window.',
-    'I counted the waves until I grew sleepy.',
-    'One shooting star. I will not write down the wish.',
-    'Four hours to dawn. The light is turning well tonight.',
-  ] : [
-    '十一月三日。凪。月が明るく、光の中を船が二隻とおった。',
-    '風は西から。夕方、カモメが一羽、手すりでしばらく休んでいった。',
-    '灯油を足して、ガラスを拭いた。星のよく見える夜。',
-    '沖の船が一度だけ、光を返してくれた。',
-    '今日は誰も来なかった。それでも、灯はともす。',
-    '霧。霧の中で、光はゆっくり歩くように回る。',
-    '紅茶をいれた。湯気で窓のすみが少しくもった。',
-    '波の音を数えていたら、眠くなった。',
-    '流れ星をひとつ見た。願いごとは、書かないでおく。',
-    '夜明けまで、あと四時間。今夜も灯はよく回っている。',
-  ];
 
   function enterRoom() { LH.room = true; LH.roomT = T; B.classList.add('in-room'); const b = $('roomBack'); if (b) { b.hidden = false; setTimeout(() => b.focus(), 300); } const sr = $('lineSr'); if (sr) sr.textContent = EN ? 'You are inside the lighthouse keeper’s room. A lamp sways slowly, a cup steams on the desk, and the night sea shows through the arched window.' : '灯台守の部屋に入りました。ランプがゆっくり揺れ、机の上でカップが湯気を立てています。アーチの窓の向こうに、夜の海が見えます。'; }
   function leaveRoom() { if (LH.room) LH.leaveT = T; LH.room = false; B.classList.remove('in-room'); if (LH.line) { LH.line.el.remove(); LH.line = null; } const b = $('roomBack'); if (b) b.hidden = true; }
@@ -4839,9 +4805,6 @@ void main(){
 
   // ---------------- S-05 眠る街：おやすみの灯消し／屋根の猫 ----------------
   const SL = { off: [], all: 0, allT: -1, last: null, cat: { x: -0.2, dir: 1, sleep: -1, next: 0 } };
-
-  // --- sleep: 空に触れると流れ星。三つ流れると、町のあちこちから灯籠がのぼる ---
-  const SL_SKY_LINES = EN ? ['A slow shooting star slid across the sky.', 'A star drifted down behind the hills.', 'Another star fell, quietly.'] : ['ゆっくりと、流れ星がひとつ。', '星がひとつ、山の向こうへ流れていきました。', 'またひとつ、静かに星が流れました。'];
 
   // --- sleep ここまで ---
   function stepQuiet(dt) {

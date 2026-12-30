@@ -20,13 +20,16 @@
   <link rel="alternate" hreflang="ja" href="index.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="window" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving picture: outside the window of a dark room, a sunset with two suns and the silhouettes of famous places of the world. The current time and a “Recording” sign at the top left. Now and then a stranger with wide staring eyes and a bared-teeth grin passes outside in jerky, stop-motion steps, head turned toward you the whole time. It is a different person, with a different job, every time. Touch them and they come right up to the glass and leave an almost unreadable scrawl in the fog. Inside the room, after long pauses, a child with the same face crosses again and again, older each time; once old, only their face comes close out of the dark and opens its mouth, and the screen slowly fills with white breath. Press “Escape” and a hand-drawn old door opens onto a bottomless hole that swallows everything. Drawn as if in white chalk on black. A text version is under “Read as text”."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>Window to Nowhere</h1><span>Wing of Poison P-04 · <span lang="ja">世界のどこかの窓辺</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="hud" class="ui"><p id="clock"></p><p id="rec"><span class="rec-dot" aria-hidden="true"></span><span class="rec-en" aria-hidden="true">REC</span> Recording<span class="sr-only"> (part of the work; no camera is used)</span></p></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Window to Nowhere</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
 <div id="escape" hidden role="dialog" aria-modal="true" aria-labelledby="esc-q"><div class="esc-dark"></div><div class="esc-door"><div class="esc-in"><p id="esc-q">Do you really want to escape?</p></div><div class="esc-leaf"><span class="esc-knob"></span></div></div><div class="esc-btns"><button type="button" data-c="no">I can’t escape</button><button type="button" data-c="no">I can’t escape</button><button type="button" data-c="yes">Escape</button></div><div class="esc-fall" aria-hidden="true"></div><a class="esc-top" href="index.en.html">Back to the top</a></div>
@@ -54,9 +57,13 @@
   <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> On days when going out feels too hard. Take a five-minute journey just by looking out of the window.</p><p><b>Dose:</b> Change the window too many times and you start to see things you did not need to see.</p><p><b>Note:</b> The famous places are real. The window, and the people who pass it, are not.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the screen / “Another window”</b> — The view slides away to a sunset in another country.</li><li><b>Touch a stranger passing outside</b> — Knock, knock. They come right up to the window and leave an almost unreadable scrawl in the fogged glass. A different person, and different words, every time.</li><li><b>Wait a while</b> — Now and then, a child crosses the room, a little older every time. Can you keep from looking away until the very end?</li><li><b>When everything turns white, “run”</b> — It all begins again, from the child.</li><li><b>“Escape”</b> — An old door opens in the depths, and beyond it lies a bottomless hole that swallows everything. Choose “I can’t escape” and… “Back to the top” only takes you back to the start of this window. The only way out is “← Yoshioka Museum”.</li><li><b>“Pause”</b> — Everything stops, any time.</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="window"></script>
 <script src="../museum-ui.js"></script>
 </body>

@@ -1216,22 +1216,12 @@ function makeStars(n) {
   });
 }
 
-
 // 海のきらめきの光の粒（場所・大きさ・ゆらぎの速さ。1回だけ決める）
 function makeGlints(n) {
   let seed = 515;
   const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   return Array.from({ length: n }, () => ({ a: r() * Math.PI * 2, d: Math.sqrt(r()) * 0.9, s: 0.6 + r() * 1.2, per: 1600 + r() * 2600, ph: r() * Math.PI * 2 }));
 }
-
-
-
-// 「#rrggbb」と濃さ（0〜1）から「rgba(…)」を作る（気候の色のグラデーション用）
-function rgba(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, a)).toFixed(3)})`;
-}
-
 
 // 2つの色（#rrggbb）を t（0〜1）で混ぜる
 function mixHex(a, b, t) {

@@ -9,6 +9,9 @@ AI・bot が操られた、誤った情報を大量に出そうとした、ア�
 2. 開いている AI・bot の PR をすべて閉じる（マージしない）
 3. AI・bot 用のアカウントや、それに渡したトークンを無効にする（GitHub の Settings → Developer settings、または組織の設定）
 4. 公開中のサイトに誤りが出ている場合は、直前の正しい状態に戻す PR を運用者が作ってマージする（履歴の書き換え・force push はしない）
+   - GitHub の「Revert」ボタンの PR は、そのままでは検査で止まる（更新履歴が減るため）。Revert のあと、`data/curated/changelog.json`・`security-log.json`・`operator-notes.json` の3つだけは、今の main の物に置き直してから出す
+   - 許可リスト（`scripts/allowed-sources.json`）から消したリンクを、戻す版が使っているときは、先に許可リストだけを元へ戻す PR を出す（2回に分ける）
+   - 許可リストの使わない行を消すような急がない片づけは、公開が落ち着いてから別の PR にする
 
 ## 2. 確かめる
 

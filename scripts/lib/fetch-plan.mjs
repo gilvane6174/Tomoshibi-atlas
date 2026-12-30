@@ -27,7 +27,8 @@ export const FETCH_EVERY_HOURS = {
   metNorway: 6, // 世界の都市の予報（48都市。まだ使っていない。2026-12-25）
   // 12時間ごと：報道発表・宇宙天気の概況
   fsaNews: 12,
-  ftcConsumer: 12,
+  ftcConsumer: 12, // 止めている（2026-12-28。NASA・NIH・SciDev.Net・ILO も同じ。allowed-sources.json の enabledFetchers）
+  scamwatchNews: 12,
   ncscNews: 12,
   nasaNews: 12,
   nihNews: 12,
@@ -38,6 +39,7 @@ export const FETCH_EVERY_HOURS = {
   owidArticles: 12, // 非営利の情報源（更新は週に数回。2026-12-23）
   owidInsights: 12,
   scidevNews: 12,
+  futurityNews: 12,
   bodikEvents: 12, // 自治体が公開しているイベントの一覧（BODIK API。1日1〜2回で足りる。2026-12-25）
   // 24時間ごと：年単位の統計（世界銀行・ILO・Eurostat の指標を1回ずつ読む）
   worldBank: 24,

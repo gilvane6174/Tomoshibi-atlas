@@ -21,11 +21,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="four-seasons-diorama" data-wing="poison" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A small garden in a glass box where the four seasons turn. At the end of a season a gray building is lowered in and crushes a tree; summers turn red and the box shrinks. After three years, hands reach out of the dark and roll dice that decide whether a new box is made."></canvas>
 <div class="ui st-title"><h1>Four Impossible Seasons</h1><span>Wing of Poison P-12 · <span lang="ja">四季の箱庭</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Four Impossible Seasons</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Buildings crush trees, the scenery turns red with heat, hands reach out of the dark, and things rot and spread across the screen. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 <div id="dicePick" hidden role="group" aria-label="The next box"><button id="pickBuild" type="button">Build a new box</button><button id="pickNo" type="button">Don’t build</button></div>
@@ -52,10 +55,13 @@
   <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> When your hands will not stop fidgeting with worries. Try doing nothing for one year.</p><p><b>Dose:</b> Trees are planted one at a time. So are buildings. The dice never fall the same way twice.</p><p><b>Note:</b> The garden is not the only thing that rests while no one is watching.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Tap the screen on a phone</b>Move on to the next season</li><li><b>Touch inside the box</b>A tree sprouts there and slowly grows</li><li><b>“Next season”</b>Fast-forward one season. After three years (twelve seasons) the box is exchanged</li><li><b>Do nothing for a year</b>After you have touched it once, no building comes down; a sprout comes up</li><li><b>The box exchange</b>If the dice total is even, choose “Build a new box” or “Don’t build”</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-grain.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="diorama"></script>
 <script src="../museum-ui.js"></script>
 </body>

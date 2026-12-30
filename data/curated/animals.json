@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "_note": "「今日の動物たち」の豆知識。毎日の組み立てのとき、日付をもとにこの中から自動で選んで地球儀に表示する。公的機関・公的な博物館や動物園・大学・ユネスコなどの原典で確かめた、やさしい話だけを載せる（ops/CURATION.md「今日の動物たち」）。",
-  "reviewedAt": "2026-12-07",
+  "reviewedAt": "2026-12-29",
   "facts": [
     {
       "id": "animal-jpn-japanese-giant-salamander",
@@ -4592,6 +4592,142 @@
         "url": "https://whc.unesco.org/en/list/181/"
       },
       "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "animal-jpn-rock-ptarmigan",
+      "country": "JPN",
+      "animal": {
+        "ja": "ライチョウ",
+        "en": "Rock ptarmigan"
+      },
+      "text": {
+        "ja": "夏は白・黒・茶のまだら模様、冬は尾のほかが真っ白。季節に合わせて羽の色が変わります。",
+        "en": "Mottled white, black and brown in summer, it turns white all over except the tail in winter."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-tsushima-leopard-cat",
+      "country": "JPN",
+      "animal": {
+        "ja": "ツシマヤマネコ",
+        "en": "Tsushima leopard cat"
+      },
+      "text": {
+        "ja": "長崎県の対馬だけにすみ、イエネコとほぼ同じ大きさ。耳のうしろに白い斑点があります。",
+        "en": "Found only on Tsushima island, it is about the size of a house cat and has a white spot on the back of each ear."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/tsushimayamaneko.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-bonin-flying-fox",
+      "country": "JPN",
+      "animal": {
+        "ja": "オガサワラオオコウモリ",
+        "en": "Bonin flying fox"
+      },
+      "text": {
+        "ja": "小笠原諸島だけにすむコウモリ。翼を広げると80cmほどで、果実や花の蜜、葉を食べます。",
+        "en": "Living only in the Ogasawara Islands, this bat spreads its wings to about 80 cm and eats fruit, nectar and leaves."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraokomori.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-tufted-puffin",
+      "country": "JPN",
+      "animal": {
+        "ja": "エトピリカ",
+        "en": "Tufted puffin"
+      },
+      "text": {
+        "ja": "島や海岸の崖の上のほうに、土を掘って巣穴をつくります。海にもぐるのも得意です。",
+        "en": "It digs its nest burrow in the soil near the top of sea cliffs, and dives into the sea to find food."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/etopirika.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-steller-s-sea-eagle",
+      "country": "JPN",
+      "animal": {
+        "ja": "オオワシ",
+        "en": "Steller’s sea eagle"
+      },
+      "text": {
+        "ja": "翼を広げると220〜250cmにもなる大きなワシ。日本へは、冬を過ごしにやって来ます。",
+        "en": "With wings that spread 220 to 250 cm, this large eagle comes to Japan to spend the winter."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/owashi.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-crested-ibis",
+      "country": "JPN",
+      "animal": {
+        "ja": "トキ",
+        "en": "Crested ibis"
+      },
+      "text": {
+        "ja": "春から夏に、大きな木の枝に巣をつくります。水辺や湿地で、ドジョウや小さな虫をさがします。",
+        "en": "It nests on the branches of tall trees from spring to summer, and looks for food in wetlands and by the water."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/toki.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-short-tailed-albatross",
+      "country": "JPN",
+      "animal": {
+        "ja": "アホウドリ",
+        "en": "Short-tailed albatross"
+      },
+      "text": {
+        "ja": "大人になると、頭が淡い黄色に。生まれた場所へもどって子育てをすることが多い鳥です。",
+        "en": "Adults have pale yellow heads, and they tend to return to the place where they grew up to raise their own young."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/ahoudori.html"
+      },
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "animal-jpn-amami-rabbit-face",
+      "country": "JPN",
+      "animal": {
+        "ja": "アマミノクロウサギ",
+        "en": "Amami rabbit"
+      },
+      "text": {
+        "ja": "目と耳が小さく、いまいるウサギの中で最も原始的な姿だといわれています。",
+        "en": "With small eyes and ears, it is said to have the most primitive form of any living rabbit."
+      },
+      "source": {
+        "name": "環境省 / Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a08.html"
+      },
+      "checkedAt": "2026-12-29"
     }
   ]
 }

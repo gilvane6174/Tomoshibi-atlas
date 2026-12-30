@@ -21,13 +21,16 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="lamps.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="lamps" data-wing="poison" data-paint="hearth">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving picture of a moonless night garden. Flowers shaped like incandescent bulbs bloom by themselves, scattered all over the garden. Inside each glass bulb floats an eye. Each eye moves on its own, looking in its own direction at its own speed and blinking at its own moments; now and then one, then another, rolls round and glares out of the screen at you. From time to time the distant scenery is lit up in dazzling colors, and then a hellish fire made of clustered sparks of light rises, embers drifting upward, and burns the flowers and the whole screen. The rain stops, the ragged arch moves further back, and eerier bulb-flowers grow. With every round, the colors and movement grow sicker. At last the arch crumbles away, eyeballs fall from above and pile up until they cover the screen, it goes dark, and the words “someone is watching you” appear. A text version is under “Read as text”."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>A Garden of Lamps</h1><span>Wing of Poison P-05 · <span lang="ja">ともしびの庭</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">A Garden of Lamps</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -52,10 +55,13 @@
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the garden</b>A bulb-flower blooms there, and the eye inside looks at you the moment it opens</li><li><b>“Light one”</b>The button makes a flower too</li><li><b>Just keep watching</b>Flowers spread by themselves. Each eye looks about on its own, and now and then one suddenly glares at you</li><li><b>Do nothing for a while</b>Early on, a lantern comes from behind the arch… but no one is carrying it</li><li><b>Watch to the end</b>The garden burns again and again in a fire of sparks, and each time the flowers return more frightening. And then…</li><li><b>If it gets too scary</b>Press “Pause” at any time</li></ul></section>
 
 <div id="lampsEnd" hidden><p id="lampsEndQ" aria-live="polite"></p><a id="lampsTop" href="../index.en.html">Back to the top</a></div>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="lamps"></script>
 <script src="../museum-ui.js"></script>
 </body>

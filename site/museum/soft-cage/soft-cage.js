@@ -330,32 +330,48 @@
   }
 
   // ---------- 繭 ----------
+  // 首の下から画面の下まで、黒い外套を全部つつむ、縦長の繭。まっすぐな線で上がるのではなく、糸の束が一本ずつ、右から左から巻きついて、下から上へできていく
+  var CO_TOP = 126, CO_N = 86, CO_CUT = 268; // 上のふち・束の数・裂け目のまん中
+  function coW(y) { // 高さ y での繭の半分の幅（外套より、いつも外側）
+    if (y < 460) { var v = (460 - y) / 344; return 256 * Math.pow(Math.max(0, 1 - v * v), 0.62); }
+    return 256 - 24 * Math.pow((y - 460) / 660, 2);
+  }
   function cocoon(b, t, wrap, breath, split) {
     if (wrap <= 0) return;
-    g.save();
-    var sc = 1 + breath * 0.03;
-    g.translate(0, 210); g.scale(sc, sc); g.translate(0, -210);
-    var topY = lerp(340, 92, wrap);
-    // 白っぽい繭の地
-    g.save(); g.beginPath(); g.rect(-260, topY, 520, 400); g.clip();
-    var cg = g.createRadialGradient(-30, 190, 20, 0, 230, 230);
-    cg.addColorStop(0, 'rgba(242,232,218,0.95)'); cg.addColorStop(0.7, 'rgba(214,196,176,0.95)'); cg.addColorStop(1, 'rgba(160,130,110,0.9)');
-    g.fillStyle = cg; g.beginPath(); g.ellipse(0, 230, 175, 150, 0, 0, TAU); g.fill();
-    // 巻きついた糸
-    for (var i = 0; i < 70; i++) {
-      var yy = 95 + i * 4.3, w = Math.sqrt(Math.max(0, 1 - Math.pow((yy - 230) / 152, 2))) * 175;
-      g.strokeStyle = i % 5 === 0 ? 'rgba(180,45,28,0.55)' : 'rgba(120,96,80,0.22)'; g.lineWidth = i % 5 === 0 ? 1.1 : 0.7;
-      g.beginPath(); g.ellipse(0, yy + Math.sin(i * 1.7) * 3, w, 6 + 4 * h2(i, 61), (h2(i, 62) - 0.5) * 0.2, 0, Math.PI); g.stroke();
+    var i, y, w, p, dir, silk = g.createLinearGradient(-256, 0, 256, 0), rnd = 'round';
+    silk.addColorStop(0, 'rgba(82,60,50,0.98)'); silk.addColorStop(0.13, 'rgba(168,144,124,0.98)'); silk.addColorStop(0.42, 'rgba(242,232,218,0.98)'); silk.addColorStop(0.7, 'rgba(214,196,176,0.98)'); silk.addColorStop(0.9, 'rgba(158,132,114,0.98)'); silk.addColorStop(1, 'rgba(78,56,46,0.98)');
+    // 束 i が、どこまで巻けたか（下の束から。束ごとに少しずつ早い・遅い）
+    var P = []; for (i = 0; i < CO_N; i++) P.push(sm((wrap * 1.5 - (0.02 + 0.92 * clamp((540 - (1120 - i * (1120 - CO_TOP) / (CO_N - 1))) / (540 - CO_TOP), 0, 1) + 0.2 * h2(i, 161))) / 0.34));
+    g.save(); g.lineCap = rnd; g.lineJoin = rnd;
+    g.translate(0, 460); g.scale(1 + breath * 0.022, 1 + breath * 0.008); g.translate(0, -460);
+    function arc(yy, ww, sag, tilt, q, d) { // 手前の半周を、片側から q まで
+      var a0 = d > 0 ? 0 : Math.PI, a1 = d > 0 ? Math.PI * q : Math.PI * (1 - q); g.beginPath(); g.ellipse(0, yy, ww, sag, tilt, a0, a1, d < 0); g.stroke();
     }
-    // 裂け目
+    for (i = 0; i < CO_N; i++) { // 絹の地（太い束）
+      p = P[i]; if (p <= 0.01) continue; y = 1120 - i * (1120 - CO_TOP) / (CO_N - 1); w = coW(y); dir = i % 2 ? 1 : -1;
+      g.strokeStyle = silk; var full = p > 0.995, m = full ? 1 : 6, lw = Math.min(25, 8 + w * 0.12), tl = (h2(i, 162) - 0.5) * 0.12; // 巻いている途中は、細い糸の束。先は一本ずつ長さがちがう
+      for (var z = 0; z < m; z++) { g.lineWidth = full ? lw : lw * (0.2 + 0.16 * h2(i * 7 + z, 168)); arc(y + (full ? 0 : (z / (m - 1) - 0.5) * lw * 0.95), Math.max(6, w - 9), 6 + w * 0.11, tl + (full ? 0 : (h2(i * 7 + z, 169) - 0.5) * 0.05 * (1 - p)), sm(clamp(p * 1.35 - 0.35 * h2(i * 7 + z, 170), 0, 1)), dir); }
+    }
+    for (i = 0; i < CO_N * 3; i++) { // 巻きついた糸（五本に一本は赤）
+      var k = Math.floor(i / 3); p = P[k]; if (p <= 0.05) continue; y = 1120 - (i / 3 + h2(i, 163) - 0.5) * (1120 - CO_TOP) / (CO_N - 1); if (y < CO_TOP) continue; w = coW(y); dir = k % 2 ? 1 : -1;
+      g.strokeStyle = i % 5 === 0 ? 'rgba(180,45,28,0.55)' : i % 2 ? 'rgba(110,86,70,0.3)' : 'rgba(255,250,240,0.4)'; g.lineWidth = i % 5 === 0 ? 1.1 : 0.8;
+      arc(y + Math.sin(i * 1.7) * 3, w - 2 - 5 * h2(i, 164), 7 + w * (0.04 + 0.05 * h2(i, 165)), (h2(i, 166) - 0.5) * 0.24, p * (0.82 + 0.18 * h2(i, 167)), dir);
+    }
+    // ふちと上のほうの、ほつれた綿
+    for (i = 0; i < 260; i++) {
+      var top = i < 130, sd = i % 2 ? 1 : -1, u; y = top ? CO_TOP + 60 * Math.pow(h2(i, 171), 1.6) : CO_TOP + 40 + 620 * h2(i, 171); p = P[clamp(Math.round((1120 - y) / (1120 - CO_TOP) * (CO_N - 1)), 0, CO_N - 1)]; if (p < 0.6) continue;
+      w = coW(y); u = top ? (h2(i, 172) * 2 - 1) * w : sd * (w - 3); var l = 7 + 13 * h2(i, 173), an = top ? -Math.PI / 2 + u / (w + 1) * 1.1 + (h2(i, 174) - 0.5) : (sd > 0 ? 0 : Math.PI) + (h2(i, 174) - 0.5) * 1.8, wv = Math.sin(t * 0.8 + i) * 0.12;
+      var yy = top ? y + (5 + w * 0.05) * Math.sqrt(Math.max(0, 1 - Math.pow(u / (w + 1), 2))) * 0.4 : y;
+      g.strokeStyle = 'rgba(' + (h2(i, 175) < 0.12 ? '190,60,44' : '236,226,212') + ',' + (0.55 * sm((p - 0.6) / 0.4)).toFixed(3) + ')'; g.lineWidth = 0.7 + 0.8 * h2(i, 176);
+      g.beginPath(); g.moveTo(u, yy); g.quadraticCurveTo(u + Math.cos(an + wv) * l * 0.6, yy + Math.sin(an + wv) * l * 0.6, u + Math.cos(an + 0.7 * sd + wv) * l, yy + Math.sin(an + 0.7 * sd + wv) * l); g.stroke();
+    }
+    // 裂け目（蛾は、ここから出る。まわりに、切れた糸が残る）
     if (split > 0) {
-      var sw = split * 34;
-      var sg = g.createLinearGradient(-sw, 0, sw, 0);
+      var sw = split * 36, sg = g.createLinearGradient(-sw, 0, sw, 0), y0 = CO_CUT - 112, y1 = CO_CUT + 126;
       sg.addColorStop(0, 'rgba(20,12,10,0)'); sg.addColorStop(0.5, 'rgba(14,8,6,0.95)'); sg.addColorStop(1, 'rgba(20,12,10,0)');
-      g.fillStyle = sg;
-      g.beginPath(); g.moveTo(0, 120); g.quadraticCurveTo(sw, 240, 0, 360); g.quadraticCurveTo(-sw, 240, 0, 120); g.fill();
+      g.fillStyle = sg; g.beginPath(); g.moveTo(0, y0); g.quadraticCurveTo(sw, CO_CUT, 0, y1); g.quadraticCurveTo(-sw, CO_CUT, 0, y0); g.fill();
+      g.lineWidth = 0.9; for (i = 0; i < 34; i++) { var v2 = (h2(i, 181) * 2 - 1) * 0.9, e = sw * 0.62 * (1 - v2 * v2), s2 = i % 2 ? 1 : -1, yc = CO_CUT + v2 * 116; g.strokeStyle = i % 5 === 0 ? 'rgba(180,45,28,0.7)' : 'rgba(232,220,204,0.75)'; g.beginPath(); g.moveTo(s2 * (e + 5), yc); g.quadraticCurveTo(s2 * e * 0.7, yc + 3, s2 * e * (0.15 + 0.5 * h2(i, 182)), yc + 8 + 8 * h2(i, 183)); g.stroke(); }
     }
-    g.restore();
     g.restore();
   }
 
@@ -696,7 +712,7 @@
         if (age < 0 || age > 18) continue;
         var ang = h2(i, 72) * TAU + age * (0.5 + h2(i, 73) * 0.6) * (i % 2 ? 1 : -1);
         var rad = 20 + age * (18 + h2(i, 74) * 16);
-        var mx = Math.cos(ang) * rad * 0.9, my = 240 - age * (22 + 10 * h2(i, 75)) + Math.sin(ang) * rad * 0.35;
+        var mx = Math.cos(ang) * rad * 0.9, my = CO_CUT - 20 - age * (22 + 10 * h2(i, 75)) + Math.sin(ang) * rad * 0.35;
         var fa = sm(age / 1.2) * (1 - sm((b - 43) / 2.5));
         moth(mx, my, 0.8 + h2(i, 76) * 0.9 + age * 0.03, t * (14 + h2(i, 77) * 8) + i, fa, h2(i, 78) > 0.78);
       }
@@ -809,7 +825,7 @@
   // ============================================================
   //  音（すべて合成。歌も言葉もない、不気味なBGM）
   // ============================================================
-  var AC = null, master = null, mfilt = null, verb = null, noiseBuf = null, airG = null, sndOn = true;
+  var AC = null, quiet = null, master = null, mfilt = null, verb = null, noiseBuf = null, airG = null, sndOn = true;
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function initAudio() {
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -818,7 +834,7 @@
     master = AC.createGain(); master.gain.value = 0;
     mfilt = AC.createBiquadFilter(); mfilt.type = 'lowpass'; mfilt.frequency.value = 16000; mfilt.Q.value = 0.4;
     var comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3.5; comp.attack.value = 0.01; comp.release.value = 0.3;
-    master.connect(mfilt); mfilt.connect(comp); comp.connect(AC.destination);
+    master.connect(mfilt); mfilt.connect(comp); quiet = window.TomoshibiSound.exit(AC, { isOn: function () { return playing; } }); comp.connect(quiet.node);
     var len = AC.sampleRate * 2, i;
     noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
     var nd = noiseBuf.getChannelData(0); for (i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
@@ -900,7 +916,7 @@
     s.connect(f); f.connect(am); am.connect(gn); gn.connect(master); gn.connect(verb); s.start(t, Math.random()); lfo.start(t); s.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
   }
   function twangSnd() {
-    if (!AC || !sndOn) return;
+    if (!AC || !sndOn || !playing) return; // 一時停止中にためた音が、再開したときに一度に鳴らないように
     var t = AC.currentTime + 0.01; pluck(t, 40 + Math.floor(Math.random() * 3) * 5, 1.2); pull(t + 0.02, 0.5, Math.random() > 0.5);
   }
 
@@ -981,7 +997,7 @@
     sndOn = on;
     if (on && !AC) { var p0 = songPos(); if (initAudio()) reanchor(p0); }
     if (AC) {
-      if (on && AC.state === 'suspended' && playing) AC.resume();
+      if (on && AC.state === 'suspended' && playing) quiet.free();
       master.gain.cancelScheduledValues(AC.currentTime);
       master.gain.setTargetAtTime(on ? 0.9 : 0, AC.currentTime, 0.08);
       if (on) nextStep = Math.ceil(songPos() / STEP);
@@ -993,14 +1009,14 @@
     if (playing) return;
     var p = anchorSong;
     playing = true;
-    if (AC && AC.state === 'suspended') { AC.resume().then(function () { reanchor(p); }); }
+    if (AC) { quiet.free().then(function () { reanchor(p); }); }
     reanchor(p);
     ui.play.textContent = TX('一時停止', 'Pause');
   }
   function pause() {
     if (!playing) return;
     var p = songPos(); playing = false; anchorSong = p;
-    if (AC) AC.suspend();
+    if (AC) quiet.hold(); // 音を下げてから止める（いきなり切ると雑音になる）
     ui.play.textContent = TX('再生', 'Play');
   }
 

@@ -22,8 +22,11 @@
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="../quiet-kit.css">
   <link rel="stylesheet" href="exhibit.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="exhibit-name" data-wing="quiet" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="【絵の説明】"></canvas>
 <div class="ui st-title"><h1>【展示の題名】</h1><span>静寂の棟 S-00 · EXHIBIT TITLE</span></div>
 <nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
@@ -48,10 +51,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p>【用法・用量・注意】</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>【操作】</b>【起きること】</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../../js/quiet-kit.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="breath"></script>
 <script src="../museum-ui.js"></script>
 </body>

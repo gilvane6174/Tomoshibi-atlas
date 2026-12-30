@@ -19,13 +19,16 @@
   <link rel="alternate" hreflang="en" href="index.en.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="paint" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="暗い壁にかかった金の額の風景画の動く絵。上から真鍮の絵画灯が照らし、光の中を埃が漂う。絵は深く呼吸する。吸うときは、こちらへ少し近づいてふくらみ、光の中の埃が絵に吸いこまれる。止めるときは、埃が空中で止まり、絵がかすかにふるえ、赤いひびが浮かぶ。吐くときは、しぼみながら白い息を流し出す。呼吸の合間に、絵の中の人が一瞬奇妙に背伸びし、内側から二つの手が押して、指紋やしわの淡い跡をにじませながらずり落ち、絵の中の朝日がまぶしく輝く。四回の呼吸のあと、絵はうしろへ倒れ、その奥の部屋の窓辺に小鳥がやってくる。小鳥を助けると、絵の中の人がこちらへ歩いてきて絵から抜け出し、画面は真っ暗になって、言葉が浮かぶ。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>呼吸する絵画</h1><span>毒の棟 P-06 · A BREATHING PAINTING</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">呼吸する絵画</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面、大きな手が小鳥をつかむ場面、手が画面に飛んでくる場面など）。絵の呼吸は演出の一部で、医療の指導ではありません。最後に画面が真っ暗になり、しばらく戻るボタンが消える場面があります（十数秒で戻れます）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -53,9 +56,12 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　絵画は、ふつう呼吸しません。</p><p><b>用量</b>　押しすぎないでください。</p><p><b>注意</b>　へこみは、しばらくすると元に戻ります。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>絵と一緒に息をする</b>絵が近づいてふくらむときに吸って、埃が止まったら止めて、白い息が流れたら吐く</li><li><b>額の下の鋲</b>何回目の呼吸か、ひとつずつ灯る</li><li><b>絵に触れる</b>そこが肌みたいにむにっとへこんで、ゆっくり戻る（「絵を押す」でも）</li><li><b>一回目、息を止めているとき</b>丘の上の人を見ていて。一瞬だけ……</li><li><b>二回目</b>内側から二つの手。触れると引っこむ</li><li><b>三回目</b>絵の中に、まぶしい朝日</li><li><b>四回の呼吸のあと</b>絵がうしろへ倒れる。その奥の窓辺に小鳥</li><li><b>「小鳥を助ける」</b>人が来る前に、小鳥を指で絵の外へ。四回助けたら……</li><li><b>最後</b>真っ暗なあいだ、戻るボタンは少しのあいだ消えます。言葉を最後まで待ってみて（「動きを止める」ですぐ戻せます）</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="paint"></script>
 <script src="../museum-ui.js"></script>
 </body>

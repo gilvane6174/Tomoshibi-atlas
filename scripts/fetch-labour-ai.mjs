@@ -1,6 +1,7 @@
 // 「世界をくらべる」の「働く人の暮らしとAI」（2026-12-13 運用者の決定）の指標。
 // 取得先は scripts/allowed-sources.json の fetchEndpoints（ilo・eu で始まるキー）だけ。取得の流れは fetch-worldbank.mjs と同じ
 // （24時間ごと・リダイレクトは追わない・大きさの上限・失敗しても公開は止めない）。
+// 2026-12-28：ILO の4つは取得を止めた（自動の取得を受け付けないため）。最低賃金と労働時間は Eurostat、社会保障は世界銀行の指標に替えた。平均の月収は代わりがない。
 // 国際労働機関（ILO）の ILOSTAT（SDMX の JSON）と、欧州統計局（Eurostat）の API（JSON-stat 2.0）から、国ごとの最新の値と年だけを取り出す。
 // 推計で埋めない（値の無い国は画面で「データなし」）。国の順位・並べ替えには使わない（画面は名前の順の表と2次元の散布図だけ）。
 // 利用条件：ILO のデータは 2023-05-03 以降 CC BY 4.0、Eurostat は出典を示せば再利用できる（docs/SOURCES.md）。生成AIはこの処理に関与しない。
@@ -90,6 +91,60 @@ export const WORK_INDICATORS = [
       en: 'Share of the population covered by at least one social protection benefit, such as pensions, unemployment, child, disability, maternity or employment injury benefits (SDG indicator 1.3.1, compiled by the ILO). It does not show how large or adequate the benefits are.',
     },
     source: { name: 'International Labour Organization, ILOSTAT (SDG indicator 1.3.1)', url: 'https://ilostat.ilo.org/topics/social-protection/' },
+  },
+  {
+    key: 'euMinWage',
+    provider: 'eurostat',
+    group: 'work',
+    code: 'earn_mw_cur/PPS',
+    halfYear: true, // 半年ごとの値（2026-S2 の形）。いちばん新しい半年の値を使い、年だけを出す
+    expect: { freq: 'S', currency: 'PPS' },
+    nature: 'statistics',
+    unit: 'pps',
+    decimals: 0,
+    range: [1, 20000],
+    maxAge: 3,
+    name: { ja: '法律で決められた最低賃金（月額・購買力標準 PPS・ヨーロッパ）', en: 'Statutory monthly minimum wage (PPS, Europe)' },
+    note: {
+      ja: '国の決まりによる1か月の最低賃金（税などを引く前）。物価の違いをならした、欧州統計局の「購買力標準（PPS）」という単位の値で、1月1日と7月1日の時点の額のうち新しいほうです。値があるのは、国の最低賃金があるEUの加盟国と周辺の国だけです（日本は「データなし」）。',
+      en: 'National gross monthly minimum wage in purchasing power standards (PPS), a Eurostat unit that adjusts for price differences. The newer of the 1 January and 1 July amounts is shown. Only EU member states and neighboring countries with a national minimum wage have values (Japan shows "No data").',
+    },
+    source: { name: 'Eurostat, Minimum wages (earn_mw_cur)', url: 'https://ec.europa.eu/eurostat/cache/metadata/en/earn_minw_esms.htm' },
+  },
+  {
+    key: 'euHours',
+    provider: 'eurostat',
+    group: 'work',
+    code: 'lfsa_ewhan2',
+    expect: { freq: 'A', nace_r2: 'TOTAL', wstatus: 'EMP', worktime: 'TOTAL', age: 'Y15-64', sex: 'T', unit: 'HR' },
+    nature: 'statistics',
+    unit: 'h',
+    decimals: 1,
+    range: [1, 100],
+    maxAge: 6,
+    name: { ja: '1週間に実際に働いた時間（主な仕事・15〜64歳の平均・ヨーロッパ）', en: 'Average weekly hours actually worked in the main job (ages 15–64, Europe)' },
+    note: {
+      ja: '15〜64歳の働く人が、主な仕事で1週間に実際に働いた時間の平均（自営業の人と、短い時間で働く人を含む。欧州統計局の労働力調査）。その週に働いた人だけの平均です。値があるのはEUの加盟国と周辺のいくつかの国だけです（日本は「データなし」）。',
+      en: 'Average hours actually worked in a week in the main job by employed people aged 15–64, including the self-employed and part-time workers, among those who worked that week (Eurostat labour force survey). Only EU member states and some neighboring countries have values (Japan shows "No data").',
+    },
+    source: { name: 'Eurostat, EU labour force survey (lfsa_ewhan2)', url: 'https://ec.europa.eu/eurostat/cache/metadata/en/lfsa_esms.htm' },
+  },
+  {
+    key: 'wbSocProt',
+    provider: 'wb',
+    group: 'work',
+    code: 'per_allsp.cov_pop_tot',
+    nature: 'statistics',
+    unit: '%',
+    decimals: 1,
+    range: [0, 100],
+    maxAge: 12,
+    name: { ja: '社会保護・労働の制度の対象になっている人の割合', en: 'Coverage of social protection and labor programs (% of population)' },
+    note: {
+      ja: '年金・手当・生活の支援・仕事の支援などの制度の対象になっている人の、人口に対する割合。各国の家計調査をもとに世界銀行がまとめた値で、所得の低い国と中くらいの国が中心です（日本は「データなし」）。調査の年は国ごとに違い、古いものもあります。給付の額や十分さは表しません。',
+      en: 'Share of the population covered by social protection and labor programs, such as pensions, allowances, social assistance and job support. Compiled by the World Bank from household surveys, mainly for low- and middle-income countries (Japan shows "No data"). Survey years differ and some are old. It does not show how large or adequate the benefits are.',
+    },
+    source: { name: 'World Bank, ASPIRE: The Atlas of Social Protection', url: 'https://data.worldbank.org/indicator/per_allsp.cov_pop_tot' },
   },
   {
     key: 'euAiUse',
@@ -207,6 +262,7 @@ export function parseEurostat(doc, ind, countryIds, now = Date.now()) {
   const get = (n) => (Array.isArray(val) ? val[n] : val && typeof val === 'object' ? val[String(n)] : undefined);
   const thisYear = new Date(now).getUTCFullYear();
   const values = {};
+  const when = {};
   let errors = 0;
   let raw = 0;
   for (let g = 0; g < geos.length; g++) {
@@ -218,10 +274,15 @@ export function parseEurostat(doc, ind, countryIds, now = Date.now()) {
       try {
         if (!iso || !countryIds.has(iso)) continue; // EU・ユーロ圏などの集計、地図に無い地域（正常な除外）
         const v = checkValue(v0, ind);
-        const y = checkYear(times[t], ind, thisYear);
+        const half = ind.halfYear ? /^(\d{4})-S([12])$/.exec(times[t]) : null;
+        if (ind.halfYear && !half) throw new Error('half year');
+        const y = checkYear(half ? half[1] : times[t], ind, thisYear);
         if (tooOld(y, ind, thisYear)) continue;
-        const prev = values[iso];
-        if (!prev || y > prev[1]) values[iso] = [v, y];
+        const at = y * 2 + (half ? Number(half[2]) : 0); // 半年ごとの値は、同じ年なら後の半年を使う
+        if (!(iso in when) || at > when[iso]) {
+          values[iso] = [v, y];
+          when[iso] = at;
+        }
       } catch {
         errors++;
       }

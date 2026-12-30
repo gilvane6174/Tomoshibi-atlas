@@ -21,12 +21,16 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="station-without-passengers" data-wing="quiet" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="駅名が「ここ」の、雨の夜のホーム。だれも乗っていない電車が静かに来て扉を開け、乗ると、夜明けの海や、夜の都会、観覧車の港など、三十の景色のどこかへ連れていってくれる。発車標の行き先は少しずつ「ゆっくり」「まだ決めなくていい」に変わり、待っている人の前にだけ、灯りをつけた電車が止まって、窓の中のだれかが手をふる。"></canvas>
 <div class="ui st-title"><h1>誰もいない駅</h1><span>静寂の棟 S-07 · STATION WITHOUT PASSENGERS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <button id="stnBack" type="button" hidden>駅にもどる</button>
+<button id="tourBtn" class="mu-corner" type="button" aria-pressed="false">自動でめぐる</button>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="ctrl" class="ui">
@@ -48,10 +52,12 @@
   <p>雨の夜の、駅のホームです。駅名標には「ここ」、となりの駅は「きのう」と「あした」。屋根の灯りが濡れた床に映り、ベンチの端では黒い猫が丸くなっています。自動販売機の「あったか〜い」が白く光っています。</p><p>だれも乗っていない電車が、静かに来て扉を開けます。乗ると、窓の外を町の灯が流れて、少しすると、知らない景色に着きます。行き先は三十。降りた所は、三十ぜんぶを見終えるまで、もう出てきません。見終えたら、また最初から、ちがう順番でめぐります。どこも、こまかな光の粒でできています。</p><p>「夜明けの海」は、ばら色の空と、寄せて返す水色の波。「夜の都会」は、窓の灯りと橋の光が川に映る街。「観覧車の港」では、大きな観覧車がゆっくり回り、ときどき花火がひらきます。「星の湖」は、天の川と流れ星が湖にも映り、桟橋の先に灯がふたつ。「花の丘」は、風の通り道が光る花畑と、ゆっくり回る風車。「雪とオーロラ」は、雪の山と、灯りのともった小屋と、空にゆれる光の幕。「夜桜の川」は、満開の桜と赤い橋、水に浮かぶ花びらと、流れていく灯。</p><p>好きなだけ、そこにいてかまいません。「駅にもどる」を押すと、帰りの電車で「ここ」に戻ります。</p><p>発車標の行き先は、ときどき一行ずつめくれて、「ゆっくり」「あとで決める」「まだ決めなくていい」「朝が来たら」へ変わっていきます。電光掲示板には、ゆっくりと言葉が流れます。雨はときどきやんで、星と月が出ます。</p><p>ベンチに触れると、屋根の灯りがひとつ増えます。ベンチのまわりの忘れ物（傘、片方の手袋、折り鶴、マフラー、小さなくま）に触れると、だれかの小さな思い出が浮かびます。自動販売機に触れると、あたたかい缶がベンチに置かれます。</p><p>しばらく何もしないで待っていると、光の粒がふえて、屋根に小さな灯りを並べた電車が来ます。窓の中のだれかが手をふり、その電車は扉を開けずに、ホームの灯りをひとつ増やして、ゆっくり出ていきます。</p><p>音楽は、遠い雨音と、ゆっくりほどけるピアノの和音です。</p><p>行き先が決まらない夜も、ここで休んでいっていい。ひとりで抱えるのがつらいことがあれば、話を聞いてくれる場所もあります：<a href="../../troubles.html#t-violence">相談先の一覧（このサイトの「困りごとの逆引き」。厚生労働省の「まもろうよ こころ」も載っています）</a></p>
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　どこかへ行かなきゃ、と焦るときに。</p><p><b>用量</b>　乗るのも、待つのも、何回でも。</p><p><b>注意</b>　行き先は、まだ決めなくていい。</p></div>
 </section>
-<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>扉が開いているときに触れる（「乗る」）</b>電車に乗って、三十の景色のどこかへ行く。扉が閉まっているときに「乗る」を押すと、つぎの電車を呼んで、来たら乗る</li><li><b>「行き先」を選ぶ</b>行きたい景色を選べる。「おまかせ」なら、まだ降りていない所へ。三十ぜんぶを見終えるまで、同じ所は出てこない</li><li><b>着いた景色に触れる</b>光の粒が舞う。観覧車の港では花火が、星の湖では流れ星が見られる</li><li><b>「駅にもどる」</b>帰りの電車は、いつでも出る</li><li><b>ベンチに触れる</b>屋根の灯りがひとつ増える</li><li><b>忘れ物に触れる</b>だれかの小さな思い出が浮かぶ</li><li><b>自動販売機・駅名標・発車標・猫に触れる</b>それぞれ少し動く</li><li><b>何もしないで待つ</b>灯りをつけた電車が来る</li><li><b>音：なし</b>雨音とピアノが鳴る（最初は鳴らない）</li></ul></section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>扉が開いているときに触れる（「乗る」）</b>電車に乗って、三十の景色のどこかへ行く。扉が閉まっているときに「乗る」を押すと、つぎの電車を呼んで、来たら乗る</li><li><b>「自動でめぐる」</b>触らなくても、電車に乗って、三十の景色を順にめぐる。ひととおり見ると、また最初から。もう一度押すと、とまる</li><li><b>「行き先」を選ぶ</b>行きたい景色を選べる。「おまかせ」なら、まだ降りていない所へ。三十ぜんぶを見終えるまで、同じ所は出てこない</li><li><b>着いた景色に触れる</b>光の粒が舞う。観覧車の港では花火が、星の湖では流れ星が見られる</li><li><b>「駅にもどる」</b>帰りの電車は、いつでも出る</li><li><b>ベンチに触れる</b>屋根の灯りがひとつ増える</li><li><b>忘れ物に触れる</b>だれかの小さな思い出が浮かぶ</li><li><b>自動販売機・駅名標・発車標・猫に触れる</b>それぞれ少し動く</li><li><b>何もしないで待つ</b>灯りをつけた電車が来る</li><li><b>音：なし</b>雨音とピアノが鳴る（最初は鳴らない）</li></ul></section>
 <p id="stnHelp" class="stn-help">ひとりで抱えきれない夜は、話を聞いてくれる場所もあります。<a href="../../troubles.html#t-violence">相談先の一覧（このサイトの「困りごとの逆引き」。厚生労働省の「まもろうよ こころ」も載っています）</a></p>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="../museum-grain.js"></script>
 <script src="../museum-night.js"></script>
@@ -59,6 +65,7 @@
 <script src="places-life.js"></script>
 <script src="places-more.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="station"></script>
 <script src="../museum-ui.js"></script>
 </body>

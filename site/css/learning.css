@@ -226,7 +226,7 @@ body.learn .lp-sec h3::after { content: ""; flex: 1; height: 1px; background: va
 .lp-list { list-style: none; margin: 0 0 0 120px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
 .lp-item { padding: 20px 0 22px; border-top: 1px solid var(--lp-line); display: flex; flex-direction: column; gap: 8px; }
 .lp-name { font-size: 16.5px; font-weight: 600; line-height: 1.55; color: var(--lp-text); text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
-.lp-name:hover, .lp-name:focus-visible { color: var(--lp-accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a.lp-name:hover, a.lp-name:focus-visible { color: var(--lp-accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .lp-arrow { margin-left: 6px; font-weight: 400; font-size: .8em; color: var(--lp-accent); }
 .lp-desc { margin: 0; font-size: 14px; line-height: 1.85; color: var(--lp-dim); }
 
@@ -350,9 +350,9 @@ html.lp-js body.learn .lp-sec h3.is-in::after { transform: scaleX(1); }
 
 /* リンク：下線がのびて、矢印が右上へ動く。行にうっすら光が通る */
 .lp-name { text-decoration: none !important; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .25s, background-size .45s cubic-bezier(.2, .7, .2, 1); }
-.lp-name:hover, .lp-name:focus-visible { background-size: 100% 1px; }
+a.lp-name:hover, a.lp-name:focus-visible { background-size: 100% 1px; }
 .lp-arrow { display: inline-block; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
-.lp-name:hover .lp-arrow, .lp-name:focus-visible .lp-arrow { transform: translate(3px, -3px); }
+a.lp-name:hover .lp-arrow, a.lp-name:focus-visible .lp-arrow { transform: translate(3px, -3px); }
 .lp-item { position: relative; }
 .lp-item::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--lp-accent); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
 .lp-item:hover::before, .lp-item:focus-within::before { width: 100%; }

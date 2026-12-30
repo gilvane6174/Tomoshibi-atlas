@@ -65,6 +65,75 @@ export const HERITAGE = lines(`法隆寺地域の仏教建造物|Buddhist Monume
 北海道・北東北の縄文遺跡群|Jomon Prehistoric Sites in Northern Japan|1,2,3,5|1632
 佐渡島の金山|Sado Island Gold Mines|15|1698
 飛鳥・藤原の宮都|Ancient Capitals of Asuka and Fujiwara|29|1757`).map(([ja, en, p, id]) => ({ ja, en, pref: p.split(',').map(Number), url: 'https://whc.unesco.org/en/list/' + id }));
+// 見どころの場所の目安（いちばん近い所を選ぶ計算に使う、おおよその緯度・経度。広い公園や、離れた場所をまとめた遺産は、代表の地点をいくつか書く）
+const SPOTS = new Map((`rishiri-rebun-sarobetsu 45.18,141.24;45.10,141.67
+shiretoko 44.07,145.12
+akan-mashu 43.45,144.10;43.58,144.53
+kushiro-shitsugen 43.11,144.40
+daisetsuzan 43.66,142.85
+shikotsu-toya 42.75,141.33;42.60,140.85
+towada-hachimantai 40.46,140.88;39.96,140.85
+sanriku-fukko 40.51,141.61;39.65,141.98;38.90,141.57
+bandai-asahi 38.55,140.03;37.60,140.07
+nikko 36.78,139.44
+oze 36.94,139.24
+joshinetsu-kogen 36.70,138.50;36.83,138.95
+myoko-togakushi-renzan 36.80,138.08
+chichibu-tama-kai 35.87,138.75;35.79,139.05
+ogasawara 27.09,142.19
+fuji-hakone-izu 35.36,138.73;35.23,139.02;34.73,139.40;33.11,139.79;34.65,138.88
+chubu-sangaku 36.25,137.64;36.57,137.60
+hakusan 36.16,136.77
+minamialps 35.67,138.24
+ise-shima 34.35,136.82
+yoshino-kumano 34.36,135.87;33.87,135.80;33.44,135.77
+sanin-kaigan 35.54,134.23;35.65,134.90
+setonaikai 34.47,133.80;34.30,133.05;34.25,134.95;33.95,132.20;33.70,131.60
+daisen-oki 35.37,133.54;36.10,133.05;35.40,132.67
+ashizuri-uwakai 32.73,133.02;33.20,132.45
+saikai 33.18,129.65;32.75,128.75
+unzen-amakusa 32.75,130.28;32.40,130.15
+aso-kuju 32.88,131.10;33.08,131.24
+kirishima-kinkowan 31.90,130.85;31.59,130.66;31.05,130.68
+yakushima 30.35,130.53
+amami-gunto 28.30,129.35;27.80,128.95
+yambaru 26.75,128.25
+kerama-shoto 26.20,127.35
+iriomote-ishigaki 24.34,123.82;24.44,124.20
+hidakasanmyaku-erimo-tokachi 42.72,142.68;41.93,143.25
+660 34.61,135.73
+661 34.84,134.69
+662 30.35,130.53
+663 40.47,140.13
+688 35.01,135.76
+734 36.26,136.91;36.43,136.93
+775 34.40,132.45
+776 34.30,132.32
+870 34.68,135.83
+913 36.76,139.60
+972 26.22,127.72;26.69,127.93
+1142 34.21,135.58;33.84,135.77
+1193 44.07,145.12
+1246 35.11,132.44
+1362 27.09,142.19
+1277 39.00,141.11
+1418 35.36,138.73
+1449 36.26,138.89
+1484 34.41,131.40;33.03,130.44;32.74,129.86;31.62,130.58;39.34,141.68;35.04,138.95;33.31,130.36;33.89,130.81;33.16,130.40
+1321 35.72,139.78
+1535 34.24,130.10;33.83,130.51
+1495 32.73,129.87;32.36,130.03;33.05,129.05
+1593 34.56,135.49
+1574 28.30,129.35;27.77,128.97;26.75,128.25;24.34,123.82
+1632 41.93,140.95;42.54,140.77;40.81,140.70;40.27,140.81;40.20,141.30;42.86,141.71
+1698 38.04,138.26
+1757 34.48,135.81`).split('\n').map((l) => { const [k, at] = l.split(' '); return [k, at.split(';').map((p) => p.split(',').map(Number))]; }));
+const keyOf = (url) => url.replace(/\/$/, '').split('/').pop();
+// 選んだ地点から近い順に並べる。km は代表の地点までの直線の距離の目安。同じ場所の国立公園と世界遺産が続くときも、そのまま並べる
+export function nearestSights([lat, lon]) {
+  const far = ([y, x]) => Math.hypot((lat - y) * 111.2, (lon - x) * 111.2 * Math.cos((lat * Math.PI) / 180));
+  return [...PARKS.map((x) => ({ x, park: true })), ...HERITAGE.map((x) => ({ x, park: false }))].map((s) => ({ ...s, km: Math.min(...SPOTS.get(keyOf(s.x.url)).map(far)) })).sort((a, b) => a.km - b.km);
+}
 const PARTIES = new Map('AFG:af AGO:ao ALB:al AND:ad ARE:ae ARG:ar ARM:am ATG:ag AUS:au AUT:at AZE:az BDI:bi BEL:be BEN:bj BFA:bf BGD:bd BGR:bg BHR:bh BHS:bs BIH:ba BLR:by BLZ:bz BOL:bo BRA:br BRB:bb BRN:bn BTN:bt BWA:bw CAF:cf CAN:ca CHE:ch CHL:cl CHN:cn CIV:ci CMR:cm COD:cd COG:cg COK:ck COL:co COM:km CPV:cv CRI:cr CUB:cu CYP:cy CZE:cz DEU:de DJI:dj DMA:dm DNK:dk DOM:do DZA:dz ECU:ec EGY:eg ERI:er ESP:es EST:ee ETH:et FIN:fi FJI:fj FRA:fr FSM:fm GAB:ga GBR:gb GEO:ge GHA:gh GIN:gn GMB:gm GNB:gw GNQ:gq GRC:gr GRD:gd GTM:gt GUY:gy HND:hn HRV:hr HTI:ht HUN:hu IDN:id IND:in IRL:ie IRN:ir IRQ:iq ISL:is ISR:il ITA:it JAM:jm JOR:jo JPN:jp KAZ:kz KEN:ke KGZ:kg KHM:kh KIR:ki KNA:kn KOR:kr KWT:kw LAO:la LBN:lb LBR:lr LBY:ly LCA:lc LKA:lk LSO:ls LTU:lt LUX:lu LVA:lv MAR:ma MCO:mc MDA:md MDG:mg MDV:mv MEX:mx MHL:mh MKD:mk MLI:ml MLT:mt MMR:mm MNE:me MNG:mn MOZ:mz MRT:mr MUS:mu MWI:mw MYS:my NAM:na NER:ne NGA:ng NIC:ni NIU:nu NLD:nl NOR:no NPL:np NRU:nr NZL:nz OMN:om PAK:pk PAN:pa PER:pe PHL:ph PLW:pw PNG:pg POL:pl PRK:kp PRT:pt PRY:py PSE:ps QAT:qa ROU:ro RUS:ru RWA:rw SAU:sa SDN:sd SEN:sn SGP:sg SLB:sb SLE:sl SLV:sv SMR:sm SOM:so SRB:rs SSD:ss STP:st SUR:sr SVK:sk SVN:si SWE:se SWZ:sz SYC:sc SYR:sy TCD:td TGO:tg THA:th TJK:tj TKM:tm TLS:tl TON:to TTO:tt TUN:tn TUR:tr TUV:tv TZA:tz UGA:ug UKR:ua URY:uy USA:us UZB:uz VAT:va VCT:vc VEN:ve VNM:vn VUT:vu WSM:ws YEM:ye ZAF:za ZMB:zm ZWE:zw'.split(' ').map((x) => x.split(':')));
 export const partyUrl = (id) => (PARTIES.has(id) ? 'https://whc.unesco.org/en/statesparties/' + PARTIES.get(id) : '');
 // 平年の日（1991〜2020年）：気候の地点（today-extra.js の CLIMATE）ごとに、うめの開花・あじさいの開花・いちょうの黄葉

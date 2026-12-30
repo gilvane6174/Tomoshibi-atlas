@@ -361,7 +361,7 @@
             "en": "Social insurance rules for part-time workers (Japan Pension Service)"
           },
           "desc": {
-            "ja": "「106万円の壁」のもとになった賃金の条件は、2026年10月になくなりました。いまは、従業員51人以上の会社などで週20時間以上働く人（学生は原則のぞく）は、社会保険に入ります。扶養の「130万円」の目安は別にあり、続いています。",
+            "ja": "「106万円の壁」のもとになった賃金の条件は、2026年10月になくなりました。いまは、従業員51人以上（2027年10月からは36人以上）の会社などで週20時間以上働く人（学生は原則のぞく）は、社会保険に入ります。扶養の「130万円」の目安は別にあり、続いています。",
             "jaKana": "「106まんえんの かべ」の もとに なった ちんぎんの じょうけんは、2026ねん 10がつに なくなりました。じゅうぎょういん 51にん いじょうの かいしゃ などで しゅう 20じかん いじょう はたらく ひとは、しゃかい ほけんに はいります。ふようの「130まんえん」の めやすは つづいて います。",
             "en": "The wage condition ended in October 2026. Most part-timers (not students) working 20+ hours a week at firms with 51+ staff now join."
           },
@@ -436,11 +436,11 @@
             "en": "Inochi no Denwa (Japan Federation of Inochi no Denwa)"
           },
           "desc": {
-            "ja": "つらい気持ちを、電話で聞いてもらえる相談です。全国の窓口と受付の時間が載っています。",
+            "ja": "つらい気持ちを、電話で聞いてもらえる相談です。番号と受付の時間は、厚生労働省のページに載っています。",
             "jaKana": "つらい きもちを でんわで きいて もらえる そうだん です。",
-            "en": "Telephone listening service for people going through hard times; local centres and hours (Japanese)."
+            "en": "Telephone listening service for people going through hard times; numbers and hours are on the Ministry of Health page (Japanese)."
           },
-          "url": "https://www.inochinodenwa.org/"
+          "url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
         },
         {
           "id": "jp-w-kokoronomimi",
@@ -561,21 +561,6 @@
             "en": "National organisation of deaf people, with information on sign language and books for learners."
           },
           "url": "https://www.jfd.or.jp/"
-        },
-        {
-          "id": "jp-w-kaigo",
-          "cat": "care",
-          "name": {
-            "ja": "介護サービス情報公表システム",
-            "jaKana": "かいご サービス じょうほう こうひょう システム",
-            "en": "Long-term care service information system"
-          },
-          "desc": {
-            "ja": "介護サービスの事業所などを、地域からさがせる国のシステムです。2026年12月12日から止まっているため、急ぐときは市区町村の窓口か地域包括支援センターへ。",
-            "jaKana": "かいご サービスの じぎょうしょ などを、ちいきから さがせる くにの システム です。いまは とまって いるため、いそぐ ときは しくちょうそんの まどぐちか ちいき ほうかつ しえん センターへ。",
-            "en": "Search for care service providers by area (Japanese). Not available since 12 December 2026; please ask your city office."
-          },
-          "url": "https://www.kaigokensaku.mhlw.go.jp/"
         },
         {
           "id": "jp-w-ryouritsu",
@@ -751,11 +736,11 @@
             "en": "Inochi no Denwa"
           },
           "desc": {
-            "ja": "家族のことでつらいとき、誰でも話せる電話相談です。受付時間はサイトで確かめてください。",
+            "ja": "家族のことでつらいとき、誰でも話せる電話相談です。番号と受付時間は、厚生労働省のページに載っています。",
             "jaKana": "かぞくの ことで つらい とき、だれでも はなせる でんわ そうだん です。",
-            "en": "A phone line anyone can call when family troubles become too much. Check the site for hours."
+            "en": "A phone line anyone can call when family troubles become too much. Numbers and hours are on the Ministry of Health page (Japanese)."
           },
-          "url": "https://www.inochinodenwa.org/"
+          "url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
         },
         {
           "id": "jp-w-houterasu",
@@ -766,11 +751,11 @@
             "en": "Houterasu (Japan Legal Support Center)"
           },
           "desc": {
-            "ja": "借金・離婚・相続など、法律の困りごとの相談先を案内する国の機関です。",
-            "jaKana": "しゃっきん・りこん・そうぞく など、ほうりつの こまりごとの そうだんさきを あんない する くにの きかん です。",
-            "en": "A public body that guides you to help with legal problems such as debt, divorce or inheritance."
+            "ja": "借金・離婚・相続など、法律の困りごとの相談先を案内する国の機関です。リンク先は、電話番号と受付時間が載っている法務省のページです。",
+            "jaKana": "しゃっきん・りこん・そうぞく など、ほうりつの こまりごとの そうだんさきを あんない する くにの きかん です。リンクさきは、でんわ ばんごうと うけつけ じかんが のって いる ほうむしょうの ページ です。",
+            "en": "Guides you to help with legal problems such as debt or divorce. Opens a Ministry of Justice page with phone numbers and hours (Japanese)."
           },
-          "url": "https://www.houterasu.or.jp/site/soudanmadoguchi-houseido/"
+          "url": "https://www.moj.go.jp/KANBOU/KOHOSHI/no91/7.html"
         },
         {
           "id": "jp-w-188",
@@ -977,20 +962,6 @@
             "en": "An entry site to find help and countermeasures by situation (Japanese)."
           },
           "url": "https://www.ipa.go.jp/security/kokokara/"
-        },
-        {
-          "id": "jp-s-jpcert",
-          "name": {
-            "ja": "JPCERTコーディネーションセンター",
-            "jaKana": "JPCERT コーディネーション センター",
-            "en": "JPCERT/CC"
-          },
-          "desc": {
-            "ja": "サイバー攻撃などの報告を受け、対応の調整や注意喚起をしている専門機関です（国の委託も受けて活動する一般社団法人です）。リンク先は「注意喚起」の一覧です。",
-            "jaKana": "サイバー こうげき などの ほうこくを うけ、たいおうの ちょうせいや ちゅうい かんきを している せんもん きかん です。リンクさきは「ちゅうい かんき」の いちらん です。",
-            "en": "Receives incident reports, coordinates responses and issues alerts. The link opens its list of security alerts (in Japanese)."
-          },
-          "url": "https://www.jpcert.or.jp/at/"
         },
         {
           "id": "jp-s-npa",
@@ -6359,18 +6330,6 @@
           "en": "National Cybersecurity Office (Japan)"
         },
         "url": "https://x.com/JapanCyberGov",
-        "layers": [
-          "security"
-        ]
-      },
-      {
-        "id": "x-jpcert",
-        "org": {
-          "ja": "JPCERTコーディネーションセンター",
-          "jaKana": "JPCERT コーディネーション センター",
-          "en": "JPCERT/CC"
-        },
-        "url": "https://x.com/jpcert",
         "layers": [
           "security"
         ]

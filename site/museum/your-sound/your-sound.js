@@ -1428,7 +1428,7 @@
 
   // ---- 時計（速さを変えられる。曲の時間 = 基準の曲の時間 + 経過 × 速さ）----
   const S = { mode: '', running: false, paused: false, ended: false, started: false };
-  let actx = null, orch = null, pausedT = 0, endedAt = 0, endExtra = 0, speed = 1;
+  let actx = null, quiet = null, orch = null, pausedT = 0, endedAt = 0, endExtra = 0, speed = 1;
   let song0 = 0, real0 = 0, respeed = false;
   const perf = () => (G.performance && performance.now ? performance.now() : Date.now());
   const realNow = () => (S.mode === 'sound' && actx ? actx.currentTime : perf() / 1000);
@@ -1457,7 +1457,7 @@
   function musicStart() {
     if (!actx || !G.YS_ORCH || !G.YS_MELODY) return false;
     try {
-      if (!orch) { orch = G.YS_ORCH.create(actx, { tl: TLd, chords: G.YS_CHORDS || [], melody: G.YS_MELODY }); orch.setMaster(MASTER); }
+      if (!orch) { orch = G.YS_ORCH.create(actx, { tl: TLd, chords: G.YS_CHORDS || [], melody: G.YS_MELODY, out: quiet.node }); orch.setMaster(MASTER); }
       orch.start(audioMap());
       return true;
     } catch (e) { orch = null; return false; }
@@ -1566,6 +1566,7 @@
     let AC = G.AudioContext || G.webkitAudioContext;
     try { actx = AC ? new AC() : null; } catch (e) { actx = null; }
     if (!actx) { startSilent(); say(T('この端末では音を出せないため、音なしで再生しています。', 'Sound is not available here, so this is playing without sound.'), 9000); return; }
+    quiet = G.TomoshibiSound.exit(actx, { isOn: () => S.mode === 'sound' && S.started && !S.paused });
     try { const r = actx.resume && actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) { }
     begin('sound');
   }
@@ -1582,15 +1583,15 @@
       pausedT = clockT();
       if (S.ended) endExtra += (perf() - endedAt) / 1000;
       S.paused = true;
-      if (S.mode === 'sound' && actx && actx.suspend) actx.suspend().catch(() => {});
+      if (S.mode === 'sound' && actx) quiet.hold(); // 音を下げてから止める（いきなり切ると雑音になる）
       halt(); drawNow();
     } else {
       S.paused = false;
       if (S.ended) endedAt = perf();
-      if (S.mode === 'sound' && actx && actx.resume) {
+      if (S.mode === 'sound' && actx) {
         // 止めているあいだに速さを変えたときは、いまの位置から音を組みなおす
         if (respeed) { anchor(pausedT); if (orch && !S.ended) { try { orch.resync(audioMap()); } catch (e) { } } }
-        actx.resume().catch(() => {});
+        quiet.free();
       } else anchor(pausedT);
       respeed = false;
       run();
@@ -1603,7 +1604,7 @@
     S.paused = false;
     if (S.mode === 'sound' && actx) {
       const go = () => begin('sound');
-      if (wasPaused && actx.resume) actx.resume().then(go, go); else go();
+      if (wasPaused) quiet.free().then(go, go); else go();
     } else begin('silent');
   }
   // 速さ（ほかの展示と同じ：ふつう → ×1.25 → ×1.5 → ふつう）。景色・歌詞・音楽がいっしょに速くなる（音の高さは変わらない）

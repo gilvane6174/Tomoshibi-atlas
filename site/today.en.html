@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/night.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
+  <script src="js/back.js" defer></script>
 </head>
 <body class="doc today">
   <a class="skip" href="#main">Skip to content</a>
@@ -117,6 +118,7 @@
       <section class="td-sec" id="quakes" data-jp>
         <h2>Earthquakes in the last two days</h2>
         <p class="td-lead">Earthquakes that reached intensity 3 or more in Japan, from the Japan Meteorological Agency, read once an hour. Place names are in Japanese.</p>
+        <p class="td-note" id="txQuakeOld" hidden></p>
         <ul class="tx-quakes" id="txQuakes"></ul>
         <p class="td-note">It can take about an hour to appear here. If you feel shaking, or to check for tsunami, use the JMA page, TV or radio.</p>
         <ul class="td-btns"><li><a class="td-btn" href="https://www.jma.go.jp/bosai/map.html" target="_blank" rel="noopener noreferrer">Quakes &amp; tsunami (JMA)</a></li></ul>
@@ -147,7 +149,7 @@
 
       <section class="td-sec" id="headlines">
         <h2><span data-jp>News from Japan and the world</span><span data-ab="newsH" hidden></span></h2>
-        <p class="td-lead">Public announcements from the last month (except those shown first under Events), and headlines from two non-profit sites that allow free reuse. To respect copyright, articles by news companies are not included.</p>
+        <p class="td-lead">Public announcements from the last month (except those shown first under Events), and headlines from two sites that allow reuse with credit (data explainers and university research news). To respect copyright, articles by news companies are not included.</p>
         <div class="td-two">
           <div><h3><span data-jp>Japan</span><span data-ab="name" hidden></span></h3><ul class="td-list" id="tdJp"></ul>
       <ul class="td-btns" id="tdOff" hidden></ul>
@@ -178,13 +180,22 @@
         <p class="td-note">Rough values worked out on this screen. Do not rely on them for safety at sea or by rivers; always check the tide tables and official warnings.</p>
         <ul class="td-btns"><li><a class="td-btn" href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/index.php" target="_blank" rel="noopener noreferrer">High and low tide times (JMA, in Japanese)</a></li></ul>
         </div>
-        <h3 id="txSeeH">Places to see</h3>
+        <h3 id="txSeeH">Sights nearby (rough straight-line distance)</h3>
         <ul class="tx-season" id="txSee"></ul>
+        <details class="tx-fold" id="txFar" hidden><summary>More places in this prefecture</summary><ul class="tx-season" id="txSeeFar"></ul></details>
         <div data-jp>
-        <h3>Events around Japan</h3>
-        <p class="td-lead">Events over the next three weeks, by date, from data published by local governments. Those in the prefecture chosen above come first. Only governments that publish data are included, so this is not a full list. Titles are in Japanese.</p>
+        <h3 id="txLocalH">Find local events and sights: <span data-pref></span></h3>
+        <ul class="td-btns tx-local" id="txLocal"></ul>
+        <p class="td-note" id="txLocalNote"></p>
+        <h3>Events</h3>
+        <p class="td-lead">Events over the next three weeks, in date order (up to 15 each), from data published by local governments. “Local” means the prefecture chosen above. Only governments that publish this data are covered. Names and places are in Japanese, as published. Check the official page before you go.</p>
+        <div class="tx-tabs" role="tablist" aria-label="Local or elsewhere"><button type="button" role="tab" id="txEvNear" aria-controls="txEvPanel" aria-selected="true">Local</button><button type="button" role="tab" id="txEvFar" aria-controls="txEvPanel" aria-selected="false" tabindex="-1">Elsewhere</button></div>
+        <div id="txEvPanel" role="tabpanel" aria-labelledby="txEvNear">
         <ul class="tx-events" id="txEvents"></ul>
         <button type="button" class="td-more" id="txEvMore" aria-controls="txEvents" aria-expanded="false" hidden></button>
+        <p class="td-note" id="txEvOld" hidden></p>
+        <p class="td-note">This site takes only the names, dates and places from open data published by local governments (BODIK ODCS). The publisher and terms differ by event (<a href="sources.en.html#today">sources and terms</a>). Check with the organizer for cancellations and changes.</p>
+        </div>
         <ul class="td-btns"><li><a class="td-btn" href="https://www.japan47go.travel/ja" target="_blank" rel="noopener noreferrer">Sightseeing and events across Japan (in Japanese)</a></li></ul>
         </div>
         <div data-ab hidden><p class="td-note">Events in this country are not listed: we have not found official data that is free to reuse.</p></div>
@@ -203,7 +214,7 @@
         <table class="td-city"><thead><tr><th scope="col">City</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Difference</th><th scope="col">Weather</th><th scope="col" class="n">Temp.</th><th scope="col" class="n">Pressure</th></tr></thead><tbody id="tdWorld"></tbody></table>
         <h3>Somewhere in the world, right now</h3>
         <div data-world-now></div>
-        <p class="td-note">Written from the local time: what might well be happening there. It is worked out on this screen, and we are not watching anyone.</p>
+        <p class="td-note">Imagined from the local time in each place. No one is being watched.</p>
       <ul class="td-btns">
         <li data-jp><a class="td-btn" href="https://www.data.jma.go.jp/cpd/monitor/index.html" target="_blank" rel="noopener noreferrer">World climate (JMA, Japanese)</a></li>
       </ul>
@@ -215,7 +226,7 @@
         <p class="td-lead"><span data-ab="daysLead" hidden></span><span data-jp>Holidays and observances for today and the next three weeks.</span></p>
         <ul class="td-days" id="tdDays"></ul>
         <div class="td-two td-rest" data-jp>
-          <div><h3 class="l">One of the 72 micro-seasons</h3><p id="tlKou"></p></div>
+          <div><h3 class="l">24 solar terms and 72 micro-seasons</h3><p id="tlKou"></p></div>
           <div><h3 class="l">This week</h3><p id="tlWeek"></p></div>
         </div>
       </section>
@@ -237,6 +248,9 @@
         <li><a href="it-words.en.html"><b>Words of IT and security</b><span>IT terms as cards and a list.</span></a></li>
         <li><a href="psychology-words.en.html"><b>Words of psychology</b><span>720 psychology terms.</span></a></li>
         <li><a href="world-heritage.en.html"><b>World Heritage</b><span>For when the news feels heavy.</span></a></li>
+        <li><a href="earth-history.en.html"><b>History of the Earth</b><span>4.6 billion years, from the top down.</span></a></li>
+        <li><a href="everyday-life-world.en.html"><b>Everyday life around the world</b><span>An ordinary day in a faraway place.</span></a></li>
+        <li><a href="toolkit.en.html"><b>Toolkit</b><span>Cards you can fill in, and timers.</span></a></li>
         <li><a href="./?lang=en&amp;open=space#return"><b>To the stars</b><span>Drift slowly away from Earth. Stars and light move.</span></a></li>
         <li><a href="midnight-harbor.en.html"><b>Midnight Harbor</b><span>For lonely or sleepless nights.</span></a></li>
         <li><a href="museum/index.en.html"><b>Yoshioka Museum</b><span>Moving pictures. Some works have a little poison.</span></a></li>
@@ -259,7 +273,6 @@
         <li><a class="td-btn" href="https://x.com/JIHS2025" target="_blank" rel="noopener noreferrer">JIHS (infectious diseases)</a></li>
         <li><a class="td-btn" href="https://x.com/JapanCyberGov" target="_blank" rel="noopener noreferrer">National Cybersecurity Office</a></li>
         <li><a class="td-btn" href="https://x.com/IPAjp" target="_blank" rel="noopener noreferrer">IPA</a></li>
-        <li><a class="td-btn" href="https://x.com/jpcert" target="_blank" rel="noopener noreferrer">JPCERT/CC</a></li>
       </ul>
         <h3>World</h3>
       <ul class="td-btns">
@@ -274,16 +287,8 @@
 
       <section class="td-sec td-src" id="sources">
         <details class="tx-fold tx-sec"><summary><h2>Sources and about this page</h2></summary>
-        <dl>
-        <dt>Forecasts, earthquakes, climate normals</dt><dd><a href="https://xml.kishou.go.jp/xmlpull.html" target="_blank" rel="noopener noreferrer">JMA disaster information XML</a> (forecasts, earthquakes) and JMA climate normals, rearranged for display. The travel “guide” is made by this site. This site makes no forecasts of its own (<a href="https://www.jma.go.jp/jma/kishou/info/coment.html" target="_blank" rel="noopener noreferrer">terms, in Japanese</a>).</dd>
-        <dt>Daily life, calendar, sky and sea</dt><dd>Office holidays follow <a href="https://laws.e-gov.go.jp/law/363AC0000000091" target="_blank" rel="noopener noreferrer">national law</a> and bank holidays an <a href="https://www.fsa.go.jp/news/r4/ginkou/20220715/01.pdf" target="_blank" rel="noopener noreferrer">FSA document</a>. Dates were checked against the National Tax Agency, the internal affairs ministry and the Japan Pension Service (26 December 2026). The −4 °C pipe guide is from the <a href="https://www.mlit.go.jp/mizukokudo/watersupply/mizukokudo_watersupply_tk_000001_00092.html" target="_blank" rel="noopener noreferrer">land ministry</a>. Names of the 72 micro-seasons are from the <a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FBCB7BDBDC6F3B8F5.html" target="_blank" rel="noopener noreferrer">National Astronomical Observatory of Japan</a>; the old calendar gives them no fixed dates, so this site divides the sun’s path into steps of 5 degrees. Twilight limits are from <a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC0.html" target="_blank" rel="noopener noreferrer">the same observatory</a> and the tide notes from the <a href="https://www.data.jma.go.jp/kaiyou/db/tide/knowledge/tide/choseki.html" target="_blank" rel="noopener noreferrer">JMA</a>. All pages are in Japanese.</dd>
-        <dt>Events</dt><dd>Open data published by local governments (CC BY, CC BY-SA or CC0), read through the <a href="https://www.bodik.jp/project/bodik-api/bodik-api-info/" target="_blank" rel="noopener noreferrer">BODIK API</a> and shortened. The publisher is the local government named in each place. Consultations, health checks and canceled events are left out.</dd>
-        <dt>Night sky, seasonal food</dt><dd>Based on the <a href="https://www.nao.ac.jp/astro/sky/" target="_blank" rel="noopener noreferrer">National Astronomical Observatory of Japan</a> and the <a href="https://www.maff.go.jp/j/syokuiku/kodomo_navi/learn/seasons1.html" target="_blank" rel="noopener noreferrer">agriculture ministry</a> (in Japanese).</dd>
-        <dt>Events and news</dt><dd>Announcements by the body named under each headline: WHO, US CISA, JPCERT/CC, IPA, USGS, the Japan Meteorological Agency, GDACS, Japan’s FDMA and FSA, US FTC, UK NCSC, NASA and NIH. Unchanged headlines also come from two non-profit sites that allow reuse: <a href="https://ourworldindata.org/faqs" target="_blank" rel="noopener noreferrer">Our World in Data</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and <a href="https://www.scidev.net/global/content/media.html" target="_blank" rel="noopener noreferrer">SciDev.Net</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>). See <a href="about.en.html#sources">About this site</a> for the full list.</dd>
-        <dt>Weather, temperature, pressure</dt><dd>Airport observations (METAR) published by the <a href="https://aviationweather.gov/data/metar/" target="_blank" rel="noopener noreferrer">US National Weather Service, Aviation Weather Center</a>, which are <a href="https://www.weather.gov/disclaimer" target="_blank" rel="noopener noreferrer">in the public domain</a>. This site put them into plain words; the US agencies do not endorse this site.</dd>
-        <dt>Time, moon, sunrise</dt><dd>Worked out on this page from your device’s clock, as a guide. Check exact values with the <a href="https://eco.mtk.nao.ac.jp/koyomi/" target="_blank" rel="noopener noreferrer">National Astronomical Observatory of Japan</a>.</dd>
-        <dt>Holidays</dt><dd>Holidays are worked out from the rules set by <a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">Japan’s Cabinet Office</a>. International days were checked against the <a href="https://www.unic.or.jp/activities/international_observances/days/" target="_blank" rel="noopener noreferrer">UN</a> list, and national days against ministry pages (23 December 2026). Holidays for the US, UK, Canada, Australia, France and Germany follow each government’s published list; substitute days and holidays for one state or region only are left out.</dd>
-        </dl>
+        <p>Forecasts, earthquakes and climate normals: Japan Meteorological Agency. Weather abroad: US National Weather Service. Events: open data by local governments (CC BY, CC BY-SA or CC0). News: the body named under each headline. The layout and the guides are made by this site. We do not issue our own forecasts.</p>
+        <p><a href="sources.en.html#today">Sources and terms in detail</a> · <a href="notes.en.html#today">Notes on using this page</a></p>
         <p class="td-note">Headlines are as published, or written by this site from the announcements; if they differ, the source is correct. This page collects no information about visitors. If you spot a mistake, please use the <a href="about.en.html#feedback">feedback form</a>.</p>
         </details>
       </section>

@@ -1,8 +1,9 @@
 # 毎時43分ごろ（抜けたときの予備は13分）、公的機関の公表情報を取得 → 検査 → GitHub Pages へ公開する（2026-12 運用者の決定で1日2回から毎時へ）。
 # 取得先への負担を避けるため、毎回すべてを取りに行くのではなく、情報源ごとに取りに行く間隔を決めている（scripts/lib/fetch-plan.mjs）：
 #   相手が実際に更新する頻度に合わせる（2026-12-06 運用者の決定）
-#   1時間ごと：USGS・気象庁（長期フィード）　2時間ごと：GDACS・消防庁　3時間ごと：JPCERT/CC・IPA
-#   6時間ごと：WHO・CISA　12時間ごと：金融庁・FTC・NCSC・NASA・NIH・NOAA SWPC・WHO のニュース・Our World in Data・SciDev.Net　24時間ごと：世界銀行・ILO・Eurostat
+#   1時間ごと：USGS・気象庁・空港の気象観測　2時間ごと：GDACS・消防庁　3時間ごと：IPA　6時間ごと：WHO・CISA
+#   12時間ごと：公的機関と非営利の情報源のニュース・宇宙天気・自治体のイベント　24時間ごと：世界銀行・Eurostat の統計
+#   止めている取得先もある。どこへ取りに行くかの正本は scripts/allowed-sources.json の enabledFetchers、間隔の正本は scripts/lib/fetch-plan.mjs
 # 前回から変わっていないときは中身をもらわない（ETag・If-Modified-Since。URL が1つの情報源だけ）。
 # 取りに行かない回は、公開中のサイトの前回の項目をそのまま使う。失敗が続く情報源は間隔を広げる（3回続けて失敗で3時間、6回で12時間、12回で3日）。
 # 同じホストへ続けて取りに行くときは2秒以上空け、名乗り（User-Agent）にこのサイトの説明ページのURLを付ける。
@@ -46,6 +47,7 @@ jobs:
       contents: read
     outputs:
       publish: ${{ steps.age.outputs.publish }}
+      full: ${{ steps.age.outputs.full }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -87,7 +89,10 @@ jobs:
         run: node scripts/check-history.mjs
       - name: Repository settings check
         run: node scripts/check-repo.mjs
+      # 自己テスト（1分あまり）は、手動・main の更新のときと、定時の回では1日1回だけ。同じ中身のまま24時間以内に通っていれば省く（scripts/should-publish.mjs）。
+      # 「省く」とはっきり決まった回だけ省き、分からないときは動かす。ほかの検査（個人情報・設定・データ・取得した中身・組み立てた結果）は毎回動かす
       - name: Self test
+        if: ${{ needs.gate.outputs.full != 'false' }}
         run: node scripts/test.mjs
       - name: Validate curated data
         run: node scripts/validate-data.mjs
@@ -99,6 +104,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }} # 公開URL（毎時の公開に必須。canonical・sitemap もこれで作る）
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }} # 任意。Search Console の所有確認用の値
           BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }} # 任意
+          SELF_TEST_FULL: ${{ needs.gate.outputs.full }} # この回で自己テストを全部動かしたか（公開中の記録に残す）
       - name: Check build output (preview-only files, personal or secret data)
         if: ${{ steps.made.outputs.ready == 'true' }}
         run: node scripts/check-output.mjs

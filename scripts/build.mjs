@@ -12,6 +12,7 @@ import { buildCompare, keepLast } from './fetch-worldbank.mjs';
 const { enabledFetchers, fetchEndpoints } = readCode('scripts/allowed-sources.json');
 import { quakeStatusOf } from './fetch-usgs.mjs';
 import { dropJapanDuplicates } from '../site/js/quake-core.js';
+import { testedRecord } from './should-publish.mjs';
 import { validateItems, validateCuratedPair, validateDirectory, validateEvidence, validateAnimals, validatePrefectures, validateConnections } from './validate-data.mjs';
 import { pickDaily, toItems } from './lib/animals.mjs';
 import { applySupersede } from './lib/supersede.mjs';
@@ -21,10 +22,10 @@ import { isShownLink } from './lib/link-shown.mjs';
 import { writeSeo, parseSiteUrl } from './lib/seo.mjs';
 import { makeIcons } from './lib/app-icon.mjs';
 import { applyYearEnd } from './lib/yearend.mjs';
-import { splitTemporary, validateTemporary, applyUntilBlocks } from './lib/temporary.mjs';
+import { splitTemporary, validateTemporary, applyUntilBlocks, applyFromBlocks } from './lib/temporary.mjs';
 import { prefFileEn, prefNameEn, renderPrefHeadEn, renderPrefIndexEn, renderPrefPageEn } from './lib/pref-en.mjs';
 import { pickWeekly, renderWeekly, renderRss, renderPrefIndex, renderPrefPage, renderErTable, renderErTableEn, unlinkUnchecked, kanaPair, prefKanaOf, prefFile, replaceBlock, linkTerms, stripCssComments, renderTerms, unwrapBlock, replaceHead, verifyGenerated, keepHashNumbers } from './lib/static-pages.mjs';
-import { validateSecurityLog, validateHealthGuide, validateCountryProfiles, validateNotListed, validateDays } from './validate-data.mjs';
+import { validateSecurityLog, validateOperatorNotes, validateHealthGuide, validateCountryProfiles, validateNotListed, validateDays } from './validate-data.mjs';
 import { readHealthChecks, isEverChecked as isHumanChecked, emergencyUrls, strictPublish, HUMAN_CHECK_DAYS, EMERGENCY_PAGE_EN } from './lib/health-checks.mjs';
 import { stampAssets } from './lib/stamp.mjs';
 import { keepTails } from './lib/tail.mjs';
@@ -79,7 +80,7 @@ async function main() {
   errors.push(...validateAnimals());
   errors.push(...validatePrefectures());
   errors.push(...validateConnections());
-  errors.push(...validateSecurityLog());
+  errors.push(...validateSecurityLog(), ...validateOperatorNotes());
   errors.push(...validateHealthGuide());
   errors.push(...validateNotListed());
   errors.push(...validateDays());
@@ -137,7 +138,7 @@ async function main() {
   const prevLayer = async (layer) => (layer in prevLayers ? prevLayers[layer] : (prevLayers[layer] = await readPublished(`data/layers/${layer}.json`)));
   // 取りに行かない回は、前回公開した項目を使う。前回の項目が無いときは取りに行く（何も消えないように）
   // 前回から変わっていないときは中身をもらわない（条件つきの取得）。URL が1つだけの情報源に限る（定時実行のときだけ使う）
-  const CONDITIONAL_URLS = ['cisaKev', 'jpcertRss', 'ipaAlert', 'fdmaDisaster', 'fsaNews', 'ftcConsumer', 'ncscNews', 'nasaNews', 'nihNews', 'cdcMmwr', 'gdacsAlerts', 'swpcScales']
+  const CONDITIONAL_URLS = ['cisaKev', 'jpcertRss', 'ipaAlert', 'fdmaDisaster', 'fsaNews', 'ftcConsumer', 'scamwatchNews', 'ncscNews', 'nasaNews', 'nihNews', 'cdcMmwr', 'gdacsAlerts', 'swpcScales']
     .map((k) => fetchEndpoints[k])
     .filter(Boolean);
   if (LIVE && !force) useValidators(cleanValidators(prevMeta?.httpCache, CONDITIONAL_URLS));
@@ -330,6 +331,7 @@ async function main() {
   }
   // 地震（日本）：気象庁の「震源・震度に関する情報」から、最大震度５弱以上の地震だけ（2026-12-10 運用者の決定）。
   // 新しく出た電文だけを取りに行くため、前回公開した項目（jmaquakes-）に足していく。失敗しても公開は止めない（前回の項目を引き継ぐ）
+  let quakesPart = false; // 一部の電文が読めなかった回
   let quakeDetails = []; // 今回読んだ電文（「今日の世界」の、この2日の地震に使う）
   if (enabledFetchers.jmaQuakes) {
     const q = await import('./fetch-jma-quake.mjs');
@@ -362,6 +364,7 @@ async function main() {
         got = await planned('jmaQuakes', 'quake', () => q.fetchJmaQuakes({ now: now.getTime(), since, previous, readFeed: readEqvolOnce }));
         if (got?.carried) got = { ...got, items: got.items.filter((it) => withinDays(it.publishedAt, RULES.quake.keepDays, now.getTime())) };
         quakeDetails = got?.details || [];
+        quakesPart = !got?.error && (got?.errors || 0) > 0;
       }
     } catch (e) {
       got = { error: e.message };
@@ -484,7 +487,7 @@ async function main() {
   // 期限つきの段落（<!-- until:日時 --> … <!-- /until -->）：過ぎたものは、公開するページから外す
   for (const f of readdirSync(OUT).filter((n) => n.endsWith('.html'))) {
     const p = resolve(OUT, f), page = readFileSync(p, 'utf8');
-    if (page.includes('<!-- until:') || page.includes('<!-- /until -->')) writeFileSync(p, applyUntilBlocks(page, now.getTime()));
+    if (/<!-- \/?(until|from)\b/.test(page)) writeFileSync(p, applyUntilBlocks(applyFromBlocks(page, now.getTime()), now.getTime()));
   }
   // 福祉・住まい・支援制度のことばの説明（2026-12-18）：<!-- gen:terms --> のあるページに、本文に出てくることばの説明を入れる。
   // ほかの差し替えより先に行う（あとの処理が、このページを元のページとして読むため）
@@ -582,7 +585,7 @@ async function main() {
       open = o.cleanOpenNews([...Object.values(res).flatMap((r) => r.items || []), ...prev], now.getTime());
     }
     // 予報・この2日の地震・各地のイベント（日本）。取りに行かない回・取れない回は、公開中の分を使う（古いものは中で落ちる）。どれが失敗しても公開は止めない
-    let forecast = {}, quakes = [], events = [], abroad = {};
+    let partAt = quakesPart ? now.toISOString() : null, forecast = {}, quakes = [], events = [], eventsAt = null, abroad = {}; // eventsAt：イベントを最後に読めた時刻（読めていないときと、0件のときを、画面で言い分けるため）
     if (LIVE) {
       const last = await readPublished('data/today.json'), pub = last || {};
       const step = async (key, use, run) => {
@@ -604,15 +607,17 @@ async function main() {
       quakes = (await import('./fetch-jma-quake.mjs')).recentQuakes(quakeDetails, pub.quakes, now.getTime());
       const ev = await import('./fetch-events.mjs');
       events = ev.cleanEvents(pub.events, todayJ);
+      if (!partAt && now.getTime() - Date.parse(pub.quakesPartAt || '') < 2 * 86400000) partAt = pub.quakesPartAt;
+      eventsAt = Number.isFinite(Date.parse(pub.eventsAt)) ? new Date(pub.eventsAt).toISOString() : null;
       const met = await import('./fetch-met-forecast.mjs');
       if (enabledFetchers.metNorway) {
         abroad = met.cleanMet(pub.abroad, now.getTime());
         await step('metNorway', (r) => { abroad = r; }, () => met.fetchMet({ now: now.getTime(), prev: abroad }));
       }
-      await step('bodikEvents', (r) => { events = ev.cleanEvents(r, todayJ); }, () => ev.fetchEvents({ today: todayJ }));
+      await step('bodikEvents', (r) => { events = ev.cleanEvents(r, todayJ); eventsAt = now.toISOString(); }, () => ev.fetchEvents({ today: todayJ }));
     }
     const { days } = readData('data/curated/days.json');
-    writeFileSync(resolve(OUT, 'data/today.json'), JSON.stringify({ builtAt: now.toISOString(), weather, days, word: dailyWord(todayJ), terms: dailyTerms(todayJ), forecast, abroad, quakes, events, open }));
+    writeFileSync(resolve(OUT, 'data/today.json'), JSON.stringify({ builtAt: now.toISOString(), quakesAt: (fetchLog.jmaQuakes || prevLog?.jmaQuakes)?.fetchedAt || null, ...(partAt ? { quakesPart: true, quakesPartAt: partAt } : {}), weather, days, word: dailyWord(todayJ), terms: dailyTerms(todayJ), forecast, abroad, quakes, events, eventsAt, open }));
   }
   const meta = { builtAt: now.toISOString(), mode: OFFLINE ? 'offline' : SNAPSHOT ? 'snapshot' : 'live', layers: {} };
   for (const [layer, v] of Object.entries(layers)) {
@@ -707,6 +712,9 @@ async function main() {
   // 取りに行った時刻・失敗の回数（次の回が「取りに行くか」を決めるのに使う。公開ページには表示しない）
   if (spaceWeather) meta.spaceWeather = spaceWeather;
   if (LIVE) {
+    // 最後に自己テストを全部通した時刻とコミット（should-publish.mjs が、次の回で省けるかを決めるのに使う）
+    const tested = testedRecord(process.env.SELF_TEST_FULL, prevMeta?.tested, process.env.GITHUB_SHA, now.toISOString());
+    if (tested) meta.tested = tested;
     meta.fetchLog = { ...(prevLog || {}), ...fetchLog };
     meta.httpCache = { ...cleanValidators(prevMeta?.httpCache, CONDITIONAL_URLS), ...learnedValidators(CONDITIONAL_URLS) };
   }
@@ -725,6 +733,8 @@ async function main() {
   {
     const sec = readData('data/curated/security-log.json');
     writeFileSync(resolve(OUT, 'data/security-log.json'), JSON.stringify({ entries: [...sec.entries].reverse() }));
+    // 管理人のひとこと（更新一覧のページの、説明の中のリンクから開く。新しい順。0件ならリンクは出ない）
+    writeFileSync(resolve(OUT, 'data/operator-notes.json'), JSON.stringify({ entries: [...readData('data/curated/operator-notes.json').entries].reverse() }));
     // 急な病気・けがの検索：運用者が一度でも確かめたリンクだけを出す（期限切れでも消さない）（項目そのものは残し、リンクが無い項目は「確認待ち」と表示）
     const hg = readData('data/curated/health-guide.json');
     const hc = readHealthChecks();

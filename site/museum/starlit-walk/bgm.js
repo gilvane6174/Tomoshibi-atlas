@@ -23,7 +23,7 @@
   const pz = D.getElementById('pause');
   if (pz && pz.parentNode === ctrl) ctrl.insertBefore(btn, pz.nextSibling); else ctrl.appendChild(btn);
 
-  let ctx = null, master = null, bus = null, verb = null, echo = null, noiseBuf = null, timer = 0, on = false, stopT = 0;
+  let ctx = null, quiet = null, master = null, bus = null, verb = null, echo = null, noiseBuf = null, timer = 0, on = false, stopT = 0;
   const R = Math.random;
   const rr = (a, b) => a + (b - a) * R();
   const pick = (arr) => arr[Math.floor(R() * arr.length)];
@@ -49,7 +49,7 @@
     master = ctx.createGain(); master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
-    master.connect(comp); comp.connect(ctx.destination);
+    master.connect(comp); quiet = window.TomoshibiSound.exit(ctx, { isOn: () => on }); comp.connect(quiet.node);
     bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
     verb = ctx.createConvolver(); verb.buffer = makeIR(4.5, 1.1);
     const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
@@ -167,32 +167,6 @@
     out(g, { rv: o.rv == null ? 0.3 : o.rv });
     s.start();
   }
-  function layerOsc(freqs, o) {
-    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp || 800; f.Q.value = o.q || 0.8;
-    const g = ctx.createGain(); g.gain.value = o.gain;
-    f.connect(g);
-    if (o.flfo) {
-      const l = ctx.createOscillator(); l.frequency.value = o.flfo;
-      const lg = ctx.createGain(); lg.gain.value = o.fdepth || (o.lp || 800) * 0.4;
-      l.connect(lg); lg.connect(f.frequency); l.start();
-    }
-    if (o.lfo) {
-      const l = ctx.createOscillator(); l.frequency.value = o.lfo;
-      const lg = ctx.createGain(); lg.gain.value = o.gain * (o.depth || 0.6);
-      l.connect(lg); lg.connect(g.gain); l.start();
-    }
-    const oscs = [];
-    freqs.forEach((fr, i) => {
-      const os = ctx.createOscillator(); os.type = o.type || 'sine';
-      os.frequency.value = fr; os.detune.value = (o.spread || 0) * (i % 2 ? 1 : -1) + rr(-3, 3);
-      const og = ctx.createGain(); og.gain.value = 1 / freqs.length;
-      os.connect(og); og.connect(f); os.start(); oscs.push(os);
-    });
-    out(g, { rv: o.rv == null ? 0.6 : o.rv });
-    return {
-      to(fs, t, glide) { oscs.forEach((os, i) => { if (fs[i]) os.frequency.setTargetAtTime(fs[i], t + S.t0, glide || 1.5); }); },
-    };
-  }
 
   // ---------- 展示ごとの曲 ----------
   // init(): ずっと鳴る層を作る。step(t, until): until までの出来事を予約する（何度も呼ばれる）。
@@ -291,15 +265,7 @@
     btn.textContent = LABEL[on ? 1 : 0];
     if (on) start(); else stop();
   });
-  D.addEventListener('visibilitychange', () => {
-    if (!ctx || !on) return;
-    if (D.hidden) ctx.suspend(); else ctx.resume();
-  });
-  // ほかのページから「戻る」で帰ってきたときに、また音を出せるようにする。
-  // ブラウザが画面をそのまま取っておくとき（persisted）は、閉じずに止めるだけにし、帰ってきたら「音なし」から始める（自動では鳴らさない）
-  window.addEventListener('pagehide', (e) => {
-    if (!ctx) return;
-    try { if (e.persisted) ctx.suspend(); else ctx.close(); } catch (er) { }
-  });
+  // 画面を隠した・閉じた・移ったときの音の下げ方は、音の出口（js/sound-exit.js）がまとめて受け持つ。
+  // ほかのページから「戻る」で帰ってきたときは「音なし」から始める（自動では鳴らさない）
   window.addEventListener('pageshow', (e) => { if (e.persisted && on) btn.click(); });
 })();

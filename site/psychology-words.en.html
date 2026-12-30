@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/study-words.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
+  <script src="js/back.js" defer></script>
 </head>
 <body class="doc sw sw-ps" data-set="ps">
   <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +63,7 @@
         <button id="swPrev" type="button">← Back</button>
         <button id="swPause" type="button" aria-pressed="false">Pause</button>
         <button id="swNext" type="button">Next →</button>
-        <label>Speed <select id="swSpeed"><option value="20">Very slow</option><option value="14" selected>Slow</option><option value="10">Normal</option></select></label>
+        <label>Speed <select id="swSpeed"><option value="20">Very slow</option><option value="14" selected>Slow</option><option value="10">Normal</option><option value="6">Fast</option></select></label>
         <span class="sw-jump"><label>No. <input id="swNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="swGo" type="button">Go to this number</button></span>
       </span>
       <button id="swMotion" type="button" aria-pressed="false">Motion: on</button>
@@ -80,13 +81,8 @@
     <section class="sw-about">
       <h2>About this page</h2>
       <ul>
-        <li>The terms come from study notes the operator made while studying for a Japanese psychology certificate. Only each term and a short explanation are shown. The grouping follows the operator's reading of the certificate's areas; this is not an official question set or glossary.</li>
-        <li>References: the official keyword lists and glossary of the Japanese “Psychology Test” (Japanese Union of Psychological Associations) and public materials from academic societies and public bodies. The operator wrote short study summaries; they are not for diagnosis or treatment.</li>
-        <li>The explanations are short summaries for learning. The names of conditions are not for diagnosing yourself or others. If something worries you, please talk to a medical professional or an official support service.</li>
-        <li>Diagnostic names give the newer Japanese terms promoted by the Japanese Society of Psychiatry and Neurology first, with the earlier names in brackets. Explanations of Japanese laws and systems are as of December 2026 and may change.</li>
-        <li>To start from a particular term, type its number in “No.” and press “Go to this number”. If you switch field or order and come back, you continue where you were in that field (only while the page is open).</li>
-        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). “Motion: off” turns the background into a still picture. Music is off at first; the “Music” button switches it on or off at any time (it has no lyrics and is made inside this page). Keyboard: Space pauses and resumes; ← and → go back and forward.</li>
-        <li>If you find a mistake, please tell us with the <a href="about.en.html#feedback">feedback form (About this site)</a>.</li>
+        <li>The explanations are short summaries for learning (as of December 2026), not for diagnosing yourself or others. If something worries you, please talk to a medical professional or an official support service.</li>
+        <li>More: <a href="notes.en.html#study">how the study pages work</a>, <a href="notes.en.html#psychology">notes for this page</a>, and <a href="sources.en.html#study">references</a>.</li>
       </ul>
       <p class="sw-back"><a href="learning.en.html#mind">← Back to Learning and work (Mind, welfare and health)</a></p>
     </section>
@@ -97,6 +93,8 @@
   <script src="js/sw-ps-04.js" defer></script>
   <script src="js/sw-ps-05.js" defer></script>
   <script src="js/sw-ps-06.js" defer></script>
+  <script src="js/soft-calm.js" defer></script>
+  <script src="js/sound-exit.js" defer></script>
   <script src="js/study-bgm.js" defer></script>
   <script src="js/study-words.js" type="module"></script>
 </body>

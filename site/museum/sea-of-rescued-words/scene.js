@@ -1546,52 +1546,7 @@ vec3 scene(vec2 p){
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
-  const LANDMARKS = [
-    { ja: 'パリ（フランス）・エッフェル塔', en: 'Eiffel Tower, Paris, France', d(g) { g.P([[-.44, 0], [-.27, 0], [-.15, .2], [.15, .2], [.27, 0], [.44, 0], [.22, .3], [.1, .62], [.045, 1.02], [.018, 1.22], [-.018, 1.22], [-.045, 1.02], [-.1, .62], [-.22, .3]]); g.cut(() => g.E(0, 0, .19, .17)); g.R(-.3, .2, .6, .035); g.R(-.14, .6, .28, .03); g.lit(0, 1.22, .012); } },
-    { ja: '東京（日本）・東京タワー', en: 'Tokyo Tower, Japan', d(g) { g.P([[-.32, 0], [-.2, 0], [-.1, .2], [.1, .2], [.2, 0], [.32, 0], [.16, .3], [.06, .66], [.03, 1.1], [.008, 1.3], [-.008, 1.3], [-.03, 1.1], [-.06, .66], [-.16, .3]]); g.cut(() => g.E(0, 0, .13, .15)); g.R(-.13, .38, .26, .08); g.R(-.06, .78, .12, .05); g.lit(-.05, .42, .008); g.lit(.05, .42, .008); } },
-    { ja: '東京（日本）・東京スカイツリー', en: 'Tokyo Skytree, Japan', d(g) { g.P([[-.14, 0], [.14, 0], [.05, .9], [.03, 1.55], [.01, 1.75], [-.01, 1.75], [-.03, 1.55], [-.05, .9]]); g.E(0, .98, .085, .045); g.E(0, 1.3, .06, .03); g.lit(0, 1.75, .01, 'rgba(255,120,120,.9)'); } },
-    { ja: '静岡・山梨（日本）・富士山', en: 'Mount Fuji, Japan', d(g, ctx) { g.P([[-1.4, 0], [-.42, .62], [-.16, .78], [.14, .78], [.42, .62], [1.4, 0]]); ctx.fillStyle = 'rgba(235,235,245,.55)'; g.P([[-.42, .62], [-.16, .78], [.14, .78], [.42, .62], [.3, .55], [.2, .6], [.08, .52], [-.04, .6], [-.16, .52], [-.28, .58]]); } },
-    { ja: 'ロンドン（イギリス）・ビッグ・ベン', en: 'Big Ben, London, UK', d(g) { g.R(-.13, 0, .26, .86); g.P([[-.15, .86], [.15, .86], [0, 1.18]]); g.R(.13, 0, .9, .32); g.cols(.2, .98, .32, .08, 9, .03); g.lit(0, .74, .07, 'rgba(255,225,160,.8)'); } },
-    { ja: 'ローマ（イタリア）・コロッセオ', en: 'Colosseum, Rome, Italy', d(g) { g.P([[-.8, 0], [.8, 0], [.8, .32], [.6, .38], [.6, .48], [-.8, .52]]); g.cut(() => { for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) g.E(-.72 + i * .17, .06 + r * .15, .045, .05); }); } },
-    { ja: 'ピサ（イタリア）・ピサの斜塔', en: 'Leaning Tower of Pisa, Italy', d(g, ctx, X, Y, U) { ctx.save(); ctx.translate(X(0), Y(0)); ctx.rotate(.07); ctx.translate(-X(0), -Y(0)); g.R(-.12, 0, .24, .82); g.R(-.1, .82, .2, .1); g.cut(() => { for (let r = 0; r < 6; r++) for (let i = 0; i < 4; i++) g.E(-.075 + i * .05, .12 + r * .12, .012, .03); }); ctx.restore(); } },
-    { ja: 'アーグラ（インド）・タージ・マハル', en: 'Taj Mahal, Agra, India', d(g) { g.R(-.9, 0, 1.8, .08); g.R(-.38, .08, .76, .34); g.cut(() => g.E(0, .08, .1, .24)); g.R(-.12, .42, .24, .08); g.O(0, .5, .34, .42); g.O(-.26, .42, .12, .14); g.O(.26, .42, .12, .14); for (const x of [-.78, .78]) { g.R(x - .025, .08, .05, .72); g.O(x, .8, .07, .08); } } },
-    { ja: 'ギザ（エジプト）・ピラミッド', en: 'Pyramids of Giza, Egypt', d(g, ctx) { g.P([[-1.2, 0], [-.55, .62], [.1, 0]]); g.P([[-.2, 0], [.42, .54], [1.04, 0]]); g.P([[.8, 0], [1.08, .24], [1.36, 0]]); ctx.fillStyle = 'rgba(255,190,120,.12)'; g.P([[-.55, .62], [.1, 0], [-.3, 0]]); } },
-    { ja: 'ニューヨーク（アメリカ）・自由の女神像', en: 'Statue of Liberty, New York, USA', d(g) { g.P([[-.3, 0], [.3, 0], [.22, .22], [.16, .45], [-.16, .45], [-.22, .22]]); g.P([[-.09, .45], [.09, .45], [.06, .9], [.02, 1.02], [-.06, .98], [-.07, .9]]); g.E(0, 1.06, .04, .05); for (let i = -2; i <= 2; i++) g.L(0, 1.08, i * .03, 1.16, .008); g.L(.05, .92, .13, 1.18, .035); g.lit(.13, 1.22, .03, 'rgba(255,200,110,.95)'); } },
-    { ja: 'サンフランシスコ（アメリカ）・ゴールデン・ゲート・ブリッジ', en: 'Golden Gate Bridge, San Francisco, USA', d(g) { g.R(-1.5, .1, 3, .04); for (const x of [-.65, .65]) { g.R(x - .05, 0, .03, .95); g.R(x + .02, 0, .03, .95); g.R(x - .05, .6, .1, .02); g.R(x - .05, .85, .1, .02); } g.Q(-.65, .93, 0, .2, .65, .93, .012); g.Q(-1.5, .25, -1.1, .3, -.65, .93, .012); g.Q(.65, .93, 1.1, .3, 1.5, .25, .012); } },
-    { ja: 'シドニー（オーストラリア）・オペラハウス', en: 'Sydney Opera House, Australia', d(g, ctx) { g.R(-.9, 0, 1.8, .1); const sail = (x, h, w) => g.P([[x, .1], [x + w * .2, .1 + h * .7], [x + w * .55, .1 + h], [x + w, .1]]); sail(-.75, .42, .5); sail(-.42, .52, .55); sail(-.05, .58, .6); sail(.35, .4, .45); ctx.fillStyle = 'rgba(255,240,220,.12)'; sail(-.42, .52, .55); } },
-    { ja: 'ドバイ（アラブ首長国連邦）・ブルジュ・ハリファ', en: 'Burj Khalifa, Dubai, UAE', d(g) { g.P([[-.2, 0], [.2, 0], [.16, .4], [.11, .8], [.07, 1.2], [.04, 1.5], [.012, 1.85], [-.012, 1.85], [-.04, 1.4], [-.08, 1.05], [-.13, .6], [-.17, .3]]); for (let i = 0; i < 9; i++) g.lit(R(-.1, .1), R(.1, 1.2), .006); } },
-    { ja: 'クアラルンプール（マレーシア）・ペトロナスツインタワー', en: 'Petronas Towers, Kuala Lumpur, Malaysia', d(g) { for (const x of [-.25, .25]) { g.R(x - .1, 0, .2, .9); g.P([[x - .1, .9], [x + .1, .9], [x + .06, 1.1], [x - .06, 1.1]]); g.L(x, 1.1, x, 1.38, .012); } g.R(-.15, .5, .3, .03); } },
-    { ja: 'モスクワ（ロシア）・聖ワシリイ大聖堂', en: "St Basil's Cathedral, Moscow, Russia", d(g) { g.R(-.55, 0, 1.1, .3); [[-.4, .3, .12, .32, .16], [-.18, .3, .1, .5, .2], [0, .3, .14, .62, .26], [.2, .3, .1, .45, .2], [.42, .3, .12, .28, .16]].forEach(([x, y, w, h, oh]) => { g.R(x - w / 2, y, w, h); g.O(x, y + h, w * 1.5, oh); }); } },
-    { ja: 'バイエルン（ドイツ）・ノイシュヴァンシュタイン城', en: 'Neuschwanstein Castle, Bavaria, Germany', d(g) { g.P([[-1, 0], [-.6, .25], [.6, .3], [1, 0]]); g.R(-.45, .25, .8, .35); [[-.38, .5, .09, .4], [-.15, .55, .08, .55], [.1, .5, .1, .35], [.3, .45, .07, .5]].forEach(([x, y, w, h]) => { g.R(x - w / 2, .25, w, y + h - .25 - .1); g.P([[x - w * .65, y + h - .1], [x + w * .65, y + h - .1], [x, y + h + .14]]); }); g.lit(-.15, .7, .01); g.lit(.1, .5, .01); } },
-    { ja: 'バルセロナ（スペイン）・サグラダ・ファミリア', en: 'Sagrada Família, Barcelona, Spain', d(g) { g.R(-.55, 0, 1.1, .42); [-.45, -.3, -.15, .15, .3, .45].forEach((x, i) => { const h = .9 + (i % 3 === 1 ? .25 : 0) + (i === 2 || i === 3 ? .2 : 0); g.P([[x - .05, .42], [x + .05, .42], [x + .03, h * .9], [x, h], [x - .03, h * .9]]); }); g.P([[-.06, .42], [.06, .42], [.03, 1.4], [0, 1.5], [-.03, 1.4]]); } },
-    { ja: 'イースター島（チリ）・モアイ', en: 'Moai, Easter Island, Chile', d(g, ctx) { g.R(-1.1, 0, 2.2, .06); [-.75, -.3, .15, .6].forEach((x, i) => { const h = .55 + (i % 2) * .08; g.P([[x - .12, .06], [x + .12, .06], [x + .12, h * .7], [x + .1, h], [x - .1, h], [x - .13, h * .7]]); ctx.save(); ctx.globalCompositeOperation = 'destination-out'; g.R(x - .07, h * .72, .05, .03); g.R(x + .02, h * .72, .05, .03); ctx.restore(); }); } },
-    { ja: 'ウィルトシャー（イギリス）・ストーンヘンジ', en: 'Stonehenge, Wiltshire, UK', d(g) { [[-.75, .3], [-.35, .34], [.05, .32], [.45, .3]].forEach(([x, h]) => { g.R(x, 0, .08, h); g.R(x + .2, 0, .08, h); g.R(x - .02, h, .32, .06); }); g.R(.85, 0, .07, .22); } },
-    { ja: 'シェムリアップ（カンボジア）・アンコール・ワット', en: 'Angkor Wat, Siem Reap, Cambodia', d(g) { g.R(-.9, 0, 1.8, .12); g.R(-.7, .12, 1.4, .12); [[-.55, .24, .38], [-.28, .24, .5], [0, .24, .7], [.28, .24, .5], [.55, .24, .38]].forEach(([x, y, h]) => g.P([[x - .1, y], [x + .1, y], [x + .06, y + h * .6], [x + .02, y + h], [-.02 + x, y + h], [x - .06, y + h * .6]])); } },
-    { ja: 'リオデジャネイロ（ブラジル）・コルコバードのキリスト像', en: 'Christ the Redeemer, Rio de Janeiro, Brazil', d(g) { g.P([[-1.3, 0], [-.5, .3], [-.12, .82], [.15, .78], [.6, .35], [1.3, 0]]); g.R(-.02, .82, .04, .16); g.R(-.16, .93, .32, .03); g.E(0, 1.0, .02, .025); } },
-    { ja: 'キンデルダイク（オランダ）・風車群', en: 'Windmills of Kinderdijk, Netherlands', d(g, ctx, X, Y, U, t) { [[-.7, .9], [0, 1], [.7, .85]].forEach(([x, s]) => { g.P([[x - .09 * s, 0], [x + .09 * s, 0], [x + .05 * s, .45 * s], [x - .05 * s, .45 * s]]); g.P([[x - .06 * s, .45 * s], [x + .06 * s, .45 * s], [x, .54 * s]]); for (let k = 0; k < 4; k++) { const a = t * .4 * s + k * Math.PI / 2; g.L(x, .47 * s, x + Math.cos(a) * .32 * s, .47 * s + Math.sin(a) * .32 * s, .025); } }); } },
-    { ja: '広島（日本）・厳島神社の大鳥居', en: 'Great Torii of Itsukushima, Hiroshima, Japan', d(g, ctx) { ctx.fillStyle = 'rgba(150,40,30,.9)'; g.R(-.32, 0, .06, .62); g.R(.26, 0, .06, .62); g.R(-.36, .5, .72, .04); g.P([[-.48, .62], [.48, .62], [.42, .7], [-.42, .7]]); g.R(-.03, .54, .06, .08); } },
-    { ja: 'ツェルマット（スイス）・マッターホルン', en: 'Matterhorn, Zermatt, Switzerland', d(g, ctx) { g.P([[-1.2, 0], [-.4, .5], [-.05, 1.05], [.08, .98], [.25, .7], [1.2, 0]]); ctx.fillStyle = 'rgba(240,240,250,.45)'; g.P([[-.05, 1.05], [.08, .98], [.15, .82], [0, .84], [-.15, .78]]); } },
-    { ja: 'ノーザンテリトリー（オーストラリア）・ウルル', en: 'Uluru, Northern Territory, Australia', d(g, ctx) { ctx.fillStyle = 'rgba(120,40,20,.95)'; g.P([[-1.1, 0], [-.9, .28], [-.6, .34], [.4, .36], [.85, .3], [1.1, 0]]); } },
-    { ja: '北京（中国）・万里の長城', en: 'Great Wall of China, Beijing', d(g) { g.P([[-1.5, 0], [-1.5, .2], [-.9, .35], [-.5, .25], [0, .45], [.5, .3], [1, .5], [1.5, .3], [1.5, 0]]); [[-.9, .35], [0, .45], [1, .5]].forEach(([x, y]) => g.R(x - .07, y - .05, .14, .16)); } },
-    { ja: 'パリ（フランス）・凱旋門', en: 'Arc de Triomphe, Paris, France', d(g) { g.R(-.4, 0, .8, .62); g.R(-.43, .62, .86, .08); g.cut(() => { g.R(-.12, 0, .24, .3); g.E(0, .3, .12, .14); }); } },
-    { ja: 'アテネ（ギリシャ）・パルテノン神殿', en: 'Parthenon, Athens, Greece', d(g) { g.P([[-1, 0], [-.6, .22], [.6, .22], [1, 0]]); g.R(-.55, .22, 1.1, .04); g.cols(-.5, .5, .26, .3, 8, .05); g.R(-.56, .56, 1.12, .05); g.P([[-.56, .61], [.56, .61], [0, .74]]); } },
-    { ja: 'イスタンブール（トルコ）・アヤソフィア', en: 'Hagia Sophia, Istanbul, Türkiye', d(g) { g.R(-.55, 0, 1.1, .36); g.D(0, .36, .32); g.D(-.32, .36, .14); g.D(.32, .36, .14); for (const x of [-.75, -.62, .62, .75]) { g.R(x - .02, 0, .04, .85); g.P([[x - .025, .85], [x + .025, .85], [x, .97]]); } } },
-    { ja: '京都（日本）・金閣寺', en: 'Kinkaku-ji, Kyoto, Japan', d(g, ctx) { ctx.fillStyle = 'rgba(150,110,30,.95)'; g.R(-.3, 0, .6, .18); g.P([[-.42, .18], [.42, .18], [.32, .24], [-.32, .24]]); g.R(-.25, .24, .5, .14); g.P([[-.36, .38], [.36, .38], [.26, .44], [-.26, .44]]); g.R(-.16, .44, .32, .12); g.P([[-.26, .56], [.26, .56], [0, .7]]); } },
-    { ja: '兵庫（日本）・姫路城', en: 'Himeji Castle, Hyogo, Japan', d(g, ctx) { g.P([[-.9, 0], [-.5, .2], [.5, .2], [.9, 0]]); ctx.fillStyle = 'rgba(215,215,220,.92)'; let y = .2; [[.62, .14], [.5, .13], [.4, .12], [.3, .11], [.2, .12]].forEach(([w, h]) => { g.R(-w / 2, y, w, h); g.P([[-w / 2 - .06, y + h], [w / 2 + .06, y + h], [w / 2 - .04, y + h + .05], [-w / 2 + .04, y + h + .05]]); y += h + .05; }); } },
-    { ja: 'ベルリン（ドイツ）・ブランデンブルク門', en: 'Brandenburg Gate, Berlin, Germany', d(g) { g.R(-.55, 0, 1.1, .05); g.cols(-.5, .5, .05, .45, 6, .05); g.R(-.58, .5, 1.16, .1); g.R(-.15, .6, .3, .06); g.P([[-.1, .66], [.12, .66], [.08, .78], [-.06, .74]]); } },
-    { ja: 'トロント（カナダ）・CNタワー', en: 'CN Tower, Toronto, Canada', d(g) { g.P([[-.12, 0], [.12, 0], [.04, 1.0], [-.04, 1.0]]); g.E(0, 1.02, .1, .05); g.R(-.03, 1.06, .06, .12); g.L(0, 1.18, 0, 1.6, .012); g.lit(0, 1.02, .015); } },
-    { ja: 'ユカタン（メキシコ）・チチェン・イッツァ', en: 'Chichén Itzá, Yucatán, Mexico', d(g) { let w = 1.3, y = 0; for (let i = 0; i < 8; i++) { g.R(-w / 2, y, w, .065); y += .065; w -= .13; } g.R(-.12, y, .24, .12); g.cut(() => g.R(-.03, y, .06, .08)); } },
-    { ja: 'クスコ（ペルー）・マチュ・ピチュ', en: 'Machu Picchu, Cusco, Peru', d(g) { g.P([[-1.3, 0], [-.6, .2], [-.2, .24], [.2, .3], [.45, .9], [.55, 1.02], [.7, .9], [.95, .4], [1.3, 0]]); for (let i = 0; i < 9; i++) g.R(-.7 + i * .11, .2 + (i % 3) * .015, .07, .05); } },
-  ];
-  const CITY = { ja: 'どこかの港町（名前は分かりません）', en: 'A harbor town somewhere (name unknown)', city: true };
-
   // ---- window：窓の外を通り過ぎる人 ----
-  // 体は横を向いて歩いていくのに、頭だけはずっと正面＝見ている人のほうを向いたまま。
-  // 見開いて少し飛び出した目、小さな瞳はこちらに固定され、まばたきはしない。歯をむき出した、顔の幅いっぱいの笑い。
-  // 動きはコマ撮りのように少しかくかくして、歩幅もそろわない。ときどき長すぎるほど立ち止まり、首をゆっくりかしげる。
-  // どの人も、この展示のためだけに考えた姿（参考にしたのは顔・雰囲気・動きの考え方だけ）。
-  // 頭は一人ずつ、画素ごとに陰影と粒子をつけた画像に前もって描いておき（大きさごとにしまっておく）、瞳だけ毎回描く。
-  const PEOPLE = ['salaryman', 'child', 'nurse', 'police', 'doll', 'sdf', 'hina', 'woman', 'elder'];
   const P3 = {
     salaryman: { k: 6.4, skin: '#d4b59c', hairC: '#1c1714', coat: '#2e323d', pants: '#24272f', shoe: '#14100e', teeth: '#e4dccb', gum: '#7c3238', glasses: true },
     child: { k: 4.6, skin: '#e2c4ac', hairC: '#1a1310', coat: '#c7a12c', pants: '#23304e', shoe: '#5a1c1c', teeth: '#f0ebe0', gum: '#9a4048', kid: true },
@@ -1603,7 +1558,6 @@ vec3 scene(vec2 p){
     woman: { k: 6.7, skin: '#ddbfa6', hairC: '#3a2014', coat: '#a82a6a', pants: '#2a2028', shoe: '#1a1012', teeth: '#e8e1d2', gum: '#8a3442' },
     elder: { k: 6.0, skin: '#cfb09a', hairC: '#d8d6d4', coat: '#6a6672', pants: '#4a4650', shoe: '#1c1816', teeth: '#d8c9a0', gum: '#6a3436', old: true },
   };
-  const R3P = { heads: new Map(), hatch: null, sc: null };
   const hsh = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 
   // ---- 老人の舟（言葉を救う海） ----
@@ -1648,33 +1602,7 @@ vec3 scene(vec2 p){
     ctx.restore();
   }
 
-  const r4d_FLOWERS = [
-    // [形, 花びらの数, 付け根, 中ほど, 先, しべ, 縁のフリル]
-    ['round', 6, '#4a0028', '#ff2a8c', '#ffd2ea', '#ffd84a'],
-    ['star', 6, '#7a1400', '#ff6418', '#ffe25a', '#5a1a08'],
-    ['notch', 5, '#160a5a', '#5b3cff', '#d6dcff', '#fff2a0'],
-    ['frill', 8, '#3a0008', '#d8102c', '#fff0f2', '#ffe070'],
-    ['round', 7, '#003a48', '#0fc8be', '#e6fff6', '#fff4b0'],
-    ['star', 5, '#ffb400', '#b23ce6', '#f6ccff', '#ffe866'],
-    ['frill', 9, '#7a1428', '#ff6870', '#ffe0cc', '#ffd040'],
-    ['notch', 6, '#2a4a00', '#d8ec20', '#fffff0', '#ff8a1a'],
-    ['round', 5, '#04205a', '#2a8cff', '#c8f4ff', '#ffffff'],
-    ['star', 8, '#5a0034', '#ff3ab0', '#fff6fb', '#ffcf3a'],
-    ['frill', 7, '#5a2a00', '#ffa21a', '#fff4c8', '#8a2a08'],
-    ['notch', 8, '#3a0a4a', '#ee80ff', '#ffffff', '#ffe060'],
-  ];
-
-  // --- forest: 写実の蛇---
-  // 体は「頭が通った道を、体がそのままなぞる」動き（先頭に続く）。横うねりの S 字は地面に残り、体がその上をすべっていく。
-  // 鱗の帯（背の鱗・腹の大きな板・斑紋）を前もって1画素ずつ作り、光の向き16通りぶんの陰影を焼いておく。
-  // 描くときは、背骨の点ごとに帯を切り取って並べ、なめらかな輪郭で切り抜く。頭も同じように、光の向き12通りぶんを焼いておく。
-  const SNK = { strip: null, ghost: null, head: null, headG: null, NV: 16, NH: 12, LS: 1400, WS: 96, HWp: 320, HHp: 224 };
   const smst = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-
-  const SN_COL = { gd: [0.3, 0.27, 0.165], gf: [0.41, 0.355, 0.235], core: [0.125, 0.078, 0.05], line: [0.03, 0.024, 0.019], rim: [0.56, 0.5, 0.36], spot: [0.1, 0.068, 0.048], ven: [0.62, 0.58, 0.45] };
-
-  // 手前の枝：画面の右上から張り出す太い枝。蛇はここから落ちる。落ちた瞬間、枝が少しはね返る
-  const BR = { kick: -9 };
 
   // =====================================================================
   // 画面の文字
@@ -1712,7 +1640,7 @@ vec3 scene(vec2 p){
   ['uR', 'uT', 'uB', 'uM', 'uX', 'uY', 'uP', 'uN', 'uTexO', 'uTexOn', 'uPost'].forEach((n) => (U[n] = gl.getUniformLocation(pg, n)));
   const PBUF = new Float32Array(24 * 4);
   // 窓の外の絵（2D）を、窓の中に重ねるためのテクスチャ
-  let tex = null, texC = null, texX = null;
+  let tex = null, texC = null;
 
   const fxx = fx ? fx.getContext('2d') : null;
 
@@ -1929,19 +1857,6 @@ void main(){
   // ---------------- No. 02 星座 ----------------
   const CS = { phase: 'calm', t0: 0, calmFor: R(45, 65), base: [], group: 0, spin: 0 };
 
-  // --- forest：最後に花を食べる大蛇。画面を覆うほど大きく、正面から口を大きく開けて迫ってくる ---
-  // 正面から見た頭は、上あご（頭頂の鱗・唇の板・鼻先の板・眉の板・斑紋）と下あご（腹側の淡い板）を、
-  // 1画素ずつ陰影をつけた絵として一度だけ焼いておく。口が開くと、上あごは上へ、下あごは下へ離れ、そのあいだに
-  // ぬれた口の中（歯ぐき・上あごの二列の歯・のどの奥の闇・舌）と、たたみから起き上がる二本の牙、のびる唾液が見える。
-  const r4d_GP = { up: null, lo: null };
-
-  // ---------------- No. 03 森 ----------------
-  const FL = [];
-  const FS_SPR = [], FS_SICK = [];
-  const FO = { start: 0, next: 1, snake: null, drop: null, dropNext: R(9, 15), skin: null, mx: -1, my: -1, mt: -9 };
-
-  const r4d_GIANT = 2.6, r4d_SPD = 0.085; // 巨体なので、体の長さに比べてゆっくり這う
-
   // --- hooks: 森・ともしびの庭・呼吸する絵画・音の水面の、新しい仕掛けの入口---
   const R3_W = new Set(['forest', 'lamps', 'paint', 'sound']);
   function r3Act(x, y, px, py) {
@@ -1978,9 +1893,7 @@ void main(){
 
   // ---------------- No. 04 海 ----------------
   const boatsEl = $('boats');
-  const AUTO_WORDS = EN
-    ? ['the thank-you I never said', 'a letter left unanswered', 'a notification I never opened', 'read, but never replied', 'a rumour I almost believed', 'the news I scrolled past at 3 a.m.']
-    : ['言えなかったありがとう', '返さなかった手紙', '開かなかった通知', '既読のままの夜', '信じかけたうわさ', '午前三時に流し見たニュース'];
+  const AUTO_WORDS = window.MU_WORDS.auto.map((v) => (EN ? v.en : v.ja)); // 言葉は words.js
   const AUTO_AT = [2, 10, 19, 30, 44, 62]; // 自動の言葉は少しずつ間があき、やがて流れてこなくなる
   const SEA = { autoI: 0, man: null, manNext: 13, side: -1, words: 0, userWords: 0, ending: null };
   // 海の帯。hz＝水平線、ne＝波打ちぎわ（SC_SEA の r4eBand と同じ式）。縦長の画面では海を画面の半分より上に収める
@@ -2044,6 +1957,7 @@ void main(){
   }
   function addRipple(x, y) { const bd = r4eBand(); pts.push({ x, y: clamp(y, bd.ne + 0.01, bd.hz - 0.01), t0: T, w: 1 }); trimSea(); }
   function trimSea() { while (pts.length > 24) { const i = pts.findIndex((q) => q.w > 0.5); const r = pts.splice(i >= 0 ? i : 0, 1)[0]; if (r.el) r.el.remove(); } }
+  const face = (m) => { const v = m.face == null ? m.dir : m.face; return Math.sign(v || 1) * Math.max(0.12, Math.abs(v)); }; // 舟の向き。引き返すときは、ゆっくり向きを変える
   function stepSea(dt) {
     const bd = r4eBand(), MAN_Y = r4eManY();
     if (SEA.ending) { stepEnding(dt); return; }
@@ -2057,7 +1971,7 @@ void main(){
         // 網ですくわれて、舟の中へ
         q.caught += dt / 1.6;
         if (SEA.man) { q.x = lerp(q.x, SEA.man.x, Math.min(1, dt * 2.5)); q.y = lerp(q.y, MAN_Y + 0.02, Math.min(1, dt * 2.5)); }
-        if (q.caught >= 1) { if (q.el) q.el.remove(); pts.splice(i, 1); SEA.words++; }
+        if (q.caught >= 1) { if (q.user && q.txt) { R3S.lost.push(q.txt); if (R3S.lost.length > 5) R3S.lost.shift(); } if (q.el) q.el.remove(); pts.splice(i, 1); SEA.words++; } // すくわれた言葉は、あとで瓶の手紙になって戻ることがある
         continue;
       }
       const d = bd.hz - q.y;
@@ -2074,13 +1988,19 @@ void main(){
     }
     if (m) {
       m.row += dt * 2.2;
-      const target = drifting().find((q) => { const u = (bd.hz - q.y) / bd.dep; return Math.abs(q.x - m.x) < 0.05 && u > 0.22 && u < 1.05; });
+      const target = drifting().find((q) => { const u = (bd.hz - q.y) / bd.dep; return Math.abs(q.x - m.x) < 0.05 && Math.abs(m.x) < a / 2 && u > 0.01 && u < 1.05; }); // 遠くへ流れた言葉もすくう。舟が画面の外にいるあいだは、すくわない
+      // すくい残した言葉があれば、舟は去らずに、その言葉のほうへこぎ戻る（消えかけていた舟も、もう一度見えてくる）
+      const left = drifting().filter((q) => (bd.hz - q.y) / bd.dep > 0.01);
+      if (!target && left.length && m.mode !== 'scoop' && !left.some((q) => (q.x - m.x) * m.dir > 0)) m.dir = -m.dir;
+      if (left.length && (m.mode === 'toCenter' || m.mode === 'search' || m.mode === 'hold')) { m.mode = 'row'; m.net = 0; if (!left.some((q) => (q.x - m.x) * m.dir > 0)) m.dir = -m.dir; }
+      if (m.mode !== 'hold') m.alpha = Math.min(1, m.alpha + dt / 1.5);
+      m.face = clamp((m.face == null ? m.dir : m.face) + Math.sign(m.dir - (m.face == null ? m.dir : m.face)) * dt * 1.6, -1, 1); // 向きは、ゆっくり変わる
       if (m.mode === 'row' || m.mode === 'toCenter') {
         if (target) { m.mode = 'scoop'; m.net = 0; m.tgt = target; }
         else {
           m.x += m.dir * dt * 0.075;
           if (m.mode === 'toCenter' && Math.abs(m.x) < 0.05) { m.mode = 'search'; m.net = 0; m.dips = 0; }
-          if (Math.abs(m.x) > a / 2 + 0.3) { SEA.man = null; SEA.manNext = T + R(16, 22); }
+          if (Math.abs(m.x) > a / 2 + 0.3) { SEA.side = -Math.sign(m.x); /* 次も、出ていった側から戻ってくる */ SEA.man = null; SEA.manNext = T + R(16, 22); }
         }
       } else if (m.mode === 'scoop') {
         m.net += dt / 2.2;
@@ -2096,7 +2016,6 @@ void main(){
       } else if (m.mode === 'hold') {
         // 空の網を抱えたまま、霧の向こうへ消えていく
         const e = T - m.t0;
-        if (target && e < 3) { m.mode = 'scoop'; m.net = 0; m.tgt = target; }
         uX = ease(e / 9);
         m.alpha = 1 - ease((e - 3) / 8);
         m.x -= m.dir * dt * 0.012;
@@ -2104,7 +2023,7 @@ void main(){
       }
     }
     if (!SEA.ending && (!m || m.mode !== 'hold')) uX = Math.max(0, uX - dt * 0.2);
-    uY = SEA.man && SEA.man.alpha > 0.05 ? SEA.man.x + SEA.man.dir * 54 * r4eManS() / H() : -9;
+    uY = SEA.man && SEA.man.alpha > 0.05 ? SEA.man.x + face(SEA.man) * 54 * r4eManS() / H() : -9;
   }
   // ---------------- 浜辺を歩いていく、見えない誰かの裸足の足跡 ----------------
   // ときどき、誰もいない濡れた砂に、はだしの足跡が左右かわるがわる、ひとつずつ増えていく。
@@ -2216,7 +2135,7 @@ void main(){
     if (m) {
       const [px, py] = toPx(m.x, r4eManY());
       const s = r4eManS();
-      drawOldMan(ctx, px, py, s, m.dir, m.row, m.mode === 'scoop' || m.mode === 'search' ? m.net : m.mode === 'hold' ? 1.01 : 0, SEA.words, m.alpha);
+      drawOldMan(ctx, px, py, s, face(m), m.row, m.mode === 'scoop' || m.mode === 'search' ? m.net : m.mode === 'hold' ? 1.01 : 0, SEA.words, m.alpha);
     }
     r3DrawBottle(ctx); // 月の光の道と、流れてくる瓶
   }
@@ -2239,9 +2158,6 @@ void main(){
 
   // ---------------- No. 05 窓辺 ----------------
   const WN = { cur: -1, prev: -1, slide: 1, views: 0, moodT: 0, mood: 0, next: 45, out: null, room: null, boyAge: 0, recent: [] };
-  const OUT_AT = new Set([4, 10, 15, 22, 27, 35, 41, 48]);
-
-  const placeEl = $('place'), clockEl = $('clock');
 
   function winRect() {
     const a = asp(), hw = Math.min(0.36, 0.5 * a - 0.07), hh = 0.27;
@@ -2270,14 +2186,6 @@ void main(){
   const R3C = { swal: null, spr: {} };
   function r3Hole() { const a = asp(); return [0.22 * a * Math.sin(T * 0.011 + 1), 0.06 + 0.1 * Math.cos(T * 0.017), 0.075 + 0.012 * Math.sin(T * 0.23)]; }
 
-  // 道化の絵（顔はひび割れたおしろい、ぬれた目、ずれた笑い、ひだ襟、衣装のしわ）。ぼかさず、画面の解像度で一度だけ描いておく
-  const R3C_PAL = [
-    { suit: ['#5a1620', '#93303a', '#22080c'], dot: '#d8c890', hair: ['#9a3a16', '#e0823a'], hat: 0 },
-    { suit: ['#173640', '#2f6872', '#071418'], dot: '#e0d8b0', hair: ['#4e5e22', '#a8b060'], hat: 1 },
-    { suit: ['#4a3a10', '#8a742c', '#181204'], dot: '#b02838', hair: ['#6e2652', '#c060a0'], hat: 2 },
-    { suit: ['#2e1a44', '#5c3c7c', '#0c0616'], dot: '#e0c060', hair: ['#a08460', '#e8d0a8'], hat: 0 },
-  ];
-
   // 星のない穴に触れると、星が吸いこまれる
   cv.addEventListener('pointerdown', (ev) => {
     return;
@@ -2290,7 +2198,7 @@ void main(){
 
   // --- sea: 月に触れると、月の光の道を通って瓶が流れてくる ---
   const R3S = { b: null, lost: [] };
-  const R3S_TXT = EN ? ['I am still here.', 'No need to reply.', 'Please read this in your own voice.'] : ['まだ、ここにいます', '返事は、いりません', 'あなたの声で、読んでください'];
+  const R3S_TXT = window.MU_WORDS.bottle.map((v) => (EN ? v.en : v.ja)); // 言葉は words.js
   const r3Moon = () => [Math.min(0.48, 0.5 * asp() - 0.12), 0.34];
   function r3StepSea() {
     const b = R3S.b; if (!b) return;
@@ -2298,9 +2206,8 @@ void main(){
     if (SEA.ending) { if (b.el) b.el.remove(); R3S.b = null; return; }
     if (e > 16.5 && !b.el && boatsEl) { const el = D.createElement('span'); el.className = 'boat'; el.textContent = b.txt; el.style.opacity = '0'; boatsEl.appendChild(el); b.el = el; const sr = $('lineSr'); if (sr) sr.textContent = L('瓶の中の紙に「' + b.txt + '」と書いてありました。', 'The note in the bottle said: “' + b.txt + '”'); }
     if (b.el) {
-      const p = r3BottleAt(e), [px, py] = toPx(p.x, p.y), fl = Math.cos(Math.PI * clamp((e - 19) / 4.5, 0, 1)); // 鏡文字から、ゆっくり読める向きへ
-      b.el.style.transform = `translate(${px.toFixed(1)}px, ${(py - H() * 0.07).toFixed(1)}px) translate(-50%, -100%) scale(${(-fl).toFixed(3)}, 1)`;
-      b.el.style.opacity = String(ease((e - 16.5) / 2.5) * (1 - ease((e - 30) / 3)));
+      const p = r3BottleAt(e), [px] = toPx(p.x, p.y), fl = Math.cos(Math.PI * clamp((e - 19) / 4.5, 0, 1)); // 鏡文字から、ゆっくり読める向きへ
+      b.at = [px, fl, ease((e - 16.5) / 2.5) * (1 - ease((e - 30) / 3))]; // 置き場所は placeBoats で、ほかの言葉と重ならないように決める
     }
     if (e > 35) { if (b.el) b.el.remove(); R3S.b = null; }
   }
@@ -2416,17 +2323,6 @@ void main(){
   }
 
   // ---- window：ガラスに書かれる言葉・部屋の中で年をとる人・口と白い息 ----
-  // ガラスの曇りに書かれる短い言葉（日本語と英語は同じ順に対応させる）。毎回ちがう言葉を選び、少し前に出た言葉は避ける。
-  const R4W_WORDS = [
-    ['みてたよ', 'I SAW YOU'], ['なかにいれて', 'LET ME IN'], ['こっちみて', 'LOOK AT ME'], ['うしろにいる', 'BEHIND YOU'],
-    ['あけて', 'OPEN UP'], ['おかえり', 'WELCOME HOME'], ['まだおきてる？', 'STILL AWAKE?'], ['しってるよ', 'I KNOW'],
-    ['ここ、さむい', 'IT IS COLD HERE'], ['なまえよんで', 'SAY MY NAME'], ['もういっかい', 'ONCE MORE'], ['ずっといっしょ', 'ALWAYS TOGETHER'],
-    ['めがあったね', 'OUR EYES MET'], ['わすれないで', 'DON’T FORGET ME'], ['あしたもくるね', 'SEE YOU TOMORROW'], ['かおみせて', 'SHOW ME YOUR FACE'],
-    ['だれといるの', 'WHO IS WITH YOU'], ['そこにすわって', 'SIT RIGHT THERE'], ['ないてるの？', 'ARE YOU CRYING?'], ['ねえ', 'HEY'],
-    ['へんじして', 'ANSWER ME'], ['わらって', 'SMILE'], ['ひとりたりない', 'ONE IS MISSING'], ['つめたいね', 'SO COLD'],
-    ['まだいるよ', 'STILL HERE'], ['まばたきした', 'YOU BLINKED'], ['あそぼ', 'PLAY WITH ME'], ['おなじかお', 'SAME FACE'],
-  ];
-  const R4W = { last: [], el: null, q: null, btn: null, sr: -1, sc: null, shown: 0, foc: false };
 
   // 部屋の中を通る人：外を通る人と同じ顔（見開いた目・小さな瞳・歯をむいた笑い）、同じコマ撮りの足どり。
   // 来るたびに年をとる：子ども → 少し大きな子ども → 若い大人 → 大人 → 髪が白くなりかけた人 → 老人。
@@ -2438,19 +2334,6 @@ void main(){
     r4w_4: { k: 6.4, skin: '#ccad94', hairC: '#86827e', coat: '#403c46', pants: '#2c2a30', shoe: '#141110', teeth: '#ddd0b0', gum: '#7a3438', hs: 'salaryman' },
     r4w_5: { k: 6.0, skin: '#cfb09a', hairC: '#dcdad8', coat: '#4a4650', pants: '#3a3640', shoe: '#1c1816', teeth: '#d8c9a0', gum: '#6a3436', old: true, hs: 'elder' },
   });
-  const R4W_AGES = [{ t: 'r4w_0', h: 0.52 }, { t: 'r4w_1', h: 0.64 }, { t: 'r4w_2', h: 0.84 }, { t: 'r4w_3', h: 0.9 }, { t: 'r4w_4', h: 0.9 }, { t: 'r4w_5', h: 0.86 }];
-  const R4W_T0 = 15, R4W_GAP = 27; // 最初に通る時刻と、次に通るまでの間（秒）
-  // 最後の場面の時刻（老人が現れてからの秒）
-  const R4W_E = { stop: 6, near: 9, face: 15, open: 19, dive: 23, breath: 27, veil: 34, word: 38.5, run: 42.5 };
-  const R4W_SR = [
-    ['部屋の中を、子どもが、こちらを見つめたまま通っていきます。', 'A child crosses the room, staring at you the whole time.'],
-    ['同じ子どもが、少し大きくなって、また通ります。', 'The same child passes again, a little older.'],
-    ['大人になったその人が、また通ります。目は、あのときのままです。', 'Grown up now, they pass again. The eyes have not changed.'],
-    ['大人が、部屋の真ん中で立ち止まり、こちらを見ています。', 'The grown-up stops in the middle of the room and looks at you.'],
-    ['髪が白くなりかけたその人が、また通ります。', 'Their hair is turning gray. They pass again.'],
-    ['年老いたその人が、立ち止まり、こちらへ近づいてきます。', 'Old now, they stop and come toward you.'],
-    ['口が、ゆっくりと開いていきます。中から白い息があふれてきます。', 'The mouth slowly opens. White breath pours out of it.'],
-  ];
 
   // ---------------- 毒の棟 P-05〜P-08 ----------------
   const NW = { mouseX: 0.5, mouseY: 0.5, shadow: null, presses: 0, walk: 0, target: 0, steps: 0 };
@@ -2669,36 +2552,10 @@ void main(){
   }
   // ---------------- 静寂の棟 ----------------
   const NOTICE_TXT = () => (QUIET_W.has(WORK) ? L('明るさはゆっくり変わります。「動きを止める」でいつでも止められます。', 'Brightness changes slowly. You can press “Pause” at any time.') : L('暗い画面に、強い色の光がゆっくり動きます。まぶしく感じたら「動きを止める」でいつでも止められます。', 'Strong colors of light move slowly on a dark screen. Press “Pause” at any time if it feels too bright.'));
-  const NEW_W = new Set(['lamps', 'paint', 'sound', 'town']);
   const QUIET_W = new Set(['snowroom', 'lighthouse', 'garden', 'sleepcity']);
-  const QUIET = { birds: [], birdNext: R(20, 40), ship: null, shipNext: R(40, 80), plants: [], flies: [], line: null };
-  const SLEEP_LINES = EN ? [
-    'Someone washing rice for tomorrow.', 'Someone closing a half-read novel.', 'Someone who cannot sleep, drinking a warm coffee.', 'Someone who did nothing today and ended the day anyway.',
-    'Someone ironing a shirt for an interview.', 'Someone listening to the rain they cannot hear from here.', 'Someone folding a child’s small socks.', 'Someone rereading an old message and smiling.',
-    'Someone feeding a cat that came back late.', 'Someone writing a letter they may never send.', 'Someone on a night shift, eating a cold rice ball.', 'Someone watering a plant they forgot this morning.',
-    'Someone deciding to rest tomorrow.', 'Someone counting the ceiling’s stains again.', 'Someone humming a song from long ago.', 'Someone waiting for the kettle to boil.',
-    'Someone practicing a speech in a whisper.', 'Someone who finally cried, and then slept.', 'Someone fixing a broken umbrella.', 'Someone reading the same page for the third time.',
-    'Someone turning off the TV and listening to the quiet.', 'Someone stroking a dog’s ear until it sleeps.', 'Someone putting away the last plate.', 'Someone looking at the same window you are.',
-    'Someone wrapping a present early.', 'Someone stretching a stiff back.', 'Someone writing tomorrow’s to-do list, then crossing out half.', 'Someone who is just breathing, and that is enough.',
-    'Someone peeling a mandarin in the dark.', 'Someone listening to an old radio program.', 'Someone sewing a button back on.', 'Someone who took a long bath and forgot the time.',
-    'Someone checking that the baby is breathing.', 'Someone translating a poem, one word at a time.', 'Someone lying awake, planning a trip they may never take.', 'Someone who said sorry today.',
-    'Someone drawing in a sketchbook nobody will see.', 'Someone eating ice cream straight from the tub.', 'Someone baking bread for the morning.', 'Someone switching off the light at last.',
-  ] : [
-    '明日のために、米を研いでいる人。', '読みかけの小説を閉じた人。', '眠れずに、温かい珈琲を飲んでいる人。', '今日は何もせず、一日を終えた人。',
-    '面接のために、シャツにアイロンをかけている人。', '雨の音を聞きながら、目を閉じている人。', '子どもの小さな靴下をたたんでいる人。', '古いメッセージを読み返して、少し笑った人。',
-    '遅く帰ってきた猫に、ごはんをあげている人。', '出すかどうか分からない手紙を書いている人。', '夜勤の休憩に、冷めたおにぎりを食べている人。', '朝あげ忘れた植木に、水をやっている人。',
-    '明日は休もうと決めた人。', '天井のしみを、また数えている人。', '昔の歌を、小さく口ずさんでいる人。', 'やかんのお湯が沸くのを待っている人。',
-    '小さな声で、あいさつの練習をしている人。', 'やっと泣けて、そのまま眠った人。', '壊れた傘を直している人。', '同じページを三回読んでいる人。',
-    'テレビを消して、静けさを聞いている人。', '犬の耳をなでて、寝かしつけている人。', '最後のお皿をしまった人。', 'あなたと同じ窓を見ている人。',
-    '少し早めに、贈り物を包んでいる人。', 'こわばった背中を伸ばしている人。', '明日のやることを書いて、半分を消した人。', 'ただ息をしているだけの人。それで十分な人。',
-    '暗い部屋で、みかんをむいている人。', '古いラジオの番組を聞いている人。', 'とれたボタンを付け直している人。', '長風呂をして、時間を忘れた人。',
-    '赤ちゃんの寝息を確かめている人。', '詩を一語ずつ訳している人。', '行けるか分からない旅の計画を立てている人。', '今日、ごめんねと言えた人。',
-    '誰にも見せないスケッチを描いている人。', 'アイスを容器のまま食べている人。', '朝のパンを焼いている人。', 'やっと明かりを消した人。',
-  ];
   // --- quiet: 静寂の棟の4展示に共通の小さな道具 ---
   //   uQ（vec4）：各展示が自由に使う4つの値。stepQuiet の最後に送る。曇りの地図などの小さなテクスチャは uTexO を使う。
   const QV = [0, 0, 0, 0];
-  let qLoc;
 
   const dprK = () => (fx && fx.width ? fx.width / W() : Math.min(window.devicePixelRatio || 1, 2));
   function quietSeed() {
@@ -2726,8 +2583,6 @@ void main(){
   // ---- 編み目の見えるぬいぐるみ。画面の画素の細かさで作るので、くっきり見える ----
   function snowRng(seed) { let k = (seed * 2654435761) >>> 0 || 1; return () => { k = (Math.imul(k, 1664525) + 1013904223) >>> 0; return k / 4294967296; }; }
   const rgbS = (c, b, a) => `rgba(${Math.round(clamp(c[0] * b, 0, 255))},${Math.round(clamp(c[1] * b, 0, 255))},${Math.round(clamp(c[2] * b, 0, 255))},${a == null ? 1 : a})`;
-  // 光：左手前の暖炉（暖かい）と、うしろの窓（冷たい縁取り）
-  const KEY = (() => { const v = [-0.72, 0.22, 0.65], l = Math.hypot(...v); return v.map((a) => a / l); })();
 
   // ---- 雪だるまは、顔も帽子もない、なめらかな二つの雪の玉と、細い毛糸のマフラーだけにした ----
   //  左の暖炉から暖かい光、うしろの月から冷たいふちの光。表面には細かな雪の粒。
@@ -2776,9 +2631,6 @@ void main(){
     return { img: c, k, w: cw, h: ch, base: by + r1 * 0.97, cheeks: [[-r2 * 0.6, hy - (by + r1 * 0.97)], [-r1 * 0.62, by - r1 * 0.2 - (by + r1 * 0.97)]], r2 };
   }
 
-  // 雪片の位置は時間から決める（止めた絵でも同じ形）。z：奥行き（0 奥〜1 手前）
-  const R4E_FL = (() => { const r = snowRng(7), a = []; for (let i = 0; i < 110; i++) a.push({ x: r(), y: r(), z: Math.pow(r(), 1.6), v: Math.floor(r() * 6), ph: r() * TAU, sw: 0.4 + r() * 0.9, rs: (r() - 0.5) * 0.5, sp: 0.75 + r() * 0.5 }); return a; })();
-
   function makeBook(Wb) {
     const k = dprK(), cw = Math.ceil(Wb * 1.1), ch = Math.ceil(Wb * 0.42);
     const c = D.createElement('canvas'); c.width = Math.ceil(cw * k); c.height = Math.ceil(ch * k); const x = c.getContext('2d'); x.scale(k, k);
@@ -2795,7 +2647,7 @@ void main(){
   function snowSprites() {
     const k = dprK(), key = Math.round(H()) + 'x' + Math.round(W()) + 'k' + k.toFixed(2);
     if (SNOW.sprites && SNOW.sprites.key === key) return SNOW.sprites;
-    const g = snowGeom(), hh = H(), Hb = hh * 0.2;
+    const g = snowGeom(), hh = H();
     const Hs = Math.min(hh * g.hh * 0.95, hh * g.hw * 0.85); // 窓の高さに合わせた大きさ
     SNOW.sprites = { key, big: r4eSnowman(Hs, [138, 36, 42], 11), small: r4eSnowman(Hs * 0.7, [54, 84, 96], 23), book: makeBook(Math.min(W() * 0.16, hh * 0.2)), g };
     return SNOW.sprites;
@@ -2827,35 +2679,9 @@ void main(){
   // --- garden: 名前のない庭。植物は一本ずつ絵にして持っておき、伸びるときは下から起き上がるように描く ---
   const GD = { puffs: [], showerT: -1, showerNext: 90, dusk: 0, duskOn: false, drops: [], wet: 0, bow: 0, lastSay: -99 };
 
-  // --- R4d garden: 花は、内側から光る（花びらは薄く透けて、芯から燐光がにじむ。光はゆっくり脈打つ。点滅はしない）---
-  const R4D_GHUE = [188, 168, 282, 312, 46, 212, 148, 330, 258, 24]; // 燐光の色（青緑・翡翠・菫・桃・琥珀…）
-
   // ---------------- S-03 灯台：流した灯が星座に／灯台守の部屋 ----------------
   // --- lighthouse: 岬の寸法と部屋の寸法は SC_LIGHT の lhX / landTop / room と同じ式 ---
   const LH = { stars: [], ans: 0, ansT: -99, room: false, roomT: -99, leaveT: -99, lampOff: false, lamp: 1, logI: -1, logT: -99, line: null, motes: [] };
-  const LH_LOG = EN ? [
-    'Nov 3. Calm sea. A bright moon; two ships passed in the light.',
-    'Wind from the west. At dusk a gull rested on the rail for a while.',
-    'Topped up the oil and wiped the glass. A good night for stars.',
-    'A ship far out flashed its light back at me, once.',
-    'No one came today. I lit the lamp all the same.',
-    'Fog. In fog the beam turns slowly, as if it were walking.',
-    'Made tea. The steam clouded a corner of the window.',
-    'I counted the waves until I grew sleepy.',
-    'One shooting star. I will not write down the wish.',
-    'Four hours to dawn. The light is turning well tonight.',
-  ] : [
-    '十一月三日。凪。月が明るく、光の中を船が二隻とおった。',
-    '風は西から。夕方、カモメが一羽、手すりでしばらく休んでいった。',
-    '灯油を足して、ガラスを拭いた。星のよく見える夜。',
-    '沖の船が一度だけ、光を返してくれた。',
-    '今日は誰も来なかった。それでも、灯はともす。',
-    '霧。霧の中で、光はゆっくり歩くように回る。',
-    '紅茶をいれた。湯気で窓のすみが少しくもった。',
-    '波の音を数えていたら、眠くなった。',
-    '流れ星をひとつ見た。願いごとは、書かないでおく。',
-    '夜明けまで、あと四時間。今夜も灯はよく回っている。',
-  ];
 
   function enterRoom() { LH.room = true; LH.roomT = T; B.classList.add('in-room'); const b = $('roomBack'); if (b) { b.hidden = false; setTimeout(() => b.focus(), 300); } const sr = $('lineSr'); if (sr) sr.textContent = EN ? 'You are inside the lighthouse keeper’s room. A lamp sways slowly, a cup steams on the desk, and the night sea shows through the arched window.' : '灯台守の部屋に入りました。ランプがゆっくり揺れ、机の上でカップが湯気を立てています。アーチの窓の向こうに、夜の海が見えます。'; }
   function leaveRoom() { if (LH.room) LH.leaveT = T; LH.room = false; B.classList.remove('in-room'); if (LH.line) { LH.line.el.remove(); LH.line = null; } const b = $('roomBack'); if (b) b.hidden = true; }
@@ -2864,9 +2690,6 @@ void main(){
 
   // ---------------- S-05 眠る街：おやすみの灯消し／屋根の猫 ----------------
   const SL = { off: [], all: 0, allT: -1, last: null, cat: { x: -0.2, dir: 1, sleep: -1, next: 0 } };
-
-  // --- sleep: 空に触れると流れ星。三つ流れると、町のあちこちから灯籠がのぼる ---
-  const SL_SKY_LINES = EN ? ['A slow shooting star slid across the sky.', 'A star drifted down behind the hills.', 'Another star fell, quietly.'] : ['ゆっくりと、流れ星がひとつ。', '星がひとつ、山の向こうへ流れていきました。', 'またひとつ、静かに星が流れました。'];
 
   // =====================================================================
   // 描く
@@ -2903,17 +2726,49 @@ void main(){
     }
     if (fxx && WORK === 'town') r3DrawTown(fxx); // 近づいてくる人影（町）
     POST.end();
+    if (window.SeaSmoke) { // 舟が消えるときの煙（smoke.js）
+      const m = SEA.man, x = m ? m.x : 0, s = r4eManS();
+      window.SeaSmoke.draw(uX, T, 0.5 + x / asp(), 0.5 - r4eBand().hz, [0.5 + (x + (m ? face(m) : 1) * 54 * s / H()) / asp(), 0.5 - r4eManY() - 36 * s / H()]);
+    }
     placeBoats();
   }
+  // 言葉の置き場所：舟と人に重ならないよう、水平線の上の暗い空に、段をずらして浮かべる。
+  // 画面の左右で切れない・ほかの言葉や題名とも重ならない。段が足りないときは、あとの言葉を待たせる（海の灯りは残る）
+  const lanes = [];
+  function skyRow(q, px, now) {
+    const w = W(), h = H(), wd = q.el.offsetWidth || q.wd || 160, lh = (q.el.offsetHeight || 24) + 6; q.wd = wd;
+    const bot = h / 2 - r4eBand().hz * h - 14, nav = D.querySelector('.st-nav'), ui = !(B.classList.contains('immersive') || B.classList.contains('ui-idle')), top = Math.max(60, nav && (ui || w < 700) ? nav.getBoundingClientRect().bottom : 60) + 10, n = Math.max(1, Math.min(6, Math.floor((bot - top) / lh))), half = wd / 2 + 14;
+    if (w < 700 || h < 500) return skyPile(q, px, bot, n, lh, half, w); // スマホ（横向きも）
+    const x = Math.max(half, Math.min(w - half, px)), free = (r) => !lanes.some((o) => o.q !== q && o.r === r && Math.abs(o.x - x) < (o.q.wd + wd) / 2 + 18);
+    if (q.row == null || q.row >= n || !free(q.row)) { q.row = null; if (!(q.wait > now)) for (let r = 0; r < n; r++) if (free(r)) { q.row = r; q.seen = now; break; } }
+    if (q.row == null) return null; lanes.push({ q, r: q.row, x }); return { x, y: bot - q.row * lh };
+  }
+  // スマホ（横向きも）：段が2つか3つしか取れないので、空きがなければ半段ずらして、少し重なってもよいので、いちばん重なりの少ない所へ浮かべる。空がいっぱいなら、海の上（言葉を選ぶ欄の上まで）も使う。一度決めた場所からは動かさない
+  function skyPile(q, px, bot, n, lh, half, w) {
+    const clampX = (v) => Math.max(half, Math.min(w - half, v)), say = D.querySelector('.st-say'), sr = say && say.getBoundingClientRect(), low = Math.max(0, Math.floor(((sr && sr.height ? sr.top - 18 : H() * 0.72) - bot) / lh)); // low＝空の下に、あと何段おけるか
+    if (q.row == null || q.row > n - 1 || q.row < -low) {
+      let best = Infinity; const all = pts.filter((o) => o !== q && o.el && o.row != null && !(o.caught > 0.5)).map((o) => ({ r: o.row, wd: o.wd || 120, x: clampX(w / 2 + o.x * H() + (o.dx || 0)) })); if (R3S.b && R3S.b !== q && R3S.b.at && R3S.b.row != null) all.push({ r: R3S.b.row, wd: R3S.b.wd || 160, x: clampX(R3S.b.at[0] + (R3S.b.dx || 0)) }); // まだ並べていない言葉の場所も見て、同じ所に重ねない
+      for (let r = n - 1; r >= -low; r -= 0.5) for (let j = 0; j < 7; j++) {
+        const dx = [0, -0.16, 0.16, -0.3, 0.3, -0.44, 0.44][j] * w, x = clampX(px + dx);
+        let s = Math.abs(x - px) * 0.02 + (r % 1 ? 5 : 0) + (r < 0 ? 9 - r * 0.4 : r * 0.3);
+        for (const o of all) { const ox = (o.wd + q.wd) / 2 + 10 - Math.abs(o.x - x), oy = 1 - Math.abs(o.r - r); if (ox > 0 && oy > 0) s += ox * oy + 12; }
+        if (s < best - 0.01) { best = s; q.row = r; q.dx = dx; }
+      }
+      q.seen = T;
+    }
+    const x = clampX(px + (q.dx || 0)); lanes.push({ q, r: q.row, x }); return { x, y: bot - q.row * lh };
+  }
   function placeBoats() {
-
-    const w = W(), h = H();
-    for (const q of pts) {
-      if (!q.el) continue;
-      const bd = r4eBand(), d = Math.max(bd.hz - q.y, 0), u = d / bd.dep, s = Math.max(0.15, Math.min(1, u * lerp(1.0, 0.72, bd.k) * 1.02)) * (q.caught ? 1 - q.caught * 0.9 : 1);
-      const px = w / 2 + q.x * h, py = h / 2 - q.y * h - 16 * s;
-      q.el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -100%) scale(${s.toFixed(3)})`;
-      q.el.style.opacity = String(Math.min(1, (T - q.t0) / 3) * Math.min(1, u * 2.2) * (q.caught ? 1 - q.caught : 1));
+    const w = W(), h = H(); lanes.length = 0;
+    const list = pts.filter((q) => q.el); if (R3S.b && R3S.b.el && R3S.b.at) list.push(R3S.b);
+    list.sort((a, b) => (a.row == null) - (b.row == null) || a.t0 - b.t0);
+    for (const q of list) {
+      if (q === R3S.b) { const s = skyRow(q, q.at[0], T); q.el.style.transform = `translate(${(s ? s.x : q.at[0]).toFixed(1)}px, ${(s ? s.y : 0).toFixed(1)}px) translate(-50%, -100%) scale(${(-q.at[1]).toFixed(3)}, 1)`; q.el.style.opacity = s ? String(q.at[2]) : '0'; continue; }
+      const c = q.caught ? ease(q.caught) : 0, s = skyRow(q, w / 2 + q.x * h, T), bx = w / 2 + q.x * h, by = h / 2 - q.y * h - 10;
+      if (!s) { q.el.style.opacity = '0'; continue; }
+      // すくわれるときは、空から舟へ、小さくなりながら降りていく
+      q.el.style.transform = `translate(${lerp(s.x, bx, c).toFixed(1)}px, ${lerp(s.y + 2.5 * Math.sin(T * 0.6 + q.t0), by, c).toFixed(1)}px) translate(-50%, -100%) scale(${(1 - 0.85 * c).toFixed(3)})`;
+      q.el.style.opacity = String(clamp((T - q.t0) / 3, 0, 1) * clamp((T - q.seen) / 1.6, 0, 1) * (1 - c));
     }
   }
   function update(dt) {
@@ -2968,9 +2823,7 @@ void main(){
   });
   const word = $('word'), send = $('send');
   // 流す言葉は、この決まった一覧からだけ選ぶ（文字は入力できない。欄の中身は読まない）
-  const SAY_WORDS = EN
-    ? ['I’m sorry', 'Thank you', 'I was lonely, really', 'I’m glad you were there', 'I was listening', 'Sorry I’m so late to reply', 'I hope you’re well', 'I want to see you again', 'I loved those days', 'I couldn’t say it well', 'Good night', 'Welcome home']
-    : ['ごめんね', 'ありがとう', '本当は、さみしかった', 'いてくれて、うれしかった', 'ちゃんと聞いていたよ', '返事が遅くなって、ごめん', '元気でいてね', 'また会いたい', 'あの日々が、好きだった', 'うまく言えなかった', 'おやすみ', 'おかえり'];
+  const SAY_WORDS = window.MU_WORDS.say.map((v) => (EN ? v.en : v.ja)); // 言葉は words.js
   let sayI = 0;
   const say = (d) => { sayI = (sayI + d + SAY_WORDS.length) % SAY_WORDS.length; word.value = SAY_WORDS[sayI]; };
   const sendWord = () => {

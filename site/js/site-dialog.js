@@ -23,6 +23,18 @@
   }
   // このサイトのフォルダ（このファイルは js/ の中にあるので、その1つ上）
   const HOME = new URL('../', document.currentScript ? document.currentScript.src : location.href).pathname;
+  // 期限や季節のある文（組み立てが data-until を書く）は、開いているあいだに過ぎたときも、自動の更新が止まったときも、ここで消す
+  // 開いたままのときは、次の期限に合わせて1回だけ見直す（長い先の期限は、1日ごとに数え直す）
+  let sweepTimer = 0;
+  const sweep = () => {
+    let next = Infinity;
+    for (const e of document.querySelectorAll('[data-until]')) { const u = Date.parse(e.dataset.until); if (Date.now() >= u) e.remove(); else if (u < next) next = u; }
+    clearTimeout(sweepTimer);
+    if (next < Infinity) sweepTimer = setTimeout(sweep, Math.min(864e5, next - Date.now() + 500));
+  };
+  sweep();
+  addEventListener('pageshow', sweep);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sweep(); });
   const isEn = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const isKana = () => !isEn() && !!document.querySelector('.kana-on');
 
@@ -376,6 +388,9 @@
     'earth-history': ['地球46億年の記録', 'ちきゅう 46おくねんの きろく', 'Memory of the Earth'],
     'updates': ['このサイトの更新', 'この サイトの こうしん', 'Site updates'],
     'site-security': ['このサイトの安全対策', 'この サイトの あんぜん たいさく', 'How this site stays safe'],
+    'sources': ['出典と利用条件', 'しゅってんと りよう じょうけん', 'Sources and terms'],
+    'notes': ['使うときの注意事項', 'つかう ときの ちゅうい', 'Notes on use'],
+    'seasons': ['季節の絵を全部見る', 'きせつの えを ぜんぶ みる', 'All the seasonal pictures'],
     'not-listed': ['探したが載せていないもの', 'さがしたが のせて いない もの', 'Pages we have not listed'],
     'toolkit': ['ともしび道具箱', 'ともしび どうぐばこ', 'Tomoshibi Toolkit'],
     'world3d': ['3Dで見る世界（統計）', '3Dで みる せかい（とうけい）', 'The world in 3D (statistics)'],
@@ -419,6 +434,9 @@
     'life-support': 'troubles welfare-guide welfare-pref hidden-support family-support disability-services emergency-care kokoro-care',
     'manipulation': 'crime-prevention info-check why-mistakes psychology-words troubles cycles-of-harm',
     'not-listed': 'updates site-security archive',
+    'sources': 'notes updates not-listed site-security',
+    'notes': 'sources today toolkit english-words kokoro-care',
+    'seasons': 'museum midnight-harbor world-heritage own-pace today',
     'offline-survival': 'bousai-pocket emergency-care safety food-safety if-world-stopped restart-notes toolkit',
     'own-pace': 'midnight-harbor kokoro-care learning disability-services life-restart museum',
     'psychology-words': 'learning kokoro-care why-mistakes manipulation english-words it-words',
@@ -463,6 +481,7 @@
       { group: ['サイトについて', 'サイトに ついて', 'About'] },
       { ja: '目的と使い方', kn: 'もくてきと つかいかた', en: 'Purpose & how to use', href: './?open=guide' },
       { ja: 'このサイトについて', kn: 'この サイトに ついて', en: 'About this site', page: 'about' },
+      ...['notes', 'sources'].map((k) => ({ ja: NAMES[k][0], kn: NAMES[k][1], en: NAMES[k][2], page: k })),
     ];
   }
   function openMenu(base) {

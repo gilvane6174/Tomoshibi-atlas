@@ -20,6 +20,24 @@ export function keysOf(item) {
   return [item.name, item.kana, ...(item.aliases || [])].map(normalizeHealth).filter(Boolean);
 }
 
+// 自然な言い方から、近い項目を出す（データの別名とは別。ひらがなにそろえた文字で比べる）
+const SAY = [
+  [/(息|いき|呼吸|こきゅう)(が|も|を)?(でき|出来|しづら|しにく|くるし|苦し|つら|困難|こんなん|すえ|吸え|とま|止ま|し(て|とら|な))|(呼吸|こきゅう)(困難|こんなん)/, ['asthma', 'anaphylaxis', 'choking', 'collapse']],
+  [/(意識|いしき)(が|も)?(不明|ふめい|もうろう|朦朧|ない|無い|なくな|うすれ)|(よびかけ|呼びかけ|反応|はんのう|返事|へんじ).*(ない|無い|しな)/, ['collapse', 'stroke', 'fainting']],
+  [/(急に|きゅうに|とつぜん|突然)?(倒れ|たおれ)/, ['collapse', 'fainting', 'stroke']],
+  [/(手|て|足|あし|手足|てあし|半身|はんしん|片側|かたがわ|からだ|体).*(動か|うごか|力が|ちからが|しびれ)|(言葉|ことば)が?(出な|でな)|(しゃべ|話|はな)せ?れ?な(い|く)|(顔|かお)の?.*(ゆが|さが|下が)/, ['stroke']],
+  [/(胸|むね).*(締|しめ|圧迫|あっぱく|痛|いた|苦|くる)/, ['heart-attack']],
+  [/(血|ち|出血|しゅっけつ)が?(止ま|とま)ら/, ['bleeding']],
+  [/(もち|餅|のど|喉|たべもの|食べ物).*(つま|詰ま|つかえ|ひっかか)|(のど|喉)に(もち|餅)/, ['choking', 'collapse']],
+  [/(あわ|泡)を?(ふ|吹|噴)/, ['seizure']],
+  [/(急|きゅう|突然|とつぜん|激し|はげし|今まで|いままで|経験).*(頭|あたま).*(痛|いた|頭痛)|(急|突然|激し|はげし).*(頭痛|ずつう)|(バット|ハンマー)で/, ['stroke']],
+];
+// すぐ119番を考える言い方。病名は決めつけず、案内だけをいちばん上に出す。「倒れていない」のような打ち消しは数えない
+const URGENT = [SAY[0][0], SAY[1][0], /(倒れ|たおれ)/, SAY[3][0], SAY[4][0], /(血|出血|しゅっけつ)が?.*(止ま|とま)ら/, SAY[6][0], SAY[7][0], SAY[8][0], /(大量|たいりょう).*(血|ち|出血)|(血|ち)を(吐|は)|吐血|とけつ/];
+const NOT = /(倒れ|たおれ)(て|ては)?(い)?(ない|ません)|(痛|いた)(く)?(ない|ありません)|(しびれ|つまって|詰まって)(て)?(い)?(ない|ません)/;
+export const isUrgentSaying = (query) => { const q = normalizeHealth(query); return !!q && !NOT.test(q) && URGENT.some((r) => r.test(q)); };
+export const idsBySaying = (query) => { const q = normalizeHealth(query); return new Set(SAY.filter(([r]) => r.test(q)).flatMap(([, ids]) => ids)); };
+
 // 一致の強さ：見出しの症状名と同じ 4・別名と同じ 3・前方一致 2・部分一致 1・なし 0
 // （「めまい」で、別名にめまいを持つほかの病気より「めまい・ふらつき」を先に出す）
 export function scoreHealth(item, query) {
@@ -39,8 +57,9 @@ export function scoreHealth(item, query) {
 export function searchHealth(items, query, audience = 'all') {
   const pool = items.filter((it) => audience === 'all' || it.audience.includes(audience));
   if (!normalizeHealth(query)) return pool;
+  const near = idsBySaying(query);
   return pool
-    .map((it, i) => ({ it, i, s: scoreHealth(it, query) }))
+    .map((it, i) => ({ it, i, s: scoreHealth(it, query) || (near.has(it.id) ? 1 : 0) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s || Number(b.it.urgent) - Number(a.it.urgent) || a.i - b.i)
     .map((x) => x.it);
@@ -118,6 +137,7 @@ async function setup() {
     const r = await fetch('data/health-guide.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('load');
     items = (await r.json()).items;
+    if (!Array.isArray(items)) throw new Error('broken');
   } catch {
     pair(list, '検索のデータを読み込めませんでした。下の各項目から公式の情報をご覧ください。', 'けんさくの データを よみこめません でした。したの かく こうもくから こうしきの じょうほうを ごらん ください。');
     return;
@@ -125,6 +145,12 @@ async function setup() {
   const render = () => {
     const found = searchHealth(items, input.value, aud ? aud.value : 'all');
     list.replaceChildren(...found.map(card));
+    if (isUrgentSaying(input.value)) {
+      const li = document.createElement('li');
+      li.className = 'hs-item hs-urgent hs-now';
+      pair(li, 'いま起きているなら、すぐ119番へ。息が苦しい、意識がおかしい、急に手足が動かない、突然の激しい頭痛や胸の痛み、止まらない出血などは、ためらわず救急車を呼んでください。', 'いま おきて いるなら、すぐ 119ばんへ。いきが くるしい、いしきが おかしい、きゅうに てあしが うごかない、とつぜんの はげしい ずつうや むねの いたみ、とまらない しゅっけつ などは、ためらわず きゅうきゅうしゃを よんで ください。');
+      list.prepend(li);
+    }
     if (count)
       input.value.trim()
         ? pair(count, `${found.length}件見つかりました`, `${found.length}けん みつかりました`)
@@ -132,7 +158,7 @@ async function setup() {
     if (!found.length) {
       const li = document.createElement('li');
       li.className = 'hs-item';
-      pair(li, '見つかりませんでした。別の言い方（ひらがな・漢字）で試してください。緊急のときは119番。救急車を呼ぶか迷うときは、実施地域なら＃7119へ。受診できる医療機関を探すときは、医療情報ネット（ナビイ）を使えます。', 'みつかりません でした。べつの いいかた（ひらがな・かんじ）で ためして ください。きんきゅうの ときは 119ばん。きゅうきゅうしゃを よぶか まよう ときは、じっし ちいき なら ＃7119へ。じゅしん できる いりょう きかんを さがす ときは、いりょう じょうほう ネット（ナビイ）を つかえます。');
+      pair(li, '命の危険を感じるときは、すぐ119番へ。見つからなくても、軽いという意味ではありません。別の言い方（ひらがな・漢字）でも試してください。救急車を呼ぶか迷うときは、実施地域なら＃7119へ。受診できる医療機関を探すときは、医療情報ネット（ナビイ）を使えます。', 'いのちの きけんを かんじる ときは、すぐ 119ばんへ。みつからなくても、かるいと いう いみでは ありません。べつの いいかた（ひらがな・かんじ）でも ためして ください。きゅうきゅうしゃを よぶか まよう ときは、じっし ちいき なら ＃7119へ。じゅしん できる いりょう きかんを さがす ときは、いりょう じょうほう ネット（ナビイ）を つかえます。');
       list.append(li);
     }
   };

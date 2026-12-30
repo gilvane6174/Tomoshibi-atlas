@@ -23,17 +23,20 @@
   sel.value = now;
 
   // ---- 軽い：コマ数を約半分に ----
-  const raf0 = G.requestAnimationFrame.bind(G), caf0 = G.cancelAnimationFrame.bind(G), ids = new Map(), ran = new WeakMap();
+  const raf0 = G.requestAnimationFrame.bind(G), caf0 = G.cancelAnimationFrame.bind(G), ids = new Map(), ran = new WeakMap(), due = new Map(); // due … 予約したまま、まだ描いていないコマ
   G.requestAnimationFrame = (cb) => {
-    if (sel.value !== 'eco' || typeof cb !== 'function') return raf0(cb);
+    if (typeof cb !== 'function') return raf0(cb);
     const step = (t) => {
       if (sel.value === 'eco' && t - (ran.get(cb) || -99) < 30) { ids.set(first, raf0(step)); return; }
-      ids.delete(first); ran.set(cb, t); cb(t);
+      ids.delete(first); due.delete(first); ran.set(cb, t); cb(t);
     };
     const first = raf0(step);
+    due.set(first, cb);
     return first;
   };
-  G.cancelAnimationFrame = (id) => { caf0(ids.has(id) ? ids.get(id) : id); ids.delete(id); };
+  G.cancelAnimationFrame = (id) => { caf0(ids.has(id) ? ids.get(id) : id); ids.delete(id); due.delete(id); };
+  // 予約してあるコマを、いますぐ描く（紙に刷る直前に、絵を写すため。museum-print.js）
+  const frameNow = () => { for (const [id, cb] of [...due]) { G.cancelAnimationFrame(id); cb(performance.now()); } };
 
   // ---- 選ぶボタン（入る前の画面用） ----
   const groups = [];
@@ -54,7 +57,7 @@
     groups.push(btns); sync();
     return box;
   }
-  G.MuQ = { picker };
+  G.MuQ = { picker, frameNow };
   const row = D.querySelector('#gate .gate-btns') || D.querySelector('#start .ys-btns');
   if (row) row.parentNode.insertBefore(picker(), row);
 })();

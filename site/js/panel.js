@@ -449,7 +449,7 @@ function profileSection(country, p, { layerId, hasWelfare, onSwitchLayer }) {
     span.append(t('profile.source'), mofa, t('profile.updated', { date: formatDate(p.mofa.updated) }));
     item(span);
   }
-  if (p.tourism) item(link(p.tourism.url, pick(p.tourism.name)));
+  if (p.tourism && !p.tourism.hold) item(link(p.tourism.url, pick(p.tourism.name)));
   if (p.whc) item(link(`https://whc.unesco.org/en/statesparties/${p.whc}`, t('profile.heritage')));
   if (hasWelfare && layerId !== 'care') {
     const b = el('button', 'profile-btn', t('profile.welfare'));
@@ -610,7 +610,7 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
   {
     const td = el('section', 'addendum');
     td.append(el('h3', null, t('guide.today')), el('p', null, t('guide.todayBody')));
-    const a = el('a', 'text-link', t('guide.todayBtn'));
+    const a = el('a', 'text-btn', t('guide.todayBtn'));
     a.href = lang === 'en' ? 'today.en.html' : 'today.html';
     td.append(el('p', null).appendChild(a).parentNode);
     body.append(td);
@@ -629,7 +629,7 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
   {
     const wh = el('section', 'addendum');
     wh.append(el('h3', null, t('guide.heritage')), el('p', null, t('guide.heritageBody')));
-    const a = el('a', 'text-link', t('guide.heritageBtn'));
+    const a = el('a', 'text-btn', t('guide.heritageBtn'));
     a.href = lang === 'en' ? 'world-heritage.en.html' : 'world-heritage.html';
     wh.append(el('p', null).appendChild(a).parentNode);
     body.append(wh);
@@ -646,7 +646,7 @@ export function renderGuide(body, { aboutHref, onFindWelfare, onSpace }) {
   {
     const mu = el('section', 'addendum');
     mu.append(el('h3', null, t('guide.museum')), el('p', null, t('guide.museumBody')));
-    const a = el('a', 'text-link', t('guide.museumBtn'));
+    const a = el('a', 'text-btn', t('guide.museumBtn'));
     a.href = lang === 'en' ? 'museum/index.en.html' : 'museum/index.html';
     mu.append(el('p', null).appendChild(a).parentNode);
     body.append(mu);

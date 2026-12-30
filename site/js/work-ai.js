@@ -1,5 +1,5 @@
 // 「世界をくらべる」の「働く人の暮らしとAI」（2026-12-13 運用者の決定）。
-// 最低賃金・平均の月収・労働時間・社会保障・失業・格差・貧困と、企業のAIの利用を、2つずつ選んで散布図（2次元）と表で見比べる。
+// 最低賃金・労働時間・社会保障・失業・格差・貧困と、企業のAIの利用を、2つずつ選んで散布図（2次元）と表で見比べる。
 // 決まり：国の順位・並べ替え・上位◯か国は出さない（表は名前の順だけ）。傾きの線や相関の数字は出さない（因果を言わない）。
 // 値の無い国は描かず、推計で埋めない。文字はすべて textContent で入れる。外部への通信はしない（同じサイトの JSON だけを読む）。
 
@@ -8,8 +8,8 @@ import { NATURE_LABELS } from './nature.js';
 const isEn = typeof document !== 'undefined' && document.documentElement.lang === 'en';
 const SVG = 'http://www.w3.org/2000/svg';
 // 選べる指標（この順に並べる。値の大小の順ではない）
-export const WORK_KEYS = ['iloMinWage', 'iloEarnings', 'iloHours', 'iloSocProt', 'wbUnemployment', 'wbGini', 'wbPoverty', 'euAiUse'];
-const DEFAULT = { x: 'iloMinWage', y: 'euAiUse' };
+export const WORK_KEYS = ['euMinWage', 'euHours', 'wbSocProt', 'wbUnemployment', 'wbGini', 'wbPoverty', 'euAiUse'];
+const DEFAULT = { x: 'euMinWage', y: 'euAiUse' };
 const L = isEn
   ? {
       x: 'Horizontal axis', y: 'Vertical axis', country: 'Country / area', noData: 'No data', source: 'Source', log: ' (log scale)',
@@ -57,20 +57,21 @@ export function fmtValue(v, ind, en = isEn) {
   const s = new Intl.NumberFormat(en ? 'en-US' : 'ja-JP', { maximumFractionDigits: ind.decimals, minimumFractionDigits: ind.decimals }).format(v);
   if (ind.unit === '%') return `${s}%`;
   if (ind.unit === 'ppp$' || ind.unit === 'intl$') return en ? `$${s}` : `${s}ドル`;
+  if (ind.unit === 'pps') return `${s} PPS`;
   if (ind.unit === 'h') return en ? `${s} h` : `${s}時間`;
   return s;
 }
-const shortName = (ind) => pick(ind.name).replace(/（[^）]*）$/, '').replace(/ \([^)]*\)$/, '');
+const shortName = (ind) => pick(ind.name).replace(/（[^）]*）$/, '').replace(/(?: \([^)]*\))+$/, '');
 
-// 軸の目盛り。お金の指標（購買力平価のドル）は桁が大きく違うため対数目盛り
+// 軸の目盛り。お金の指標（物価の違いをならした単位）は桁が大きく違うため対数目盛り
 export function makeAxis(vals, unit) {
   const lo = Math.min(...vals);
   const hi = Math.max(...vals);
-  if ((unit === 'ppp$' || unit === 'intl$') && lo > 0) {
+  if (['ppp$', 'intl$', 'pps'].includes(unit) && lo > 0) {
     const a = Math.log10(lo) - 0.05;
     const b = Math.log10(hi) + 0.05;
     const ticks = [];
-    for (let e = Math.floor(a); e <= Math.ceil(b); e++) for (const m of [1, 3]) {
+    for (let e = Math.floor(a); e <= Math.ceil(b); e++) for (const m of hi / lo < 12 ? [1, 2, 3, 5, 7] : [1, 3]) {
       const t = m * 10 ** e;
       if (Math.log10(t) >= a && Math.log10(t) <= b) ticks.push(t);
     }
@@ -95,7 +96,7 @@ function sampleData(countries) {
     for (const c of countries.slice(0, n)) values[c.id] = [Number((lo + rnd() * (hi - lo)).toFixed(decimals)), 2024];
     return { key, unit, decimals, status: 'ok', group: 'work', name: { ja: `見本の値 ${ja}`, en: `Sample ${en}` }, note: { ja: L.sampleNote, en: L.sampleNote }, values, count: Object.keys(values).length, sample: true };
   };
-  return [mk('iloMinWage', 'ppp$', 0, 'A（お金）', 'A (money)', 80, 3500), mk('iloHours', 'h', 1, 'B（時間）', 'B (hours)', 25, 50), mk('euAiUse', '%', 1, 'C（割合）', 'C (share)', 2, 40, 40)];
+  return [mk('euMinWage', 'pps', 0, 'A（お金）', 'A (money)', 80, 3500), mk('euHours', 'h', 1, 'B（時間）', 'B (hours)', 25, 50), mk('euAiUse', '%', 1, 'C（割合）', 'C (share)', 2, 40, 40)];
 }
 
 function start(all, countries, mode) {

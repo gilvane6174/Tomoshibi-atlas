@@ -5,20 +5,21 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, mkdirSync, existsSync, symlinkSync, lstatSync, readdirSync, realpathSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import vm from 'node:vm';
 import { collectUrls, visibleLength, mdSafe, judgeContent, looksLikeInjection, groupOfWhere, selectGroups, groupForDate, isoWeek, isJapanese, isKnownBlocked, todoLines, headlineText } from './check-links.mjs';
 import { esc as escStatic, pickWeekly, renderWeekly, renderRss, renderPrefPage, replaceBlock, verifyGenerated, renderTerms, termsFor, keepHashNumbers } from './lib/static-pages.mjs';
 import { TERMS } from './lib/terms.mjs';
 import { applyYearEnd, yearEndSeason } from './lib/yearend.mjs';
-import { jstMs, splitTemporary, validateTemporary, pruneList, applyUntilBlocks } from './lib/temporary.mjs';
+import { jstMs, splitTemporary, validateTemporary, pruneList, applyUntilBlocks, applyFromBlocks } from './lib/temporary.mjs';
 import { isOver, dropOver } from '../site/js/until.js';
 import { prefFileEn, renderPrefPageEn } from './lib/pref-en.mjs';
 import { makeScale, project } from '../site/js/world3d.js';
 import { normalizeHealth, searchHealth } from '../site/js/health-search.js';
 import { moonAge, planetLongitudes } from '../site/js/cosmos.js';
-import { shouldPublish } from './should-publish.mjs';
+import { shouldPublish, needsFullTest, testedRecord } from './should-publish.mjs';
 import { ER7119, er7119Text, renderErTable, unlinkUnchecked, TEL_OK } from './lib/static-pages.mjs';
 import { isHumanChecked, isEverChecked, daysSinceCheck, emergencyUrls, humanDue, strictPublish, CHECKED_BY, HEALTH_FAIL_DAYS } from './lib/health-checks.mjs';
 import { keepaliveMessage } from './check-keepalive.mjs';
@@ -40,7 +41,7 @@ import { parseFeed, parseFeedDate } from './lib/feed.mjs';
 import { FEEDS, inspectFeed, normalizeFeedItem, decodeFeed, reiwaUpdatedDate, isAiHeadline } from './fetch-feeds.mjs';
 import { normalizeDon } from './fetch-who-don.mjs';
 import { normalizeKev, parseJpcertRdf, inspectJpcertRdf } from './fetch-security.mjs';
-import { validateItems, validateChangelog, validateDirectoryDoc, validateCuratedDocs, validateConnectionsDoc, NATURES, validateSecurityLogDoc, validateSecurityLog, validateHealthGuideDoc, validateHealthGuide, validateErLinesDoc, validateHealthChecksDoc } from './validate-data.mjs';
+import { validateItems, validateChangelog, validateDirectoryDoc, validateCuratedDocs, validateConnectionsDoc, NATURES, validateSecurityLogDoc, validateSecurityLog, validateOperatorNotesDoc, validateOperatorNotes, validateHealthGuideDoc, validateHealthGuide, validateErLinesDoc, validateHealthChecksDoc } from './validate-data.mjs';
 import { natureOf, NATURE_LABELS } from '../site/js/nature.js';
 import { applySupersede } from './lib/supersede.mjs';
 import { publicChangelog, lostRecords } from './lib/history.mjs';
@@ -60,6 +61,8 @@ import { dailyWord, wordOrder } from './lib/daily-word.mjs';
 import { pickOfDay } from './lib/daily-order.mjs';
 import { cleanOpenNews, inspectOpenNews, OPEN_SOURCES } from './fetch-open-news.mjs';
 import { ZONES, ALIASES } from '../site/js/places.js';
+import { LOCAL } from '../site/js/local-links.js';
+import { PARKS, HERITAGE } from '../site/js/today-places.js';
 import { cleanValidators } from './lib/http.mjs';
 import { stampHtml, stampJs } from './lib/stamp.mjs';
 import { keepTail } from './lib/tail.mjs';
@@ -72,6 +75,11 @@ const queue = [];
 const test = (name, fn) => {
   queue.push([name, fn]);
 };
+// 別のプログラムを何度も起動する、長い試験。最初にまとめて始め、ほかの試験と並べて進める（中身も件数も減らさない。1つでも失敗すれば止まる）
+const slowTest = (name, fn) => {
+  queue.push([name, fn, true]);
+};
+const spawnAsync = (cmd, args, opt = {}) => new Promise((done) => execFile(cmd, args, { maxBuffer: 1 << 26, ...opt }, (e, stdout, stderr) => done({ status: e ? (typeof e.code === 'number' ? e.code : 1) : 0, stdout, stderr })));
 
 test('WHO: 病名と国を分解し、日本語病名と国コードを付ける', () => {
   const it = normalizeDon({ Title: 'Cholera – Democratic Republic of the Congo', PublicationDate: '2026-10-20T10:00:00Z', UrlName: '2026-DON700' }, NOW);
@@ -610,7 +618,7 @@ test('JPCERT/CC：取得元ごとの状態（正常・正常な0件・壊れた�
   assert.throws(() => inspectJpcertRdf('<!DOCTYPE x>' + wrap(at(11)), NOW));
 });
 
-test('ITセキュリティ：CISA が取れて JPCERT/CC だけ失敗したら、CISA の情報は残し、画面に JPCERT/CC の失敗を出す', () => {
+slowTest('ITセキュリティ：CISA が取れて JPCERT/CC だけ失敗したら、CISA の情報は残し、画面に JPCERT/CC の失敗を出す', async () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tmp = mkdtempSync(join(tmpdir(), 'ta-sec-'));
   try {
@@ -619,12 +627,16 @@ test('ITセキュリティ：CISA が取れて JPCERT/CC だけ失敗したら�
     mkdirSync(snap);
     const today = new Date().toISOString().slice(0, 10);
     writeFileSync(join(snap, 'cisa-kev.json'), JSON.stringify([{ cveID: 'CVE-2026-11111', vendorProject: 'Example', product: 'Server', vulnerabilityName: 'Test', dateAdded: today, requiredAction: 'Apply updates per vendor instructions.', knownRansomwareCampaignUse: 'Unknown' }]));
-    const build = () => spawnSync(process.execPath, [join(root, 'scripts/build.mjs'), '--snapshot'], { env: { ...process.env, TA_TARGET_ROOT: tmp, TA_SNAPSHOT_DIR: snap, TA_SNAPSHOT_AT: new Date().toISOString() }, encoding: 'utf8' });
+    // JPCERT/CC の自動取得は、先方へ連絡するまで止めている（2026-12-30）。仕組みは残すので、写しの中だけで動かして確かめる
+    const conf = join(tmp, 'scripts/allowed-sources.json'), c = JSON.parse(readFileSync(conf, 'utf8'));
+    c.enabledFetchers.jpcertRss = true;
+    writeFileSync(conf, JSON.stringify(c, null, 2) + '\n');
+    const build = () => spawnAsync(process.execPath, [join(tmp, 'scripts/build.mjs'), '--snapshot'], { env: { ...process.env, TA_TARGET_ROOT: tmp, TA_SNAPSHOT_DIR: snap, TA_SNAPSHOT_AT: new Date().toISOString() }, encoding: 'utf8' });
     const meta = () => JSON.parse(readFileSync(join(tmp, '_site/data/meta.json'), 'utf8')).layers.security;
     const items = () => JSON.parse(readFileSync(join(tmp, '_site/data/layers/security.json'), 'utf8')).items;
     for (const [xml, expected] of [['<html>maintenance</html>', 'failed'], ['<?xml version="1.0"?><rdf:RDF><channel/><item><title></title></item></rdf:RDF>', 'invalid']]) {
       writeFileSync(join(snap, 'jpcertRss.xml'), xml);
-      const r = build();
+      const r = (await build());
       assert.equal(r.status, 0, r.stderr + r.stdout);
       assert.equal(meta().feeds.jpcertRss.status, expected);
       assert.ok(items().some((x) => x.id === 'kev-cve-2026-11111'), 'CISA の情報が残っていない');
@@ -634,7 +646,7 @@ test('ITセキュリティ：CISA が取れて JPCERT/CC だけ失敗したら�
     }
     // 正常な取得：失敗の表示なし、JPCERT/CC の見出しも入る
     writeFileSync(join(snap, 'jpcertRss.xml'), `<?xml version="1.0"?><rdf:RDF><channel/><item><title>テスト注意喚起</title><link>https://www.jpcert.or.jp/at/2026/at260099.html</link><dc:date>${today}T10:00+09:00</dc:date></item></rdf:RDF>`);
-    assert.equal(build().status, 0);
+    assert.equal((await build()).status, 0);
     assert.equal(meta().feeds.jpcertRss.status, 'ok');
     assert.ok(items().some((x) => x.id.startsWith('jpcert-')));
     assert.equal(statusModel({ layer: 'x', doc: { status: 'ok' }, meta: meta(), mode: 'live', now: Date.now() }).notes.filter((n) => n.key === 'status.feedsMissing').length, 0);
@@ -643,18 +655,18 @@ test('ITセキュリティ：CISA が取れて JPCERT/CC だけ失敗したら�
   }
 });
 
-test('検査の回避・ワーム関連：skip-checks などを見つけ、check-repo が関連ファイルと検査後の続行を拒否する', () => {
+slowTest('検査の回避・ワーム関連：skip-checks などを見つけ、check-repo が関連ファイルと検査後の続行を拒否する', async () => {
   for (const m of ['skip-checks: true', 'Skip-Checks:TRUE', 'fix [skip ci]', '[ci skip]', '[ Skip Actions ]']) assert.ok(SKIP_CHECKS.test(m), m);
   for (const m of ['skip checks later', 'ci: skip flaky test', 'skip-checks: false']) assert.ok(!SKIP_CHECKS.test(m), m);
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tmp = mkdtempSync(join(tmpdir(), 'ta-repo-'));
   try {
     cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/](\.git|_site|node_modules)([\\/]|$)/.test(src) });
-    const run = () => spawnSync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
-    assert.equal(run().status, 0, run().stderr + run().stdout);
+    const run = () => spawnAsync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
+    assert.equal((await run()).status, 0, (await run()).stderr + (await run()).stdout);
     for (const f of ['.github/init.js', 'binding.gyp', 'site/addon.node', 'scripts/.napi_cache', 'site/Binding.GYP']) {
       writeFileSync(join(tmp, f), 'x');
-      const r = run();
+      const r = (await run());
       assert.notEqual(r.status, 0, `${f} を拒否していない`);
       rmSync(join(tmp, f));
     }
@@ -662,19 +674,19 @@ test('検査の回避・ワーム関連：skip-checks などを見つけ、check
     for (const d of ['scripts/.napi_cache', 'site/js/.NAPI_CACHE', 'site/deep/nest/.napi_cache', 'docs/.Claude', '.agents', 'site/addon.node']) {
       mkdirSync(join(tmp, d), { recursive: true });
       writeFileSync(join(tmp, d, 'README.txt'), 'harmless');
-      const r = run();
+      const r = (await run());
       assert.notEqual(r.status, 0, `フォルダ ${d} を拒否していない`);
       rmSync(join(tmp, d.split('/').slice(0, 2).join('/') === 'site/deep' ? 'site/deep' : d), { recursive: true, force: true });
     }
-    assert.equal(run().status, 0);
+    assert.equal((await run()).status, 0);
     const wf = join(tmp, '.github/workflows/validate.yml');
     const orig = readFileSync(wf, 'utf8');
     writeFileSync(wf, orig.replaceAll('if: ${{ success() }}', 'if: ${{ !cancelled() }}'));
-    assert.notEqual(run().status, 0, 'PR 側のコードを検査の失敗後に実行する設定を拒否していない');
+    assert.notEqual((await run()).status, 0, 'PR 側のコードを検査の失敗後に実行する設定を拒否していない');
     writeFileSync(wf, orig.replace(/\n\s*if: \$\{\{ success\(\) \}\}/, ''));
-    assert.notEqual(run().status, 0, 'PR 側のコードの手順に success() が無いのを拒否していない');
+    assert.notEqual((await run()).status, 0, 'PR 側のコードの手順に success() が無いのを拒否していない');
     writeFileSync(wf, orig);
-    assert.equal(run().status, 0);
+    assert.equal((await run()).status, 0);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -825,83 +837,83 @@ test('週次の候補の追加：AI（--by ai-curator）が作った2ファイ�
   }
 });
 
-test('説明ページ・画面のプログラムの外部リンク：許可リストか、置いてよいページを決めた URL だけ（応援チップは about と美術館の入口だけ）', () => {
+slowTest('説明ページ・画面のプログラムの外部リンク：許可リストか、置いてよいページを決めた URL だけ（応援チップは about と美術館の入口だけ）', async () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tmp = mkdtempSync(join(tmpdir(), 'ta-links-'));
   try {
     cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/](\.git|_site|node_modules)([\\/]|$)/.test(src) });
-    const run = () => spawnSync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
-    assert.equal(run().status, 0, run().stderr);
+    const run = () => spawnAsync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
+    assert.equal((await run()).status, 0, (await run()).stderr);
     const f = join(tmp, 'site/welfare-guide.html');
     const orig = readFileSync(f, 'utf8');
     for (const bad of ['<a href="https://evil.example/">x</a>', '<a href="https://ofuse.me/yoshiokayutaka">x</a>', '<a href="https://bit.ly/abc">x</a>', '<img src="https://evil.example/p.png">', "<a href='https://evil.example/'>x</a>", '<a href=https://evil.example/>x</a>', '<a href="https&#x3A;&#x2F;&#x2F;evil.example/">x</a>', '<a href="&#104;ttps://evil.example/">x</a>', '<a href="//evil.example/">x</a>', '<a href="javascript:alert(1)">x</a>', '<p>https://evil.example/</p>']) {
       writeFileSync(f, orig.replace('</body>', bad + '</body>'));
-      assert.notEqual(run().status, 0, `${bad} を拒否していない`);
+      assert.notEqual((await run()).status, 0, `${bad} を拒否していない`);
     }
     writeFileSync(f, orig);
     const js = join(tmp, 'site/js/panel.js');
     const js0 = readFileSync(js, 'utf8');
     for (const bad of ["\nconst X = 'https' + '://evil.example/';\n", "\nconst X = ['https', '//evil.example/'].join(':');\n", "\nconst X = `${'https'}://evil.example/`;\n", "\nconst X = 'ht' + 'tps://evil.example/';\n", "\nconst X = 'http' + 's:' + '//evil.example/';\n", "\nconst X = 'https:\\/\\/evil.example/';\n", "\nconst X = 'https://evil.example/';\n", '\nconst X = `https://evil.example/${1}`;\n', "\nconst X = 'https:' + '//evil.example/';\n", "\nconst X = 'https:\\u002f\\u002fevil.example';\n", "\nconst X = atob('aHR0cHM6Ly9ldmlsLmV4YW1wbGU=');\n"]) {
       writeFileSync(js, js0 + bad);
-      assert.notEqual(run().status, 0, `画面のプログラムの ${JSON.stringify(bad)} を拒否していない`);
+      assert.notEqual((await run()).status, 0, `画面のプログラムの ${JSON.stringify(bad)} を拒否していない`);
     }
     writeFileSync(js, js0);
-    assert.equal(run().status, 0);
+    assert.equal((await run()).status, 0);
     // 美術館：入口に限り、決めた応援チップと note のリンクだけを通す。ほかの URL・ほかの展示・リンク以外の形は止める
-    const put = (rel, html) => {
+    const put = async (rel, html) => {
       const file = join(tmp, rel);
       const before = readFileSync(file, 'utf8');
       writeFileSync(file, before.replace('</body>', () => html + '</body>'));
-      const { status } = run();
+      const { status } = (await run());
       writeFileSync(file, before);
       return status;
     };
     const four = ['https://ofuse.me/yoshiokayutaka', 'https://buymeacoffee.com/yoshiokayutaka', 'https://gilvane6174.github.io/index.html', 'https://note.com/yoshiokayutaka'];
     const link = (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">x</a>`;
-    for (const page of ['site/museum/index.html', 'site/museum/index.en.html']) assert.equal(put(page, four.map(link).join('')), 0, `${page} で決めた4つのリンクが通らない`);
-    for (const u of four) assert.notEqual(put('site/museum/breathing-room/index.html', link(u)), 0, `展示のページの ${u} を拒否していない`);
+    for (const page of ['site/museum/index.html', 'site/museum/index.en.html']) assert.equal(await put(page, four.map(link).join('')), 0, `${page} で決めた4つのリンクが通らない`);
+    for (const u of four) assert.notEqual(await put('site/museum/breathing-room/index.html', link(u)), 0, `展示のページの ${u} を拒否していない`);
     for (const bad of ['<a href="https://ofuse.me/other" rel="noopener">x</a>', '<a href="https://ofuse.me/yoshiokayutaka/x" rel="noopener">x</a>', '<a href="https://evil.example/" rel="noopener">x</a>', '<img src="https://ofuse.me/yoshiokayutaka">', '<p>https://note.com/yoshiokayutaka</p>'])
-      assert.notEqual(put('site/museum/index.html', bad), 0, `美術館の入口の ${bad} を拒否していない`);
+      assert.notEqual(await put('site/museum/index.html', bad), 0, `美術館の入口の ${bad} を拒否していない`);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
 });
 
-test('乗っ取り対策：push での起動は main だけ、AI のツールの設定ファイル（MCP など）は置かない', () => {
+slowTest('乗っ取り対策：push での起動は main だけ、AI のツールの設定ファイル（MCP など）は置かない', async () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tmp = mkdtempSync(join(tmpdir(), 'ta-wf-'));
   try {
     cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/](\.git|_site|node_modules)([\\/]|$)/.test(src) });
-    const run = () => spawnSync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
-    assert.equal(run().status, 0, run().stderr);
+    const run = () => spawnAsync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
+    assert.equal((await run()).status, 0, (await run()).stderr);
     const wf = join(tmp, '.github/workflows/deploy.yml');
     const w0 = readFileSync(wf, 'utf8');
     for (const bad of ['  push:\n    branches: [main]\n', '  push:\n    branches: [main]\n']) assert.ok(w0.includes(bad));
     for (const rep of ['  push:\n', '  push:\n    branches: ["**"]\n', '  push:\n    tags: ["v*"]\n    branches: [main]\n', '  push: { branches: [main] }\n']) {
       writeFileSync(wf, w0.replace('  push:\n    branches: [main]\n', rep));
-      assert.notEqual(run().status, 0, `push の起動条件 ${JSON.stringify(rep)} を拒否していない`);
+      assert.notEqual((await run()).status, 0, `push の起動条件 ${JSON.stringify(rep)} を拒否していない`);
     }
     // 1行の省略形・引用符つき・並べ方の書き方も拒否する（独立したレビューの指摘）
     const onBlock = w0.match(/^on:\n(?:[ \t]+.*\n|\n)*/m)[0];
     // 4つの空白で字下げした書き方でも、同じように確かめる（独立したレビューの指摘）
     const deep = 'on:\n    schedule:\n      - cron: "43 8,20 * * *"\n    workflow_dispatch:\n    push:\n      branches: [main]\n';
     writeFileSync(wf, w0.replace(onBlock, deep));
-    assert.equal(run().status, 0, '4つの空白の正しい書き方を拒否した：' + run().stderr);
+    assert.equal((await run()).status, 0, '4つの空白の正しい書き方を拒否した：' + (await run()).stderr);
     for (const rep of ['on:\n    push:\n      branches: ["**"]\n', 'on:\n    push:\n      tags: ["v*"]\n      branches: [main]\n', 'on:\n    push:\n      branches-ignore: [x]\n      branches: [main]\n', 'on:\n    push:\n', 'on:\n    push:\n      branches:\n        - main\n', 'on:\n    workflow_dispatch:\n    "push":\n      branches: [main]\n']) {
       writeFileSync(wf, w0.replace(onBlock, rep));
-      assert.notEqual(run().status, 0, `起動条件 ${JSON.stringify(rep)} を拒否していない`);
+      assert.notEqual((await run()).status, 0, `起動条件 ${JSON.stringify(rep)} を拒否していない`);
     }
     for (const rep of ['on: [push]\n', 'on: push\n', 'on: { push: { branches: [main] } }\n', 'on:\n  "push":\n    branches: [main]\n', "on:\n  'push':\n", 'on:\n  - push\n', 'on: [push, workflow_dispatch]\n']) {
       writeFileSync(wf, w0.replace(onBlock, rep));
-      assert.notEqual(run().status, 0, `起動条件 ${JSON.stringify(rep)} を拒否していない`);
+      assert.notEqual((await run()).status, 0, `起動条件 ${JSON.stringify(rep)} を拒否していない`);
     }
     writeFileSync(wf, w0);
     for (const f of ['.mcp.json', 'site/mcp.json', 'docs/CLAUDE.local.md', 'scripts/.aider.conf.yml', 'docs/SKILL.md', 'skills-lock.json']) {
       writeFileSync(join(tmp, f), '{}');
-      assert.notEqual(run().status, 0, `${f} を拒否していない`);
+      assert.notEqual((await run()).status, 0, `${f} を拒否していない`);
       rmSync(join(tmp, f));
     }
-    assert.equal(run().status, 0);
+    assert.equal((await run()).status, 0);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -954,13 +966,13 @@ test('運用者の PR で安全設計のファイルが変わるときは、本�
   }
 });
 
-test('確認・改装中の表示（ops/MAINTENANCE）と、見つからないページ（404.html）のリンクの直し', () => {
+slowTest('確認・改装中の表示（ops/MAINTENANCE）と、見つからないページ（404.html）のリンクの直し', async () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tmp = mkdtempSync(join(tmpdir(), 'ta-mt-'));
   try {
     cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/](\.git|_site|node_modules)([\\/]|$)/.test(src) });
-    const build = (env = {}) => spawnSync(process.execPath, [join(root, 'scripts/build.mjs'), '--offline'], { env: { ...process.env, TA_TARGET_ROOT: tmp, ...env }, encoding: 'utf8' });
-    let r = build({ SITE_URL: 'https://example.github.io/Tomoshibi-atlas/' });
+    const build = (env = {}) => spawnAsync(process.execPath, [join(root, 'scripts/build.mjs'), '--offline'], { env: { ...process.env, TA_TARGET_ROOT: tmp, ...env }, encoding: 'utf8' });
+    let r = (await build({ SITE_URL: 'https://example.github.io/Tomoshibi-atlas/' }));
     assert.equal(r.status, 0, r.stderr);
     assert.ok(!readFileSync(join(tmp, '_site/index.html'), 'utf8').includes('ただいま確認・改装中です'));
     const nf = readFileSync(join(tmp, '_site/404.html'), 'utf8');
@@ -968,12 +980,12 @@ test('確認・改装中の表示（ops/MAINTENANCE）と、見つからない�
     assert.ok(nf.includes('noindex'));
     writeFileSync(join(tmp, 'ops/MAINTENANCE'), '');
     // 公開と同じ組み立て（--offline なし）でも、確認・改装中のときは公的機関からの取得をせず（取得の障害で止まらず）切り替わる
-    const live = spawnSync(process.execPath, [join(root, 'scripts/build.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp, HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' }, encoding: 'utf8' });
+    const live = await spawnAsync(process.execPath, [join(root, 'scripts/build.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp, HTTPS_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9' }, encoding: 'utf8' });
     assert.equal(live.status, 0, '確認・改装中の組み立てが取得の障害で止まった：' + live.stderr);
     assert.ok(readFileSync(join(tmp, '_site/index.html'), 'utf8').includes('ただいま確認・改装中です'));
     // 旗（ops/MAINTENANCE）だけの変更でも公開の処理が動く
     assert.match(readFileSync(join(root, '.github/workflows/deploy.yml'), 'utf8'), /- 'ops\/MAINTENANCE'/);
-    r = build();
+    r = (await build());
     assert.equal(r.status, 0, r.stderr);
     assert.ok(readFileSync(join(tmp, '_site/index.html'), 'utf8').includes('ただいま確認・改装中です'), 'ops/MAINTENANCE で切り替わっていない');
     assert.ok(readFileSync(join(tmp, '_site/welfare-guide.html'), 'utf8').includes('福祉'), '説明ページが消えた');
@@ -1197,13 +1209,19 @@ test('働く人の暮らしとAI：ILOSTAT の SDMX と Eurostat の JSON-stat �
   assert.throws(() => parseEurostat(bad, ai, ids, now));
   assert.throws(() => parseEurostat({ class: 'collection' }, ai, ids, now));
 
+  // 半年ごとの値（最低賃金）：同じ年なら後の半年。年は4桁だけ。形の違う時期は異常
+  const mwEu = WORK_INDICATORS.find((x) => x.key === 'euMinWage');
+  const hy = (time) => ({ class: 'dataset', id: ['freq', 'currency', 'geo', 'time'], size: [1, 1, 2, time.length], dimension: { freq: one('S'), currency: one('PPS'), geo: { category: { index: { DE: 0, US: 1 } } }, time: { category: { index: Object.fromEntries(time.map((t, i) => [t, i])) } } }, value: { 0: 2100, 1: 2150, 2: 2190, 3: 1100 } });
+  assert.deepEqual(parseEurostat(hy(['2025-S2', '2026-S1', '2026-S2']), mwEu, ids, now).values, { DEU: [2190, 2026] });
+  assert.equal(parseEurostat(hy(['2025', '2026-S3', '2026-S2']), mwEu, ids, now).errors, 2);
+
   // 新しい指標は、名前の順の表と散布図の画面だけで使う（group: 'work'）。出典は許可リストにあるページ
-  assert.ok(WORK_INDICATORS.every((i) => i.group === 'work' && ['ilo', 'eurostat'].includes(i.provider)));
-  assert.ok(WORK_INDICATORS.every((i) => /^https:[/][/](ilostat[.]ilo[.]org[/]topics[/]|ec[.]europa[.]eu[/]eurostat[/]cache[/]metadata[/])/.test(i.source.url)));
+  assert.ok(WORK_INDICATORS.every((i) => i.group === 'work' && ['ilo', 'eurostat', 'wb'].includes(i.provider)));
+  assert.ok(WORK_INDICATORS.every((i) => /^https:[/][/](ilostat[.]ilo[.]org[/]topics[/]|data[.]worldbank[.]org[/]indicator[/]|ec[.]europa[.]eu[/]eurostat[/]cache[/]metadata[/])/.test(i.source.url)));
   const cfg = JSON.parse(readFileSync('scripts/allowed-sources.json', 'utf8'));
   for (const i of WORK_INDICATORS) {
-    assert.equal(cfg.enabledFetchers[i.key], true, i.key);
-    assert.match(cfg.fetchEndpoints[i.key], i.provider === 'ilo' ? /^https:[/][/]sdmx[.]ilo[.]org[/]rest[/]data[/]ILO,DF_/ : /^https:[/][/]ec[.]europa[.]eu[/]eurostat[/]api[/]dissemination[/]statistics[/]1[.]0[/]data[/]isoc_eb_ai[?]/);
+    assert.equal(cfg.enabledFetchers[i.key], i.provider !== 'ilo', i.key); // ILO は 2026-12-28 に止めた
+    assert.match(cfg.fetchEndpoints[i.key], i.provider === 'ilo' ? /^https:[/][/]sdmx[.]ilo[.]org[/]rest[/]data[/]ILO,DF_/ : /^https:[/][/]ec[.]europa[.]eu[/]eurostat[/]api[/]dissemination[/]statistics[/]1[.]0[/]data[/](isoc_eb_ai|earn_mw_cur|lfsa_ewhan2)[?]|^https:[/][/]api[.]worldbank[.]org[/]v2[/]country[/]all[/]indicator[/]per_allsp[.]cov_pop_tot[?]/);
   }
   const off = await buildCompare({ countryIds: ids, offline: true, now: new Date(now) });
   assert.ok(WORK_INDICATORS.every((w) => off.indicators.find((i) => i.key === w.key)?.group === 'work'));
@@ -1320,6 +1338,10 @@ test('週次のリンク確認（2026-11。2026-12 に5週へ）：5つのまと
   // 国の基本情報のリンク（JS が組み立てる）も、週次の確認の対象に入っている（2026-11-24）
   assert.ok([...urls.values()].some((w) => /^profile [A-Z]{3} mofa$/.test(w)) && [...urls.values()].some((w) => /^profile [A-Z]{3} tourism$/.test(w)));
   assert.equal(groupOfWhere('profile FRA mofa'), 3);
+  // 今日の世界の観光の入口・国立公園・世界遺産も、どれも確認の対象に入る。画面に出していない観光局（hold）は入らない
+  for (const row of LOCAL) for (const u of row.slice(0, 3)) assert.ok(urls.has(u), u);
+  for (const x of [...PARKS, ...HERITAGE]) assert.ok(urls.has(x.url), x.url);
+  for (const c of Object.values(JSON.parse(readFileSync(new URL('../data/curated/country-profiles.json', import.meta.url), 'utf8')).countries)) if (c.tourism?.hold) assert.ok(!urls.has(c.tourism.url), c.tourism.url);
   // 5週続けると、5つのまとまりをすべて1回ずつ調べる（2026-12 に4週から変更）
   const weeks = [0, 7, 14, 21, 28].map((d) => groupForDate(new Date(Date.UTC(2026, 10, 23) + d * 86400000)));
   assert.deepEqual([...weeks].sort(), [1, 2, 3, 4, 6]);
@@ -1608,12 +1630,22 @@ test('毎時の公開（2026-12）：情報源ごとの間隔・失敗が続い�
   assert.deepEqual(carriedItems(null, 'fsaNews'), []);
 });
 
-test('毎時の公開（2026-12）：deploy.yml は毎時43分と予備の13分・書き込み権限なし・自己テストは毎回', () => {
+test('毎時の公開（2026-12）：deploy.yml は毎時43分と予備の13分・書き込み権限なし・自己テストは1日1回と、手動・main の更新のとき', () => {
   const y = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
   assert.match(y, /- cron: '43 \* \* \* \*'/);
   assert.doesNotMatch(y, /cron: '43 3,15/);
   assert.match(y, /- cron: '13 \* \* \* \*'/);
-  assert.match(y, /- name: Self test\n\s+run: node scripts\/test\.mjs/);
+  // 自己テストは、「省く」とはっきり決まった定時の回だけ省く。ほかの検査に条件は付けない
+  assert.match(y, /- name: Self test\n\s+if: \$\{\{ needs\.gate\.outputs\.full != 'false' \}\}\n\s+run: node scripts\/test\.mjs/);
+  for (const s of ['check-privacy', 'check-history', 'check-repo', 'validate-data']) assert.doesNotMatch(y.slice(0, y.indexOf(`run: node scripts/${s}.mjs`)).split(/\n\s+- (?:name|uses):/).at(-1), /\bif:/, s);
+  const sha = 'a'.repeat(40), at = (h) => ({ commit: sha, at: new Date(Date.parse('2026-12-23T10:13:00Z') - h * 36e5).toISOString() }), n0 = Date.parse('2026-12-23T10:13:00Z');
+  assert.equal(needsFullTest('schedule', at(3), sha, n0), false);
+  for (const ev of ['push', 'workflow_dispatch', '']) assert.equal(needsFullTest(ev, at(3), sha, n0), true);
+  for (const bad of [null, {}, at(23.6), at(-1), { commit: sha, at: 'x' }, { commit: 'b'.repeat(40), at: at(3).at }]) assert.equal(needsFullTest('schedule', bad, sha, n0), true);
+  for (const bad of ['', undefined, 'main']) assert.equal(needsFullTest('schedule', { commit: bad, at: at(3).at }, bad, n0), true);
+  assert.deepEqual(testedRecord('true', null, sha, '2026-12-23T10:13:00.000Z'), { commit: sha, at: '2026-12-23T10:13:00.000Z' });
+  assert.deepEqual(testedRecord('false', at(3), sha, 'x'), at(3)); // 省いた回は、前の時刻のまま（のばさない）
+  for (const [f, p, s] of [['false', { commit: 'b'.repeat(40), at: at(3).at }, sha], ['', null, sha], ['true', null, 'x'], ['false', { commit: sha, at: '<b>' }, sha]]) assert.equal(testedRecord(f, p, s, 'x'), null);
   assert.match(y, /build:\n\s+needs: gate\n/);
   const now = Date.parse('2026-12-23T10:13:00Z');
   assert.equal(shouldPublish('schedule', '2026-12-23T09:44:00Z', now), false); // 43分の回が動いていれば、予備は何もしない
@@ -1970,6 +2002,12 @@ test('今日の世界：非営利の情報源は、決めたサイト・決め�
   assert.deepEqual(got.map((i) => i.url), [O + 'in-ethiopia-read']);
   assert.equal(got[0].source, 'Our World in Data');
   assert.deepEqual(cleanOpenNews(got, now), got); // 公開中の分を読み直しても同じ
+  // Futurity：追跡用の文字を外し、1つの情報源で埋まらないよう6件まで。止めた SciDev.Net は、公開中の分も出さない
+  const fu = OPEN_SOURCES.find((s) => s.key === 'futurityNews'), F = 'https://www.futurity.org/';
+  const many = inspectOpenNews(fu, atom(Array.from({ length: 9 }, (_, i) => [`Study ${i}`, `${F}study-number-335690${i}/?utm_source=rss&amp;utm_medium=rss`, D]).concat([['About', F + 'about/', D], ['Q', F + 'study-x-3356999/?p=1', D]])), now);
+  assert.equal(many.length, 6);
+  assert.ok(many.every((x) => !x.url.includes('?') && x.source === 'Futurity'));
+  assert.deepEqual(cleanOpenNews([{ ...got[0], url: 'https://www.scidev.net/global/news/some-news/', source: 'SciDev.Net' }], now), []);
   assert.deepEqual(cleanOpenNews([{ ...got[0], url: 'https://www.scidev.net/global/opinions/some-opinion/', source: 'SciDev.Net' }], now), []);
   assert.deepEqual(cleanOpenNews('x', now), []);
   assert.throws(() => inspectOpenNews(OPEN_SOURCES[0], '<html>', now));
@@ -2012,19 +2050,30 @@ test('公開の相談電話は、決めたページの決めた番号だけ、�
   assert.ok(scanText(dropPublicTel('site/about.html', `電話 ${ok}`)).includes('電話番号らしき数字'));
 });
 
-test('季節の演出：決めた日にだけ出て、どの演出にも3つの言い方の文と絵がある', () => {
+test('季節の演出：決めた日にだけ出て、どの演出にも3つの言い方の文と絵がある', async () => {
   const at = (y, m, d) => seasonFor(new Date(y, m - 1, d, 12));
-  const want = [[2026, 12, 23, null], [2026, 12, 24, 'christmas'], [2026, 12, 25, 'christmas'], [2026, 12, 26, null], [2026, 12, 28, null], [2026, 12, 29, 'yearend'], [2026, 12, 31, 'yearend'], [2027, 1, 1, 'newyear'], [2027, 1, 3, 'newyear'], [2027, 1, 4, null], [2027, 2, 14, 'kindness'], [2027, 2, 5, null], [2027, 2, 6, 'lunar'], [2027, 2, 7, 'lunar'], [2027, 2, 8, null], [2027, 3, 20, 'spring'], [2027, 3, 21, 'spring'], [2027, 5, 5, 'carp'], [2027, 5, 20, 'vesak'], [2027, 9, 21, 'peace'], [2027, 10, 10, 'mind'], [2027, 3, 10, 'crescent'], [2027, 10, 28, 'diya'], [2027, 10, 29, 'diya'], [2027, 10, 31, 'lantern'], [2027, 12, 25, 'christmas'], [2027, 12, 26, 'candles'], [2027, 12, 29, 'yearend'], [2027, 12, 21, 'solstice'], [2027, 12, 23, null], [2027, 4, 22, 'earthday'], [2027, 7, 7, 'stars'], [2027, 9, 15, 'moon'], [2028, 10, 3, 'moon'], [2027, 10, 31, 'lantern'], [2027, 11, 1, null], [2027, 1, 24, 'baobab'], [2027, 4, 12, null], [2027, 4, 13, 'water'], [2027, 4, 15, 'water'], [2027, 5, 21, 'kites'], [2027, 6, 8, 'ocean'], [2027, 6, 21, 'midsummer'], [2027, 6, 25, 'matariki'], [2030, 6, 21, 'matariki'], [2027, 7, 30, 'balloons'], [2027, 10, 16, 'harvest'], [2027, 11, 20, 'boats'], [2027, 12, 11, 'aurora']];
+  const want = [[2026, 12, 23, null], [2026, 12, 24, 'christmas'], [2026, 12, 25, 'christmas'], [2026, 12, 26, 'cotton'], [2026, 12, 28, null], [2027, 1, 27, 'cotton'], [2027, 9, 11, 'cotton'], [2027, 11, 21, 'cotton'], [2027, 11, 14, null], [2033, 11, 20, 'boats'], [2027, 12, 26, 'cotton'], [2027, 12, 27, 'candles'], [2026, 12, 29, 'yearend'], [2026, 12, 31, 'yearend'], [2027, 1, 1, 'newyear'], [2027, 1, 3, 'newyear'], [2027, 2, 14, 'kindness'], [2027, 2, 5, null], [2027, 2, 6, 'lunar'], [2027, 2, 7, 'lunar'], [2027, 2, 8, null], [2027, 3, 20, 'spring'], [2027, 3, 21, 'spring'], [2027, 5, 5, 'carp'], [2027, 5, 20, 'vesak'], [2027, 9, 21, 'peace'], [2027, 10, 10, 'mind'], [2027, 3, 10, 'crescent'], [2027, 10, 28, 'diya'], [2027, 10, 29, 'diya'], [2027, 10, 31, 'lantern'], [2027, 12, 25, 'christmas'], [2027, 12, 29, 'yearend'], [2027, 12, 21, 'solstice'], [2027, 12, 23, null], [2027, 4, 22, 'earthday'], [2027, 7, 7, 'stars'], [2027, 9, 15, 'moon'], [2028, 10, 3, 'moon'], [2027, 10, 31, 'lantern'], [2027, 11, 1, null], [2027, 1, 24, 'baobab'], [2027, 4, 12, null], [2027, 4, 13, 'water'], [2027, 4, 15, 'water'], [2027, 5, 21, 'kites'], [2027, 6, 8, 'ocean'], [2027, 6, 21, 'midsummer'], [2027, 6, 25, 'matariki'], [2030, 6, 21, 'matariki'], [2027, 7, 30, 'balloons'], [2027, 10, 16, 'harvest'], [2027, 11, 20, 'boats'], [2027, 12, 11, 'aurora']];
   for (const [y, m, d, id] of want) assert.equal(at(y, m, d), id, `${y}-${m}-${d}`);
   // 見ている人の時計の日付で決まる（日の変わり目の前後）
   assert.equal(seasonFor(new Date(2026, 11, 23, 23, 59, 59)), null);
   assert.equal(seasonFor(new Date(2026, 11, 24, 0, 0, 0)), 'christmas');
   assert.equal(sceneFor(new Date(2026, 11, 23, 12)), 'welcome'); // 決まった日でなければ、ふだんの絵
   assert.equal(sceneFor(new Date(2026, 11, 24, 12)), 'christmas');
-  const src = readFileSync('site/js/season.js', 'utf8');
-  for (const id of new Set(['welcome', ...want.map((w) => w[3]).filter(Boolean)])) {
+  const src = readFileSync('site/js/season.js', 'utf8'), parts = /\n(?:export )?const PARTS = \{/.test(src); // 絵は1枚ずつ別のファイル（season-◯◯.js）。その日の1枚だけを読む
+  const ids = parts ? [...src.matchAll(/\n {2}(\w+): \(\) => import\('\.\/season-\1\.js'\),/g)].map((m) => m[1]) : [];
+  if (parts) {
+    const S = await import('../site/js/season-days.js');
+    assert.ok(ids.length >= 45 && new Set(ids).size === ids.length);
+    for (const id of new Set([...S.RANGES.map((r) => r.id), ...Object.keys(S.DAY_TABLES), 'welcome', 'cotton', 'dawn', 'dusk', 'latenight'])) assert.ok(ids.includes(id), id);
+    for (const [y, m, d, id] of [[2027, 1, 4, 'braille'], [2028, 2, 29, 'whales'], [2027, 3, 3, 'eyes'], [2027, 4, 2, 'sparks'], [2027, 4, 14, 'water'], [2027, 5, 16, 'lights'], [2027, 7, 20, 'earthrise'], [2027, 8, 12, 'perseids'], [2027, 9, 23, 'ripples'], [2027, 10, 1, 'tree'], [2031, 10, 1, 'moon'], [2027, 10, 25, 'birthday'], [2027, 11, 11, 'teacups'], [2027, 12, 3, 'paths'], [2029, 12, 3, 'candles']]) assert.equal(at(y, m, d), id, `${y}-${m}-${d}`);
+    for (const [h, id] of [[2, 'latenight'], [5, 'dawn'], [8, 'cotton'], [16, 'cotton'], [18, 'dusk'], [20, 'cotton'], [23, 'latenight']]) assert.equal(sceneFor(new Date(2027, 8, 11, h)), id); // 綿毛の草原は、時刻限定の絵に先をゆずる
+    for (let i = 0; i < 1461; i++) { const d = new Date(2027, 0, 1 + i, 12); if (!seasonFor(d)) assert.equal(sceneFor(d), 'welcome'); } // 決まった日でない昼は、かならず、ふだんの絵
+    assert.equal(S.hourFor(new Date(2027, 5, 9, 17, 0)), 'dusk'); assert.equal(S.hourFor(new Date(2027, 5, 9, 18, 59)), 'dusk'); assert.equal(S.hourFor(new Date(2027, 5, 9, 19, 0)), null);
+  }
+  for (const id of new Set(['welcome', ...ids, ...want.map((w) => w[3]).filter(Boolean)])) {
     assert.match(src, new RegExp(`\\n  ${id}: \\{ ja: '[^']+', kana: '[ぁ-んァ-ヶー、。 ]+', en: '[^']+' \\}`), id);
-    assert.match(src, new RegExp(`\\n  ${id}: \\(E, d\\) =>`), id);
+    if (!parts) assert.match(src, new RegExp(`\\n  ${id}: \\(E, d\\) =>`), id);
+    else { const one = readFileSync(`site/js/season-${id}.js`, 'utf8'); assert.match(one, /\nexport default \(E, d\) => /, id); assert.ok(!/fetch\(|localStorage|sessionStorage|cookie|geolocation|XMLHttpRequest|sendBeacon/.test(one), id); }
   }
   // 送信・保存・時計以外の情報は使わない
   assert.ok(!/fetch\(|localStorage|sessionStorage|cookie|geolocation|XMLHttpRequest|sendBeacon/.test(src));
@@ -2064,6 +2113,17 @@ test('各ページのメニュー：関係するページの表の行き先が�
     assert.notEqual(k, page);
     if (!['museum', 'space'].includes(k)) for (const x of ['.html', '.en.html']) assert.ok(existsSync(`site/${k}${x}`), `site/${k}${x}`);
   }
+});
+
+test('美術館の言葉のファイル（words.js・book-lines.js）：日英がそろい、ページから読まれている', () => {
+  const M = 'site/museum/', dirs = readdirSync(M).filter((d) => existsSync(`${M}${d}/words.js`)); assert.ok(dirs.length >= 5);
+  const read = (file, key) => { const w = {}; new Function('window', readFileSync(file, 'utf8'))(w); return w[key]; };
+  const pair = (v, at) => { for (const k of ['ja', 'en']) assert.ok(typeof v[k] === 'string' ? v[k].trim() : v[k]?.main && Array.isArray(v[k].sub), `${at} の ${k} がない`); };
+  for (const d of dirs) {
+    for (const [k, list] of Object.entries(read(`${M}${d}/words.js`, 'MU_WORDS'))) { assert.ok(list.length > 0, `${d} の ${k} が空`); list.forEach((v, i) => pair(v, `${d} の ${k} の ${i + 1} 行目`)); }
+    for (const f of ['index.html', 'index.en.html']) assert.match(readFileSync(`${M}${d}/${f}`, 'utf8'), /<script src="words\.js"><\/script>\n<script src="(?:scene|sleep-city)\.js">/);
+  }
+  read(`${M}snow-keeping-room/book-lines.js`, 'SNOW_BOOK').forEach((v, i) => pair(v, `book-lines の ${i + 1} 行目`));
 });
 
 test('夜の港・星空の散歩道：日英で同じ場所・同じ話・同じ出典がそろっている', () => {
@@ -2245,6 +2305,7 @@ test('期間限定の表示：終わりの日時を過ぎたら消え、記録�
   assert.ok(applyUntilBlocks(page, Date.parse('2026-12-25T12:00:00Z')).includes('期間中'));
   const off = applyUntilBlocks(page, Date.parse('2026-12-25T14:00:00Z'));
   assert.ok(!off.includes('期間中') && !off.includes('until') && off.includes('前') && off.includes('後'));
+  assert.ok(applyUntilBlocks(page, Date.parse('2026-12-25T12:00:00Z')).includes('data-until="2026-12-25T13:00:00.000Z"')); // 画面の側でも消えるように、終わりの時刻が入る
   assert.throws(() => applyUntilBlocks('<!-- until:2026-12-25T22:00 --><p>閉じ忘れ</p>', 0));
   assert.throws(() => applyUntilBlocks('<!-- until:あした --><p>x</p><!-- /until -->', 0));
 });
@@ -2267,19 +2328,76 @@ test('今日の世界：各地のイベントは、自治体の公式のリン�
   for (const u of ['http://www.city.example.lg.jp/', 'https://lg.jp.example.com/', 'https://u:p@www.city.example.lg.jp/', 'https://www.city.example.lg.jp:8443/', 'https://www.city.example.lg.jp/?next=//x', 'javascript:alert(1)']) assert.equal(safeUrl(u), '', u);
   const base = { name: '冬のあかりまつり', startDate: '2026-12-27', endDate: '2026-12-28', municipalityCode: '401005', cityName: '北九州市', placeName: '中央公園', overview: '<b>点灯</b>と音楽', url: 'https://www.city.example.lg.jp/a.html' };
   const e = readEvent(base, '2026-12-25');
-  assert.deepEqual([e.pref, e.about.includes('<'), e.url], [40, false, base.url]);
+  assert.deepEqual([e.pref, 'about' in e, e.url], [40, false, base.url]); // 紹介文は使わない
   assert.equal(readEvent({ ...base, name: '年金相談会' }, '2026-12-25'), null);
   assert.equal(readEvent({ ...base, startDate: '2026-12-01', endDate: '2026-12-02' }, '2026-12-25'), null);
-  assert.equal(readEvent({ ...base, overview: `申込は ${['093', '000', '0000'].join('-')} まで` }, '2026-12-25').about, '');
+  for (const [startDate, endDate] of [['2027-02-30', ''], ['2026-13-01', ''], ['2026-12-27', '2026-12-20'], ['2026-12-27', '年末まで']]) assert.equal(readEvent({ ...base, startDate, endDate }, '2026-12-25'), null, startDate + endDate); // 実在しない日付・終わりが先の期間は使わない
   const many = Array.from({ length: 40 }, (_, i) => ({ ...e, name: `催し${String.fromCharCode(0x3042 + i)}` }));
   assert.ok(pickEvents(many).length <= 6);
+  // 公開の多い都道府県があっても、ほかの都道府県の枠は残る
+  const wide = Array.from({ length: 300 }, (_, i) => ({ ...e, pref: i < 280 ? 13 : 1 + (i % 9), code: String(100000 + i), from: `2026-12-${String(26 + (i % 5))}`, to: '2026-12-31', name: `催し${String.fromCharCode(0x4e00 + i)}` })), got = pickEvents(wide);
+  assert.ok(got.filter((x) => x.pref === 13).length <= 15); assert.equal(new Set(got.map((x) => x.pref)).size, 10);
+  // 全部の都道府県が毎日たくさん公開しても、どの県も残り、最後の日まで届く
+  const full = Array.from({ length: 47 * 21 * 3 }, (_, i) => ({ ...e, pref: 1 + (i % 47), code: String(100000 + i), from: new Date(Date.UTC(2026, 11, 25 + (Math.floor(i / 47) % 21))).toISOString().slice(0, 10), to: '2027-01-20', name: `催し${String.fromCharCode(0x4e00 + i)}` })), all = pickEvents(full);
+  assert.equal(all.length, 160); assert.equal(new Set(all.map((x) => x.pref)).size, 47); assert.ok(all.every((x, i) => !i || all[i - 1].from <= x.from));
   // 0件の日（年末年始など）があっても、ほかの日の分は使う。知らない形なら止める
   const { fetchEvents } = await import('./fetch-events.mjs'), none = { metadata: { api: 'event', selectType: 'DATA', totalCount: 0 } };
   const day = (u) => new URL(u).searchParams.get('startDate');
   assert.equal((await fetchEvents({ today: '2026-12-27', get: async (u) => (day(u) === '2026-12-28' ? { metadata: { totalCount: 1 }, resultsets: { features: [{ properties: { ...base, startDate: '2026-12-28' } }] } } : none) })).length, 1);
   await assert.rejects(fetchEvents({ today: '2026-12-27', get: async () => ({ metadata: {} }) }));
   assert.ok(!readEvent({ ...base, placeName: `会場 ${['093', '000', '0000'].join('-')}` }, '2026-12-25').place.includes('0000')); // 場所の欄に電話番号があれば、場所ごと載せない
+  // 公開元の自治体の名前：市区町村の形のものだけ。県が公開したもの（空）は県の名前、おかしな文字は出さない
+  assert.equal(readEvent({ ...base, municipalityName: '北九州市' }, '2026-12-25').org, '北九州市');
+  assert.equal(readEvent({ ...base, municipalityName: '' }, '2026-12-25').org, '福岡県');
+  assert.equal(readEvent({ ...base, municipalityName: '<b>x</b>' }, '2026-12-25').org, '');
+  assert.equal(cleanEvents([{ ...e, org: 'https://example.com' }], '2026-12-25')[0].org, '');
   assert.deepEqual(cleanEvents([{ ...e, pref: 99 }, null, { ...e, to: '2020-01-01' }], '2026-12-25'), []);
+});
+
+test('季節もの：季節の間だけ出て、外れると消え、次の季節にまた出る。過去の記録にはいつも残る', async () => {
+  const { seasonEnd } = await import('./lib/temporary.mjs'), t = (s) => Date.parse(s + '+09:00'), doc = { schemaVersion: 1, items: [{ id: 'a', season: '04-20/10-31' }, { id: 'b', season: '11-01/03-31' }] }, items = [{ id: 'a' }, { id: 'b' }];
+  assert.equal(seasonEnd('04-20/10-31', t('2026-12-28T12:00')), 0);
+  assert.equal(seasonEnd('04-20/10-31', t('2027-10-31T23:59')), t('2027-11-01T00:00'));
+  assert.equal(seasonEnd('11-01/03-31', t('2026-12-28T12:00')), t('2027-04-01T00:00'));
+  assert.equal(seasonEnd('11-01/03-31', t('2027-02-10T00:00')), t('2027-04-01T00:00'));
+  for (const x of ['4-20/10-31', '02-30/03-01', '04-20/04-20', '', '13-01/02-01']) assert.equal(seasonEnd(x, 0), null, x);
+  const at = (s) => { const r = splitTemporary(items, doc, t(s)); return [r.live.map((x) => x.id).join(), r.archive.length]; };
+  assert.deepEqual([at('2026-12-28T12:00'), at('2027-07-01T12:00'), at('2027-12-01T12:00')], [['b', 2], ['a', 2], ['b', 2]]);
+  assert.deepEqual(pruneList(doc, t('2030-01-01T00:00')), []);
+  assert.deepEqual(validateTemporary(doc, ['a', 'b'], ['a']), []); // 季節ものは消えてなくならないので、ほかのページが使っていてもよい
+  assert.ok(validateTemporary({ schemaVersion: 1, items: [{ id: 'a', until: '2027-01-01T00:00', season: '04-20/10-31' }] }, ['a']).length);
+  const html = '<!-- until:season 04-20/10-31 --><p>夏</p><!-- /until --><p>いつも</p>';
+  assert.equal(applyUntilBlocks(html, t('2026-12-28T12:00')), '<p>いつも</p>');
+  assert.ok(applyUntilBlocks(html, t('2027-07-01T12:00')).startsWith('<p data-until="2027-10-31T15:00:00.000Z">夏'));
+});
+
+test('管理人のひとこと：0件でも通り、リンク・知らない項目・順番の誤り・英語の抜けは止まる', () => {
+  assert.deepEqual(validateOperatorNotes(), []);
+  const ok = { date: '2026-12-28', text: { ja: 'ゆっくり直しています', en: 'Taking it slowly' } }, run = (...entries) => validateOperatorNotesDoc({ schemaVersion: 1, entries });
+  assert.deepEqual(run(ok, ok), []);
+  for (const bad of [{ ...ok, by: 'x' }, { ...ok, date: '2099-01-01' }, { ...ok, text: { ja: 'あ' } }, { ...ok, text: { ja: '見て https://example.com/', en: 'x' } }]) assert.ok(run(bad).length);
+  assert.ok(run(ok, { ...ok, date: '2026-12-01' }).length);
+});
+
+test('管理人のひとこと：人を傷つける言葉は書き方を変えても止まり、ふつうの言葉は止めない。前の文は一字も変えられない', async () => {
+  const { noteProblems, words, plainWord } = await import('./lib/note-words.mjs'), { changedNotes } = await import('./lib/history.mjs');
+  for (const l of Object.values(words())) for (const w of l.map(plainWord)) assert.ok(noteProblems(`きょうは ${w} です`).length, w);
+  const w = words()['人をおどす・傷つける言葉'][0];
+  assert.ok(noteProblems([...w].join(' ')).length); assert.ok(noteProblems([...w].join('・')).length);
+  for (const s of ['静かな夜に、少しずつ直しています。', '海外の人にも伝えたい。考えたことを、灯りのように置いておきます。', '見えたもの、消えた星、教えたこと。', '霧の朝、かすかな光。はげましの声をありがとう。', '今年もあと3日。よいお年を。', '困っている人のそばに、灯りを。', '子どもりんごの木のかたわらで、ページをめくらないまま眠る。', '郷土人形とハゲタカ、カスタネット。ところで、少しね、休みます。']) assert.deepEqual(noteProblems(s), [], s);
+  for (const s of ['Fixing things little by little, on a quiet night.', 'Thank you for reading in Japan and elsewhere.', 'A skill for a rainy day.']) assert.deepEqual(noteProblems(s, 'en'), [], s);
+  assert.ok(noteProblems('あ'.repeat(121)).length); assert.ok(noteProblems('あ\nい\nう\nえ\nお\nか').length);
+  const e = (date, ja, en = 'x') => ({ date, text: { ja, en } }), a = [e('2026-12-28', 'ひとつめ'), e('2026-12-28', 'ふたつめ')];
+  assert.deepEqual(changedNotes(a, [...a, e('2026-12-29', 'みっつめ')]), []);
+  for (const b of [[a[1], a[0]], [a[0]], [a[0], e('2026-12-28', 'ふたつめ', 'y')], [e('2026-12-28', 'ひとつめ。'), a[1]], [a[0], e('2026-12-28', '間に'), a[1]]]) assert.ok(changedNotes(a, b).length);
+});
+
+test('今日の世界：地元の入口はどの都道府県も3つで、近い見どころは区域から近い順に並ぶ', async () => {
+  const { nearestSights } = await import('../site/js/today-places.js'), { AREAS } = await import('../site/js/jma-areas.js');
+  assert.equal(LOCAL.length, 47);
+  assert.equal(new Set(LOCAL.map((l) => l[2])).size, 47);
+  for (const l of LOCAL) { assert.equal(l.length, 4); assert.ok(l.slice(0, 3).every((u) => u.startsWith('https://'))); assert.match(l[3], /^[-TA]{2}$/); }
+  for (const a of AREAS) { const s = nearestSights(a.at[0]); assert.equal(s.length, PARKS.length + HERITAGE.length); assert.ok(s.every((x, i) => Number.isFinite(x.km) && (!i || x.km >= s[i - 1].km)), a.code); }
 });
 
 test('ともしび道具箱：日英で同じ道具がそろい、プログラムが使う欄が全部あり、紙の余白が残る', () => {
@@ -2412,7 +2530,7 @@ test('見直しの時期：過ぎたものだけを知らせる', async () => {
   const load = (y) => (f) => {
     if (f.endsWith('today-life.js')) return "export const CHECKED_AT = '2026-12-26';";
     if (f.endsWith('today-extra.js')) return "const SKY = [\n  ['2027-02-20', 'x'],\n];";
-    if (f.includes('country-help')) return 'Each source page was opened and checked on 26 December 2026.';
+    if (f.includes('country-help')) return 'Each source page was opened and checked on December 26, 2026.';
     if (f.includes('kokoro-care')) return `<p data-yearend="${y}">`;
     if (f.endsWith('season-days.js')) return `CRESCENT_DAYS = new Set(['${y + 1}-310']); DIYA_DAYS = new Set(['${y + 1}-1028']);`;
     if (f === 'site/about.html') return '<p data-reviewed="2026-12-24">';
@@ -2422,6 +2540,12 @@ test('見直しの時期：過ぎたものだけを知らせる', async () => {
   };
   assert.deepEqual(upkeep('2026-12-28', load(2026)), []);
   assert.match(upkeep('2027-02-10', load(2026)).join(), /今夜の空.*インフルエンザ/);
+  // 季節の絵の日付：表の期限・重なり
+  const { seasonDue } = await import('./check-upkeep.mjs'), T = { DAY_TABLES: { moon: new Set(['2030-912', '2031-1001']), crescent: new Set(['2027-310']) }, RANGES: [{ id: 'tree', from: 1001, to: 1001 }, { id: 'mind', from: 1010, to: 1010 }] };
+  assert.deepEqual(seasonDue('2027-01-01', T), []); // 2031-1001 は、どちらを出すか決めてある
+  assert.match(seasonDue('2030-01-01', T).join(), /moon.*2031年まで/);
+  assert.match(seasonDue('2027-01-01', { ...T, DAY_TABLES: { moon: new Set(['2031-1010']) } }).join(), /重なっている：2031-1010/);
+  assert.match(seasonDue('2027-01-01', { ...T, RANGES: [...T.RANGES, { id: 'x', from: 1009, to: 1011 }] }).join(), /mind と x/);
   const late = upkeep('2027-12-26', load(2026));
   assert.equal(late.filter((x) => /前に確かめたのは/.test(x)).length, REVIEWS.length);
   assert.equal(late.filter((x) => /年末年始/.test(x)).length, 2);
@@ -2500,6 +2624,23 @@ test('セキュリティ対策の記録の出典は、英語の画面では英�
   const log = JSON.parse(readFileSync(new URL('../data/curated/security-log.json', import.meta.url), 'utf8'));
   for (const e of log.entries) for (const s of e.sources) assert.ok(!/[ぁ-んァ-ヶ一-龥]/.test(sourceName(s.name, 'en')), `${s.name}：site/js/source-name.js の対応表に英語名を足す`);
 });
+test('音の出口：音を出す部品は、スピーカーへ直接つながず sound-exit.js を通す（閉じたときの雑音を防ぐ）', () => {
+  const dir = fileURLToPath(new URL('../site/', import.meta.url)), files = readdirSync(dir, { recursive: true }).map(String);
+  const js = files.filter((f) => f.endsWith('.js') && !f.endsWith('sound-exit.js')), bad = [], makers = new Set();
+  for (const f of js) {
+    const s = readFileSync(join(dir, f), 'utf8');
+    if (/connect\(\s*\w+\.destination\s*\)/.test(s)) bad.push(`${f}: 直接つないでいる`);
+    if (/TomoshibiSound\.exit\(/.test(s)) makers.add(f.split(/[\\/]/).pop());
+  }
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    const src = [...readFileSync(join(dir, f), 'utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1].split('/').pop());
+    const exit = src.indexOf('sound-exit.js'), first = src.findIndex((x) => makers.has(x));
+    if (first >= 0 && (exit < 0 || exit > first)) bad.push(`${f}: sound-exit.js を先に読んでいない`);
+  }
+  assert.ok(makers.size >= 7, String(makers.size));
+  assert.deepEqual(bad, []);
+});
+
 test('全ページの整合性：内部のリンクと # の行き先・日英の組・免責事項への入口', async () => {
   const { addPageNote } = await import('./lib/page-note.mjs');
   const { readdirSync, existsSync } = await import('node:fs');
@@ -2526,8 +2667,153 @@ test('全ページの整合性：内部のリンクと # の行き先・日英�
   assert.equal(addPageNote('x.html', once), once);
 });
 
-for (const [name, fn] of queue) {
-  await fn();
+test('前のページへ戻る矢印：トップと保守中の画面のほかは、どのページにもある（2026-12-28）', () => {
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(join(d, x.name)) : x.name.endsWith('.html') ? [join(d, x.name)] : []));
+  const site = fileURLToPath(new URL('../site', import.meta.url));
+  for (const f of walk(site)) {
+    const name = f.slice(site.length + 1).replace(/\\/g, '/');
+    if (['index.html', 'maintenance.html'].includes(name)) continue;
+    assert.match(readFileSync(f, 'utf8'), /<script src="[^"]*js\/back\.js" defer>/, name);
+  }
+});
+
+test('文の終わりの折り返し：数と単位の間、カタカナの言葉の途中では分けない（2026-12-28）', async () => {
+  const { tailOf } = await import('../site/js/tail.js');
+  for (const s of ['見出しを集めたのは2026年4月です。', 'もっと見るを押すと、最大で10件まで。', '入口はマイナポータルサイト']) {
+    const t = tailOf(s), head = s.slice(0, s.length - t.length);
+    assert.ok(!(t && /[0-9]$/.test(head) && /^[年月日件]/.test(t)), `${head}｜${t}`);
+    assert.ok(!(t && /(?:^|[^ァ-ヶー])[ァ-ヶー]{1,2}$/.test(head) && /^[ァ-ヶー]/.test(t)), `${head}｜${t}`);
+  }
+});
+
+test('音の出口：遅れて動きだした音は止め直す。押し直せば必ず聞こえる。タイマーは隠れていても鳴る（2026-12-28）', async () => {
+  const code = readFileSync(new URL('../site/js/sound-exit.js', import.meta.url), 'utf8');
+  const make = (keep) => {
+    const L = {}, on = (o) => (t, f) => ((o[t] ||= []).push(f)), W = {}, D = {}, C = {};
+    const param = () => { let v = 1; return { get value() { return v; }, set value(x) { v = x; }, cancelScheduledValues() {}, setValueAtTime(x) { v = x; }, linearRampToValueAtTime(x) { v = x; }, setTargetAtTime(x) { v = x; } }; };
+    const gains = [], wait = [];
+    const ctx = { state: 'running', currentTime: 0, destination: {}, baseLatency: 0, createGain: () => { const g = { gain: param(), connect() {} }; gains.push(g); return g; }, addEventListener: on(C),
+      resume: () => new Promise((r) => wait.push(() => { ctx.state = 'running'; (C.statechange || []).forEach((f) => f()); r(); })), suspend: () => { ctx.state = 'suspended'; (C.statechange || []).forEach((f) => f()); return Promise.resolve(); } };
+    const doc = { hidden: false, documentElement: { lang: 'ja' }, readyState: 'loading', addEventListener: on(D), getElementById: () => null, querySelector: () => null };
+    const win = { addEventListener: on(W) };
+    new Function('window', 'document', 'location', 'performance', code)(win, doc, { href: 'https://example.jp/' }, performance);
+    const out = win.TomoshibiSound.exit(ctx, { isOn: () => true, keep });
+    return { ctx, out, wait, gain: () => gains[0].gain.value, see: (h) => { doc.hidden = h; D.visibilitychange.forEach((f) => f()); }, L };
+  };
+  const later = (ms) => new Promise((r) => setTimeout(r, ms));
+  const a = make();
+  a.see(true); await later(160); assert.equal(a.ctx.state, 'suspended');
+  a.see(false); a.see(true); a.wait.splice(0).forEach((f) => f()); await later(160); // 戻る途中で、また隠した
+  assert.equal(a.ctx.state, 'suspended'); assert.equal(a.gain(), 0);
+  a.see(false); a.wait.splice(0).forEach((f) => f()); await later(20); assert.equal(a.gain(), 1);
+  a.out.hold(); await later(160); a.out.free(); a.wait.splice(0).forEach((f) => f()); await later(20); assert.equal(a.gain(), 1);
+  const t = make(() => true); t.see(true); await later(160); assert.equal(t.ctx.state, 'running');
+});
+
+test('戻る矢印：このサイトのページだけへ戻る。前がほかのサイト・同じページの目次だけのときは、地球儀のページへ（2026-12-29）', async () => {
+  const code = readFileSync(new URL('../site/js/back.js', import.meta.url), 'utf8');
+  const O = 'https://example.org', here = `${O}/atlas/a.html`;
+  const run = ({ entries, referrer = '', len = 5, lang = 'ja' }) => {
+    let click = null;
+    const log = [], el = { prepend() {} };
+    const button = { setAttribute() {}, addEventListener: (_, f) => { click = f; } };
+    const document = { currentScript: { src: `${O}/atlas/js/back.js` }, documentElement: { lang, classList: { add() {} } }, hidden: false, referrer, querySelector: (s) => (s === '.doc-top' ? el : null), createElement: () => button };
+    const location = { href: `${here}#x`, origin: O, assign: (u) => log.push(['home', u]) };
+    const window = entries ? { navigation: { currentEntry: { index: entries.length }, entries: () => [...entries.map((url, i) => ({ url, key: String(i) })), { url: location.href, key: 'now' }], traverseTo: (k) => { log.push(['go', entries[Number(k)]]); return { committed: Promise.resolve() }; } } } : {};
+    vm.runInNewContext(code, { document, location, window, history: { length: len, back: () => log.push(['back']) }, addEventListener() {}, setTimeout() {}, URL });
+    click({ stopPropagation() {} });
+    click({ stopPropagation() {} }); // 続けて押しても1回だけ
+    return log;
+  };
+  const home = `/atlas/#return`;
+  assert.deepEqual(run({ entries: [`${O}/atlas/b.html`, `${here}#1`] }), [['go', `${O}/atlas/b.html`]]);
+  assert.deepEqual(run({ entries: [null, `${here}#1`] }), [['go', null]]); // 住所が伏せてあるとき（参照元を送らない設定）
+  assert.deepEqual(run({ entries: [`${O}/other/`, `${here}#1`] })[0], ['home', home]);
+  assert.deepEqual(run({ entries: [] })[0], ['home', home]);
+  assert.deepEqual(run({ entries: [], lang: 'en' })[0], ['home', '/atlas/?lang=en#return']);
+  assert.deepEqual(run({ referrer: 'https://search.example/' })[0], ['home', home]);
+  assert.deepEqual(run({ referrer: `${O}/atlas/b.html` }), [['back']]);
+});
+
+test('期限・地震・症状の検索・リンク検査：古い情報や時間切れを、確かなものとして見せない（2026-12-29）', async () => {
+  const U = await import('../site/js/until.js'), H = await import('../site/js/health-search.js'), C = await import('./check-links.mjs'), E = await import('./elsewhere.mjs');
+  const at = Date.parse('2027-01-05T00:00:00Z');
+  assert.equal(U.nextUntil([{ until: '2027-01-04T00:00:00Z' }, { until: '2027-01-06T00:00:00Z' }, { until: '2027-01-09T00:00:00Z' }, {}], at), Date.parse('2027-01-06T00:00:00Z'));
+  assert.equal(U.nextUntil([], at), Infinity);
+  const items = JSON.parse(readFileSync(new URL('../data/curated/health-guide.json', import.meta.url), 'utf8')).items;
+  for (const [q, id] of [['息ができない', 'asthma'], ['呼吸困難', 'asthma'], ['意識不明', 'collapse'], ['急に倒れた', 'collapse'], ['片方の手足が動かない', 'stroke'], ['胸が締め付けられる', 'heart-attack'], ['出血が止まらない', 'bleeding'], ['いきが できない', 'choking']]) assert.ok(H.searchHealth(items, q).some((x) => x.id === id), q);
+  assert.equal(H.searchHealth(items, 'ぬいぐるみ').length, 0);
+  const list = Array.from({ length: 800 }, (_, i) => i);
+  assert.deepEqual([...C.rotate(list, 9)].sort((a, b) => a - b), list);
+  assert.notEqual(C.rotate(list, 9)[0], C.rotate(list, 10)[0]);
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'ta-live-')));
+  try {
+    mkdirSync(join(tmp, 'data')); writeFileSync(join(tmp, 'data/meta.json'), '{"mode":"live"}');
+    assert.equal(E.isLive(tmp), true);
+    writeFileSync(join(tmp, 'data/meta.json'), '{"mode":"offline"}');
+    assert.equal(E.isLive(tmp), false);
+    // 隣に、片方だけ似たものがある別のフォルダは消さない
+    const from = join(tmp, 'from'); mkdirSync(join(from, 'data'), { recursive: true }); writeFileSync(join(from, 'index.html'), 'x'); writeFileSync(join(from, 'data/meta.json'), '{}');
+    mkdirSync(join(tmp, 'www.prev')); writeFileSync(join(tmp, 'www.prev/index.html'), 'ほかのサイト');
+    assert.throws(() => E.place(from, join(tmp, 'www')));
+    assert.ok(existsSync(join(tmp, 'www.prev/index.html')));
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  // 止まっている介護の検索サイトへは、再開を確かめるまでつながない
+  for (const f of readdirSync(new URL('../site/', import.meta.url)).filter((x) => x.endsWith('.html'))) assert.ok(!readFileSync(new URL(`../site/${f}`, import.meta.url), 'utf8').includes('kaigokensaku.mhlw.go.jp'), f);
+  for (const f of ['data/directory/links.json', 'data/directory/evidence.json', 'data/directory/prefectures.json']) assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes('kaigokensaku.mhlw.go.jp'), f);
+  // 福祉の探し方の「分野別」：リンク集から外したリンクを、名前だけ残して使い続けない（行が消えてしまうため）
+  const jp = new Set(JSON.parse(readFileSync(new URL('../data/directory/links.json', import.meta.url), 'utf8')).countries.JPN.welfare.map((l) => l.id));
+  const areas = readFileSync(new URL('../site/js/welfare-guide.js', import.meta.url), 'utf8').match(/const AREAS = \[[\s\S]*?\n\];/)[0];
+  for (const [id] of areas.matchAll(/jp-w-[\w-]+/g)) assert.ok(jp.has(id), id);
+});
+
+test('2026-12-30：始まる日に自動で載る仕組み・季節の絵の一覧・急な病気の言い方・点検不能の知らせ', async () => {
+  const at = (x) => jstMs(x), D0 = { schemaVersion: 1, items: [{ id: 'a', from: '2027-01-01T00:00' }, { id: 'b', from: '2027-01-01T00:00', until: '2027-02-01T00:00' }] }, L = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  assert.deepEqual(validateTemporary(D0, ['a', 'b', 'c']), []);
+  assert.equal(validateTemporary({ schemaVersion: 1, items: [{ id: 'a', from: '1/1' }, { id: 'b', from: '2027-02-01T00:00', until: '2027-01-01T00:00' }] }, ['a', 'b']).length, 2);
+  const ids = (x) => splitTemporary(L, D0, at(x)).live.map((i) => i.id).join('');
+  assert.deepEqual([ids('2026-12-31T23:59'), ids('2027-01-01T00:00'), ids('2027-02-01T00:00')], ['c', 'abc', 'ac']);
+  assert.deepEqual(splitTemporary(L, D0, at('2026-12-31T23:59')).archive, [{ id: 'c' }]); // 始まる前は、過去の記録にも出さない
+  assert.deepEqual(pruneList(D0, at('2030-01-01T00:00')), ['b']);
+  const h = '<!-- until:2027-10-01T00:00 --><p>前</p><!-- /until --><!-- from:2027-10-01T00:00 --><p>後</p><!-- /from -->', page = (x) => applyUntilBlocks(applyFromBlocks(h, at(x)), at(x)).replace(/<[^>]+>/g, '');
+  assert.deepEqual([page('2027-09-30T23:59'), page('2027-10-01T00:00')], ['前', '後']);
+  assert.throws(() => applyFromBlocks('<!-- from:2027-10-01T00:00 --><p>x</p>', 0)); assert.throws(() => applyFromBlocks('<!-- from:あした --><p>x</p><!-- /from -->', 0));
+  // 季節の絵の一覧：絵を足したら、名前の表にも足す。綿毛の草原は、日付では書かない
+  const { NAMES, daysOf } = await import('../site/js/season-list.js'), { PARTS, SEASON_TEXT } = await import('../site/js/season.js');
+  assert.deepEqual(NAMES.map((n) => n[0]).sort(), Object.keys(PARTS).sort()); assert.deepEqual(Object.keys(SEASON_TEXT).sort(), Object.keys(PARTS).sort());
+  for (const n of NAMES) { assert.equal(n.length, 4, n[0]); assert.doesNotMatch(n[2], /[一-龥]/, n[0]); assert.doesNotMatch(n[3], /[ぁ-龥]/, n[0]); assert.ok(daysOf(n[0]).length === 3); }
+  assert.doesNotMatch(daysOf('cotton').join(), /月|がつ/); assert.equal(daysOf('whales')[2], 'February 29');
+  // 季節の絵の部品：道具（season-kit.js）の名前を使うのに、読み込みに書いていないもの（その日に絵が出なくなる）
+  const kit = Object.keys(await import('../site/js/season-kit.js'));
+  for (const f of readdirSync(new URL('../site/js/', import.meta.url)).filter((x) => /^season-(?!kit|days|list)\w+\.js$/.test(x))) {
+    const src = readFileSync(new URL(`../site/js/${f}`, import.meta.url), 'utf8'), got = [...src.matchAll(/import \{([^}]*)\}/g)].flatMap((m) => m[1].split(',').map((x) => x.trim())), body = src.replace(/import \{[^}]*\}[^\n]*/g, '').replace(/\/\/.*/g, '');
+    for (const k of kit) if (!got.includes(k) && new RegExp(`(?<![\\w.$'"])${k}(?![\\w$'":])`).test(body)) assert.match(body, new RegExp(`(?:const|let|,) *[\\[{]?(?:[\\w ]+,)* *${k}\\b[^=;()]*=[^=>]`), `${f}: ${k}`);
+  }
+  const S = await import('../site/js/season-days.js');
+  // 急な病気：強い言い方は119の案内を出す。打ち消しでは出さない
+  const H = await import('../site/js/health-search.js');
+  for (const q of ['突然の激しい頭痛', '出血が止まらない', '急に倒れた', '息ができない', 'ろれつが回らない 手足がしびれる', '胸が痛い', '餅がつまった', '泡をふいた', '呼びかけても返事がない']) assert.ok(H.isUrgentSaying(q), q);
+  for (const q of ['倒れていない', '花粉症', '頭が重い', 'のどが痛い', '']) assert.ok(!H.isUrgentSaying(q), q);
+  assert.ok(H.idsBySaying('突然の激しい頭痛').has('stroke'));
+  // 美術館の全室：印刷の部品がそろい、絵のスクリプトより先に読み込む
+  for (const r of readdirSync(new URL('../site/museum/', import.meta.url), { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of ['index.html', 'index.en.html']) {
+    const h = readFileSync(new URL(`../site/museum/${r.name}/${f}`, import.meta.url), 'utf8'), q = h.indexOf('../museum-quality.js');
+    assert.ok(h.includes('href="../print.css" media="print"') && q > 0 && h.indexOf('../museum-print.js') > q, `${r.name}/${f}`);
+    if (h.includes('data-wing="poison"')) assert.ok(h.includes('../museum-ui.js') || h.includes('class="gate-help"'), `${r.name}/${f} 相談先`);
+  }
+  // 日付の表を読めないときは、「何も無い」ではなく「点検できない」と知らせる
+  const U = await import('./check-upkeep.mjs'); assert.match(U.seasonDue('2026-12-30', null)[0], /点検できない/); assert.deepEqual(U.seasonDue('2026-12-30', S), []);
+  // 二十四節気と七十二候
+  const T = await import('../site/js/today-life.js'); assert.equal(T.sekkiCount, 24); assert.equal(T.sekkiOf(63)[0][0], '冬至'); assert.equal(T.sekkiOf(0)[0][0], '立春');
+  // 置き場所：2つのファイルがあるだけでは、このサイトと見なさない
+  const E = await import('./elsewhere.mjs'), dir = realpathSync(mkdtempSync(join(tmpdir(), 'ta-other-')));
+  try { mkdirSync(join(dir, 'data')); writeFileSync(join(dir, 'index.html'), 'ほかのサイト'); writeFileSync(join(dir, 'data/meta.json'), '{}'); assert.equal(E.isOurs(dir), false); assert.ok(E.checkTarget(dir)); } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+const early = new Map(queue.filter((q) => q[2]).map((q) => [q, q[1]().then(() => null, (e) => e || new Error(q[0]))])); // 長い試験は先に始めておく
+for (const q of queue) {
+  const [name, fn] = q;
+  if (early.has(q)) { const e = await early.get(q); if (e) throw e; } else await fn();
   n++;
   console.log('ok -', name);
 }

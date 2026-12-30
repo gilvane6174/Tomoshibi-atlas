@@ -2051,7 +2051,7 @@
       "by": "operator",
       "summary": {
         "ja": "トップの鯨と季節の絵を、細かい光の粒で描き直してなめらかにし、美術館の速さをどの部屋も2倍まで選べるようにした。深呼吸の間が一瞬暗く見えることがあるのを直した",
-        "en": "Redrew the whale and seasonal scenes in finer light, let every museum room run at up to double speed, and fixed a brief dimming in the Breathing Room"
+        "en": "Redrew the whale and seasonal scenes in finer light, let every museum room run at up to double speed, and fixed a brief dimming in A Room to Breathe"
       },
       "ids": []
     },
@@ -2358,6 +2358,354 @@
         "en": "Fixed half-built boxes that flashed on opening the Sound of You and the poison-wing rooms in the Yoshioka Museum. Topic list headings on the top page now show one icon instead of two"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「今日の世界」のイベントを「地元」と「各地」のタブに分け、最初は5件、「もっと見る」で15件まで見られるようにした。公開の多い地域だけで埋まらないように、都道府県ごとの上限を決めた。見どころは近い順に出し、都道府県ごとの観光の入口（公式の観光サイトか、日本観光振興協会のページ）も足した",
+        "en": "Events on World Today are now in Local and Elsewhere tabs, five at first and up to 15, with a limit per prefecture. Sights are listed nearest first, and each prefecture has travel links"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の「深呼吸の間」に、選んだときだけ現れる7つの景色（紅葉・蝉しぐれ・蛍の夜・朝霧の森・沈んだ森・夕風の草原・雨の庭）と、明るさの調整、全画面を足した。くじらのしっぽの付け根に見えていた線も消した",
+        "en": "The museum's A Room to Breathe has seven new scenes that appear only when chosen, from autumn leaves to a firefly night, plus brightness steps and full screen. A stray line on the whale is gone"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "音の出るページ（美術館・夜の港・学習ページ・道具箱）で、閉じたときや移ったときに「ビッ」と鳴るのを直し、静かに消えるようにした。英単語・情報・心理学のページは、文字のまわりの光の粒が四角く抜けて見えないよう、なめらかにぼかした",
+        "en": "Pages with sound no longer buzz when closed or left; the sound fades out quietly. On the word pages, the lights around the text now fade softly instead of leaving a square gap"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "前のページへ戻る矢印「←」を、トップのほかのすべてのページに付けた（美術館と夜の港も）。横に並ぶボタンの高さをそろえ、「今日の世界」の読み込み中に下の内容がずれるのを減らした。作業者の表示は「運用者」にそろえた",
+        "en": "Every page except the top now has a back arrow, including the museum and Midnight Harbor. Buttons in a row share the same height, World Today shifts less while loading, and the record uses one name"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "年末年始の大雪の案内を、気象庁と国土交通省の12月28日の発表に合わせて新しくした",
+        "en": "Updated the New Year heavy snow notice to match the 28 December announcement by JMA and MLIT"
+      },
+      "ids": [
+        "disaster-2026-jpn-new-year-heavy-snow"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "有名人になりすました広告への注意と、年末年始の188の休みを足した。防災・携帯版に、雪に埋まった車の換気、雪下ろし、火山灰が降ったときの行動を足した。薬の負担の案内の英語に、対象にならない人を書き足した",
+        "en": "Added warnings on fake celebrity ads and year-end closures of the 188 line; ventilation in snowbound cars, roof snow clearing and ashfall to the pocket guide; and who is exempt from new drug fees"
+      },
+      "ids": [
+        "crime-2026-jpn-kokusen-celebrity-investment"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の「深呼吸の間」を作り直した。鹿は木々の間から歩いてきて池で水を飲み、沈んだ森ではくじらや魚、海亀、たこ、えいが泳ぐ。夕風の草原には夕日と風車、蛍の夜には光の尾を足し、蝉・川・かえる・鳥の声も入れた。絵に触れると「景色を選ぶ」の窓が閉じる",
+        "en": "A Room to Breathe was redrawn: a deer walks out to drink, whales, fish and turtles swim in the sunken forest, the meadow has a sunset and windmills, and cicadas, frogs, water and birds can be heard"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "音の出るページに「音の大きさ」のつまみを付けた。端末の音量を下げたままにして、電話や大事な連絡に気づけなくなるのを防ぐため、このページの音だけを変えられる。設定は保存しない",
+        "en": "Pages with sound now have a volume slider that changes only that page, so you need not turn your device down and risk missing calls or important alerts. The setting is not saved"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「出典と利用条件」と「使うときの注意事項」のページを作り、各ページの下に書いていた長い説明をまとめた。どのページの下からも開ける",
+        "en": "Added pages for sources and terms of use, and for things to know when using this site, bringing together long notes from the foot of each page. Both open from the foot of every page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "学習ページの自動再生に「はやく」を足し、意味が用語より先に出ることがあったのを直した。小さすぎる文字を大きくし、「目的と使い方」のリンクの文字もふつうの大きさにそろえた",
+        "en": "Study pages now have a faster autoplay, and meanings no longer appear before the word. Very small text was enlarged, and links in Purpose and how to use are now normal size"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「今日の世界」の暑さや入浴などの季節の案内は、その時期だけ出るようにした。期限は「もっと見る」で10件まで。地震の情報が3時間より古いときは、いつまでの情報かを出す。並びが半端だったボタンもそろえた",
+        "en": "Seasonal notices on World Today, such as heat and bathing safety, now appear only in season. Deadlines expand to ten, quake data older than three hours shows its time, and button rows are even"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "居住サポート住宅、年金生活者支援給付金、特定在留カード、マイナンバーの外国語の電話、被災したあとの給付、大雪のあとの修理の誘いへの注意を足した。マレーシアの消防の番号を、日本大使館の新しい案内に合わせて999にした",
+        "en": "Added supported housing, the pensioners’ benefit, the combined residence card, My Number lines in other languages, aid after disasters and repair offers after snow. Malaysia’s fire number is now 999"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "個人でできるセキュリティ対策のページを、ひらがなでも読めるようにした。学び直しのページに、無料で本を読める・聞けるサイトを3つ足した",
+        "en": "The personal security page can now be read in hiragana, and three free book sites were added to the learning page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "自動で受け取れなかったNASA・NIH・FTC・SciDev.Netの見出しとILOの統計を止めた。代わりに、利用条件を確かめたオーストラリアの詐欺の注意喚起、大学の研究ニュース、欧州統計局と世界銀行の統計を足した。代わりの無いものは「載せていないもの」に書いた",
+        "en": "Stopped NASA, NIH, FTC, SciDev.Net and ILO feeds that did not arrive. After checking terms, added Scamwatch, Futurity, Eurostat and World Bank data. Those with no substitute are on the not-listed page"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "深呼吸の間を直した。題名とボタンの重なり、景色を選んだあとに閉じない窓、立方体からはみ出す地面、2つ見えた太陽。沈んだ森には海の底の御殿を建てた。池と小川の水、ししおどし、赤い風車、夕日、くじら、蝉の声も作り直した",
+        "en": "Fixed A Room to Breathe: overlapping buttons, a menu that stayed open, spilling ground and a doubled sun. Added an undersea palace; remade water, bamboo fountain, windmills, sunset, whale and cicadas"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-28",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "英単語の「意味 → 英語」の文字の大きさを通常の学習とそろえ、長い意味も画面に収まるようにした。情報と心理学のことばは余白を詰めた。目次や電話のボタンで、文字が途中で割れて見えたのも直した",
+        "en": "Meaning-to-English cards now use the same text sizes as the usual mode, and long meanings fit the screen. Tightened IT and psychology cards and fixed text that split inside buttons and contents lists"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の全部の部屋に、読み上げで本文へ飛べる目印を付けた。見た目と動きは変えていない",
+        "en": "Added a main landmark to every room of Yoshioka Museum so screen readers can jump to the content. Looks and motion are unchanged"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "深呼吸の間：蛍の夜を、月と山並みと水面のある景色に作り直した。夕風の草原は、まぶしい夕焼けに。朝霧の森の鹿が、水の手前の地面を飲んでいたのを直した",
+        "en": "Breathing Room: rebuilt Firefly Night with a moon, hazy hills and water; made the meadow sunset far brighter; the deer now drinks from the pond instead of the ground beside it"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ボタンの文字を、どの書体でも上下のまんなかに。心理学と情報のことばのカードは、説明が1行でも余白がそろうように。出典と注意事項のページの目次は、ほかのページのリンクと同じ見た目に。小さいスマホで、美術館のメニューの一番上が切れて押せなかったのも直した",
+        "en": "Centred button text in any font, evened out word-card spacing, restyled the contents lists on the sources and notes pages, and fixed museum menus whose first item was cut off on small phones"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "お知らせに、確定申告の自動入力、相続登記の期限、食料品の消費税、マイナポータルをかたる偽メールの4件を足した。マイナポータルの停止は、12月28日の発表に合わせて直した",
+        "en": "Added news on tax-return auto-fill, the inheritance registration deadline, the 1% food tax and fake Myna Portal emails; updated the portal outage to the December 28 notice"
+      },
+      "ids": [
+        "welfare-2026-jpn-tax-return-myna-link",
+        "welfare-2026-jpn-inheritance-registration",
+        "welfare-2026-jpn-food-consumption-tax",
+        "crime-2026-jpn-myna-portal-phishing"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "令和8年熊本地震の、熊本市の応急修理の期限と、災害ボランティアの確かめ方を足した",
+        "en": "Added the City of Kumamoto repair deadline and how to check volunteer openings for the 2026 earthquake"
+      },
+      "ids": [
+        "welfare-2026-jpn-kumamoto-emergency-repair",
+        "disaster-2026-jpn-kumamoto-volunteers"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "福祉のページで、住居確保給付金・児童手当・年金生活者支援給付金の条件をくわしくした。止まっている介護の検索サイトへのリンクを、国の知らせへ替えた。アニサキス、雪に埋まった車、津波のときの注意も足した",
+        "en": "Added details to housing, child and pension benefits; replaced links to the offline care search site with the official notice; clarified advice on anisakis, cars buried in snow and tsunamis"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "開いたままでも、期限を過ぎた知らせが消えるようにした。地震は、最後に読めた時刻を基準に、抜けがありそうなときに知らせる。戻る矢印は、ほかのサイトへ戻らないようにした。症状の検索と道具箱の計算も直した",
+        "en": "Expired notices now disappear even on open pages; earthquake lists warn when reports may be missing; the back arrow stays within this site; improved symptom search and toolbox checks"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "心理学・情報・英単語の説明を直した。美術館と「宇宙へ」で、背景に溶けて読みにくかった文字を読みやすくした。絵と動きは変えていない",
+        "en": "Corrected some psychology, IT and vocabulary entries, and made hard-to-read text clearer in Yoshioka Museum and the space view. Artwork and motion are unchanged"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "止まっている介護の検索サイトを、公式リンク集からも外し、福祉の探し方では市区町村の窓口と地域包括支援センターを案内するようにした。雇用保険の基本手当と障がいのある人への手当の条件、年末年始の病院の探し方を足した。今日の世界の時刻の表などで、せまい画面で文字が重なる所を直した",
+        "en": "Removed the offline care search site from the link list; added conditions for unemployment and disability allowances and a note on New Year hospital hours; fixed overlapping text on narrow screens"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "トップの季節の絵を14枚増やした。世界点字デー・手話の日・介護の日・国際障がい者デー・うるう日などの日と、夕方5時から7時まで、それに、ときどき出る綿毛の草原。絵は1枚ずつに分け、その日の1枚だけを読むので、前より軽くなった。画面が低いスマートフォンで、読み込み中の地球儀がつぶれて見えるのも直した",
+        "en": "Fourteen new seasonal pictures on the top page, including World Braille Day, Care Day and early evening. Only the day’s picture is loaded, and the loading globe stays round on small phones"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の13の部屋を、スマートフォンで見やすくした。ボタンの場所をそろえ、言葉と絵の重なりをなくした。深呼吸の間の蛍の夜、夜更かしの相棒の猫、柔らかな檻の繭、四季の箱庭の街を描き足し、誰もいない駅は景色を自動で一周できるようにした",
+        "en": "Thirteen Yoshioka Museum rooms are easier to view on phones: buttons line up and words no longer overlap the pictures. Firefly night, the cat, the cocoon and the city were redrawn"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "トップの季節の絵の山・木・太陽・月などを、細かい光の粒で描き直した。吉岡美術館は、題名のまわりをそろえ、深呼吸の間の蛍の夜と蝉しぐれを描き足し、雨あがりの虹がスマートフォンでも丸く見えるようにし、言葉を救う海はスマートフォンでも言葉をいくつも流せるようにした。このページの上のボタンは2つに戻した",
+        "en": "Mountains, trees, suns and moons in the seasonal pictures are redrawn in fine grains of light. Museum titles are tidier, the rainbow stays round, and more words can drift at sea on phones"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-29",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "がん検診の案内を足し、マイナポータルの停止の案内を新しくした。季節の絵の木の枝・地球・わらの縄・ろうそくを描き直し、言葉を救う海で流した言葉が残ったままになるのと、四季の箱庭で同じ場所にビルが落ち続けるのを直した",
+        "en": "Added a guide to cancer screening and updated the Myna Portal notice. Trees, the Earth and candles were redrawn; words left behind at sea and buildings falling on one spot are fixed"
+      },
+      "ids": [
+        "prevent-2026-jpn-cancer-screening-portal",
+        "welfare-2026-jpn-myna-portal-year-end-downtime"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "年明けの荒れた天気、報酬の改定、2027年1月に始まる2つの制度（始まる日に自動で出る）を足し、児童手当・応急修理・マイナポータルなどの条件をくわしくした。季節の絵を全部見られるページを作り、地震の札は、情報を読めていないときに「なし」と出ないように直した",
+        "en": "Added New Year weather, fee revisions and two programs that appear when they start in January 2027. Clearer conditions for several benefits, a page with every seasonal picture, and a safer quake card"
+      },
+      "ids": [
+        "disaster-2026-jpn-new-year-heavy-snow",
+        "disaster-2026-jpn-tokachidake-level2",
+        "prevent-2026-jpn-power-bank-fire",
+        "programs-2026-jpn-care-disability-fee-revision-rate",
+        "programs-2027-jpn-otc-like-drugs",
+        "programs-2027-jpn-self-medication-tax",
+        "programs-2027-jpn-social-insurance-pay-drop",
+        "welfare-2026-jpn-food-consumption-tax",
+        "welfare-2026-jpn-inheritance-registration",
+        "welfare-2026-jpn-kumamoto-emergency-repair",
+        "welfare-2026-jpn-myna-portal-year-end-downtime",
+        "welfare-2026-jpn-tax-return-myna-link"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "失業・病気で休むとき・家賃・ひとり親・高校の支援の条件と、倒れている人を見つけたときの最初の行動をくわしくした。災害用伝言ダイヤルの練習の日、年末年始の支援の一覧、野菜の値段の目安へのリンクを足した。美術館の展示を、絵と説明の1枚として印刷できるようにした",
+        "en": "Clearer conditions for job loss, sick leave, rent and school support, and first steps when someone collapses. Added 171 practice days and more links. Museum rooms can now be printed"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「今日の世界」の世界の時刻と天気に、ボストン（マサチューセッツ州）とサンフランシスコを足し、地域の催しに、データの公開元を出すようにした。国際デーの呼び名を、国連の日本語の案内にそろえた。防災・携帯版と支援の案内を、公式の資料で読み直した",
+        "en": "Added Boston and San Francisco to world time and weather, showed who publishes each local event, and rechecked the pocket disaster guide and support pages against official sources"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "自立支援医療・児童手当・児童扶養手当の条件と窓口をくわしくした。リンク先の決まりを確かめ、許可が要るサイトは名前だけにし、トップページへのリンクを求めるサイトはトップページへ直した。「いのちの電話」と「中毒110番」は、番号が載っている国のページから見られるようにした",
+        "en": "Clearer conditions for medical cost support and child allowances. Following linked sites' rules, some links were removed or changed, and two phone lines now link to government pages with the numbers"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "吉岡美術館の「文字で見る」に、閉じる×をつけた。「言葉を救う海」の終わりの煙、「深呼吸の間」のししおどしの音、入口の上の帯を直した。季節の絵のうち、世界自閉症啓発デーなど5枚を、それぞれの日のテーマの色に近づけた。綿毛の草原は、決まった静かな日だけに出るようにした",
+        "en": "Museum: “Read as text” now has a close button; smoke, the bamboo fountain sound and the top bar were improved. Five seasonal pictures use the theme colors of their days"
+      },
+      "ids": []
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "リンクするときに連絡がいるサイト8か所を、連絡がすむまで名前だけにし、「載せていないもの」に記録した。法テラスは、番号が載っている法務省のページへ。年明けの大雪の予想と、ITセキュリティの項目を新しくした",
+        "en": "Links to eight sites that ask to be contacted are paused and listed as “not listed”. Houterasu now links to a Ministry of Justice page. Updated the New Year snow forecast and IT security items"
+      },
+      "ids": [
+        "disaster-2026-jpn-new-year-heavy-snow",
+        "research-2026-php-security-update-advisory",
+        "research-2026-microsoft-october-updates",
+        "research-2026-siteguard-server-update-advisory"
+      ]
     }
   ]
 }

@@ -20,7 +20,6 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
-  const pick = (a) => a[Math.floor(Math.random() * a.length)];
   function rng(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
   const emit = (t, v) => { try { G.dispatchEvent(new CustomEvent('mu-demo', { detail: { t, v: v || 0 } })); } catch (e) { } };
   // 読み上げ用（#notice は画面には出ない）
@@ -74,16 +73,27 @@
   ];
 
   // ---------------- 配置 ----------------
+  // 左上の題名と戻るボタンの、下のはし（画面の幅や文字の大きさで変わる）
+  function uiTop() { const n = D.querySelector('.st-nav'), b = n ? n.getBoundingClientRect().bottom : 0; return clamp(b > 0 ? b + 12 : 118, S.W > 500 ? 130 : 112, 190); }
   function layout() {
     const W = S.W, H = S.H, mob = W < H * 0.8;
     const k = mob ? Math.min(W / 6.2, H / 11) : Math.min(W / 12.5, H / 7);
-    const yP = mob ? H * 0.56 : H * 0.64, yC = mob ? H * 0.07 : H * 0.11;
+    const yP = mob ? H * 0.615 : H * 0.64, yC = mob ? H * 0.07 : H * 0.11;
     const fy = (f) => yP + f * (H - yP);
     const th = k * 2.0, tTop = yP - k * 0.05 - th, CL = k * 6.4;
-    const Lo = { mob, k, yP, yC, fy, th, tTop, CL }, dy = mob ? Math.max(0, (W > 500 ? 130 : 114) - (yC + k * 0.32)) : 0; // 縦長の画面では、題名と戻るリンクの下から
-    Lo.board = mob ? { x: W * 0.5 - k * 2.1, y: yC + k * 0.32 + dy, w: k * 4.2, h: k * 1.3 } : { x: W * 0.3 - k * 2.1, y: yC + k * 0.22, w: k * 4.2, h: k * 1.3 };
-    Lo.led = mob ? { x: W * 0.04, y: yC + k * 1.85 + dy, w: W * 0.92, h: k * 0.5 } : { x: W * 0.73 - k * 2.4, y: yC + k * 0.4, w: k * 4.8, h: k * 0.55 };
-    Lo.sign = mob ? { x: W * 0.5 - k * 1.6, y: yC + k * 2.62 + dy, w: k * 3.2, h: k * 1.3, hang: true } : { x: Math.max(14, W * 0.115 - k * 1.55), y: fy(0.42) - k * 2.45, w: k * 3.1, h: k * 1.3, hang: false };
+    const Lo = { mob, k, yP, yC, fy, th, tTop, CL }, top = mob ? Math.max(uiTop(), yC + k * 0.32) : 0; // 縦長の画面では、題名と戻るリンクの下から
+    // 縦長：上から 発車標・電光掲示板・駅名標 を、電車の屋根より上に順に収める。入りきらない分は高さを縮め、扉を看板でふさがない
+    const g = mob ? k * 0.12 : 0, room = tTop + k * 0.1 - top - g * 2, u = clamp(room / (k * 3.05), 0.62, 1), hB = k * 1.3 * u, hL = k * 0.5 * Math.max(u, 0.8), hS = Math.max(k * 0.72, Math.min(k * 1.3, room - hB - hL));
+    Lo.board = mob ? { x: W * 0.5 - k * 2.1, y: top, w: k * 4.2, h: hB } : { x: W * 0.3 - k * 2.1, y: yC + k * 0.22, w: k * 4.2, h: k * 1.3 };
+    Lo.led = mob ? { x: W * 0.04, y: top + hB + g, w: W * 0.92, h: hL } : { x: W * 0.73 - k * 2.4, y: yC + k * 0.4, w: k * 4.8, h: k * 0.55 };
+    if (!mob && H < 500) { // 横向きのスマホ：発車標と電光掲示板を、題名と戻るボタンの右に並べる（せまいときは、2つとも幅を縮める）
+      const n = D.querySelector('.st-nav a:last-child'), t = D.querySelector('.st-title'), r = Math.min(W * 0.55, Math.max(n ? n.getBoundingClientRect().right : 0, t ? t.getBoundingClientRect().right : 0) + 16);
+      if (r > Lo.board.x) {
+        const room = W - 14 - r - 12, f = Math.min(1, room / (Lo.board.w + Lo.led.w));
+        Lo.board.x = r; Lo.board.w *= Math.max(f, 0.74); Lo.led.x = r + Lo.board.w + 12; Lo.led.w = Math.max(60, Math.min(Lo.led.w, W - 14 - Lo.led.x));
+      }
+    }
+    Lo.sign = mob ? { x: W * 0.5 - Math.min(k * 1.6, hS * 1.3), y: top + hB + hL + g * 2, w: Math.min(k * 3.2, hS * 2.6), h: hS, hang: true } : { x: Math.max(14, W * 0.115 - k * 1.55), y: fy(0.42) - k * 2.45, w: k * 3.1, h: k * 1.3, hang: false };
     Lo.bench = mob ? { cx: W * 0.4, y: fy(0.46), w: Math.min(k * 4.2, W * 0.66) } : { cx: W * 0.47, y: fy(0.6), w: k * 3.8 };
     Lo.vend = mob ? { cx: W * 0.86, base: fy(0.34), w: Math.min(k * 1.25, W * 0.2), h: k * 2.5 } : { cx: W * 0.85, base: fy(0.56), w: k * 1.55, h: k * 2.75 };
     Lo.pillars = mob ? [W * 0.05, W * 0.97] : [W * 0.215, W * 0.655];
@@ -100,9 +110,17 @@
     S.tr = null; S.gap = 2.5; S.special = 0; S.lastSpecial = -99; S.memo = null; S.cans = []; S.drop = null;
     S.signI = 0; S.signT = 0; S.cat = 0; S.flipT = 20; S.gi = 0; S.ledI = 0; S.ledX = null; S.helpOn = false;
     S.board = [[KIND, DEST[0], '23:41', 1], [KIND, DEST[2], '23:58', 1], [KIND, DEST[3], '0:12', 1]];
-    S.place = null; S.auto = false; S.want = ''; S.lastShown = ''; const ds = $('dest'); if (ds) ds.value = ''; showBack(false);
+    S.place = null; S.auto = false; setTour(false); S.want = ''; S.lastShown = ''; const ds = $('dest'); if (ds) ds.value = ''; showBack(false);
     S.rip = []; S.motes = []; S.itemI = {};
     setHelp(false);
+  }
+  // 「自動でめぐる」：電車に乗り、景色を眺め、つぎの電車へ。三十の景色をひととおり（同じ所には二度行かない）まわったら、また最初から
+  const STAY = 22; // 一つの景色にいる秒数
+  function setTour(on) { S.tour = on; if (!on) S.auto = false; const b = $('tourBtn'); if (b) { b.textContent = on ? L('めぐるのをとめる', 'Stop the tour') : L('自動でめぐる', 'Auto tour'); b.setAttribute('aria-pressed', String(on)); } }
+  function startTour() {
+    setTour(true); if (paused) setPaused(false); if (S.place || S.ride) return;
+    const t = S.tr; S.auto = true; if (!t) S.gap = 0; else if (t.sp) { if (t.st !== 'go') { t.st = 'go'; t.t = 0; } S.gap = 0; }
+    say('自動でめぐります。三十の景色を順にまわります。', 'The tour has started. It visits all thirty places.', 6000);
   }
   function showBack(on) { const b = $('stnBack'); if (b) b.hidden = !on; B.classList.toggle('at-place', !!on); }
   // 行き先：選んでいればそこへ。おまかせなら、まだ降りていない所からひとつ。三十ぜんぶに降りたら、また最初から（つづけて同じ所にはならない）
@@ -114,7 +132,8 @@
     const id = a[Math.floor(Math.random() * a.length)]; S.lastShown = id; return id;
   }
   function goBack() { if (S.place && !S.place.out) { S.place.out = 0.001; emit('tick'); if (paused) { S.place = null; S.tr = { st: 'stop', t: 0, dx: 0, dest: HERE, sp: false, open: 0, back: 1 }; showBack(false); } } }
-  function setHelp(on) { S.helpOn = on; const h = $('stnHelp'); if (h) h.classList.toggle('on', !!on); }
+  function setHelp(on) { S.helpOn = on; const h = $('stnHelp'); if (h) { h.classList.toggle('on', !!on); if (h.offsetHeight) B.style.setProperty('--help-h', `${h.offsetHeight}px`); } }
+  { const h = $('stnHelp'); if (h && window.ResizeObserver) new ResizeObserver(() => { if (h.offsetHeight) B.style.setProperty('--help-h', `${h.offsetHeight}px`); }).observe(h); } // 文字の大きさや画面の向きが変わったときも、高さをはかり直す // 「自動でめぐる」は、この案内が出ている間、その上へよける
 
   function newTrain() {
     const sp = !S.auto && S.idle > 24 && S.T - S.lastSpecial > 60, id = sp ? '' : nextPlace();
@@ -164,7 +183,7 @@
     }
     // 行き先の景色の中にいる間。帰りの電車は、いつでも出る
     if (S.place) {
-      const p = S.place; p.t += dt; if (p.out) { p.out += dt; if (p.out > 1.6) { S.place = null; S.tr = { st: 'stop', t: 0, dx: 0, dest: HERE, sp: false, open: 0, back: 1 }; showBack(false); emit('loop'); say(`「${HERE}」に帰ってきました。`, `Back at “${HERE}”.`, 5000); } }
+      const p = S.place; p.t += dt; if (S.tour && !p.out && p.t > STAY) goBack(); if (p.out) { p.out += dt; if (p.out > 1.6) { S.place = null; S.tr = { st: 'stop', t: 0, dx: 0, dest: HERE, sp: false, open: 0, back: 1 }; showBack(false); emit('loop'); say(`「${HERE}」に帰ってきました。`, `Back at “${HERE}”.`, 5000); } }
       return;
     }
     // 電車
@@ -190,7 +209,7 @@
   function arrive() { const id = S.rideId; S.ride = 0; S.tr = null; lastPlace = id; SEEN.add(id); if (SEEN.size >= IDS.length) SEEN.clear(); S.want = ''; { const ds = $('dest'); if (ds) ds.value = ''; } S.place = { id, t: 0 }; showBack(true); emit('heal'); say(`${NAME(id)}に着きました。${PL.P[id].line[0]}「駅にもどる」で、いつでも帰れます。`, `You have arrived: ${NAME(id)}. ${PL.P[id].line[1]} Press “Back to the station” whenever you like.`, 12000); }
   function board() {
     const t = S.tr; if (!t || t.st !== 'open' || t.open < 0.6 || S.ride) return false;
-    S.ride = 0.01; S.rides++; S.rideId = S.want || (t.id && !t.back && t.id !== lastPlace && !SEEN.has(t.id) ? t.id : nextPlace()); S.rideDest = NAME(S.rideId); S.auto = false; emit('tap'); if (paused) arrive();
+    S.ride = 0.01; S.rides++; S.rideId = S.want || (t.id && !t.back && t.id !== lastPlace && !SEEN.has(t.id) ? t.id : nextPlace()); S.rideDest = NAME(S.rideId); S.auto = !!S.tour; emit('tap'); if (paused) arrive();
     return true;
   }
   function tap(x, y) {
@@ -652,10 +671,11 @@
     const Lo = S.Lo, k = Lo.k, b = Lo.bench, m = S.memo, a = paused ? 1 : clamp(m.t / 0.8, 0, 1) * clamp((9 - m.t) / 1.2, 0, 1);
     const fs = Math.max(13, Math.min(17, k * 0.21));
     c.font = `${fs}px ${SERIF}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const maxW = Math.min(S.W * 0.84, k * 6.5), lines = wrap(c, m.text, maxW);
-    const cx0 = clamp(b.cx, maxW / 2 + 12, S.W - maxW / 2 - 12), cy0 = b.y - k * 1.55 - lines.length * fs * 0.8 - m.t * 2;
+    const right = S.W < 720 && Lo.vend ? Lo.vend.cx - Lo.vend.w / 2 - 8 : S.W - 12; // せまい画面では、自動販売機の手前で折り返す
+    const maxW = Math.min(S.W * 0.84, k * 6.5, right - 12), lines = wrap(c, m.text, maxW);
+    const cx0 = clamp(b.cx, maxW / 2 + 12, right - maxW / 2), cy0 = b.y - k * 1.55 - lines.length * fs * 0.8 - m.t * 2;
     const g = c.createRadialGradient(cx0, cy0 + lines.length * fs * 0.4, 0, cx0, cy0 + lines.length * fs * 0.4, maxW * 0.6);
-    g.addColorStop(0, `rgba(8,8,16,${(0.62 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(8,8,16,0)');
+    g.addColorStop(0, `rgba(8,8,16,${(0.86 * a).toFixed(3)})`); g.addColorStop(0.6, `rgba(8,8,16,${(0.6 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(8,8,16,0)');
     c.fillStyle = g; c.fillRect(cx0 - maxW, cy0 - fs * 2, maxW * 2, lines.length * fs * 1.7 + fs * 4);
     lines.forEach((ln, i) => { c.fillStyle = `rgba(255,240,220,${(0.95 * a).toFixed(3)})`; c.fillText(ln, cx0, cy0 + i * fs * 1.65); });
   }
@@ -672,7 +692,9 @@
     // 床（足もとが少し暗い）
     const fg = c.createLinearGradient(0, H * 0.8, 0, H); fg.addColorStop(0, '#7a6a58'); fg.addColorStop(1, '#4a3e34'); c.fillStyle = fg; c.fillRect(0, H * 0.8, W, H * 0.2);
     // 窓の外：ゆっくり流れる町の灯
-    const wy = H * 0.27, wh = H * 0.29;
+    const mobR = S.Lo.mob, pw = Math.min(W * 0.7, k * 6, mobR ? 1e4 : W * 0.34), ph = Math.min(k * 0.75, H * 0.085), py = mobR ? uiTop() : H * 0.045, cardH = H * (mobR ? 0.056 : 0.045);
+    // 上から 案内表示・貼り紙・窓 の順に、重ならないように置く。窓の下のはしは、いつも同じ高さ
+    const wy = Math.max(H * 0.27, mobR ? py + ph + cardH + H * 0.026 : 0), wh = H * 0.56 - wy;
     for (let i = 0; i < 3; i++) {
       const wx = W * (0.06 + i * 0.32), ww = W * 0.26;
       c.save(); rr(c, wx, wy, ww, wh, k * 0.15); c.clip();
@@ -686,11 +708,13 @@
       c.restore();
       c.strokeStyle = 'rgba(120,100,80,0.8)'; c.lineWidth = 3; rr(c, wx, wy, ww, wh, k * 0.15); c.stroke();
       // 窓の上の掲示
-      const mob = S.Lo.mob, cw = ww * (mob ? 1 : 0.7), chh = H * (mob ? 0.056 : 0.045), cx1 = wx + ww / 2 - cw / 2, cy1 = wy - chh - H * 0.012;
+      const mob = S.Lo.mob, cw = ww * (mob ? 1 : 0.7), chh = cardH, cx1 = wx + ww / 2 - cw / 2, cy1 = wy - chh - H * 0.012;
       c.fillStyle = 'rgba(250,238,214,0.95)'; rr(c, cx1, cy1, cw, chh, 4); c.fill(); c.strokeStyle = 'rgba(150,120,90,0.6)'; c.lineWidth = 1; c.stroke();
       c.fillStyle = '#3e2818'; c.textAlign = 'center'; c.textBaseline = 'middle';
       let fz = mob ? clamp(chh * 0.29, 13, 19) : chh * 0.55; c.font = `${fz}px ${SERIF}`; if (!mob) while (c.measureText(CARDS[i]).width > cw * 0.9 && fz > 6) { fz -= 0.5; c.font = `${fz}px ${SERIF}`; }
-      const cl = !mob ? [CARDS[i]] : EN ? wrap(c, CARDS[i], cw * 0.92) : CARDS[i].replace('今夜は ', '今夜は').split(' '); cl.forEach((q, j) => c.fillText(q, wx + ww / 2, cy1 + chh / 2 + (j - (cl.length - 1) / 2) * fz * 1.25));
+      const cl = !mob ? [CARDS[i]] : EN ? wrap(c, CARDS[i], cw * 0.92) : CARDS[i].replace('今夜は ', '今夜は').split(' '); // 文字の形そのものの上下をはかって、札のまんなかに置く（書体や端末がちがっても、上に寄らない）
+      c.textBaseline = 'alphabetic'; const m0 = c.measureText(cl[0]), m1 = c.measureText(cl[cl.length - 1]), up = m0.actualBoundingBoxAscent || fz * 0.82, dn = m1.actualBoundingBoxDescent || fz * 0.1, y0 = cy1 + (chh - (up + dn + (cl.length - 1) * fz * 1.25)) / 2 + up + 0.5;
+      cl.forEach((q, j) => c.fillText(q, wx + ww / 2, y0 + j * fz * 1.25)); c.textBaseline = 'middle';
     }
     // つり革
     for (let i = 0; i < 9; i++) { const x = W * (i + 0.5) / 9, sw = Math.sin(t * 1.4 + i * 0.6) * 0.08; c.save(); c.translate(x, 0); c.rotate(sw); c.strokeStyle = 'rgba(90,70,50,0.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, H * 0.1); c.stroke(); c.beginPath(); c.arc(0, H * 0.12, k * 0.1, 0, TAU); c.stroke(); c.restore(); }
@@ -702,7 +726,7 @@
       c.strokeStyle = '#e8c890'; c.lineWidth = Math.max(2, k * 0.05); c.beginPath(); c.moveTo(x0, yb - k * 0.07); c.lineTo(W - x0, yb - k * 0.07); c.stroke(); c.fillStyle = '#4a2c2c'; c.fillRect(x0, ys + hs, W - x0 * 2, H * 0.022); }
     { let q = c.createLinearGradient(0, H * 0.8, 0, H); q.addColorStop(0, 'rgba(24,14,24,.35)'); q.addColorStop(0.25, 'rgba(20,12,24,.74)'); q.addColorStop(1, 'rgba(12,8,20,.86)'); c.fillStyle = q; c.fillRect(0, H * 0.8, W, H * 0.2); if (!S.Lo.mob) { c.save(); c.scale(620, 210); q = c.createRadialGradient(0.2, 0, 0, 0.2, 0, 0.8); q.addColorStop(0, 'rgba(24,14,24,.86)'); q.addColorStop(0.55, 'rgba(24,14,24,.7)'); q.addColorStop(1, 'rgba(24,14,24,0)'); c.fillStyle = q; c.fillRect(0, 0, 1, 1); c.restore(); } } // 題名と説明の文字を読みやすく
     // 案内表示
-    const pw = Math.min(W * 0.7, k * 6, S.Lo.mob ? 1e4 : W * 0.34), ph = Math.min(k * 0.75, H * 0.085), px = S.Lo.mob ? W / 2 - pw / 2 : Math.max(W / 2 - pw / 2, Math.min(500, W - pw - 20)), py = S.Lo.mob ? (W > 500 ? 128 : 110) : H * 0.045;
+    const px = mobR ? W / 2 - pw / 2 : Math.max(W / 2 - pw / 2, Math.min(500, W - pw - 20));
     c.fillStyle = '#0a0a10'; rr(c, px, py, pw, ph, 6); c.fill();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.round(ph * 0.42)}px ${SANS}`;
     const txt = t < 5 ? L(`${S.rideDest} 行き`, `Bound for ${S.rideDest}`) : L(`まもなく　${S.rideDest}`, `Arriving: ${S.rideDest}`);
@@ -762,6 +786,7 @@
   });
   const ds = $('dest'); if (ds) { for (const id of IDS) { const o = D.createElement('option'); o.value = id; o.textContent = L('行き先：', 'To: ') + NAME(id); ds.appendChild(o); } ds.addEventListener('change', () => { S.want = ds.value; if (S.tr && !S.tr.sp && S.want) { S.tr.id = S.want; S.tr.dest = NAME(S.want); } dirty = true; }); }
   const bk = $('stnBack'); if (bk) bk.addEventListener('click', () => { goBack(); dirty = true; });
+  const tb = $('tourBtn'); if (tb) tb.addEventListener('click', () => { S.idle = 0; if (S.tour) setTour(false); else startTour(); dirty = true; });
   const speedBtn = $('speed');
   if (speedBtn) speedBtn.addEventListener('click', () => { const SP = [1, 1.25, 1.5, 2]; speed = SP[(SP.indexOf(speed) + 1) % SP.length]; speedBtn.textContent = speed === 1 ? L('速さ：ふつう', 'Speed: normal') : L(`速さ：×${speed}`, `Speed: ×${speed}`); speedBtn.setAttribute('aria-pressed', String(speed !== 1)); });
   const restart = $('restart'); if (restart) restart.addEventListener('click', () => { init(); emit('loop'); dirty = true; });
@@ -790,7 +815,7 @@
     render();
   }
   G.addEventListener('resize', resize);
-  resize(); init();
+  resize(); init(); setTimeout(resize, 700); // 題名の大きさが決まってから、もう一度置き直す
   function begin() {
     if (reduce) { for (let i = 0; i < 240; i++) update(0.05); setHelp(true); setPaused(true); render(); say('動きを減らす設定に合わせて、止めた状態で表示しています。', 'Shown paused to match your reduced-motion setting.', 12000); }
     else setPaused(false);

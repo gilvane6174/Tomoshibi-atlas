@@ -4,12 +4,12 @@ body[data-work="station-without-passengers"] #scene { touch-action: manipulation
 
 /* 話を聞いてくれる場所への、控えめな案内。しばらくたってから（動きを減らす設定ではすぐに）静かに出る。鑑賞モードでも消さない */
 .stn-help { position: fixed; z-index: 3; right: 20px; bottom: 74px; max-width: 300px; margin: 0; padding: 9px 12px; border-radius: 10px;
-  background: rgba(8, 6, 16, 0.55); border: 1px solid rgba(255, 236, 200, 0.14); color: rgba(240, 232, 220, 0.82);
+  background: rgba(8, 6, 16, 0.8); border: 1px solid rgba(255, 236, 200, 0.14); color: rgba(240, 232, 220, 0.82);
   font-size: 12px; line-height: 1.7; text-align: left; opacity: 0; visibility: hidden; transition: opacity 3s ease, visibility 0s linear 3s; }
 .stn-help.on { opacity: 1; visibility: visible; transition: opacity 3s ease, visibility 0s; }
 .stn-help a { color: #ffd9a0; text-decoration: underline; text-underline-offset: 3px; }
 .stn-help a:hover, .stn-help a:focus-visible { color: #fff0d0; }
-body.mui.compact .stn-help { right: 72px; left: 14px; bottom: max(16px, env(safe-area-inset-bottom)); max-width: none; font-size: 11.5px; }
+body.mui.compact .stn-help { right: 72px; left: 14px; bottom: max(16px, env(safe-area-inset-bottom)); max-width: none; font-size: 12px; }
 @media (max-width: 720px) { .stn-help { right: 72px; left: 14px; bottom: 16px; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .stn-help, .stn-help.on { transition: none; } }
 
@@ -21,3 +21,16 @@ body[data-work="station-without-passengers"] .st-title::before { content: ""; po
 #stnBack[hidden] { display: none; }
 #stnBack:hover, #stnBack:focus-visible { background: rgba(44, 38, 62, .86); border-color: #ffe4b0; }
 body.at-place .stn-help { display: none; }
+/* 題名の下の小さい文字が、明るい絵に溶けないように（文字の後ろだけ。絵は変えない） */
+.st-title { width: max-content; max-width: calc(100vw - 40px); }
+.st-title span { opacity: 1; width: fit-content; margin-left: -6px; padding: 2px 6px; border-radius: 6px; background: rgba(6, 4, 10, 0.62); text-shadow: 0 0 4px #000; }
+.st-title span span { display: inline; margin: 0; padding: 0; background: none; }
+@media (max-width: 720px) { .st-title span { white-space: nowrap; } }
+.st-title h1 { text-shadow: 0 0 3px #000, 0 0 12px rgba(0, 0, 0, 0.95); }
+/* 英語の題名は長いので、スマホでは横いっぱいまで使って1行に近づける（下の案内板に、ボタンが重ならないように） */
+@media (max-width: 720px) { body.mui .st-title:lang(en) span { letter-spacing: 0.04em; } }
+@media (max-width: 380px) { body.mui .st-title span { letter-spacing: 0.02em; } }
+@media (max-height: 500px) and (min-aspect-ratio: 8/10) { body.mui .st-title > span { font-size: 12px; letter-spacing: 0.02em; white-space: normal; max-width: 218px; line-height: 1.35; } } /* 横向きのスマホ：下の行を2行に折り、発車標に重ねない */
+/* 「自動でめぐる」：相談先の案内が左下に出ている間は、その上へよける（案内は動かさない） */
+@media (max-width: 1024px), (pointer: coarse) { body.mui.compact:has(.stn-help.on):not(.at-place) #tourBtn { bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--help-h, 110px) + 10px); } }
+#tourBtn[aria-pressed="true"] { border-color: rgba(255, 224, 170, .8); color: #ffe9c4; }

@@ -2,7 +2,9 @@
 // 通信も保存もしない（読むのは today.js が読んだ data/today.json の中身だけ）。画面は createElement と textContent だけで作る
 import { PREF_KANA } from './pref-top.js';
 import { AREAS, areasOf, mainArea, nearestArea } from './jma-areas.js';
-import { PARKS, HERITAGE, FLOWERS, partyUrl } from './today-places.js';
+import { FLOWERS, partyUrl, nearestSights } from './today-places.js';
+import { LOCAL } from './local-links.js';
+import { kouOf, kouRow, sekkiOf } from './today-life.js';
 
 const D = document, $ = (id) => D.getElementById(id), DAY = 864e5;
 const PREF = '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
@@ -61,8 +63,10 @@ const SEASON = [
   [[5, 6, 7, 8, 9, 10], '熱中症', 'ねっちゅうしょう', 'Heat', '暑さ指数と警戒情報（環境省）', 'あつさ しすうと けいかい じょうほう（かんきょうしょう）', 'Heat index and alerts (Ministry of the Environment)', 'https://www.wbgt.env.go.jp/'],
   [[6, 7, 8, 9, 10], '台風', 'たいふう', 'Typhoons', 'いまの台風と進路（気象庁）', 'いまの たいふうと しんろ（きしょうちょう）', 'Current tracks (JMA)', 'https://www.jma.go.jp/bosai/map.html'],
   [[12, 1, 2, 3], '雪', 'ゆき', 'Snow', '積もった深さと、6時間先まで（気象庁）', 'つもった ふかさと、6じかん さきまで（きしょうちょう）', 'Depth now and six hours ahead (JMA)', 'https://www.jma.go.jp/bosai/snow/'],
+  // 1年を通して出すもの。行の数が半端になるときだけ、最後の1つを足してそろえる（drawSeason）
   [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], '空気のよごれ・PM2.5', 'くうきの よごれ・PM2.5', 'Air quality, PM2.5', '全国の測定値（環境省 そらまめくん）', 'ぜんこくの そくていち（かんきょうしょう そらまめくん）', 'Readings across Japan (Ministry of the Environment)', 'https://soramame.env.go.jp/'],
 ];
+const SEASON_FILL = [[], '2週間先までの気温', '2しゅうかん さきまでの きおん', 'Temperatures two weeks ahead', 'これからの暑さ・寒さの目安（気象庁）', 'これからの あつさ・さむさの めやす（きしょうちょう）', 'How warm or cold it will get (JMA)', 'https://www.data.jma.go.jp/cpd/twoweek/'];
 // 旬の食べもの（農林水産省「学ぼう！日本と世界の食べ物」の、季節ごとの例）
 const SHUN_URL = 'https://www.maff.go.jp/j/syokuiku/kodomo_navi/learn/seasons1.html';
 const SHUN = [
@@ -70,6 +74,15 @@ const SHUN = [
   [['菜の花', 'Rapeseed blossoms', 'なのはな'], ['イチゴ', 'Strawberries'], ['アサリ', 'Clams'], ['タケノコ', 'Bamboo shoots'], ['ソラマメ', 'Broad beans'], ['アスパラガス', 'Asparagus']],
   [['キュウリ', 'Cucumbers'], ['トマト', 'Tomatoes'], ['アジ', 'Horse mackerel'], ['スイカ', 'Watermelon'], ['モモ', 'Peaches'], ['ピーマン', 'Green peppers'], ['ゴーヤー', 'Bitter melon']],
   [['サツマイモ', 'Sweet potatoes'], ['カキ（柿）', 'Persimmons', 'カキ（くだもの）'], ['サンマ', 'Pacific saury'], ['栗', 'Chestnuts', 'くり'], ['シメジ', 'Shimeji mushrooms'], ['ギンナン', 'Ginkgo nuts'], ['ナシ', 'Japanese pears']],
+];
+// いまごろの花（月ごと。よく知られた花から、このサイトが選んだ例。咲く時期は地域と年でずれる）
+const HANA = [
+  [['水仙', 'すいせん', 'Daffodils'], ['椿', 'つばき', 'Camellias'], ['ロウバイ', 'ロウバイ', 'Wintersweet']], [['梅', 'うめ', 'Plum blossoms'], ['福寿草', 'ふくじゅそう', 'Pheasant’s eye'], ['椿', 'つばき', 'Camellias']],
+  [['菜の花', 'なのはな', 'Rapeseed flowers'], ['桃の花', 'ももの はな', 'Peach blossoms'], ['木蓮', 'もくれん', 'Magnolias']], [['桜', 'さくら', 'Cherry blossoms'], ['チューリップ', 'チューリップ', 'Tulips'], ['たんぽぽ', 'たんぽぽ', 'Dandelions']],
+  [['藤', 'ふじ', 'Wisteria'], ['牡丹', 'ぼたん', 'Peonies'], ['バラ', 'バラ', 'Roses']], [['紫陽花', 'あじさい', 'Hydrangeas'], ['花菖蒲', 'はなしょうぶ', 'Japanese irises'], ['クチナシ', 'クチナシ', 'Gardenias']],
+  [['朝顔', 'あさがお', 'Morning glories'], ['蓮', 'はす', 'Lotus'], ['ひまわり', 'ひまわり', 'Sunflowers']], [['ひまわり', 'ひまわり', 'Sunflowers'], ['百日紅', 'さるすべり', 'Crape myrtle'], ['朝顔', 'あさがお', 'Morning glories']],
+  [['彼岸花', 'ひがんばな', 'Red spider lilies'], ['萩', 'はぎ', 'Bush clover'], ['コスモス', 'コスモス', 'Cosmos']], [['コスモス', 'コスモス', 'Cosmos'], ['金木犀', 'きんもくせい', 'Fragrant olive'], ['りんどう', 'りんどう', 'Gentians']],
+  [['菊', 'きく', 'Chrysanthemums'], ['山茶花', 'さざんか', 'Sasanqua camellias'], ['ツワブキ', 'ツワブキ', 'Leopard plants']], [['山茶花', 'さざんか', 'Sasanqua camellias'], ['シクラメン', 'シクラメン', 'Cyclamens'], ['水仙', 'すいせん', 'Daffodils']],
 ];
 const SEASONS = [['冬', 'ふゆ', 'winter'], ['春', 'はる', 'spring'], ['夏', 'なつ', 'summer'], ['秋', 'あき', 'autumn']];
 // 空の見もの（国立天文台「ほしぞら情報」で確かめたもの。毎年ほぼ同じ時期の流星群は、年を書かない）
@@ -88,8 +101,8 @@ const INT = { 3: ['3', '3', '3'], 4: ['4', '4', '4'], '5-': ['5弱', '5じゃく
 const SVG = 'http://www.w3.org/2000/svg';
 
 export function setupExtra(a) {
-  const { say, el, ymd, dayNo, isoAt, dateText, EN, more, linkBtn } = a;
-  let data = {}, state = 'loading', spotNow = null; // spotNow：現在地から選んだとき（アドレスには書かない）
+  const { say, el, ymd, dayNo, isoAt, dateText, EN, more } = a;
+  let data = {}, state = 'loading';
   const q = new URLSearchParams(location.search).get('area') || '';
   let zone = AREAS.find((x) => x.code === q) || mainArea(13), area = zone.pref;
   const zoneName = (z = zone) => (areasOf(z.pref).length > 1 ? say(z.name) : ''), placeText = () => prefName(area) + (zoneName() ? (EN ? `, ${zoneName()}` : ` ${zoneName()}`) : '');
@@ -97,7 +110,8 @@ export function setupExtra(a) {
   const words = (w) => say([w, kn(W_KANA, w), (() => { const s = kn(W_EN, w); return s[0].toUpperCase() + s.slice(1); })()]);
   // 「晴れ時々｜くもり」のように、言葉の切れ目でだけ折り返す
   const wordEl = (w) => { const e = el('span', 'tx-w'); words(w).split(/(?<=時々|一時|後)(?=.)/).forEach((x, i) => { if (i) e.append(el('wbr')); e.append(x); }); return e; };
-  const late = () => !(Date.now() - Date.parse(data.builtAt || '') < 6 * 36e5); // サイトのデータが6時間以上新しくなっていない
+  // 気象庁の地震の情報を最後に読めた時刻（サイト全体の更新とは別）。3時間より古い・一部を読めていない・一度も読めていないときは、「ひと目で」の札にも「なし」と出さない
+  const quakeAt = () => Date.parse(('quakesAt' in data ? data.quakesAt : data.builtAt) || ''), quakeLate = () => !(Date.now() - quakeAt() < 3 * 36e5) || !!data.quakesPart;
   const prefName = (n) => say([PREF[n - 1], PREF_KANA[n - 1], PREF_EN[n - 1]]);
   const src = (name, url) => { const e = el('a', '', name); e.href = url; e.target = '_blank'; e.rel = 'noopener noreferrer'; return e; };
   // 天気の小さな絵：初めの天気を大きく、あとの天気を小さく
@@ -142,28 +156,61 @@ export function setupExtra(a) {
     const f = data.abroad?.[a.id()], box = $('txAbroad'), today = ymd(new Date(), a.tz()), days = (f?.days || []).filter((d) => d.d >= today);
     box.hidden = !days.length; if (!days.length) return;
     $('txAbDays').replaceChildren(...days.map((d) => { const n = dayNo(d.d) - dayNo(today), li = el('li', n === 1 ? 'next' : ''); li.append(el('time', '', n === 0 ? say(['今日', 'きょう', 'Today']) : n === 1 ? say(['明日', 'あした', 'Tomorrow']) : dateText(d.d)), icon(d.w), wordEl(d.w), temp(d)); return li; }));
-    $('txAbNote').textContent = say([`${f.ja}の予報です。ノルウェー気象研究所（MET Norway）のデータ（CC BY 4.0）から、このサイトが日ごとにまとめました。その国の気象機関の発表と違うことがあります。`, `${f.ja}の よほう です。ノルウェー きしょう けんきゅうじょの データ（CC BY 4.0）から、この サイトが ひごとに まとめました。`, `Forecast for ${f.en}. Data from MET Norway (CC BY 4.0), summarised by day by this site. It may differ from the national weather service.`]);
+    $('txAbNote').textContent = say([`${f.ja}の予報です。ノルウェー気象研究所（MET Norway）のデータ（CC BY 4.0）から、このサイトが日ごとにまとめました。その国の気象機関の発表と違うことがあります。`, `${f.ja}の よほう です。ノルウェー きしょう けんきゅうじょの データ（CC BY 4.0）から、この サイトが ひごとに まとめました。`, `Forecast for ${f.en}. Data from MET Norway (CC BY 4.0), summarized by day by this site. It may differ from the national weather service.`]);
   }
   // この2日の地震（日本で震度3以上）
   function drawQuakes() {
     const list = (data.quakes || []).filter((x) => INT[x.int] && Date.now() - Date.parse(x.at) < 2 * DAY);
     const rows = list.map((x) => { const li = el('li'), t = new Date(x.at), b = el('div', '', say([x.area, x.area, x.area])); if (EN) b.lang = 'ja'; b.append(el('span', 'k', x.mag ? say([`マグニチュード${x.mag}`, `マグニチュード ${x.mag}`, `M${x.mag}`]) : '')); li.append(el('span', `tx-int i${x.int[0]}`, say([`震度${INT[x.int][0]}`, `しんど ${INT[x.int][1]}`, `Int. ${INT[x.int][2]}`])), el('time', '', `${dateText(ymd(t))} ${a.hm(t)}`), b); return li; });
-    more('txQuakes', rows.length ? rows : [el('li', 'none', state !== 'ok' ? say(['いま、読み込めていません。気象庁のページで確かめてください。', 'いま、よみこめて いません。きしょうちょうの ページで たしかめて ください。', 'Not loaded. Please check the JMA page.']) : late() ? say(['このページの情報が新しくなっていないため、最近の地震が載っていないことがあります。下の気象庁のページで確かめてください。', 'この ページの じょうほうが あたらしく なって いない ため、さいきんの じしんが のって いない ことが あります。したの きしょうちょうの ページで たしかめて ください。', 'This page has not been updated for a while, so recent earthquakes may be missing. Please check the JMA page below.']) : say(['この2日に、震度3以上の地震の発表は、このページの記録にはありません。', 'この ふつかに、しんど 3 いじょうの じしんの はっぴょうは、この ページの きろくには ありません。', 'No earthquake of intensity 3 or more in our records for the last two days.']))]);
+    // 一覧があっても、3時間より古いときは、そのあとの地震が抜けているかもしれないと知らせる
+    const built = quakeAt(), qLate = quakeLate(), old = rows.length && Number.isFinite(built) && qLate, nt = $('txQuakeOld');
+    if (nt) { nt.hidden = !old; if (old) { const t = new Date(built), at = `${dateText(ymd(t))} ${a.hm(t)}`; nt.textContent = say([`${at}までの情報です。そのあとの地震は、下の気象庁のページで確かめてください。`, `${at} までの じょうほう です。その あとの じしんは、したの きしょうちょうの ページで たしかめて ください。`, `As of ${at}. For later earthquakes, please check the JMA page below.`]); } }
+    more('txQuakes', rows.length ? rows : [el('li', 'none', state !== 'ok' ? say(['いま、読み込めていません。気象庁のページで確かめてください。', 'いま、よみこめて いません。きしょうちょうの ページで たしかめて ください。', 'Not loaded. Please check the JMA page.']) : qLate ? say(['地震の情報を新しく読めていないため、最近の地震が載っていないことがあります。下の気象庁のページで確かめてください。', 'じしんの じょうほうを あたらしく よめて いない ため、さいきんの じしんが のって いない ことが あります。したの きしょうちょうの ページで たしかめて ください。', 'We could not read the latest earthquake reports, so recent earthquakes may be missing. Please check the JMA page below.']) : say(['この2日に、震度3以上の地震の発表は、このページの記録にはありません。', 'この ふつかに、しんど 3 いじょうの じしんの はっぴょうは、この ページの きろくには ありません。', 'No earthquake of intensity 3 or more in our records for the last two days.']))]);
     return list;
   }
-  // 各地のイベント（選んだ都道府県のものを先に）
-  let evAll = false;
+  // イベント：「地元」（選んだ都道府県）と「各地」（ほかの都道府県）をタブで分ける。どちらも最初は5件、「もっと見る」で15件まで（これから3週間）
+  const EV_FIRST = 5, EV_MOST = 15, EV_DAYS = 21;
+  let evLocal = true, evOpen = false, evPicked = false; // evPicked：見る人がタブを選んだか
+  const evTabs = [$('txEvNear'), $('txEvFar')];
+  // 使ってよい形か（組み立てのときに検査済みでも、画面でもう一度見る。リンクは自治体だけが使える lg.jp の https だけ）
+  const evDay = (d) => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d + 'T00:00:00Z')) && isoAt(dayNo(d)) === d;
+  const evUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && !x.username && !x.password && !x.port && !x.search && !x.hash && /^([a-z0-9-]+\.)+lg\.jp$/.test(x.hostname) ? x.href : ''; } catch { return ''; } };
+  // 「各地」は、同じ都道府県ばかりにならないように、1つの県から1件ずつ選んでから日付の順に並べる
+  const spread = (rows) => { const by = new Map(); for (const e of rows) by.set(e.pref, [...(by.get(e.pref) || []), e]); const out = []; for (let i = 0; out.length < EV_MOST && [...by.values()].some((l) => l[i]); i++) for (const l of by.values()) if (l[i] && out.length < EV_MOST) out.push(l[i]); return out.sort((x, y) => (x.from < y.from ? -1 : x.from > y.from ? 1 : 0)); };
   function drawEvents() {
-    const today = ymd(new Date()), list = (data.events || []).filter((e) => e.to >= today), near = list.filter((e) => e.pref === area), rows = [...near, ...list.filter((e) => e.pref !== area)];
-    const box = $('txEvents'), b = $('txEvMore'), shown = rows.slice(0, evAll ? 30 : 10);
+    const today = ymd(new Date()), limit = isoAt(dayNo(today) + EV_DAYS - 1), all = (data.events || []).filter((e) => e && evDay(e.from) && evDay(e.to) && e.from <= e.to && e.to >= today && e.from <= limit), near = all.filter((e) => e.pref === area).slice(0, EV_MOST), far = spread(all.filter((e) => e.pref !== area));
+    if (!evPicked) evLocal = !!near.length || !far.length; // 地元が0件のときは、最初から「各地」を開く
+    const rows = evLocal ? near : far, shown = evOpen ? rows : rows.slice(0, EV_FIRST), box = $('txEvents'), b = $('txEvMore');
+    evTabs.forEach((t, i) => { const on = evLocal === !i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    evTabs[0].textContent = say([`地元（${near.length}件）`, `じもと（${near.length}けん）`, `Local (${near.length})`]); evTabs[1].textContent = say([`各地（${far.length}件）`, `かくち（${far.length}けん）`, `Elsewhere (${far.length})`]);
+    $('txEvPanel').setAttribute('aria-labelledby', evTabs[evLocal ? 0 : 1].id);
+    // 日付：1日だけ／これから始まって続く（始まり〜終わり）／もう始まっている（いつまで）
+    const when = (e) => (e.to === e.from ? dateText(e.from) : e.from <= today ? say([`開催中（${dateText(e.to)}まで）`, `いま やって います（${dateText(e.to)} まで）`, `Now, until ${dateText(e.to)}`]) : `${dateText(e.from)}${EN ? ' – ' : '〜'}${dateText(e.to)}`);
+    const readAt = Date.parse(data.eventsAt || ''), stale = Number.isFinite(readAt) && Date.now() - readAt > 3 * DAY, never = state === 'ok' && !Number.isFinite(readAt);
+    const none = state === 'loading' ? ['読み込んでいます…', 'よみこんで います…', 'Loading…']
+      : state !== 'ok' || never ? ['いま、催しを読み込めていません。上の「地元の催しと観光をさがす」から見られます。', 'いま、もよおしを よみこめて いません。うえの「じもとの もよおしと かんこうを さがす」から みられます。', 'Events could not be loaded. Try the local sites above.']
+        : evLocal ? [`${prefName(area)}の催しは、いま使えるデータに1件もありません。上の「地元の催しと観光をさがす」から見られます。`, `${prefName(area)}の もよおしは、いま つかえる データに 1けんも ありません。うえの「じもとの もよおしと かんこうを さがす」から みられます。`, `Our data has no events for ${prefName(area)} right now. Try the local sites above.`]
+          : ['これから3週間の催しは、いま使えるデータに1件もありません。', 'これから 3しゅうかんの もよおしは、いま つかえる データに 1けんも ありません。', 'Our data has no events for the next three weeks.'];
     box.replaceChildren(...(shown.length ? shown.map((e) => {
-      const li = el('li'), h = e.url ? src(e.name, e.url) : el('b', '', e.name), d = el('div'); if (EN) d.lang = 'ja';
-      d.append(h, el('p', '', `${e.place}`)); if (e.about) d.append(el('p', 'tx-ab', e.about));
-      li.append(el('time', '', e.from <= today && e.to > today ? say([`${dateText(e.to)}まで`, `${dateText(e.to)} まで`, `Until ${dateText(e.to)}`]) : dateText(e.from) + (e.to > e.from ? say(['から', 'から', ' –']) : '')), d); return li;
-    }) : [el('li', 'none', state === 'loading' ? say(['読み込んでいます…', 'よみこんで います…', 'Loading…']) : say(['いま載せられるイベントがありません。下の公式サイトからさがせます。', 'いま のせられる イベントが ありません。したの こうしき サイトから さがせます。', 'No events to show right now. Try the official site below.']))]));
-    b.hidden = rows.length <= 10; b.textContent = evAll ? say(['10件に戻す', '10けんに もどす', 'Show 10']) : say([`もっと見る（最大30件）`, 'もっと みる（30けん まで）', 'Show more (up to 30)']); b.setAttribute('aria-expanded', String(evAll));
+      const li = el('li'), url = evUrl(e.url), h = url ? src(e.name, url) : el('b', '', e.name), d = el('div'); if (EN) d.lang = 'ja';
+      const org = e.org || (/^\d{6}$/.test(e.code) ? say([`自治体コード ${e.code}`, `じちたい コード ${e.code}`, `municipality code ${e.code}`]) : '');
+      d.append(h, el('p', '', e.place)); if (org) d.append(el('p', 'org', say([`データの公開元：${org}`, `データの こうかいもと：${org}`, `Data published by: ${org}`]))); li.append(el('time', '', when(e)), d); return li;
+    }) : [el('li', 'none', say(none))]));
+    const left = rows.length - EV_FIRST, note = $('txEvOld');
+    b.hidden = left <= 0; b.textContent = evOpen ? say(['閉じる', 'とじる', 'Show less']) : say([`もっと見る（あと${left}件）`, `もっと みる（あと ${left}けん）`, `Show ${left} more`]); b.setAttribute('aria-expanded', String(evOpen));
+    note.hidden = !Number.isFinite(readAt); if (!stale) note.textContent = note.hidden ? '' : say([`${dateText(ymd(new Date(readAt)))}に読みました。`, `${dateText(ymd(new Date(readAt)))}に よみました。`, `Read on ${dateText(ymd(new Date(readAt)))}.`]); else note.textContent = say([`${dateText(ymd(new Date(readAt)))}に読んだ分です。そのあとの追加や変更は入っていません。`, `${dateText(ymd(new Date(readAt)))}に よんだ ぶん です。その あとの ついかや へんこうは はいって いません。`, `Read on ${dateText(ymd(new Date(readAt)))}. Later additions and changes are not included.`]);
   }
-  $('txEvMore').addEventListener('click', () => { evAll = !evAll; drawEvents(); if (!evAll) $('txEvents').scrollIntoView({ block: 'nearest' }); });
+  const evTab = (i, focus) => { evPicked = true; evLocal = !i; evOpen = false; drawEvents(); if (focus) evTabs[i].focus(); };
+  evTabs.forEach((t, i) => { t.addEventListener('click', () => evTab(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); evTab(1 - i, true); } }); });
+  $('txEvMore').addEventListener('click', () => { evOpen = !evOpen; drawEvents(); if (!evOpen) $('txEvPanel').scrollIntoView({ block: 'nearest' }); });
+  // 地元の入口：どの都道府県も同じ3つ（催し・観光地・日本観光振興協会のその都道府県のページ）
+  function drawLocal() {
+    const [ev, spot, j, mark] = LOCAL[area - 1], n = prefName(area), btn = (u, t) => { const li = el('li'), l = src(t, u); l.className = 'td-btn'; li.append(l); return li; };
+    $('txLocal').replaceChildren(btn(ev, say(['催し', 'もよおし', 'Events'])), btn(spot, say(['観光地', 'かんこうち', 'Sights'])), btn(j, say(['旅の案内', 'たびの あんない', 'Travel guide'])));
+    $('txLocalNote').textContent = mark === 'AA' ? say([`3つとも日本観光振興協会のページです。「催し」と「観光地」は、全国のページから${n}を選んでください。`, `3つとも にほん かんこう しんこう きょうかいの ページ です。「もよおし」と「かんこうち」は、ぜんこくの ページから ${n}を えらんで ください。`, `All three are pages of the Japan Travel and Tourism Association, in Japanese. For events and sights, choose ${n} on the nationwide page.`])
+      : mark === 'AT' ? say([`「催し」と「旅の案内」は日本観光振興協会のページ（「催し」は全国のページから${n}を選んでください）、「観光地」は${n}の公式の観光案内のトップページです。`, `「もよおし」と「たびの あんない」は にほん かんこう しんこう きょうかいの ページ（「もよおし」は ぜんこくの ページから ${n}を えらんで ください）、「かんこうち」は ${n}の こうしきの かんこう あんないの トップページ です。`, `Events and Travel guide are pages of the Japan Travel and Tourism Association (for events, choose ${n} on the nationwide page). Sights opens the front page of the official tourism site for ${n}. All in Japanese.`])
+      : say([`「催し」「観光地」は${n}の公式の観光案内、「旅の案内」は日本観光振興協会のページです。${mark.includes('T') ? 'トップページが開くものがあります。' : ''}`, `「もよおし」「かんこうち」は ${n}の こうしきの かんこう あんない、「たびの あんない」は にほん かんこう しんこう きょうかいの ページ です。${mark.includes('T') ? 'トップページが ひらく ものが あります。' : ''}`, `Events and Sights open the official tourism site for ${n}; Travel guide is by the Japan Travel and Tourism Association. All in Japanese.${mark.includes('T') ? ' Some open the site’s home page.' : ''}`]);
+  }
   // 月の番号の並び → 「3月〜5月・10月」
   const monthName = (m) => say([`${m}月`, `${m}がつ`, new Date(Date.UTC(2026, m - 1, 1)).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })]);
   function months(ok) {
@@ -195,17 +242,21 @@ export function setupExtra(a) {
       } else out.push(row(say(['気候の目安', 'きこうの めやす', 'Climate']), say(['この国の平年値は、まだ載せていません。下の公式ページで確かめてください。', 'この くにの へいねんちは、まだ のせて いません。したの こうしき ページで たしかめて ください。', 'Not listed yet for this country. Please see the official pages below.'])));
     }
     dl.replaceChildren(...out);
-    // 見どころ：国立公園と世界遺産（日本）、ユネスコの公式ページ（海外）
-    const see = abroad ? (partyUrl(a.id()) ? [[partyUrl(a.id()), say(['この国の世界遺産（ユネスコの公式ページ・英語）', 'この くにの せかい いさん（ユネスコ・えいご）', 'World Heritage sites in this country (UNESCO)']), '']] : [])
-      : [...PARKS.filter((x) => x.pref.includes(area)).map((x) => [x.url, say(x.name), x.note[0] ? say(x.note) : '']), ...HERITAGE.filter((x) => x.pref.includes(area)).map((x) => [x.url, EN ? x.en : x.ja, say(['世界遺産', 'せかい いさん', 'World Heritage'])])];
-    $('txSee').replaceChildren(...see.map(([u, t, n]) => { const li = el('li'); li.append(src(t, u)); if (n) li.append(el('span', '', n)); return li; }));
-    $('txSeeH').hidden = $('txSee').hidden = !see.length;
+    // 見どころ：選んだ区域に近い順に3つ（都道府県の境をまたぐ。250kmより遠いものは、2つに足りないときだけ）。海外はユネスコの公式ページ
+    const li3 = (u, t, n) => { const li = el('li'); li.append(src(t, u)); if (n) li.append(el('span', '', n)); return li; };
+    const about = (s) => [s.x.url, s.park ? say(s.x.name) : EN ? s.x.en : s.x.ja, [s.park ? (s.x.note[0] ? say(s.x.note) : '') : say(['世界遺産', 'せかい いさん', 'World Heritage']), s.km < 15 ? say(['すぐ近く', 'すぐ ちかく', 'very near']) : say([`約${Math.round(s.km / 10) * 10}km`, `やく ${Math.round(s.km / 10) * 10}km`, `about ${Math.round(s.km / 10) * 10} km`])].filter(Boolean).join(EN ? ' – ' : '・')];
+    const sorted = abroad ? [] : nearestSights(zone.at[0]), near = sorted.slice(0, 3).filter((s, i) => i < 2 || s.km <= 250), rest = sorted.filter((s) => s.x.pref.includes(area) && !near.includes(s));
+    $('txSee').replaceChildren(...(abroad ? (partyUrl(a.id()) ? [li3(partyUrl(a.id()), say(['この国の世界遺産（ユネスコの公式ページ・英語）', 'この くにの せかい いさん（ユネスコ・えいご）', 'World Heritage sites in this country (UNESCO)']), '')] : []) : near.map((s) => li3(...about(s)))));
+    $('txSeeFar').replaceChildren(...rest.map((s) => li3(...about(s)))); $('txFar').hidden = !rest.length;
+    $('txSeeH').hidden = $('txSee').hidden = !$('txSee').children.length;
+    if (!abroad) drawLocal();
     $('txTripNote').textContent = spot ? say([`${spot}の平年値（1991〜2020年、気象庁）から、このサイトが作った目安です。「過ごしやすい」は月の平均気温が15〜24℃の月。山や海沿い、北と南では変わります。`, `${spot}の へいねんち（きしょうちょう）から、この サイトが つくった めやす です。「すごしやすい」は つきの へいきん きおんが 15〜24℃の つき です。`, `A rough guide made by this site from ${spot} climate normals (1991–2020, JMA). “Mild” means a monthly average of 15–24 °C. Mountains, coasts and other regions differ.`]) : '';
   }
   function drawSeason() {
     const m = +ymd(new Date()).slice(5, 7), flu = a.flu();
-    const rows = SEASON.filter((s) => s[0].includes(m)).map((s) => { const li = el('li'), l = src(say(s.slice(1, 4)), s[7]); li.append(l, el('span', '', say(s.slice(4, 7)))); return li; });
+    const row = (s) => { const li = el('li'), l = src(say(s.slice(1, 4)), s[7]); li.append(l, el('span', '', say(s.slice(4, 7)))); return li; }, rows = SEASON.filter((s) => s[0].includes(m)).map(row);
     if (flu) { const li = el('li'); li.append(src(say(['インフルエンザ', 'インフルエンザ', 'Influenza']), flu.url), el('span', '', flu.text.replace(/^インフルエンザ、|^(Influenza|Flu)[,:] /, ''))); rows.unshift(li); }
+    if (rows.length % 2) rows.push(row(SEASON_FILL));
     $('txSeason').replaceChildren(...rows);
   }
   const seasonNo = (iso) => Math.floor((+iso.slice(5, 7) % 12) / 3);
@@ -222,7 +273,7 @@ export function setupExtra(a) {
       const f = forecastDays(), d = f?.days.find((x) => dayNo(x.d) === n + 1);
       cards.push(card('#japan', say([`明日の天気（${placeText()}）`, `あしたの てんき（${placeText()}）`, `Tomorrow (${placeText()})`]), d ? words(d.w) : say(['予報を見る', 'よほうを みる', 'See forecast']), d ? say([`最高\u00a0${d.hi ?? '—'}℃・最低\u00a0${d.lo ?? '—'}℃${d.pop == null ? '' : `・降水\u00a0${d.pop}%`}`, `たかい ${d.hi ?? '—'}℃・ひくい ${d.lo ?? '—'}℃${d.pop == null ? '' : `・あめ ${d.pop}%`}`, `${d.hi ?? '—'} / ${d.lo ?? '—'} °C${d.pop == null ? '' : `, rain ${d.pop}%`}`]) : '', d && icon(d.w)));
       const qs = drawQuakes(), big = [...qs].sort((x, y) => (x.int < y.int ? 1 : -1))[0];
-      cards.push(card('#quakes', say(['この2日の地震', 'この ふつかの じしん', 'Earthquakes, last 2 days']), state !== 'ok' || (late() && !big) ? '—' : big ? say([`最大 震度${INT[big.int][0]}`, `さいだい しんど ${INT[big.int][1]}`, `Up to intensity ${INT[big.int][2]}`]) : say(['震度3以上なし', 'しんど 3 いじょう なし', 'None of 3 or more']), big ? say([`${big.area} ほか計${qs.length}件`, `${big.area} など ${qs.length}けん`, `${qs.length} in total`]) : say(['このページの記録で', 'この ページの きろくで', 'in our records'])));
+      cards.push(card('#quakes', say(['この2日の地震', 'この ふつかの じしん', 'Earthquakes, last 2 days']), state !== 'ok' || (quakeLate() && !big) ? '—' : big ? say([`最大 震度${INT[big.int][0]}`, `さいだい しんど ${INT[big.int][1]}`, `Up to intensity ${INT[big.int][2]}`]) : say(['震度3以上なし', 'しんど 3 いじょう なし', 'None of 3 or more']), big ? say([`${big.area} ほか計${qs.length}件`, `${big.area} など ${qs.length}けん`, `${qs.length} in total`]) : quakeLate() ? say(['新しい情報を読めていません', 'あたらしい じょうほうを よめて いません', 'Latest reports not read']) : say(['このページの記録で', 'この ページの きろくで', 'in our records'])));
     }
     const h = a.nextHoliday(today);
     if (h) cards.push(card('#days', say(['次の祝日まで', 'つぎの しゅくじつ まで', 'Next public holiday']), fromNow(h.k), `${h.name}${EN ? ', ' : ' '}${dateText(isoAt(n + h.k))}`));
@@ -230,7 +281,15 @@ export function setupExtra(a) {
     if (off.length) cards.push(card('#days', say(['今日が祝日の国（日本と主な6か国のうち）', 'きょうが しゅくじつの くに（にほんと 6かこくの うち）', 'On holiday today (of 7 countries checked)']), off.length > 1 ? say([`${off.length}か国`, `${off.length}かこく`, `${off.length} countries`]) : off[0], off.join(EN ? ', ' : '・')));
     const mo = a.moon(), sk = abroad ? null : skyNext(today); // 流星群の見ごろは日本での見え方なので、日本のときだけ
     cards.push(card(SKY_URL, say(['今夜の空', 'こんやの そら', 'Night sky']), mo.name[0].toUpperCase() + mo.name.slice(1), sk && sk[0] <= 45 ? say([`${sk[1][1]}：${fromNow(sk[0])}（${md(sk[1][0].slice(5))}）${sk[0] <= 7 ? sk[1][4] : ''}`, `${sk[1][2]}：${fromNow(sk[0])}（${md(sk[1][0].slice(5))}）${sk[0] <= 7 ? sk[1][5] : ''}`, `${sk[1][3]}: ${fromNow(sk[0]).toLowerCase()} (${md(sk[1][0].slice(5))}) ${sk[0] <= 7 ? sk[1][6] : ''}`]) : say([`明るい部分 およそ${mo.pct}%`, `あかるさ およそ ${mo.pct}%`, `About ${mo.pct}% lit`])));
-    if (!abroad) { const s = seasonNo(today), l = SHUN[s], f = l[n % l.length]; cards.push(card(SHUN_URL, say(['今が旬', 'いまが しゅん', 'In season']), say([f[0], f[2] || f[0], f[1]]), say([`${SEASONS[s][0]}の食べもの（農林水産省の例）`, `${SEASONS[s][1]}の たべもの（のうりん すいさんしょうの れい）`, `A ${SEASONS[s][2]} food (from the agriculture ministry)`]))); }
+    if (!abroad) { const s = seasonNo(today), l = SHUN[s], f = l[n % l.length], h2 = HANA[+today.slice(5, 7) - 1], w = h2[n % h2.length];
+      cards.push(card('#trip', say(['旬の花', 'しゅんの はな', 'Flower of the season']), say([w[0] === w[1] ? w[0] : `${w[0]}（${w[1]}）`, w[1], w[2]]), say([`${+today.slice(5, 7)}月ごろの花の例。時期は地域で違います`, `${+today.slice(5, 7)}がつ ごろの はなの れい。ちいきで ちがいます`, `Around ${monthName(+today.slice(5, 7))}; it varies by region`])));
+      cards.push(card(SHUN_URL, say(['旬の食材', 'しゅんの しょくざい', 'Food in season']), say([f[0], f[2] || f[0], f[1]]), say([`${SEASONS[s][0]}の食べもの（農林水産省の例）`, `${SEASONS[s][1]}の たべもの（のうりん すいさんしょうの れい）`, `A ${SEASONS[s][2]} food (from the agriculture ministry)`]))); }
+    // 札の数を3の倍数にそろえる（今日が祝日の国があるかどうかで、数が変わるため）
+    const left = dayNo(`${today.slice(0, 4)}-12-31`) - n, spare = [
+      () => { const k = kouOf(ymd(new Date()), a.sunLon).i, [sk] = sekkiOf(k), w = kouRow(k); return card('#days', say(['こよみの上では', 'こよみの うえでは', 'In the old calendar']), say(sk), say([`${w[2]}ころ`, `${w[3]} ころ`, w[4]])); },
+      () => card('#days', say(['今年は', 'ことしは', 'This year']), left ? say([`あと${left}日`, `あと ${left}にち`, `${left} days left`]) : say(['最後の日', 'さいごの ひ', 'Last day']), say(['これから3週間の祝日・記念日も', 'これから 3しゅうかんの きねんびも', 'See what is coming up'])),
+    ];
+    while (cards.length % 3 && spare.length) cards.push(spare.shift()());
     $('txGlance').replaceChildren(...cards);
   }
   function drawTerms() {
@@ -245,11 +304,11 @@ export function setupExtra(a) {
     for (const e of D.querySelectorAll('[data-pref]')) e.textContent = prefName(area);
   }
   function pick(z, km = null) { // 選んだ地域はアドレスに書くだけ（保存しない）。現在地から選んだときは、アドレスにも書かない
-    zone = z; area = z.pref; spotNow = km;
+    zone = z; area = z.pref;
     const u = new URL(location.href);
     if (km === null) u.searchParams.set('area', z.code); else u.searchParams.delete('area');
     try { history.replaceState(null, '', u.href); } catch { /* 書けないときは、そのまま */ }
-    msg.textContent = km === null ? '' : say([`現在地から、いちばん近い「${placeText()}」${km > 50 ? `（約${Math.round(km / 10) * 10}km先。海の上の予報ではありません）` : ''}を選びました。違うときは、上の欄で選び直してください。`, `いまの ばしょから、いちばん ちかい「${placeText()}」${km > 50 ? `（やく ${Math.round(km / 10) * 10}km さき。うみの うえの よほうでは ありません）` : ''}を えらびました。ちがう ときは、うえで えらびなおして ください。`, `Nearest area to you: ${placeText()}${km > 50 ? ` (about ${Math.round(km / 10) * 10} km away; not a forecast for the sea)` : ''}. If this is wrong, choose another above.`]);
+    msg.textContent = km === null ? '' : say([`現在地から、いちばん近い「${placeText()}」${km > 50 ? `（約${Math.round(km / 10) * 10}km先の、日本の陸の予報です）` : '（陸の予報です）'}を選びました。違うときは、上の欄で選び直してください。`, `いまの ばしょから、いちばん ちかい「${placeText()}」${km > 50 ? `（やく ${Math.round(km / 10) * 10}km さきの、にほんの りくの よほう です）` : '（りくの よほう です）'}を えらびました。ちがう ときは、うえで えらびなおして ください。`, `Nearest area to you: ${placeText()}${km > 50 ? ` (about ${Math.round(km / 10) * 10} km away, on land in Japan)` : ' (land forecast)'}. If this is wrong, choose another above.`]);
     draw();
   }
   let asked = 0; // 現在地を調べている間に手で選んだときは、あとから届いた位置で上書きしない
@@ -264,11 +323,11 @@ export function setupExtra(a) {
     const my = ++asked;
     navigator.geolocation.getCurrentPosition((pos) => {
       if (my !== asked) return;
-      const n = nearestArea(Math.round(pos.coords.latitude * 50) / 50, Math.round(pos.coords.longitude * 50) / 50); // 約2km単位に丸める
+      const n = nearestArea(Math.round(pos.coords.latitude * 50) / 50, Math.round(pos.coords.longitude * 50) / 50); // 約2km単位に丸める（市や郡ごとの予報区域を選ぶため。国だけ分かればよい地球儀は約10km）
       if (!n || n.km > 150) return fail(['日本の予報の区域の近くではないようです。上の欄で選んでください。', 'にほんの よほうの くいきの ちかく では ないようです。うえで えらんで ください。', 'You do not seem to be near a Japanese forecast area. Please choose above.']);
       here.disabled = false; pick(n.area, n.km);
     }, (e) => my === asked && fail(e.code === 1 ? ['現在地の利用が許可されませんでした。上の欄で選べます。', 'げんざいちの りようが きょか されません でした。うえで えらべます。', 'Location was not allowed. You can choose above.'] : ['現在地を確かめられませんでした。上の欄で選べます。', 'げんざいちを たしかめられません でした。うえで えらべます。', 'Your location could not be found. You can choose above.']), { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   });
-  function draw() { drawArea(); if (!a.abroad()) { drawForecast(); drawEvents(); } else drawAbroad(); drawTrip(); drawSeason(); drawTerms(); drawGlance(); void linkBtn; void spotNow; a.after?.({ tomorrow: a.abroad() ? null : forecastDays()?.days.find((x) => dayNo(x.d) === dayNo(ymd(new Date())) + 1) || null, spot: zone.at[0], name: placeText() }); }
+  function draw() { drawArea(); if (!a.abroad()) { drawForecast(); drawEvents(); } else drawAbroad(); drawTrip(); drawSeason(); drawTerms(); drawGlance(); a.after?.({ tomorrow: a.abroad() ? null : forecastDays()?.days.find((x) => dayNo(x.d) === dayNo(ymd(new Date())) + 1) || null, spot: zone.at[0], name: placeText() }); }
   return { draw, set(d, ok) { if (d) data = d; state = ok ? 'ok' : data.days ? 'ok' : 'none'; } };
 }

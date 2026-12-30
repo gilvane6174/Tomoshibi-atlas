@@ -16,3 +16,16 @@
 /* 画面に常に出ていた案内文は出さない（作者の指示「説明文現れるの不要」） */
 body[data-work="sea"] .st-hint { display: none !important; }
 .st-say input, .st-say button { touch-action: manipulation; }
+/* 題名の下の小さい文字が、明るい絵に溶けないように（文字の後ろだけ。絵は変えない） */
+.st-title { width: max-content; max-width: calc(100vw - 40px); }
+.st-title span { opacity: 1; width: fit-content; margin-left: -6px; padding: 2px 6px; border-radius: 6px; background: rgba(6, 4, 10, 0.62); text-shadow: 0 0 4px #000; }
+.st-title span span { display: inline; margin: 0; padding: 0; background: none; }
+@media (max-width: 720px) { .st-title span { white-space: nowrap; } }
+.st-title h1 { text-shadow: 0 0 3px #000, 0 0 12px rgba(0, 0, 0, 0.95); }
+/* 言葉：舟の上の暗い空に、くっきり浮かべる（長い言葉も画面の幅に収める） */
+.boat { max-width: calc(100vw - 28px); font-size: clamp(16px, 4.6vw, 20px); color: #fff0d2; text-shadow: 0 0 2px #0a0410, 0 0 5px rgba(10, 4, 16, 0.95), 0 0 12px rgba(255, 170, 90, 0.75), 0 0 22px rgba(240, 120, 200, 0.4); transform-origin: 50% 100%; }
+html[lang="en"] .boat { font-size: clamp(15px, 4.2vw, 19px); letter-spacing: 0.03em; }
+/* スマホ（横向きも）では、言葉が海の明るい所の上にも浮かぶので、文字の後ろを暗くして読めるようにする */
+@media (max-width: 699px), (max-height: 499px) { .boat, html[lang="en"] .boat { text-shadow: 0 0 2px #0a0410, 0 0 3px #0a0410, 0 0 7px rgba(10, 4, 16, 0.98), 0 0 14px rgba(10, 4, 16, 0.85); } }
+/* 舟が消えるときの煙（smoke.js）。絵の上、言葉と操作の下。触れる操作は下の絵に通す */
+#smoke { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; visibility: hidden; pointer-events: none; }

@@ -67,7 +67,7 @@ html.light body.survival .doc-wrap { background: rgba(250, 248, 241, 0.9); borde
 .survival .sv-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* 目次：手帳の見出しの一覧 */
 .survival .sv-toc { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: 10px 0 12px; margin: 0 0 12px; }
-.survival .sv-toc-h { margin: 0 0 6px; font: 600 11.5px/1.4 var(--mono); letter-spacing: .24em; color: var(--sv-moss); }
+.survival .sv-toc-h { margin: 0 0 6px; font: 600 12px/1.4 var(--mono); letter-spacing: .24em; color: var(--sv-moss); }
 .survival .sv-toc ol { list-style: none; margin: 0; padding: 0; columns: 2 260px; column-gap: 24px; }
 .survival .sv-toc li { break-inside: avoid; margin: 0 0 4px; }
 .survival .sv-toc a { color: var(--text); text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
@@ -122,7 +122,7 @@ html.light body.survival .doc-wrap { background: rgba(250, 248, 241, 0.9); borde
   .survival p, .survival li { orphans: 3; widows: 3; }
   .survival img, .survival svg { max-width: 100% !important; }
   .survival a { text-decoration: none; }
-  .survival .sv-src a::after { content: " " attr(href); font-size: 10px; word-break: break-all; }
+  .survival .sv-src a::after { content: " " attr(href); font-size: 12px; word-break: break-all; }
   html.sv-print-card .survival main > *:not(.sv-card-sec) { display: none !important; }
   html.sv-print-card .survival .sv-card-sec > :not(.sv-card):not(.tk-cards) { display: none !important; }
   html.sv-print-card .survival .sv-card { border: 1.5px dashed #000; max-width: 180mm; }

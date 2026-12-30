@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="../quiet-kit.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="night-companions" data-wing="quiet" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A lamplit room at night. A tabby cat sleeps curled on the bed, and three small birds doze on a perch by the window. Outside is the night sky."></canvas>
 <div class="ui st-title"><h1>Night Companions</h1><span>Wing of Stillness S-08</span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="ctrl" class="ui">
@@ -46,10 +49,13 @@
   <div class="rx"><p><b>Prescription note</b></p><p><b>Use</b>　For sleepless nights when you want someone near.</p><p><b>Dose</b>　As long as you like. Doing nothing is fine.</p><p><b>Caution</b>　If you wake them, it is all right. They will soon be asleep again.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Things to try</h2><ul><li><b>Touch the cat: </b>warm light rises and it purrs</li><li><b>Touch a bird: </b>it chirps, hops, or flies somewhere else</li><li><b>“Call softly”: </b>someone wakes and looks your way, or does not</li><li><b>Do nothing: </b>they stay all the same</li><li><b>The window: </b>clear, snowy or rainy, differently each visit</li><li><b>Sound: </b>quiet music (off at first)</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../../js/quiet-kit.js"></script>
 <script src="room.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="sleepcity"></script>
 <script src="../museum-ui.js"></script>
 </body>

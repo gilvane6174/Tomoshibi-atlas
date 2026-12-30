@@ -23,7 +23,7 @@
   const pz = D.getElementById('pause');
   if (pz && pz.parentNode === ctrl) ctrl.insertBefore(btn, pz.nextSibling); else ctrl.appendChild(btn);
 
-  let ctx = null, master = null, bus = null, verb = null, echo = null, noiseBuf = null, timer = 0, on = false, stopT = 0;
+  let ctx = null, quiet = null, master = null, bus = null, verb = null, echo = null, noiseBuf = null, timer = 0, on = false, stopT = 0;
   const R = Math.random;
   const rr = (a, b) => a + (b - a) * R();
   const pick = (arr) => arr[Math.floor(R() * arr.length)];
@@ -49,7 +49,7 @@
     master = ctx.createGain(); master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
-    master.connect(comp); comp.connect(ctx.destination);
+    master.connect(comp); quiet = window.TomoshibiSound.exit(ctx, { isOn: () => on }); comp.connect(quiet.node);
     bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
     verb = ctx.createConvolver(); verb.buffer = makeIR(4.5, 1.1);
     const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
@@ -64,14 +64,25 @@
     const nd = noiseBuf.getChannelData(0);
     for (let i = 0; i < n; i++) nd[i] = R() * 2 - 1;
   }
+  // 景色ごとの音の口（もとの曲・蝉しぐれ・蛍の夜）。口ごとに音量を持ち、景色が替わるとゆっくり入れ替える
+  const gates = {}; let mode = 'base', side = 'none'; // side：もとの曲に重ねる、その景色だけの音（夕風の草原の鳥・沈んだ森の海）
+  const open = (k) => k === mode || k === side;
+  function gateOf(k) {
+    if (!gates[k]) { const g = (to) => { const n = ctx.createGain(); n.gain.value = open(k) ? 1 : 0; n.connect(to); return n; }; gates[k] = { dry: g(bus), wet: g(verb), ec: g(echo) }; }
+    return gates[k];
+  }
+  function setGates() {
+    if (!ctx) return; for (const k of [mode, side]) if (k !== 'none' && !gates[k]) for (const q of Object.values(gateOf(k))) q.gain.value = 0;
+    for (const n in gates) for (const q of Object.values(gates[n])) { q.gain.cancelScheduledValues(ctx.currentTime); q.gain.setTargetAtTime(open(n) ? 1 : 0, ctx.currentTime, open(n) ? 1.6 : 0.9); }
+  }
   // 出口：dry と reverb と echo の量
   function out(node, o) {
     o = o || {};
     const g = ctx.createGain(); g.gain.value = 1;
-    node.connect(g);
-    g.connect(bus);
-    if (o.rv !== 0) { const s = ctx.createGain(); s.gain.value = o.rv == null ? 0.5 : o.rv; g.connect(s); s.connect(verb); }
-    if (o.ec) { const s = ctx.createGain(); s.gain.value = o.ec; g.connect(s); s.connect(echo); }
+    node.connect(g); const gt = gateOf(o.g || 'base');
+    g.connect(gt.dry);
+    if (o.rv !== 0) { const s = ctx.createGain(); s.gain.value = o.rv == null ? 0.5 : o.rv; g.connect(s); s.connect(gt.wet); }
+    if (o.ec) { const s = ctx.createGain(); s.gain.value = o.ec; g.connect(s); s.connect(gt.ec); }
     return g;
   }
   function env(g, t, a, peak, d, r) {
@@ -164,7 +175,7 @@
       const lg = ctx.createGain(); lg.gain.value = o.fdepth || o.freq * 0.5;
       l.connect(lg); lg.connect(f.frequency); l.start();
     }
-    out(g, { rv: o.rv == null ? 0.3 : o.rv });
+    out(g, { rv: o.rv == null ? 0.3 : o.rv, g: o.g });
     s.start();
   }
   function layerOsc(freqs, o) {
@@ -188,7 +199,7 @@
       const og = ctx.createGain(); og.gain.value = 1 / freqs.length;
       os.connect(og); og.connect(f); os.start(); oscs.push(os);
     });
-    out(g, { rv: o.rv == null ? 0.6 : o.rv });
+    out(g, { rv: o.rv == null ? 0.6 : o.rv, g: o.g });
     return {
       to(fs, t, glide) { oscs.forEach((os, i) => { if (fs[i]) os.frequency.setTargetAtTime(fs[i], t + S.t0, glide || 1.5); }); },
     };
@@ -198,6 +209,137 @@
   // init(): ずっと鳴る層を作る。step(t, until): until までの出来事を予約する（何度も呼ばれる）。
   const P = {};
   let S = {};
+
+  // 風鈴：高いガラスの音が、一つから四つ、間をあけて鳴る
+  const FURIN = [93, 96, 98, 100, 103];
+  function furin(t, g, vol) { const n = 1 + Math.floor(R() * 4), b = pick(FURIN); for (let i = 0; i < n; i++) note(mf(i % 2 ? b : pick(FURIN)), t + i * rr(0.16, 0.5), 'glass', vol * (1 - i * 0.16), { rv: 1.2, ec: 0.2, g }); }
+  // ---- 夏の声：波形をその場で計算して作る（録音は使っていない）。はじめて選ばれたときに1回だけ作り、あとは速さと置き場所を変えてくり返し使う
+  // まとめて計算すると絵が1秒ほど止まって見えるので、少しずつ（1回に8ミリ秒まで）進める。できあがるまでは null を返し、その声は少しあとから鳴る
+  const SR = 32000, VOICE = {}, JOBS = [];
+  function* job(v, fn) {
+    const d = v.b.getChannelData(0), n = d.length; yield* fn(d, n);
+    let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(d[i])); yield; if (m > 0) for (let i = 0; i < n; i++) d[i] /= m;
+    v.ok = true;
+  }
+  const work = () => { const t = performance.now(); while (JOBS.length && performance.now() - t < 8) if (JOBS[0].next().done) JOBS.shift(); if (JOBS.length) setTimeout(work, 12); };
+  function render(name, sec, fn) {
+    if (!VOICE[name]) { VOICE[name] = { b: ctx.createBuffer(1, Math.floor(sec * SR), SR), ok: false }; JOBS.push(job(VOICE[name], fn)); if (JOBS.length === 1) setTimeout(work, 0); }
+    return VOICE[name].ok ? VOICE[name].b : null;
+  }
+  // 共鳴（ざらついた音を、虫の声の高さにしぼる）
+  const reso = (f, q) => { const w = 2 * Math.PI * f / SR, a = Math.sin(w) / (2 * q), b0 = a / (1 + a), a1 = -2 * Math.cos(w) / (1 + a), a2 = (1 - a) / (1 + a); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; return (x) => { const y = b0 * (x - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; }; };
+  const smooth = (v, a, b) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+  // 蝉の声の作り方：毎秒100〜250回の決まった速さで震わせると、ハエやハチの羽音に聞こえる。
+  // 本物の蝉は4000〜8000ヘルツの高い音が中心なので、その高さの音だけを使い、震えは不規則にする（低い音は cry の hp でも切る）
+  const grit = (rate, sec) => { let g = 0, nx = 0; const k = Math.exp(-1 / (SR * sec)); return () => { if (--nx <= 0) { g = 0.55 + 0.45 * R(); nx = (SR / rate) * rr(0.35, 1.65); } g *= k; return g; }; };
+  // 高い音を何本か束ねる。1本ずつ細かくゆらいで、澄みすぎない声になる
+  const reeds = (fs, ws, jit) => { const ph = fs.map(() => R() * 6.283); return (bend) => { let s = 0; for (let k = 0; k < fs.length; k++) { ph[k] += fs[k] * bend * 6.283 / SR + jit * (R() - 0.5); s += ws[k] * Math.sin(ph[k]); } return s; }; };
+  // 油蝉：ジリジリジリ…と、油がはねるような、ざらざらした高い声
+  const abura = () => render('abura', 7, function* (d, n) { const r1 = reso(4900, 4), r2 = reso(6500, 4), r3 = reso(8300, 4), g1 = grit(38, 0.010), g2 = grit(23, 0.022); for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR, x = (R() * 2 - 1) * (0.30 + 0.55 * g1() + 0.35 * g2()); d[i] = (r1(x) + 0.95 * r2(x) + 0.55 * r3(x)) * (0.84 + 0.10 * Math.sin(t * 6.283 / 3.5) + 0.06 * Math.sin(t * 6.283 / 0.7)); } for (let i = 0; i < 3200; i++) { const k = i / 3200; d[i] = d[i] * k + d[n - 3200 + i] * (1 - k); } });
+  // みんみん蝉：ミーン、ミンミンミンミン、ミー
+  const minmin = () => render('minmin', 9.6, function* (d, n) { const v = reeds([3720, 4180, 4730, 5210, 8350], [0.42, 1, 0.72, 0.34, 0.16], 0.30), r1 = reso(4400, 5), g = grit(60, 0.008); for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR; let e = 0, bend = 0;
+    if (t < 1.5) { e = smooth(t, 0, 0.5) * (1 - 0.72 * smooth(t, 1.05, 1.45)); bend = 0.3 * smooth(t, 0, 0.3); }
+    else if (t < 7.3) { const u = ((t - 1.5) / 0.58) % 1; e = (0.16 + 0.84 * smooth(u, 0, 0.20) * (1 - smooth(u, 0.50, 0.98))) * (0.82 + 0.18 * Math.sin((t - 1.5) * 0.9)); bend = smooth(u, 0, 0.25) * (1 - 0.8 * smooth(u, 0.45, 1)); }
+    else { e = smooth(t, 7.3, 7.45) * (1 - smooth(t, 7.7, 9.5)); bend = 1 - 1.5 * smooth(t, 7.5, 9.4); }
+    d[i] = (v(0.97 + 0.055 * bend) + 0.9 * r1((R() * 2 - 1) * (0.4 + 0.6 * g()))) * e; } });
+  // くま蝉：シャアシャアシャア…と、大きく波打つ声
+  const kuma = () => render('kuma', 8, function* (d, n) { const r1 = reso(5300, 3), r2 = reso(7400, 3), r3 = reso(9200, 4), g = grit(52, 0.009); let ph = 0; for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR; ph += 4.75 / SR; const u = ph % 1, e = 0.14 + 0.86 * smooth(u, 0, 0.26) * (1 - smooth(u, 0.50, 0.97)), x = (R() * 2 - 1) * (0.7 + 0.4 * g()); d[i] = (r1(x) + 0.9 * r2(x) + 0.5 * r3(x)) * e * smooth(t, 0, 1.4) * (1 - smooth(t, 6.3, 7.95)); } });
+  // つくつくぼうし：ツクツクボーシ、ツクツクボーシ… ツクツクウィーヨー、ジー
+  const tsuku = () => render('tsuku', 13, function* (d, n) { const a = reeds([4550, 5060, 5630], [1, 0.55, 0.3], 0.26), b = reeds([3380, 3790, 4260], [1, 0.6, 0.3], 0.26), r1 = reso(5200, 4), bd = { v: 1 }; for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR; let e = 0, hi = 0.5, pr = 1, rough = 0.35;
+    if (t < 0.9) { e = 0.40 * smooth(t, 0, 0.3); hi = 0.6; rough = 1.3; }
+    else if (t < 9.3) { const k = (t - 0.9) / 0.84, u = k % 1, g = 0.55 + 0.45 * Math.min(1, k / 3); if (u < 0.13) { e = Math.sin(Math.PI * u / 0.13); hi = 1; } else if (u < 0.17) e = 0.02; else if (u < 0.30) { e = Math.sin(Math.PI * (u - 0.17) / 0.13); hi = 1; } else if (u < 0.36) e = 0.02; else if (u < 0.68) { e = smooth(u, 0.36, 0.41) * (1 - 0.3 * smooth(u, 0.55, 0.68)); hi = 0.08; pr = 0.97; } else { e = 0.8 * (1 - smooth(u, 0.80, 0.97)); hi = 0.8; pr = 1.04; } e *= g; }
+    else if (t < 11.7) { const u = ((t - 9.3) / 0.8) % 1; if (u < 0.12) { e = Math.sin(Math.PI * u / 0.12); hi = 1; } else if (u < 0.26) { e = Math.sin(Math.PI * Math.max(0, u - 0.15) / 0.11); hi = 1; } else { e = smooth(u, 0.28, 0.36) * (1 - smooth(u, 0.86, 1)); hi = u < 0.62 ? 0.2 + 1.8 * (u - 0.3) : 0.8 - 1.4 * (u - 0.62); } }
+    else { e = 0.5 * (1 - smooth(t, 11.9, 12.9)); hi = 0.6; rough = 1.3; }
+    bd.v += (pr - bd.v) * 0.002; d[i] = (a(bd.v) * hi + b(bd.v) * (1 - hi) + rough * r1(R() * 2 - 1)) * Math.max(0, e); } });
+  // ひぐらし：カナカナカナ…と、澄んだ声
+  const kana = () => render('kana', 5.6, function* (d, n) { let ph = 0, u0 = 0; for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR, k = t / 5.4; u0 += (4.2 + 4.6 * smooth(k, 0.1, 0.75)) / SR; const u = u0 % 1; ph += (4050 - 420 * k - 150 * u) * 6.283 / SR + 0.06 * (R() - 0.5); d[i] = (Math.sin(ph) + 0.16 * Math.sin(ph * 2)) * smooth(u, 0, 0.12) * (1 - smooth(u, 0.45, 0.95)) * smooth(k, 0, 0.12) * (1 - smooth(k, 0.7, 1)); } });
+  // かじかがえる：フィー、フィフィフィ… と、笛のように澄んだ声
+  const kajika = () => render('kajika', 4.2, function* (d, n) { let ph = 0; for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR; let e = 0, f = 1850; if (t < 0.55) { e = smooth(t, 0, 0.12) * (1 - smooth(t, 0.35, 0.54)); f = 1700 + 420 * smooth(t, 0, 0.4); } else if (t > 0.72) { const k = (t - 0.72) / 0.19, u = k % 1, m = (t - 0.72) / 3.2; e = smooth(u, 0, 0.2) * (1 - smooth(u, 0.45, 0.9)) * (1 - smooth(m, 0.55, 1)); f = 2150 - 210 * m + 190 * Math.sin(Math.PI * Math.min(1, u * 1.3)); } ph += f * 6.283 / SR; d[i] = (Math.sin(ph) + 0.10 * Math.sin(ph * 2)) * e; } });
+  // 鈴虫：リーン、リーン
+  const suzu = () => render('suzu', 3.4, function* (d, n) { let ph = 0; for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const t = i / SR, u = (t % 1.05) / 1.05, a = t < 3.15 ? smooth(u, 0, 0.25) * (1 - smooth(u, 0.6, 0.98)) : 0; ph += 4150 * 6.283 / SR; d[i] = Math.sin(ph + 0.3 * Math.sin(t * 6.283 * 9)) * a * (0.5 + 0.5 * Math.sin(t * 6.283 * 27)); } });
+  // 作っておいた声を鳴らす。dist：0 近い 〜 1 遠い、pan：左右
+  function cry(buf, t, vol, o) {
+    if (!buf) return false; o = o || {}; const s = ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = o.rate || 1; if (o.loop) s.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.g === 'semi' ? 13000 - 5500 * (o.dist || 0) : 9500 - 6200 * (o.dist || 0); const g = ctx.createGain(), len = o.dur || buf.duration / (o.rate || 1), a = o.a == null ? 0.05 : o.a, r = o.r == null ? 0.2 : o.r;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + a); if (!o.loop || o.dur) { g.gain.setValueAtTime(vol, t + Math.max(a, len - r)); g.gain.linearRampToValueAtTime(0, t + len); }
+    if (o.g === 'semi') { const h = ctx.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = 2400; h.Q.value = 0.7; s.connect(h); h.connect(f); } else s.connect(f); f.connect(g); let node = g; if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = o.pan || 0; g.connect(p); node = p; }
+    out(node, { rv: 0.10 + 0.55 * (o.dist || 0), g: o.g }); s.start(t, o.at || 0); if (!o.loop || o.dur) s.stop(t + len + 0.1); return g;
+  }
+  // 夕方の鳥：カッコウの遠い声と、つぐみのような短い口笛
+  function whistle(t, f0, f1, len, vol, far) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len * 0.85); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(0.05, len * 0.3)); g.gain.setTargetAtTime(0, t + len * 0.6, len * 0.16); o.connect(g); out(g, { rv: far ? 1.5 : 1.0, ec: 0.16, g: 'sougen' }); o.start(t); o.stop(t + len + 0.6); }
+  function cuckoo(t, vol) { const n = 3 + Math.floor(R() * 3), b = rr(0.96, 1.03); for (let i = 0; i < n; i++) { const u = t + i * 1.32; whistle(u, 700 * b, 680 * b, 0.20, vol, true); whistle(u + 0.34, 556 * b, 540 * b, 0.42, vol * 0.9, true); } return n * 1.32; }
+  function thrush(t, vol) { let u = t; const n = 3 + Math.floor(R() * 4), base = rr(1750, 2250); for (let i = 0; i < n; i++) { const f = base * pick([0.75, 0.84, 1, 1.12, 1.26, 1.5]), len = rr(0.12, 0.34); whistle(u, f * rr(0.9, 1.08), f * rr(0.88, 1.16), len, vol * rr(0.6, 1), false); u += len + rr(0.05, 0.2); } return u - t; }
+  // 蝉しぐれ・蛍の夜の曲（どちらも、選ばれているあいだだけ音の口が開く）
+  const EX = {
+    init() {
+      if (mode === 'semi') EX.semi(); if (mode === 'hotaru') EX.hotaru(); if (side === 'sougen') EX.sougen(); if (side === 'shizumu') EX.shizumu();
+    },
+    semi() { // 日本の夏の昼：四方の木で、何びきもの蝉が重なって鳴く。曲は、そのうしろで小さく続く
+      if (S.sm) return;
+      S.sm = { pad: layerOsc([48, 55, 60, 64, 67, 74].map(mf), { type: 'sine', lp: 1300, gain: 0.030, lfo: 0.05, depth: 0.25, spread: 4, g: 'semi' }), ci: 0, ch: S.now + 18, min: S.now + 0.8, kuma: S.now + 5, tsu: S.now + 12, kana: S.now + 26, abu: S.now + 3, fr: S.now + 14, side: 1, chorus: true };
+      layerNoise({ freq: 700, gain: 0.010, lfo: 0.06, depth: 0.7, g: 'semi' }); // 葉をわたる風
+    },
+    hotaru() { // 蛍の川辺：せせらぎと、かじかがえると、草むらの虫
+      if (S.ht) return;
+      S.ht = { pad: layerOsc([45, 52, 57, 64, 68, 71].map(mf), { type: 'sine', lp: 1100, flfo: 0.03, fdepth: 260, gain: 0.060, lfo: 0.045, depth: 0.35, spread: 6, g: 'hotaru' }), ci: 0, ch: S.now + 16, mel: S.now + 5, st: S.now + 2, kj: S.now + 3, sz: S.now + 6, dr: S.now + 1, owl: S.now + 24 };
+      layerNoise({ type: 'bandpass', freq: 620, q: 0.7, gain: 0.050, lfo: 0.11, depth: 0.35, flfo: 0.23, fdepth: 160, rv: 0.35, g: 'hotaru' }); layerNoise({ type: 'bandpass', freq: 1700, q: 0.9, gain: 0.022, lfo: 0.31, depth: 0.5, flfo: 0.17, fdepth: 420, rv: 0.3, g: 'hotaru' }); // 小川のせせらぎ
+    },
+    sougen() { if (S.sg) return; S.sg = { cu: S.now + 3, th: S.now + 9, in: S.now + 5 }; layerNoise({ freq: 520, gain: 0.034, lfo: 0.07, depth: 0.75, flfo: 0.05, fdepth: 180, rv: 0.4, g: 'sougen' }); }, // 草をわたる風と、夕方の鳥
+    shizumu() { if (S.sz) return; S.sz = { bb: S.now + 2, wh: S.now + 8 }; layerNoise({ freq: 210, gain: 0.060, lfo: 0.05, depth: 0.5, rv: 0.6, g: 'shizumu' }); }, // 水の底の、低いうねり
+    step(u) {
+      const m = S.sm, h = S.ht, g = S.sg, z = S.sz, T = (v) => S.t0 + v, skip = (q, now) => { for (const k of Object.keys(q)) if (!['pad', 'ci', 'side', 'chorus'].includes(k) && q[k] < now) q[k] = now + rr(1, 5); };
+      if (mode === 'semi' && m) {
+        skip(m, S.now); const C = [[48, 55, 60, 64, 67, 74], [45, 52, 60, 64, 67, 71], [41, 53, 57, 60, 67, 72], [43, 55, 59, 62, 69, 74]], pan = () => (m.side = -m.side) * rr(0.25, 0.85);
+        while (m.ch < u) { m.ci = (m.ci + 1) % 4; m.pad.to(C[m.ci].map(mf), m.ch, 3.5); m.ch += 18; }
+        if (m.chorus && abura()) { m.chorus = false; [[0.13, 0.97, -0.75, 0.40], [0.11, 1.03, 0.7, 0.50], [0.09, 1.08, 0.1, 0.80], [0.08, 0.92, -0.25, 0.95]].forEach(([v, rate, pan, dist]) => cry(abura(), T(S.now) + 0.1, v, { rate, pan, dist, loop: true, a: 2.5, at: R() * 5, g: 'semi' })); } // ずっと続く、油蝉の合唱
+        while (m.abu < u) { if (!abura()) break; const l = rr(9, 15); cry(abura(), T(m.abu), rr(0.17, 0.27), { rate: rr(0.94, 1.06), pan: pan(), dist: rr(0, 0.4), loop: true, dur: l, a: 1.6, r: 2.4, at: R() * 5, g: 'semi' }); m.abu += rr(6, 11); } // 近くの木で鳴きはじめる一ぴき
+        while (m.min < u) { if (!minmin()) break; cry(minmin(), T(m.min), rr(0.32, 0.46), { rate: rr(0.95, 1.05), pan: pan(), dist: rr(0, 0.55), g: 'semi' }); m.min += rr(5, 9); }
+        while (m.kuma < u) { if (!kuma()) break; cry(kuma(), T(m.kuma), rr(0.17, 0.27), { rate: rr(0.96, 1.05), pan: pan(), dist: rr(0.05, 0.5), g: 'semi' }); m.kuma += rr(8, 14); }
+        while (m.tsu < u) { if (!tsuku()) break; cry(tsuku(), T(m.tsu), rr(0.30, 0.42), { rate: rr(0.96, 1.04), pan: pan(), dist: rr(0.05, 0.5), g: 'semi' }); m.tsu += rr(17, 28); }
+        while (m.kana < u) { if (!kana()) break; cry(kana(), T(m.kana), rr(0.09, 0.13), { rate: rr(0.95, 1.04), pan: pan(), dist: 0.8, g: 'semi' }); m.kana += rr(20, 34); }
+        while (m.fr < u) { furin(m.fr, 'semi', 0.022); m.fr += rr(12, 22); }
+      }
+      if (mode === 'hotaru' && h) {
+        skip(h, S.now); const C = [[45, 52, 57, 64, 68, 71], [42, 54, 57, 61, 64, 69], [38, 50, 57, 61, 66, 69], [40, 52, 56, 59, 66, 71]], SC = [76, 78, 81, 83, 85, 88, 90];
+        while (h.ch < u) { h.ci = (h.ci + 1) % 4; const c = C[h.ci]; h.pad.to(c.map(mf), h.ch, 4.5); tone(mf(c[3] + 12), h.ch + 1, 11, 0.012, { type: 'sine', a: 4, r: 5, rv: 1.3, vib: 5, vibHz: 4, g: 'hotaru' }); h.ch += 17; }
+        while (h.mel < u) { let k = Math.floor(rr(1, SC.length - 1)); const n = pick([3, 4, 5]); for (let i = 0; i < n; i++) { k = Math.max(0, Math.min(SC.length - 1, k + pick([-2, -1, 1, 1, 2]))); note(mf(SC[k] - 12), h.mel + i * rr(0.95, 1.35), i % 2 ? 'bell' : 'box', i % 2 ? 0.012 : 0.020, { rv: 1.3, ec: 0.3, lp: 3200, g: 'hotaru' }); } h.mel += rr(11, 18); }
+        while (h.st < u) { note(mf(pick(SC) + 12), h.st, 'glass', 0.005, { rv: 1.5, ec: 0.35, g: 'hotaru' }); h.st += rr(3, 7); } // 蛍の明滅のような、ごく小さな粒
+        while (h.kj < u) { if (!kajika()) break; const far = rr(0.25, 0.9); cry(kajika(), T(h.kj), 0.070 * (1.15 - far), { rate: rr(0.94, 1.08), pan: rr(-0.8, 0.8), dist: far, g: 'hotaru' }); h.kj += rr(3.2, 8); }
+        while (h.sz < u) { if (!suzu()) break; cry(suzu(), T(h.sz), rr(0.012, 0.022), { rate: rr(0.97, 1.04), pan: rr(-0.9, 0.9), dist: 0.3, g: 'hotaru' }); h.sz += rr(4, 8); }
+        while (h.dr < u) { note(mf(pick([79, 83, 86, 88])), h.dr, 'plip', rr(0.004, 0.009), { rv: 0.9, g: 'hotaru' }); h.dr += rr(0.7, 2.6); } // 石のあいだで、水がこぽりと鳴る
+        while (h.owl < u) { for (const [d, l, f] of [[0, 0.34, 345], [0.55, 0.42, 330], [2.1, 0.22, 350], [2.45, 0.20, 345], [2.8, 0.5, 325]]) tone(f, h.owl + d, l, 0.012, { type: 'sine', a: 0.06, r: 0.2, rv: 1.5, g: 'hotaru' }); h.owl += rr(34, 58); } // 遠くの山の、ふくろう
+      }
+      if (side === 'sougen' && g) { skip(g, S.now);
+        while (g.cu < u) { g.cu += cuckoo(T(g.cu), 0.040) + rr(13, 24); }
+        while (g.th < u) { const k = 1 + Math.floor(R() * 3); for (let i = 0; i < k; i++) g.th += thrush(T(g.th), 0.026) + rr(0.7, 1.6); g.th += rr(7, 14); }
+        while (g.in < u) { if (!suzu()) break; cry(suzu(), T(g.in), 0.010, { rate: rr(0.90, 0.98), pan: rr(-0.8, 0.8), dist: 0.5, g: 'sougen' }); g.in += rr(6, 12); } }
+      if (side === 'shizumu' && z) { skip(z, S.now);
+        while (z.bb < u) { const n = 2 + Math.floor(R() * 5); for (let i = 0; i < n; i++) note(mf(rr(64, 84)), z.bb + i * rr(0.06, 0.17), 'plip', rr(0.010, 0.024), { rv: 1.1, lp: 1800, g: 'shizumu' }); z.bb += rr(2.2, 5); }
+        while (z.wh < u) { const f = rr(150, 210); tone(f, z.wh, 3.4, 0.050, { type: 'sine', to: f * rr(1.25, 1.55), a: 1.1, r: 1.6, rv: 1.6, vib: 12, vibHz: 3.2, lp: 900, g: 'shizumu' }); if (R() < 0.6) tone(f * 1.45, z.wh + 3.6, 3, 0.036, { type: 'sine', to: f * 1.05, a: 0.9, r: 1.5, rv: 1.6, vib: 10, vibHz: 3, lp: 900, g: 'shizumu' }); z.wh += rr(16, 30); } } // 遠いくじらの歌
+    },
+  };
+  // ししおどし：竹が石を打つ「かこん」。竹の口がはねる短い「か」のすぐあとに、空洞に響く「こん」。
+  // 雑音は使わず、竹の筒の響き（基音と、割り切れない高さの倍音）を重ねて作り、庭に長く残す
+  function kakon(t) {
+    const hit = (at, freq, vol, parts) => {
+      const sum = ctx.createGain(); sum.gain.value = vol; out(sum, { rv: 1.5, ec: 0.24 });
+      for (const [mul, amp, dec] of parts) {
+        const os = ctx.createOscillator(), g = ctx.createGain(), f = freq * mul;
+        os.type = 'sine'; os.frequency.setValueAtTime(f * 1.045, at); os.frequency.exponentialRampToValueAtTime(f, at + 0.028); // 打った瞬間だけ、わずかに高い
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(amp, at + 0.0016); g.gain.exponentialRampToValueAtTime(0.0001, at + dec);
+        os.connect(g); g.connect(sum); os.start(at); os.stop(at + dec + 0.02);
+      }
+    };
+    hit(t, 812, 0.060, [[1, 1, 0.075], [2.31, 0.42, 0.040], [4.10, 0.16, 0.020]]);
+    hit(t + 0.082, 431, 0.155, [[1, 1, 0.46], [1.52, 0.20, 0.26], [2.76, 0.34, 0.13], [5.40, 0.13, 0.045], [8.93, 0.05, 0.018]]);
+    for (let i = 0; i < 3; i++) note(mf(pick([88, 91, 93])), t + 0.9 + i * 0.34, 'plip', 0.007, { rv: 0.9 }); // あとから落ちる、小さなしずく
+  }
+  // 景色が替わった知らせは、音を鳴らしていないときも受け取っておく（あとから「音：あり」にしたとき、その景色の曲で始まる）
+  if (PRESET === 'breath') window.addEventListener('mu-scene', (e) => {
+    const sc = (e.detail && e.detail.scene) || '';
+    if (/^(mode|side)-/.test(sc)) { if (sc[0] === 'm') mode = sc.slice(5); else side = sc.slice(5); setGates(); if (inited) { S.now = ctx.currentTime - S.t0; EX.init(); } return; }
+    if (sc === 'knock' && on && ctx && inited && mode === 'base') kakon(ctx.currentTime - S.t0 + 0.02);
+  });
 
   // S-01 深呼吸の間（くじら・森・鼓動）：深い和音、遠いくじらの歌、やさしい鼓動、光の粒の鈴
   P.breath = {
@@ -211,7 +353,7 @@
       S.scale = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83];
       S.pad = layerOsc(S.chords[0].map(mf), { type: 'sine', lp: 1600, flfo: 0.05, fdepth: 300, gain: 0.12, lfo: 0.0625, depth: 0.18, spread: 4 });
       S.air = layerOsc([74, 81].map(mf), { type: 'sine', lp: 2600, gain: 0.012, lfo: 0.05, depth: 0.5 });
-      S.mel = 9; S.spark = 1; S.ch = 20; S.ci = 0; S.grandUntil = -1; S.lastBeatAt = -9;
+      S.mel = 9; S.spark = 1; S.ch = 20; S.ci = 0; S.grandUntil = -1; S.lastBeatAt = -9; S.now = 0; EX.init();
       const rel = () => ctx.currentTime - S.t0;
       window.addEventListener('mu-beat', (e) => {
         if (!on || !ctx) return;
@@ -241,6 +383,7 @@
       for (let k = 0; k < 6; k++) note(mf(pick([86, 90, 93, 98])), t + len * 0.55 + k * rr(0.5, 0.9), 'bell', 0.014, { rv: 1.3, ec: 0.3 });
     },
     step(t, u) {
+      S.now = t; EX.step(u);
       while (S.mel < u) {
         if (S.mel < S.grandUntil) { S.mel = S.grandUntil + 3; continue; }
         // 笛のような短い旋律（3〜5音）。音階の中を、となりの音へ歩くように。ときどき下に三度の響き
@@ -821,15 +964,7 @@
     btn.textContent = LABEL[on ? 1 : 0];
     if (on) start(); else stop();
   });
-  D.addEventListener('visibilitychange', () => {
-    if (!ctx || !on) return;
-    if (D.hidden) ctx.suspend(); else ctx.resume();
-  });
-  // ほかのページから「戻る」で帰ってきたときに、また音を出せるようにする。
-  // ブラウザが画面をそのまま取っておくとき（persisted）は、閉じずに止めるだけにし、帰ってきたら「音なし」から始める（自動では鳴らさない）
-  window.addEventListener('pagehide', (e) => {
-    if (!ctx) return;
-    try { if (e.persisted) ctx.suspend(); else ctx.close(); } catch (er) { }
-  });
+  // 画面を隠した・閉じた・移ったときの音の下げ方は、音の出口（js/sound-exit.js）がまとめて受け持つ。
+  // ほかのページから「戻る」で帰ってきたときは「音なし」から始める（自動では鳴らさない）
   window.addEventListener('pageshow', (e) => { if (e.persisted && on) btn.click(); });
 })();

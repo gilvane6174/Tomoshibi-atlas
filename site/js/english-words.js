@@ -1,5 +1,6 @@
 // ことばの深呼吸（英単語）：単語と意味がぼんやり浮かんでは消え、次の単語へ自動で進む。
 // 背景は、奥行きのある泡と光が漂い、ゆっくり鼓動するように明るさと波紋が広がる（2D canvas。外部の読み込み・保存・通信なし）
+import { phrases } from './tail.js';
 const D = document, $ = (id) => D.getElementById(id);
 const EN = D.documentElement.lang === 'en';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,7 +48,28 @@ function readHash() {
 const word = $('ewWord'), mean = $('ewMean'), count = $('ewCount');
 let paused = false, swapping = false, timers = [];
 const clearT = () => { timers.forEach(clearTimeout); timers = []; };
-function set(el, cls) { el.classList.remove('on', 'off'); if (cls) el.classList.add(cls); }
+function set(el, cls) { el.classList.remove('on', 'off', 'cut'); if (cls) el.classList.add(cls); }
+// 前の語を、その場で消す。ゆっくり消しながら文字を入れ替えると、次の語の意味が、単語より先に見えてしまう
+function cut() { for (const e of [word, mean]) { set(e, 'cut'); void e.offsetWidth; } }
+// 意味は、言葉の切れ目（<wbr>）だけで折り返す
+function put(el, text, lang) {
+  el.lang = lang;
+  if (lang !== 'ja') { el.textContent = text; return; }
+  el.replaceChildren(...phrases(text).flatMap((p, i) => (i ? [D.createElement('wbr'), p] : [p])));
+}
+// 長い意味・長い単語は、決めた枠（操作のボタンが動かない高さ）と画面の幅に収まるまで、少しずつ小さくする
+const card = $('ewCard'), stage = card.closest('.ew-stage');
+function fit() {
+  const max = Math.max(200, parseFloat(getComputedStyle(stage).minHeight) || 0) - (count.offsetHeight || 0) - 8;
+  for (const e of [word, mean]) {
+    e.style.removeProperty('--fit');
+    if (e.lang === 'en') for (let k = 0.95; k > 0.3 && e.scrollWidth > e.clientWidth + 1; k -= 0.05) e.style.setProperty('--fit', k.toFixed(2));
+  }
+  const j = word.lang === 'ja' ? word : mean;
+  const px = parseFloat(getComputedStyle(j).fontSize); // 16px より小さくはしない（それでも入らないときは、枠のほうが少しのびる）
+  for (let k = 0.95; k * px >= 16 && card.offsetHeight > max; k -= 0.05) j.style.setProperty('--fit', k.toFixed(2));
+}
+addEventListener('resize', () => fit());
 function show() {
   clearT();
   if (!list.length) { // データの読み込みに失敗したとき（空なのか失敗なのかが分かるように書く）
@@ -59,18 +81,21 @@ function show() {
   const sec = parseFloat($('ewSpeed').value) * 1000;
   const jaFirst = $('ewDir').value === 'ja';
   D.body.classList.toggle('dir-ja', jaFirst);
-  [word, mean].forEach((e) => set(e, null));
-  // 文字を入れ替えてから、ふわっと出す
+  const fast = sec < 4500;
+  D.body.classList.toggle('ew-fast', fast); // 「はやく」のときは、出入りの動きも短くする
+  cut();
+  // 文字を入れ替えてから、ふわっと出す。1つ目が見えてから、2つ目を出す
   swapping = true;
   timers.push(setTimeout(() => {
     swapping = false;
-    word.textContent = jaFirst ? ja : en; word.lang = jaFirst ? 'ja' : 'en';
-    mean.textContent = jaFirst ? en : ja; mean.lang = jaFirst ? 'en' : 'ja';
+    put(word, jaFirst ? ja : en, jaFirst ? 'ja' : 'en');
+    put(mean, jaFirst ? en : ja, jaFirst ? 'en' : 'ja');
     count.textContent = (EN ? 'Word ' : '') + ((idx % list.length) + 1) + ' / ' + list.length + (EN ? '' : ' 語目');
     $('ewNum').max = String(list.length);
+    fit();
     writeHash();
     set(word, 'on');
-    timers.push(setTimeout(() => { set(mean, 'on'); }, sec * 0.38));
+    timers.push(setTimeout(() => { set(mean, 'on'); }, Math.max(fast ? 900 : 1500, sec * 0.38)));
     if (!paused) timers.push(setTimeout(fadeOut, sec));
   }, 120));
 }
@@ -85,7 +110,7 @@ const isQuiet = (i) => QUIET.has(String(list[i % list.length]?.[1] || '').toLowe
 function skipQuiet() { for (let n = 0; n < list.length && isQuiet(idx); n++) idx++; }
 function fadeOut() {
   [word, mean].forEach((e) => set(e, 'off'));
-  timers.push(setTimeout(() => { idx++; skipQuiet(); show(); }, 2300));
+  timers.push(setTimeout(() => { idx++; skipQuiet(); show(); }, D.body.classList.contains('ew-fast') ? 750 : 2300));
 }
 function go(d) { idx = (idx + d + list.length) % Math.max(1, list.length); show(); }
 
@@ -133,18 +158,19 @@ motionBtn.addEventListener('click', () => {
   motionBtn.setAttribute('aria-pressed', String(!motionOn));
   motionBtn.textContent = EN ? 'Motion: ' + (motionOn ? 'on' : 'off') : '背景の動き：' + (motionOn ? 'あり' : 'なし');
 });
-let calm = []; // 文字のある場所（粒を薄くする四角）
+const veil = window.TomoshibiCalm ? window.TomoshibiCalm.create() : { set: () => false, step() {}, at: () => 1 }; // 部品が届かなくても、単語は使えるように。 文字のまわりを、なめらかに静かにする（soft-calm.js）
 let focus = null; // 鼓動の中心：単語と意味のまとまりのまんなか（スマートフォン・横向きでも、文字のまわりに輪が広がるように）
 function measure() {
-  calm = [];
+  const calm = [];
   const cr = $('ewCard').getBoundingClientRect();
   focus = cr.width && cr.bottom > 0 && cr.top < H ? [cr.left + cr.width / 2, cr.top + cr.height / 2] : null;
   for (const sel of ['#ewCard', '.ew-head h1', '.ew-eyebrow', '.ew-lead', '.ew-count', '.ew-ctrl', '.ew-about']) {
     const el = D.querySelector(sel);
     if (!el) continue;
     const r = el.getBoundingClientRect();
-    if (r.width && r.bottom > 0 && r.top < H) calm.push([r.left - 22, r.top - 18, r.right + 22, r.bottom + 18]);
+    if (r.width && r.bottom > 0 && r.top < H) calm.push(sel === '#ewCard' ? [r.left - 6, r.top - 2, r.right + 6, r.bottom + 2, Math.min(190, 80 + W * 0.1)] : [r.left - 10, r.top - 6, r.right + 10, r.bottom + 6, 60]);
   }
+  if (veil.set(W, H, calm)) dirty = true;
 }
 let dirty = true; // 止めているあいだは、大きさや明るさが変わったときだけ描き直す
 function resize() {
@@ -174,8 +200,8 @@ function beat(t) {
   const u = (t % 1.2) / 1.2;
   return Math.exp(-Math.pow((u - 0.08) / 0.045, 2)) + 0.65 * Math.exp(-Math.pow((u - 0.27) / 0.05, 2));
 }
-// 文字のある場所では粒を消す（暗い表示はごく薄く残す）
-function quiet(px, py) { for (const c of calm) if (px > c[0] && px < c[2] && py > c[1] && py < c[3]) return lightNow ? 0 : 0.08; return 1; }
+// 文字のある場所では粒を消し、外へ向かって少しずつ見せる（暗い表示はごく薄く残す）
+function quiet(px, py) { const v = veil.at(px, py); return lightNow ? v : 0.07 + 0.93 * v; }
 let lightNow = false, tStill = 0;
 const t0 = performance.now();
 function frame(now) {
@@ -187,6 +213,7 @@ function frame(now) {
   // 止めているあいだは時間も止める（粒のまたたきも止まる）
   const t = still ? tStill : (tStill = (now - t0) / 1000);
   lightNow = light;
+  veil.step(still);
   if (!still) { mx += (tmx - mx) * 0.03; my += (tmy - my) * 0.03; } // 止めているあいだは、指やマウスに合わせた動きも止める
   x.setTransform(DPR, 0, 0, DPR, 0, 0);
   const bt = beatOn && !still ? beat(t) : 0;

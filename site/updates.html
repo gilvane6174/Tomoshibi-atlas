@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
+  <script src="js/back.js" defer></script>
 </head>
 <body class="doc">
   <a class="skip" href="#main">本文へ移動</a>
@@ -33,7 +34,7 @@
 
   <main id="main" class="doc-wrap">
     <h1>このサイトの更新</h1>
-    <p class="page-role">このページで分かること：このサイト自身の変更と、安全対策の記録。世界の情報を読むときは<a href="weekly.html">今週のともしび</a>・<a href="archive.html">過去の記録の一覧</a>へ。</p>
+    <p class="page-role">このページで分かること：このサイト自身の変更と、安全対策の記録。世界の情報を読むときは<a href="weekly.html">今週のともしび</a>・<a href="archive.html">過去の記録の一覧</a>へ。<span id="notes-link" hidden>運営している人の短いことばは<a href="#notes" id="open-notes">管理人のひとこと</a>へ。</span></p>
     <p class="lead">サイトの更新と、セキュリティ対策の記録を、タブで切り替えて見られます。</p>
     <div class="doc-tabs" role="tablist" id="upd-tabs" aria-label="このサイトの更新の種類">
       <button type="button" class="doc-tab" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true">サイトの更新</button>
@@ -51,6 +52,11 @@
       <p class="item-meta">状態の意味：「対応済み」＝このサイトでの対応が終わり、公開に反映したもの／「続けて点検中」＝対応は済んでいて、同じ種類の事例が続くため、運用者が定期の点検を続けているもの。</p>
       <div id="security-log">読み込み中…</div>
       <p>仕組みの全体は <a href="site-security.html">このサイトの安全対策</a> をご覧ください。</p>
+    </section>
+    <section id="panel-notes" aria-labelledby="notes-h" hidden>
+      <h2 id="notes-h" tabindex="-1">管理人のひとこと</h2>
+      <p>サイトを更新したときに、管理人が書きたくなったら書く、短いひとことです（新しい順）。変更の正式な記録は「サイトの更新」にあります。</p>
+      <div id="operator-notes"></div>
     </section>
     <noscript><p>JavaScript が使えないときは、新しい20件だけを表示します。</p></noscript>
   </main>

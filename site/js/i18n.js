@@ -22,9 +22,9 @@ export async function loadLanguage(code) {
     const res = await fetch(`i18n/${next}.json`, { cache: 'no-cache', signal: ctl.signal });
     if (!res.ok) throw new Error('i18n load failed');
     const words = await res.json();
-    if (!words || typeof words !== 'object' || Object.values(words).some((v) => typeof v !== 'string')) throw new Error('i18n data broken');
+    if (!words || typeof words !== 'object' || Array.isArray(words) || !words['menu.urgent'] || Object.values(words).some((v) => typeof v !== 'string')) throw new Error('i18n data broken');
     // 全部読めてから、まとめて切り替える（途中や失敗のときに、言語が混ざらないように）
-    dict = words;
+    dict = { ...dict, ...words }; // 足りない言葉があっても、画面に内部の名前を出さない
     lang = next;
   } finally {
     clearTimeout(timer);

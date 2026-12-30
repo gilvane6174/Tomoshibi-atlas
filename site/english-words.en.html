@@ -24,7 +24,8 @@
   <link rel="stylesheet" href="css/english-words.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
-  </head>
+    <script src="js/back.js" defer></script>
+</head>
 <body class="doc ew">
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="ewSky" class="ew-sky" aria-hidden="true"></canvas>
@@ -54,7 +55,7 @@
       <button id="ewNext" type="button">Next →</button>
       <label>Level <select id="ewLevel"><option value="all">All</option><option value="01" selected>Junior high 1</option><option value="02">Junior high 2</option><option value="03">Junior high 3</option><option value="04">High school 1</option><option value="05">High school 2</option><option value="06">High school 3</option><option value="07">University 1</option><option value="08">University 2</option><option value="09">University 3</option><option value="10">University 4 / abroad</option><option value="11">Business and work</option></select></label>
       <label>Order <select id="ewOrder"><option value="shuffle">Shuffled</option><option value="seq">Book order</option></select></label>
-      <label>Speed <select id="ewSpeed"><option value="11">Very slow</option><option value="8" selected>Slow</option><option value="5.5">Normal</option></select></label>
+      <label>Speed <select id="ewSpeed"><option value="11">Very slow</option><option value="8" selected>Slow</option><option value="5.5">Normal</option><option value="3">Fast</option></select></label>
       <label>Show <select id="ewDir"><option value="en">English → meaning</option><option value="ja">Meaning → English</option></select></label>
       <span class="ew-jump"><label>No. <input id="ewNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="ewGo" type="button">Go to this number</button></span>
       <button id="ewBeat" type="button" aria-pressed="true">Heartbeat: on</button>
@@ -65,15 +66,9 @@
     <section class="ew-about">
       <h2>About this page</h2>
       <ul>
-        <li>The words come from vocabulary books made by the site operator (11 books from junior-high level to university / study abroad and business, about 12,000 words). Only the English word and its core Japanese meaning are shown (a few words that need special care in use are left out here). Levels are the operator’s own guide, not official school or exam levels.</li>
-        <li>References: the CEFR-J Wordlist Version 1.6 (Tono Laboratory, Tokyo University of Foreign Studies, www.cefr-j.org) for difficulty, and the EJDict English–Japanese dictionary data (CC0, public domain) for meanings. The operator chose the words and edited the meanings.</li>
-        <li>Only the most common core meaning is shown; it can differ in context. For important uses, please check a dictionary as well.</li>
-        <li>To start from a particular word, type its number in “No.” and press “Go to this number”. If you switch level or order and come back, you continue where you were in that level (only while the page is open).</li>
-        <li>Nothing is saved in your browser. In “Book order”, the current number is added to the page address after “#”, so if you bookmark the page you start from that number next time (in “Shuffled” the order changes each time, so no number is added). Music is off at first; the “Music” button switches it on or off at any time (it has no lyrics and is made inside this page).</li>
-        <li>“Motion: off” turns the drifting specks and rings into a still picture.</li>
-        <li><strong>A note on words</strong>: so that you can understand real English, this list includes some vulgar, old-fashioned, discriminatory or hurtful words, with a note beside them. Listing a word does not mean we suggest using it. Words with distressing meanings (suicide, sexual violence, massacres and so on) are skipped while words play automatically; they can still appear when you move with “Back”, “Next” or a number. Words about the body, illness, disability, gender or origin can be taken differently by different people, so please check before using them.</li>
-        <li>Keyboard: Space to pause, ← and → for back and next.</li>
-        <li>If you find a misspelling or a wrong meaning, please let us know through the <a href="about.en.html#feedback">feedback form (About this site)</a>.</li>
+        <li>Only the core meaning is shown. For important uses, please check a dictionary as well.</li>
+        <li><strong>A note on words</strong>: some vulgar or hurtful words are listed, with a note, so that you can understand them. This does not mean we suggest using them. Distressing words are skipped while words play automatically.</li>
+        <li>More: <a href="notes.en.html#study">how the study pages work</a>, <a href="notes.en.html#english">notes for this page</a>, and <a href="sources.en.html#study">references</a>.</li>
       </ul>
       <p class="ew-back"><a href="learning.en.html#lang">← Back to Learning & Work (languages)</a></p>
     </section>
@@ -89,6 +84,8 @@
   <script src="js/ew-09.js" defer></script>
   <script src="js/ew-10.js" defer></script>
   <script src="js/ew-11.js" defer></script>
+  <script src="js/soft-calm.js" defer></script>
+  <script src="js/sound-exit.js" defer></script>
   <script src="js/study-bgm.js" defer></script>
   <script src="js/english-words.js" type="module"></script>
 </body>

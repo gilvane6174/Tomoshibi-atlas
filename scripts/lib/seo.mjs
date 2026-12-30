@@ -73,6 +73,12 @@ const PAGES = [
   ['psychology-words.en.html', 'psychology-words.en.html', 'en'],
   ['not-listed.html', 'not-listed.html', 'ja'],
   ['not-listed.en.html', 'not-listed.en.html', 'en'],
+  ['sources.html', 'sources.html', 'ja'], // 出典と利用条件・使うときの注意事項
+  ['sources.en.html', 'sources.en.html', 'en'],
+  ['notes.html', 'notes.html', 'ja'],
+  ['notes.en.html', 'notes.en.html', 'en'],
+  ['seasons.html', 'seasons.html', 'ja'], // 季節の絵を全部見る（2026-12-30）
+  ['seasons.en.html', 'seasons.en.html', 'en'],
   ['connections.html', 'connections.html', 'ja'],
   ['connections.en.html', 'connections.en.html', 'en'],
   // 2026-12-17：電気もネットもない日の知識（オフライン・サバイバル）
@@ -145,7 +151,7 @@ const PAGES = [
 // 2026-12-11：急な病気・けが（emergency-care）と安全に暮らす（safety）に英語版を追加
 // 2026-12-16：情報・セキュリティのことば（it-words）と心理学のことば（psychology-words）を追加
 // 2026-12-12：防犯・情報漏えい・障がい福祉・ひとり親・暮らしの相談の5ページに英語版を追加
-for (const n of ['today', 'weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket', 'country-help', 'japan-guide', 'midnight-harbor']) {
+for (const n of ['today', 'weekly', 'updates', 'site-security', 'world3d', 'world-heritage', 'learning', 'english-words', 'it-words', 'psychology-words', 'connections', 'not-listed', 'sources', 'notes', 'seasons', 'troubles', 'emergency-care', 'safety', 'crime-prevention', 'data-leak', 'disability-services', 'family-support', 'life-support', 'offline-survival', 'restart-notes', 'start', 'life-restart', 'hidden-support', 'toolkit', 'food-safety', 'kokoro-care', 'disaster-diversity', 'info-check', 'manipulation', 'own-pace', 'caregivers', 'after-loss', 'knowledge-archive', 'behind-civilization', 'if-world-stopped', 'earth-history', 'why-mistakes', 'ai-and-life', 'cycles-of-harm', 'invisible-inequalities', 'human-rights-history', 'unfinished-problems', 'everyday-life-world', 'bousai-pocket', 'country-help', 'japan-guide', 'midnight-harbor']) {
   PAIR_EXTRA[`${n}.html`] = [`${n}.html`, `${n}.en.html`];
   PAIR_EXTRA[`${n}.en.html`] = [`${n}.html`, `${n}.en.html`];
 }

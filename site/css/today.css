@@ -67,7 +67,14 @@ body.today h1 { margin: 0; font: 400 clamp(20px, 2.6vw, 26px)/1.5 var(--td-serif
 .td-facts b::first-letter { text-transform: uppercase; }
 @media (min-width: 640px) { .td-facts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 639px) { .td-facts { grid-template-columns: 1fr 1fr; column-gap: 14px; } .td-facts li:nth-child(n+3) { grid-column: 1 / -1; } }
-.td-kana { margin: 16px 0 0; }
+/* 日付・時刻・ひと目での枠は、中身が入る前から場所をとっておく（読み込みのとき、下の内容がずれないように） */
+@media (scripting: enabled) {
+  .td-date { min-height: 1.15em; } :lang(en) .td-date { min-height: 1.72em; } .td-date.kana { min-height: 0; }
+  .td-clock { min-height: 57px; } .td-facts { min-height: 65px; } .tx-glance:empty { min-height: 266px; }
+}
+@media (scripting: enabled) and (max-width: 1023px) { .td-facts { min-height: 98px; } .tx-glance:empty { min-height: 381px; } }
+@media (scripting: enabled) and (max-width: 639px) { .td-facts { min-height: 176px; } .tx-glance:empty { min-height: 440px; } }
+.td-kana { margin: 16px 0 0; } body.today .td-kana .kana-toggle { min-height: 44px; }
 /* 上の「今週のともしび」：日付のすぐ下に、灯の色の細い札で置く */
 .td-week { margin: 16px 0 0; }
 .td-week a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 18px 6px 14px; border: 1px solid color-mix(in srgb, var(--td-gold) 46%, transparent); border-radius: 999px; background: linear-gradient(100deg, color-mix(in srgb, var(--td-gold) 15%, transparent), transparent 85%); color: var(--td-gold); font: 400 16px/1.4 var(--td-serif); letter-spacing: .06em; text-decoration: none; }
@@ -123,6 +130,7 @@ body.today :is(.td-list, .td-src) a { color: var(--td-blue); text-underline-offs
 .td-list a { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; text-wrap: var(--wrap-text, pretty); }
 .td-list p { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--td-dim); }
 .td-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.td-btns li { display: flex; } /* 文の行数が違っても、同じ段のボタンの高さをそろえる */
 
 .td-city { width: 100%; border-collapse: collapse; margin: 8px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
 .td-city th, .td-city td { padding: 11px 12px 11px 0; text-align: left; font-weight: 400; border: 0; border-bottom: 1px solid var(--td-line); vertical-align: baseline; background: none; color: inherit; }
@@ -156,11 +164,12 @@ body.today :is(.td-list, .td-src) a { color: var(--td-blue); text-underline-offs
   body.today h1 { padding-right: 110px; }
   .td-two { grid-template-columns: 1fr; } .td-sec { padding-top: 32px; }
   .td-btns { display: grid; grid-template-columns: 1fr 1fr; } .td-btn { width: 100%; box-sizing: border-box; min-height: 46px; padding: 6px 10px; border-radius: 12px; font-size: 13.5px; text-align: center; text-wrap: balance; }
-  .td-btns li:only-child { grid-column: 1 / -1; }
+  .td-btns li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* 数が奇数のときは、最後の1つを横いっぱいにして段をそろえる */
   .td-city thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .td-city, .td-city tbody { display: block; }
   .td-city tr { display: grid; grid-template-columns: minmax(0, 1fr) 5.6em 5.4em; gap: 1px 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--td-line); }
   .td-city th, .td-city td { border: 0; padding: 0; }
+  .td-city tbody th b { margin-right: 8px; } .td-city tbody th span { display: inline-block; margin-left: 0; } /* 「Singapore Southeast Asia」などが、日付に重ならないように */
   .td-city .d, .td-city .t, .td-city .n { text-align: right; } .td-city .d { font-size: 13.5px; }
   .td-city .w { grid-column: 1; font-size: 13.5px; color: var(--td-dim); } .td-city .c { grid-column: 2; } .td-city .p { grid-column: 3; font-size: 14px; }
   .td-city.jp tr { grid-template-columns: minmax(0, 1fr) 6em 3em 5.4em; } .td-city.jp :is(.w, .c, .p) { grid-column: auto; } .td-city.jp .w { text-align: left; }
@@ -176,7 +185,7 @@ body.today :is(.td-list, .td-src) a { color: var(--td-blue); text-underline-offs
   .td-place select { flex: 1 1 11em; }
   .td-more { width: 100%; border-radius: 12px; }
 }
-@media (max-width: 350px) { .td-tabs a { font-size: 11.5px; } }
+@media (max-width: 350px) { .td-tabs a { font-size: 12px; } }
 @media print { .td-more, .td-place, .td-placenote { display: none !important; } body.today :is(.td-list li, .td-city tr)[hidden] { display: none !important; } }
 /* 横向きのスマホ：固定の帯を薄くして、本文の場所を残す */
 @media (max-height: 500px) { html:has(body.today) { scroll-padding-top: calc(100px + var(--top-extra)); } body.today { --td-top: 52px; } body.today .doc-top { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 5px; } .td-tabs ul { padding-top: 5px; padding-bottom: 5px; } .td-tabs a { min-height: 34px; padding-block: 3px; } .td-in, .td-tabs ul { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); } }
@@ -195,10 +204,10 @@ body.today .tx-top { padding-top: 26px; }
 .tx-card:hover { border-color: var(--td-gold); }
 .tx-card .k { font-size: 12.5px; line-height: 1.6; color: var(--td-gold); }
 .tx-card b { display: flex; align-items: center; gap: 8px; min-height: 34px; font: 400 19px/1.45 var(--td-serif); overflow-wrap: anywhere; text-wrap: balance; }
-.tx-card .s { font-size: 12.5px; line-height: 1.6; color: var(--td-dim); word-break: keep-all; overflow-wrap: anywhere; }
+.tx-card .s { font-size: 12.5px; line-height: 1.6; color: var(--td-dim); word-break: normal; word-break: auto-phrase; overflow-wrap: break-word; }
 .tx-ico { flex: none; width: 44px; height: 33px; }
 .tx-pick { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; margin: 14px 0 0; } .tx-pick .td-place { margin: 0; } .tx-pick .td-btn { min-height: 42px; cursor: pointer; font: inherit; font-size: 14px; } .tx-pick .td-btn:disabled, .tx-pick select:disabled { opacity: .6; cursor: default; } #txHereMsg:empty { display: none; }
-.tx-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tx-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .tx-days li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border: 1px solid var(--td-line); border-radius: 12px; text-align: center; font-size: 13.5px; line-height: 1.5; }
 .tx-days li.next { border-color: var(--td-gold); background: color-mix(in srgb, var(--td-gold) 9%, transparent); }
 .tx-days time { word-break: keep-all; font-size: 13px; color: var(--td-dim); } .tx-days .next time { color: var(--td-gold); font-weight: 600; }
@@ -223,10 +232,16 @@ body.today #official, body.today #sources { padding-top: 14px; }
 .tx-box { margin: 14px 0 0; padding: 13px 16px; border: 1px solid color-mix(in srgb, var(--td-warn) 60%, transparent); border-left-width: 5px; border-radius: 10px; font-size: 14px; line-height: 1.8; color: var(--td-text); text-wrap: var(--wrap-text, pretty); }
 .tx-box b { display: block; font-size: 15px; color: var(--td-warn); }
 .tx-trip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 6px 0 0; } .tx-trip div { padding: 10px 0; border-bottom: 1px solid var(--td-line); } .tx-trip dt { font-size: 12.5px; color: var(--td-dim); } .tx-trip dd { margin: 0; font-size: 16px; line-height: 1.6; }
+.tx-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; margin: 14px 0 0; }
+.tx-tabs button { min-height: 44px; padding: 6px 10px; border: 1px solid var(--td-chipline); border-radius: 12px; background: var(--td-chip); color: var(--td-text); font: inherit; font-size: 14.5px; cursor: pointer; }
+.tx-tabs button[aria-selected="true"] { border-color: var(--td-gold); color: var(--td-gold); background: color-mix(in srgb, var(--td-gold) 12%, transparent); }
+.tx-local { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
+.tx-local .td-btn { width: 100%; box-sizing: border-box; }
+#txSee { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tx-events { margin: 6px 0 0; padding: 0; list-style: none; }
 .tx-events li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--td-line); line-height: 1.65; } .tx-events li.none { display: block; color: var(--td-dim); }
 .tx-events time { font-size: 14px; color: var(--td-dim); } .tx-events a { color: var(--td-blue); text-underline-offset: 4px; font-size: 16px; overflow-wrap: anywhere; } .tx-events b { font-size: 16px; font-weight: 500; }
-.tx-events p { margin: 2px 0 0; font-size: 13.5px; color: var(--td-dim); } .tx-events .tx-ab { font-size: 13px; color: var(--td-faint); }
+.tx-events p { margin: 2px 0 0; font-size: 13.5px; color: var(--td-dim); } .tx-events .org { font-size: 12.5px; color: var(--td-faint); } .tx-events .tx-ab { font-size: 13px; color: var(--td-faint); }
 .tl-prep { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
 .tl-prep li { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px 12px; border: 1px solid var(--td-line); border-radius: 12px; font-size: 15px; line-height: 1.6; text-wrap: var(--wrap-text, pretty); } .tl-prep b { font-size: 12.5px; font-weight: 600; color: var(--td-gold); }
 .tl-prep .care { border-color: color-mix(in srgb, var(--td-warn) 60%, transparent); } .tl-prep .care b { color: var(--td-warn); }
@@ -234,17 +249,21 @@ body.today #official, body.today #sources { padding-top: 14px; }
 .tl-links li > span { display: block; } .tl-links a span { font-size: inherit; color: inherit; } #tlOpen { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tl-small { margin-top: 26px; padding: 4px 18px 16px; border: 1px solid var(--td-chipline); border-radius: 14px; background: var(--td-chip); } .tl-small h3 { margin-top: 14px; } .tl-small #tlSmall { margin: 4px 0 0; font: 400 20px/1.6 var(--td-serif); text-wrap: balance; }
 @media (max-width: 900px) { .tx-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (max-width: 760px) {
-  .tx-days { grid-template-columns: 1fr; gap: 0; }
+  .tx-days { grid-auto-flow: row; grid-template-columns: 1fr; gap: 0; }
   .tx-days li { display: grid; grid-template-columns: 7.7em 38px minmax(0, 1fr) auto; gap: 2px 7px; align-items: center; padding: 9px 4px; border: 0; border-bottom: 1px solid var(--td-line); border-radius: 0; text-align: left; }
   .tx-days .tx-w { font-size: 13px; letter-spacing: 0; } .tx-days li.next { border-radius: 10px; } .tx-days .tx-ico { width: 38px; height: 29px; } .tx-days .tx-tmp { text-align: right; } .tx-days .tx-pop { grid-column: 3 / -1; min-height: 0; } .tx-days .tx-pop:empty { display: none; }
   .tx-pick { display: grid; grid-template-columns: 1fr 1fr; } .tx-pick .td-place { display: block; } .tx-pick select { width: 100%; } .tx-pick .td-btn { grid-column: 1 / -1; }
   #tlOpen { grid-template-columns: 1fr; } .tl-help li:last-child { grid-column: 1 / -1; } .tl-prep { grid-template-columns: 1fr; gap: 0; } .tl-prep li { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: baseline; padding: 9px 4px; border: 0; border-bottom: 1px solid var(--td-line); border-radius: 0; } .tl-dues time b { display: inline; margin-left: 10px; }
+  .tx-tabs { max-width: none; } .tx-local { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } .td-btns.tx-local li:last-child { grid-column: auto; } #txSee { grid-template-columns: 1fr; }
   .tx-season, .tx-trip { grid-template-columns: 1fr; } .tx-card { padding: 11px 12px 12px; } .tx-card b { font-size: 16.5px; } .tx-ico { width: 38px; height: 29px; }
   .tx-quakes li { grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; } .tx-quakes li > div { grid-column: 1 / -1; } .tx-events li { grid-template-columns: 1fr; }
 }
-@media print { .tl-prep li, .tl-small, .tx-trip div { break-inside: avoid; } } @media print { .tx-pick, #txEvMore { display: none !important; } .tx-card, .tx-days, .tx-events li, .tx-quakes li, .td-cards li { break-inside: avoid; } body.today .td-sec h2, body.today .td-lead { break-after: avoid; } }
+@media print { .tl-prep li, .tl-small, .tx-trip div { break-inside: avoid; } } @media print { .tx-pick, .tx-tabs, #txEvMore { display: none !important; } .tx-card, .tx-days, .tx-events li, .tx-quakes li, .td-cards li { break-inside: avoid; } body.today .td-sec h2, body.today .td-lead { break-after: avoid; } }
 @media (prefers-reduced-motion: reduce) { .tx-fold > summary::before { transition: none; } }
 
 /* 世界の時刻：日付が違う街は、色だけでなく「前の日・次の日」の字でも分かるようにする */
 .td-city .d small { display: block; font-size: 12px; line-height: 1.4; }
 @media (max-width: 480px) { html[lang="en"] .td-city .t { font-size: 16px; } }
+/* 2列に並ぶ幅で、最後の1枚だけが余るときは、横いっぱいに広げて段をそろえる */
+@media (max-width: 900px) { .tx-glance li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 640px) { .tx-season:not(#txSee) li:last-child:nth-child(odd) { grid-column: 1 / -1; } }

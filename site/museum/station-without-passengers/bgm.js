@@ -23,7 +23,7 @@
   const pz = D.getElementById('pause');
   if (pz && pz.parentNode === ctrl) ctrl.insertBefore(btn, pz.nextSibling); else ctrl.appendChild(btn);
 
-  let ctx = null, master = null, bus = null, verb = null, echo = null, noiseBuf = null, timer = 0, on = false, stopT = 0;
+  let ctx = null, quiet = null, master = null, bus = null, verb = null, echo = null, noiseBuf = null, timer = 0, on = false, stopT = 0;
   const R = Math.random;
   const rr = (a, b) => a + (b - a) * R();
   const pick = (arr) => arr[Math.floor(R() * arr.length)];
@@ -49,7 +49,7 @@
     master = ctx.createGain(); master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
-    master.connect(comp); comp.connect(ctx.destination);
+    master.connect(comp); quiet = window.TomoshibiSound.exit(ctx, { isOn: () => on }); comp.connect(quiet.node);
     bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
     verb = ctx.createConvolver(); verb.buffer = makeIR(4.5, 1.1);
     const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
@@ -848,15 +848,7 @@
     btn.textContent = LABEL[on ? 1 : 0];
     if (on) start(); else stop();
   });
-  D.addEventListener('visibilitychange', () => {
-    if (!ctx || !on) return;
-    if (D.hidden) ctx.suspend(); else ctx.resume();
-  });
-  // ほかのページから「戻る」で帰ってきたときに、また音を出せるようにする。
-  // ブラウザが画面をそのまま取っておくとき（persisted）は、閉じずに止めるだけにし、帰ってきたら「音なし」から始める（自動では鳴らさない）
-  window.addEventListener('pagehide', (e) => {
-    if (!ctx) return;
-    try { if (e.persisted) ctx.suspend(); else ctx.close(); } catch (er) { }
-  });
+  // 画面を隠した・閉じた・移ったときの音の下げ方は、音の出口（js/sound-exit.js）がまとめて受け持つ。
+  // ほかのページから「戻る」で帰ってきたときは「音なし」から始める（自動では鳴らさない）
   window.addEventListener('pageshow', (e) => { if (e.persisted && on) btn.click(); });
 })();

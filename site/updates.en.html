@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
+  <script src="js/back.js" defer></script>
 </head>
 <body class="doc">
   <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +34,7 @@
 
   <main id="main" class="doc-wrap">
     <h1>Site updates</h1>
-    <p class="page-role">On this page: changes to this site itself and its security records. To read news from around the world, see <a href="weekly.en.html">This week's lights</a> or the <a href="archive.en.html">Archive</a>.</p>
+    <p class="page-role">On this page: changes to this site itself and its security records. To read news from around the world, see <a href="weekly.en.html">This week's lights</a> or the <a href="archive.en.html">Archive</a>.<span id="notes-link" hidden> For a few words from the person who runs it, see <a href="#notes" id="open-notes">Operator’s notes</a>.</span></p>
     <p class="lead">Site changes and the security record, switchable with tabs. Dates are shown in Japan Standard Time (JST).</p>
     <div class="doc-tabs" role="tablist" id="upd-tabs" aria-label="Type of update">
       <button type="button" class="doc-tab" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true">Site changes</button>
@@ -51,6 +52,11 @@
       <p class="item-meta">Status: "Done" = handled on this site and published / "Ongoing checks" = handled, and because similar cases keep appearing, the operator keeps checking regularly.</p>
       <div id="security-log">Loading…</div>
       <p>For the overall design, see <a href="site-security.en.html">How this site stays safe</a>.</p>
+    </section>
+    <section id="panel-notes" aria-labelledby="notes-h" hidden>
+      <h2 id="notes-h" tabindex="-1">Operator's notes</h2>
+      <p>Short notes the operator writes now and then when updating the site (newest first). The official record of changes is under “Site changes”.</p>
+      <div id="operator-notes"></div>
     </section>
     <noscript><p>Without JavaScript, only the 20 newest items are shown.</p></noscript>
   </main>

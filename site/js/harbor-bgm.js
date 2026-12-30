@@ -3,7 +3,7 @@
 // 低いうなり・音程がすべる音・にごった鐘の音・急に大きい音は使わない。夜にひとりで聞いても、こわくならないように
 (function () {
   'use strict';
-  const G = window, D = document, mf = (m) => 440 * Math.pow(2, (m - 69) / 12), rr = (a, b) => a + (b - a) * Math.random();
+  const G = window, mf = (m) => 440 * Math.pow(2, (m - 69) / 12), rr = (a, b) => a + (b - a) * Math.random();
   // 和音：[低音, 和音の音…]
   const CH = [[41, 57, 60, 65, 69], [40, 55, 60, 64, 67], [38, 57, 60, 65, 69], [46, 57, 62, 65, 69], [45, 57, 60, 65, 72], [46, 58, 62, 65, 70], [43, 58, 62, 65, 70], [48, 55, 58, 60, 65]];
   // 旋律：和音ごとの [何拍目, 高さ]。A は語りかけるように、B は少し高く
@@ -33,11 +33,10 @@
   let ac = null, K = null, mode = 'off', tm = 0, st = 0;
   const tick = () => { if (K && mode === 'song' && ac.state === 'running') K.step(ac.currentTime, ac.currentTime + 2.6); };
   function set(m) { // 選んだときの、その一回の操作の中で呼ぶ
-    if (m !== 'off' && !ac) { const AC = G.AudioContext || G.webkitAudioContext; if (!AC) return false; try { ac = new AC(); K = make(ac, ac.destination); } catch { ac = null; return false; } }
+    if (m !== 'off' && !ac) { const AC = G.AudioContext || G.webkitAudioContext; if (!AC) return false; try { ac = new AC(); K = make(ac, G.TomoshibiSound.exit(ac, { isOn: () => mode !== 'off' }).node); } catch { ac = null; return false; } }
     const was = mode; mode = m; if (!ac) return true; clearTimeout(st); if (m !== 'off') ac.resume(); const t = ac.currentTime, to = (g, v, s) => { g.cancelScheduledValues(t); g.setTargetAtTime(v, t, s); };
     to(K.master.gain, m === 'off' ? 0 : 1, m === 'off' ? 0.4 : 1.2); to(K.music.gain, m === 'song' ? 1 : 0, 0.8); to(K.sea.gain, m === 'waves' ? 1 : 0.34, 1); if (m === 'song' && was !== 'song') K.restart(); clearInterval(tm); if (m === 'song') { tm = setInterval(tick, 500); tick(); ac.addEventListener('statechange', tick, { once: true }); } if (m === 'off') st = setTimeout(() => { if (mode === 'off') ac.suspend(); }, 2600); return true;
   }
-  D.addEventListener('visibilitychange', () => { if (ac && mode !== 'off') { if (D.hidden) ac.suspend(); else ac.resume(); } });
-  addEventListener('pagehide', () => { if (ac) ac.suspend(); });
+  // 画面を隠した・閉じた・移ったときの音の下げ方は、音の出口（sound-exit.js）が受け持つ
   G.HarborSound = { set, now: () => mode, make };
 })();

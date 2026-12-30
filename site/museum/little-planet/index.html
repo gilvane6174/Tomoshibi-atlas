@@ -21,11 +21,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="little-planet" data-wing="poison" data-mood="dark" data-paint="film">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="宇宙に浮かぶ小さな星。青い海と緑の陸、流れる雲、夜の側に灯る街明かり。ふちを歩く小さな人たちが家を建て、木を植える。やがて人々は地面に光る線を引き、色で分かれ、壁を立て、煙が上がる。星にひびが走り、かけらになって離れ、また集まって次の星になる。そこではまた、だれかが一輪の花を植えている。"></canvas>
 <div class="ui st-title"><h1>小さな惑星</h1><span>毒の棟 P-15 · LITTLE ALIEN PLANET</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">小さな惑星</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。小さな人たちが争い、星が砕ける場面があります。これは何度でもくり返されます。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -49,10 +52,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　ニュースを見て、ため息が出た日に。</p><p><b>用量</b>　線は、一本まで。</p><p><b>注意</b>　花を植える人は、毎回、ちゃんといます。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>星に触れる</b>家や木が建ち、人がふえる。夜の側の街明かりも増えていく</li><li><b>夜空に触れる</b>流れ星がひとつ流れる</li><li><b>「線を消す」</b>線が消えるが、またすぐ引かれる</li><li><b>最後まで見る</b>星が砕け、かけらが集まって次の星になる（くり返し）</li><li><b>音：なし</b>押すと、明るくはずむ曲が鳴る</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="planet"></script>
 <script src="../museum-ui.js"></script>
 </body>

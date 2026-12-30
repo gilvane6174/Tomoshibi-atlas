@@ -20,13 +20,16 @@
   <link rel="alternate" hreflang="ja" href="index.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="forest" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving picture of a forest lit through the mist by aurora-like light in green, teal, pink and violet, drawn as if in chalk on black. Flowers of many colors keep opening where you touch, and now and then a startlingly large one. When they fill the screen, a snake bigger than the screen comes down the great tree on the right, eats flowers as it goes, and at the end turns to you, opens its mouth wide and swallows the whole screen into its wet, folded throat. After a moment of darkness the forest goes back to the beginning, and a huge shed skin is left behind. Far away among the trees, a small black snake shadow now and then falls. In the second forest, a person walks away deep in the distance. In the third, that person, in a long coat, pushes through the flowers toward you, mouths “run away”, and is swallowed by the great snake. A text version is under “Read as text”."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>Forest Without Time</h1><span>Wing of Poison P-02 · <span lang="ja">時間のない森</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Forest Without Time</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). In one scene a person is swallowed by a giant snake. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -49,9 +52,12 @@
   <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> When your thoughts will not stop. Wait the one second it takes for one flower to open.</p><p><b>Dose:</b> The flowers are beautiful, but too many of them become a poison of their own.</p><p><b>Note:</b> The snake is not bad. It was only hungry.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the screen</b>A flower softly opens there. Even if you do nothing, more keep coming, and sometimes a very big one</li><li><b>“Open a flower”</b>The button makes one bloom too</li><li><b>Fill the screen with flowers</b>A snake bigger than the screen comes down the great tree on the right and eats the flowers as it goes</li><li><b>Wait for the snake to stop</b>Flick, flick goes its tongue, and a long tongue licks up the flowers around it</li><li><b>Move the mouse near the snake</b>It lifts its head and stares right at you</li><li><b>Touch the snake</b>Hiss! It strikes at the spot (it cannot reach you)</li><li><b>Watch to the very end</b>The snake turns to you and opens its mouth wide: fangs, slit eyes, strands of saliva, the dark throat… and the whole screen is swallowed</li><li><b>Touch the shed skin</b>The huge skin left behind crawls away on its own</li><li><b>Touch the branch of the great tree on the right</b>The branch shakes. This tree is the giant snake’s path alone</li><li><b>Look far away among the trees</b>Now and then a small black snake shadow dangles, then falls</li><li><b>Watch through the second and third forests</b>A person walking away in the distance. Then the same person, pushing through the flowers toward you… “run away”</li><li><b>Stare into the dark</b>Two small lights glow deep among the trees, then fade</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="forest"></script>
 <script src="../museum-ui.js"></script>
 </body>

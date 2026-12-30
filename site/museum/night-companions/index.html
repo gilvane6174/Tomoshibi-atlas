@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="../quiet-kit.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="night-companions" data-wing="quiet" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="ランプの灯った夜の部屋。寝台でしま猫が丸くなって眠り、窓辺の止まり木で小鳥が三羽、まるくなっている。窓の外は夜の空。"></canvas>
 <div class="ui st-title"><h1>夜更かしの相棒</h1><span>静寂の棟 S-08 · NIGHT COMPANIONS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="ctrl" class="ui">
@@ -46,10 +49,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　眠れない夜、となりに気配がほしいときに。</p><p><b>用量</b>　好きなだけ。何もしなくてよい。</p><p><b>注意</b>　起こしてしまっても、大丈夫。すぐにまた眠ります。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>猫に触れる</b>あたたかい光がのぼって、のどを鳴らす</li><li><b>小鳥に触れる</b>鳴いたり、はねたり、べつの所へ飛んでいったりする</li><li><b>「そっと呼ぶ」</b>だれかが目をさまして、こちらを見る。見ないこともある</li><li><b>何もしない</b>それでも、ずっとここにいる</li><li><b>窓の外</b>来るたびに、晴れだったり、雪だったり、雨だったりする</li><li><b>音：なし</b>静かな音楽が鳴る（最初は鳴らない）</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../../js/quiet-kit.js"></script>
 <script src="room.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="sleepcity"></script>
 <script src="../museum-ui.js"></script>
 </body>

@@ -2,7 +2,7 @@
 body.ew { margin: 0; height: auto; min-height: 100vh; background: #06121c; color: #e8f1f4; overflow-x: hidden; }
 .ew-sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
 body.ew .doc-top { position: sticky; z-index: 5; }
-.ew-main { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 8px 20px 64px; }
+.ew-main { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 8px 20px 16px; }
 .ew-head { text-align: center; padding: 18px 0 6px; }
 .ew-eyebrow { margin: 0; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: rgba(190, 232, 236, .72); }
 .ew-head h1 { margin: 10px 0 6px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 500; font-size: clamp(28px, 5vw, 44px); letter-spacing: .12em; color: #f4fbfb; text-shadow: 0 0 24px rgba(120, 220, 230, .35); }
@@ -13,10 +13,18 @@ body.ew .doc-top { position: sticky; z-index: 5; }
 .ew-card { padding: 28px 22px; max-width: 100%; }
 .ew-word, .ew-mean { margin: 0; opacity: 0; transition: opacity 1.6s ease, filter 1.8s ease, transform 2.2s ease; filter: blur(10px); transform: translateY(10px) scale(.98); }
 .ew-word.on, .ew-mean.on { opacity: 1; filter: blur(0); transform: none; }
+.ew-word.cut, .ew-mean.cut { opacity: 0; transition: none; }
+body.ew-fast :is(.ew-word, .ew-mean) { transition-duration: .55s, .55s, .7s; }
+body.ew-fast :is(.ew-word, .ew-mean).off { transition-duration: .6s; }
+body.ew :is(.ew-word, .ew-mean).cut { transition: none; }
 .ew-word.off, .ew-mean.off { opacity: 0; filter: blur(8px); transform: translateY(-14px) scale(1.02); transition-duration: 2.2s; }
-.ew-word { font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 9vw, 78px); letter-spacing: .04em; color: #ffffff; text-shadow: 0 0 30px rgba(140, 230, 240, .55), 0 0 2px rgba(255, 255, 255, .6); overflow-wrap: anywhere; }
-.ew-mean { margin-top: 12px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: clamp(20px, 4.4vw, 32px); letter-spacing: .1em; color: #fff6e6; text-shadow: 0 0 20px rgba(255, 210, 150, .35); }
-.ew.dir-ja .ew-word { font-size: clamp(32px, 7.5vw, 64px); }
+.ew-word { font-family: Georgia, "Times New Roman", serif; --fs: clamp(38px, 9vw, 78px); font-size: calc(var(--fs) * var(--fit, 1)); letter-spacing: .04em; color: #ffffff; text-shadow: 0 0 30px rgba(140, 230, 240, .55), 0 0 2px rgba(255, 255, 255, .6); overflow-wrap: anywhere; }
+.ew-mean { margin-top: 12px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; --fs: clamp(22px, 4.4vw, 34px); font-size: calc(var(--fs) * var(--fit, 1)); letter-spacing: .1em; color: #fff6e6; text-shadow: 0 0 20px rgba(255, 210, 150, .35); }
+/* 「意味 → 英語」も、英語と意味の大きさは通常の学習（英語 → 意味）とそろえる。--fit は、長い文を画面に収めるための倍率（english-words.js の fit） */
+.ew.dir-ja .ew-word { --fs: clamp(24px, 4.8vw, 38px); font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; letter-spacing: .08em; }
+.ew.dir-ja .ew-mean { --fs: clamp(38px, 9vw, 78px); margin-top: 16px; font-family: Georgia, "Times New Roman", serif; letter-spacing: .04em; }
+.ew :is(.ew-word, .ew-mean):lang(ja) { max-width: 24em; margin-inline: auto; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.ew :is(.ew-word, .ew-mean):lang(en) { line-height: 1.25; overflow-wrap: normal; }
 .ew-count { margin: 6px 0 0; font-size: 12px; letter-spacing: .12em; color: rgba(190, 225, 230, .6); }
 
 .ew-ctrl { display: flex; flex-wrap: wrap; gap: 10px 12px; justify-content: center; align-items: center; margin: 8px auto 26px; padding: 14px 16px; border-radius: 16px; background: rgba(6, 22, 32, .55); border: 1px solid rgba(160, 220, 228, .18); backdrop-filter: blur(6px); }
@@ -52,8 +60,9 @@ html.light .ew-about { background: rgba(255, 255, 255, .9); border-color: #d3e3e
 html.light .ew-about a, html.light .ew-back a { color: #0d5f69; }
 
 @media (max-width: 640px) {
-  .ew-main { padding: 4px 12px 48px; }
-  .ew-stage { min-height: 46vh; }
+  .ew-main { padding: 4px 12px 10px; }
+  .ew-stage { min-height: max(46vh, 300px); }
+  .ew-card { padding: 14px 10px; }
   .ew-ctrl { gap: 8px; padding: 12px 10px; }
   .ew-ctrl label { font-size: 12.5px; }
 }
@@ -79,9 +88,10 @@ html.light .ew-ctrl button[aria-pressed="true"]#ewMotion { background: #fbeedd; 
   .ew-lead { margin-top: 2px; font-size: 12.5px; line-height: 1.6; }
   .ew-stage { min-height: calc(100dvh - 150px); }
   .ew-card { padding: 8px 16px; }
-  .ew-word { font-size: clamp(30px, 11vh, 56px); }
-  .ew.dir-ja .ew-word { font-size: clamp(26px, 9vh, 48px); }
-  .ew-mean { margin-top: 4px; font-size: clamp(18px, 6vh, 26px); }
+  .ew-word { --fs: clamp(30px, 11vh, 56px); }
+  .ew.dir-ja .ew-word { --fs: clamp(20px, 7vh, 30px); }
+  .ew-mean { margin-top: 4px; --fs: clamp(18px, 6vh, 26px); }
+  .ew.dir-ja .ew-mean { margin-top: 6px; --fs: clamp(30px, 11vh, 56px); }
 }
 
 /* スマホの操作パネル：行ごとにそろえた並び（2026-12-19）
@@ -96,4 +106,5 @@ html.light .ew-ctrl button[aria-pressed="true"]#ewMotion { background: #fbeedd; 
   .ew-jump input[type="number"] { width: 100%; }
   .ew-ctrl > #ewBeat, .ew-ctrl > #ewMotion { grid-column: span 3; padding-left: 6px; padding-right: 6px; }
   .ew-ctrl > #studyBgm { grid-column: 1 / -1; }
+  .ew-ctrl > .snd-vol { grid-template-columns: max-content minmax(0, 1fr); }
 }

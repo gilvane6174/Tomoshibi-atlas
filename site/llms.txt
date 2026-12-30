@@ -26,7 +26,7 @@
 - [文明の裏側](behind-civilization.html)・[人類の知識保管庫](knowledge-archive.html): 社会の仕組みと、無料で使える知識の入口
 - [もしも世界が止まったら](if-world-stopped.html)・[地球46億年の記録](earth-history.html)・[人はなぜ間違えるのか](why-mistakes.html)・[AIと人間の暮らし](ai-and-life.html)・[加害と被害の連鎖を考える](cycles-of-harm.html)
 - [世界の見えない格差](invisible-inequalities.html)・[人権の歴史](human-rights-history.html)・[人類が残した課題](unfinished-problems.html)・[世界の普通の暮らし](everyday-life-world.html)
-- [今日の世界](today.html): 日本の天気予報（気象庁）と最近の地震、公的な機関が公表したできごと、自治体のイベント、季節の目安、窓口の休みと近い期限、世界の都市の時刻・天気、祝日と記念日（[English](today.en.html)）
+- [今日の世界](today.html): 日本の天気予報（気象庁）と最近の地震、公的な機関が公表したできごと、自治体のイベント（地元・各地）、近い見どころと都道府県ごとの公式の観光サイトへの入口、季節の目安、窓口の休みと近い期限、世界の都市の時刻・天気、祝日と記念日（[English](today.en.html)）
 - [今週のともしび（新着まとめ）](weekly.html) と [過去の記録](archive.html)
 - [世界をくらべる](compare.html) と [テーマで読む](connections.html)
 - [夜の港 Midnight Harbor](midnight-harbor.html): さびしい夜、眠れない夜に。動く港の絵の中の七つの場所（図書室・深夜喫茶・避難小屋・手紙屋・星空観測所・灯台・静かな海辺）で、夜に読む短い詩（権利の切れた作品）、世界の街の今、短い手紙、今夜の月、話せる窓口への案内（[English](midnight-harbor.en.html)）
@@ -43,4 +43,6 @@
 - [ことばの深呼吸（英単語）](english-words.html)・[心理学のことば](psychology-words.html)・[情報・セキュリティのことば](it-words.html): 運営者が作った学習データ（英単語約1万2千語・心理学720語・IT約1,050語）のカード。参考資料は各ページに記載
 - [3Dで見る世界](world3d.html): 世界銀行の公開データを立体のグラフで見る
 - [吉岡美術館　毒と静寂](museum/index.html): 運営者の創作のウェブの展示室（静寂の棟・毒の棟、新作MV「君の音」など）。公的な情報ではない
+- [出典と利用条件](sources.html): 情報源ごとの利用条件の一覧
+- [使うときの注意事項](notes.html): 各ページの使い方と、気をつけること
 - [探したが、いまは載せていないもの](not-listed.html): 確認したが掲載を見送ったリンクと、その理由

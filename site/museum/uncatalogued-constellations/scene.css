@@ -12,7 +12,7 @@ body.no-gl #scene { display: none; }
 body.immersive .ui { opacity: 0; pointer-events: none; }
 .st-title { top: 18px; left: 20px; max-width: 60vw; pointer-events: none; }
 .st-title h1 { margin: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; font-size: clamp(20px, 3.2vw, 30px); letter-spacing: 0.16em; text-shadow: 0 0 18px rgba(0, 0, 0, 0.8); }
-.st-title span { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: 0.32em; color: var(--lime); opacity: 0.8; }
+.st-title span { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 0.32em; color: var(--lime); opacity: 0.8; }
 .st-nav { top: 88px; left: 20px; display: flex; gap: 14px; font-size: 12.5px; }
 .st-nav a { color: var(--dim); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 1px; }
 .st-nav a:hover, .st-nav a:focus-visible { color: var(--ink); }
@@ -37,7 +37,7 @@ body.immersive .ui { opacity: 0; pointer-events: none; }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 #restore { position: fixed; z-index: 3; bottom: 20px; right: 20px; display: none; opacity: 0.55; }
 body.immersive #restore { display: block; }
-.st-note { bottom: 66px; left: 20px; max-width: 360px; font-size: 11px; line-height: 1.6; color: var(--faint); pointer-events: none; }
+.st-note { bottom: 66px; left: 20px; max-width: 360px; font-size: 12px; line-height: 1.6; color: var(--faint); pointer-events: none; }
 body[data-work="sea"] .st-note { display: none; }
 
 #text { top: 124px; right: 20px; width: min(400px, 92vw); max-height: calc(100vh - 210px); overflow: auto; padding: 16px 18px; border-radius: 10px; background: rgba(10, 6, 16, 0.86); border: 1px solid var(--line); display: none; }
@@ -110,7 +110,7 @@ body.sea-ended .ui, body.sea-ended #restore, body.sea-ended #boats { display: no
 #gate[hidden] { display: none; }
 body.gated .ui, body.gated #restore { visibility: hidden; }
 .gate-box { max-width: 460px; padding: 26px 26px 22px; border: 1px solid rgba(240, 138, 208, 0.35); border-radius: 10px; background: rgba(16, 8, 20, 0.95); }
-.gate-wing { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.4em; color: var(--pink); }
+.gate-wing { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.4em; color: var(--pink); }
 .gate-box h2 { margin: 0 0 12px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; font-size: 21px; letter-spacing: 0.12em; }
 .gate-box p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.85; color: var(--ink); }
 .gate-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
@@ -211,22 +211,25 @@ body.in-room .st-hint { visibility: hidden; }
   padding: 24px max(20px, env(safe-area-inset-right)) 24px max(20px, env(safe-area-inset-left)); text-align: center; pointer-events: none; }
 #trap.on { display: flex; }
 #trap p { margin: 0; max-width: min(34em, 88vw); font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif; font-weight: 400;
-  color: #e6e0ee; letter-spacing: 0.14em; line-height: 2; opacity: 0; text-shadow: 0 0 14px rgba(190, 170, 230, 0.35), 0 0 2px rgba(0, 0, 0, 0.9); }
-#trap .trap-intro { font-size: clamp(15px, 2.1vw, 21px); text-wrap: balance; }
-#trap .trap-say { font-size: clamp(18px, 2.8vw, 27px); letter-spacing: 0.2em; }
+  color: #f6f1fb; letter-spacing: 0.12em; line-height: 2; opacity: 0; text-shadow: 0 0 14px rgba(190, 170, 230, 0.35), 0 0 2px rgba(0, 0, 0, 0.9); }
+#trap .trap-intro { font-size: clamp(19px, 2.4vw, 26px); text-wrap: balance; }
+#trap .trap-say { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: 0.16em; }
 #trap .trap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 6vw, 64px); }
-#trap button { opacity: 0; pointer-events: none; background: transparent; border: 0; border-bottom: 1px solid rgba(230, 220, 245, 0.25); border-radius: 0;
-  padding: 10px 6px 6px; min-width: 44px; min-height: 44px; color: #ece6f4; cursor: pointer;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif; font-size: clamp(16px, 2.2vw, 21px); letter-spacing: 0.22em;
-  text-shadow: 0 0 16px rgba(200, 180, 240, 0.45); filter: blur(0.3px); transition: color 0.6s ease, text-shadow 0.6s ease, filter 0.6s ease; }
-#trap button:hover { color: #fff; filter: none; text-shadow: 0 0 20px rgba(230, 210, 255, 0.7); }
-#trap button:focus-visible { outline: 1px solid rgba(240, 230, 255, 0.8); outline-offset: 6px; filter: none; }
+#trap button { opacity: 0; pointer-events: none; background: transparent; border: 0; border-bottom: 2px solid rgba(240, 230, 255, 0.72); border-radius: 0;
+  padding: 10px 10px 7px; min-width: 64px; min-height: 52px; color: #ffffff; cursor: pointer;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif; font-size: clamp(22px, 2.8vw, 29px); letter-spacing: 0.16em;
+  text-shadow: 0 0 16px rgba(200, 180, 240, 0.6), 0 0 3px rgba(0, 0, 0, 0.95); transition: color 0.6s ease, text-shadow 0.6s ease; }
+#trap button:hover { color: #fff; text-shadow: 0 0 20px rgba(230, 210, 255, 0.7); }
+#trap button:focus-visible { outline: 1px solid rgba(240, 230, 255, 0.8); outline-offset: 6px; }
 /* 閉じこめられている間：抜け出す道は左上の「← 吉岡美術館」（とページの移動）だけ。「最初から」「星をひとつ置く」と操作の案内は隠す */
 body.trapped #restart, body.trapped #add, body.trapped .st-hint { display: none; }
 @media (max-width: 560px) {
   #trap { gap: 26px; }
-  #trap .trap-intro { font-size: 15px; letter-spacing: 0.1em; }
+  #trap .trap-intro { font-size: 19px; letter-spacing: 0.06em; }
+  /* 狭い画面では、選ぶ文字を縦に並べる（押しまちがえないように） */
+  #trap .trap-row { flex-direction: column; align-items: center; gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #trap button { transition: none; }
 }
+@media (max-height: 420px) { #trap { gap: 18px; } #trap .trap-row { flex-direction: row; gap: 34px; } }

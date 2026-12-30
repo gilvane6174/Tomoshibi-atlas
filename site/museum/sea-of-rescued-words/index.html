@@ -21,15 +21,18 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="sea" data-wing="poison" data-paint="aurora">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="病んだ色のオーロラが幕のように垂れ下がる夜空と、画面の上の半分に広がる海。手前は空を映す濡れた黒い砂浜。海に、言葉を乗せた舟の灯りが浮かぶ。ランタンを下げた小舟の老人が横から漕いできて、網で言葉をすくって持ち帰る。月に触れると、月の光の道を通って、手紙の入った瓶が流れてくる動く絵。ときどき、誰もいない浜辺に、はだしの足跡だけが左右かわるがわる増えていく。霧の向こうには、顔のない大きな人影。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-say" role="group" aria-label="言葉を流す"><input id="word" type="text" readonly inputmode="none" autocomplete="off" aria-label="流す言葉（決まった言葉から選びます。押すか上下の矢印キーで、ほかの言葉に変わります）" value="ごめんね"><button id="send" type="button">流す</button></div>
 <div id="boats" aria-hidden="true"></div>
 <div class="ui st-title"><h1>言葉を救う海</h1><span>毒の棟 P-03 · SEA OF RESCUED WORDS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">言葉を救う海</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="ending" hidden aria-live="polite"><div class="e-black"></div><p class="e1"><span class="e1-t">なんで言葉をくれなかったの</span><span class="e1-m" aria-hidden="true">なんで言葉をくれなかったの</span></p><div class="e2"><p class="l1">届かなかった言葉も、きっとどこかにある。</p><p class="l2">あなたの何気ない一言が、誰かの孤独を和らげることがあります。</p><p class="l3">けれど、誰かを救う責任を、あなた一人が背負う必要はありません。</p></div><a class="e3" href="../index.html">ホームへ戻る</a></div>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
@@ -54,10 +57,15 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　言えなかったことや、まだ返していない返事に近い言葉を、ひとつ選んで流してみてください。</p><p><b>用量</b>　一度に流すのは、ひとつかふたつまで。</p><p><b>注意</b>　ここで流した言葉は、誰にも届きません。届けたい言葉は、またいつか本人に。少し不穏な結末があります。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>言葉を選んで「流す」</b>　言葉の欄に触れると、ほかの言葉に変わるよ。流すと、小さな舟の灯りになって、海に浮かぶよ。</li><li><b>海や波打ちぎわに触れる／「波紋をひとつ」</b>　ぽちゃん。海に波紋がひろがるよ。</li><li><b>月に触れる</b>　月の光の道を通って、瓶がどんぶらこ。中の手紙、読めるかな。</li><li><b>浜辺を見ている</b>　だれもいないのに、はだしの足跡が、ひとつずつ……。</li><li><b>待っている</b>　小舟の老人が、網で言葉をすくいに来るよ。何も流さないでいると……。</li><li><b>「動きを止める」</b>　いつでも、ぴたっと止まるよ。</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="paint.js"></script>
+<script src="smoke.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="sea"></script>
 <script src="../museum-ui.js"></script>
 </body>

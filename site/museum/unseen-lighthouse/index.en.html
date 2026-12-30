@@ -21,13 +21,16 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="lighthouse.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="lighthouse" data-wing="quiet" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving picture of a calm night sea, with a giant Jupiter rising over the horizon, the Earth in place of the moon, Mars and a distant Saturn, and a white lighthouse with a red band on a rocky headland. A faint Milky Way crosses the sky, and stars of many sizes and colors twinkle slowly, over several seconds. Its beams turn slowly through the mist, its light shimmers on the water. The rocky headland is edged with light from the sky, three small lamps line the path down to the shore, and the windows of the cottage and the lighthouse are mirrored in the sea with the headland’s shadow. Now and then a small passenger ship with lit windows slowly crosses the horizon. Touch the sea and a small light floats out, and soon a little fish of pale blue light leaps beside it; touch the lighthouse to enter the keeper’s stone room, or the cottage below it to enter a warm living room where a meal is ready. A text version is under “Read as text”."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>A Lighthouse No One Sees</h1><span>Wing of Stillness S-03 · <span lang="ja">誰にも届かない灯台</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="lines" aria-hidden="true"></div><p id="lineSr" class="sr-only" aria-live="polite"></p><button id="roomBtn" class="skip-btn" type="button">Enter the keeper’s room</button><button id="roomBack" type="button" hidden>Go back outside</button>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -51,13 +54,17 @@
   <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> You do not need to count how many times the beam goes round.</p><p><b>Dose:</b> A light no one sees is still, in fact, a light.</p><p><b>Note:</b> If no ship comes, it is not your fault.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the sea</b>A small light floats there and drifts out on the waves. “Float a light” floats one too.</li><li><b>Wait a moment beside the light</b>A little fish glowing pale blue leaps from the sea and goes straight back. Sometimes two leap, one after the other.</li><li><b>Touch the sky</b>A shooting star starts from that spot. They also pass now and then by themselves; wait a while and several may follow one another.</li><li><b>Touch the cottage below the lighthouse</b>You enter a warm living room. The “Go into the house” button works too. No one is there, but a fresh meal is waiting.</li><li><b>In the house, touch the table, the hanging lamp or the stove</b>Touch the table and the steam swells, with one short line to read. The lamp can be turned down and up. Touch the stove and the fire grows a little.</li><li><b>Wait for a light to reach the open sea</b>It rises into the sky as a star, and slowly the stars become a constellation no one has seen.</li><li><b>Send a light while a ship passes</b>The distant ship answers once with a slow glow.</li><li><b>Touch the lighthouse</b>You enter the keeper’s room. The “Enter the keeper’s room” button works too.</li><li><b>Touch the lamp in the room</b>Turn the wick down and the room takes on the color of light from the sky, so the stars in the window show. Touch again to bring it back.</li><li><b>Touch the logbook on the desk</b>Read one line the keeper wrote, one day at a time.</li><li><b>Press “Go back outside”</b>Back to the night sea.</li><li><b>Go outside with the lamp turned down</b>The lighthouse window dims too, and the stars and the Milky Way show even more clearly.</li><li><b>Watch the night sky for a while</b>Stars of different sizes and colors each change in brightness and color at their own pace, slowly, over several seconds. The Earth and Jupiter turn slowly too. When a beam turns toward you, the glow around the light gently swells.</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="grain.js"></script>
 <script src="../museum-night.js"></script>
 <script src="home.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
 <script src="fallback.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="lighthouse"></script>
 <script src="../museum-ui.js"></script>
 </body>

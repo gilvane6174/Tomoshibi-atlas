@@ -18,12 +18,15 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="index.en.html">
 <link rel="stylesheet" href="bright-future.css">
+<link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="暗い空間に浮かぶ無数の細かな光の粒で描いた、約2分45秒のミュージックビデオ。雨の街で背を向けて立つスーツの男が、首だけ真後ろに回してこちらを見て笑う。スマホの枠が奥へ続く通路を、うつむいた群衆が歩き、男はコマ送りのようにぎこちなく踊る。テーブルの上に浮かぶ、赤く光る粒でできたいいねのハートを、首を伸ばして食べる人たち、指の多すぎる手。文字の流れる黒い石板の中で、男の踊りをまねる影が、やがて先に踊り出す。石板から金色の朝が広がり、花畑で全員が同じ顔で笑って踊る。通りには壁のないドアが一枚だけ立ち、すきまから金色の光がもれている。ガラスの傘の中で画面が灯るスマホが、充電ケーブルと光の糸を垂らしてくらげのように上へ泳ぎ、食卓の上には逆さまの椅子が浮かび、雫は下から上へ落ちる。空にはもう一枚の床があり、逆さまの行列が歩いていく。金色の朝の太陽は、読み込み中の輪に囲まれたまま回りつづけ、やがて空の角が壁紙のようにめくれて雨の夜がのぞく。花畑で笑いつづける人たちの目から、やがて赤い涙が流れ落ちる。最後は、明るい世界と暗い世界がスマホの画面の中で入れ子になり、どちらが外側なのか分からなくなる。終わりの言葉は、一行目が溶けて垂れていく。"></canvas>
-<nav id="nv" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav id="nv" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="top"><button id="burger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span></button></div>
-<div id="menu" role="dialog" aria-label="メニュー">
+<div id="menu" role="dialog" aria-label="メニュー"><button id="menuClose" type="button" aria-label="メニューを閉じる">×</button>
   <p class="t">あかるいみらいの脱皮</p>
   <p class="s">毒の棟 MV · A Bright Future Sheds Its Skin</p>
   <div class="row">
@@ -53,10 +56,15 @@
     <p class="w">約2分45秒で、終わると最初に戻ってくり返します。不気味な顔、首が伸びる・歯が落ちるなどの気味の悪い表現があります。終わり近くに、笑った目から赤い涙が流れる表現があります。強い点滅はありません。人によっては気分が悪くなる可能性があります。</p>
     <p class="w">音ありがおすすめです（音もこのページの中で作っています）。</p>
     <div class="gate-btns"><button id="goSnd" class="main" type="button">音ありで再生</button><button id="goMute" type="button">音なしで再生</button><a href="../index.html">吉岡美術館へ戻る</a></div>
+    <p class="gate-help"><a href="../../safety.html">つらいときに話せる窓口（ともしびアトラス）</a></p>
   </div>
 </div>
 <noscript><p>このMVは JavaScript を有効にすると再生できます。</p></noscript>
+</main>
+
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bright-future.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 self.EW_LV = self.EW_LV || {};
 self.EW_LV["04"] = [
 [1,"productivity","生産性"],
-[2,"pose","もたらす、提起する"],
+[2,"pose","（問題などを）もたらす、提起する、姿勢をとる"],
 [3,"scope","範囲"],
 [4,"glacier","氷河"],
 [5,"hostile","敵意のある"],

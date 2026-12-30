@@ -21,11 +21,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="word-specimens" data-wing="poison" data-mood="odd" data-paint="film">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="古い部屋の大きな障子。そのまわりを、言葉が蝶になって飛んでいる。羽には目玉の模様、透けた窓、虫食いの穴。つかまえた蝶は色が抜けて、障子の桟に針でとめられ、「使用 何回」「意味：うすれた」の札が付く。十二の標本がそろうと、障子が赤く染まり、向こうから手が突き破り、大きな目がのぞく。手は何度も障子を引き裂き、障子は桟だけになる。向こうの顔はにたにたと笑って去り、飛んでいた蝶は羽が落ちたり粉になったりして床に落ちる。やがて障子は張りなおされ、床の粉から言葉はまた生まれる。"></canvas>
 <div class="ui st-title"><h1>言葉の標本室</h1><span>毒の棟 P-13 · SPECIMENS OF WORDS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">言葉の標本室</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。言葉の蝶を針でとめる、蝶が朽ちて落ちる、障子の向こうから手と大きな目が破って入ってくる、笑う顔などの表現があります。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -48,10 +51,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　言葉が軽く感じるときに。一つだけ、つかまえずに見送ってください。</p><p><b>用量</b>　同じ言葉は、一日に一回まで。</p><p><b>注意</b>　集めた言葉を飾りすぎると、向こう側の何かが見にきます。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>飛ぶ言葉に触れる</b>つかまえて、障子の桟に針でとめる（色が抜ける）</li><li><b>「言葉を放つ」</b>新しい言葉の蝶が一匹飛びたつ</li><li><b>「いいね」をつかまえる</b>二匹に増える</li><li><b>「ただいま」を追わずに待つ</b>窓の明かりへ帰っていく</li><li><b>十二の標本をそろえる</b>障子の向こうから、何かが来る</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="demo"></script>
 <script src="../museum-ui.js"></script>
 </body>

@@ -9,7 +9,7 @@
 //   ・外部の部品・秘密の情報は使わない。子のプログラムには、決めた名前の設定だけを渡す
 //   ・公開は、新しいものを隣に全部書き終えてから入れ替える。前のものは1つだけ残す
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, isAbsolute, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -46,18 +46,30 @@ export function checkTarget(dir, root = CODE_ROOT, home = homedir()) {
   if (existsSync(t)) {
     if (!statSync(t).isDirectory()) return '置き場所が、フォルダではない';
     if (real(t) !== t) return '置き場所に、別の場所への近道（リンク）は使えない';
-    if (readdirSync(t).length && !(existsSync(join(t, 'index.html')) && existsSync(join(t, 'data/meta.json')))) return '置き場所に、このサイトではないものが入っている。空の場所を使う';
+    if (readdirSync(t).length && !isOurs(t)) return '置き場所に、このサイトではないものが入っている。空の場所を使う';
   }
   return '';
 }
+// このサイトを置いた場所か：2つのファイルがあるだけでなく、中身もこのサイトのものか
+export function isOurs(dir) {
+  try { const m = JSON.parse(readFileSync(join(dir, 'data/meta.json'), 'utf8')); return typeof m.builtAt === 'string' && !!m.layers?.disaster && !!m.layers?.care && readFileSync(join(dir, 'index.html'), 'utf8').includes('Tomoshibi Atlas'); } catch { return false; }
+}
+// 公開中（自動で取る情報が入った版）のものが置いてある場所か。練習では、ここを上書きしない
+export function isLive(dir) {
+  try { return JSON.parse(readFileSync(join(dir, 'data/meta.json'), 'utf8')).mode === 'live'; } catch { return false; }
+}
+const WORKING = '.tomoshibi-working';
 // 組み立てたものを置く。隣に書き終えてから名前を入れ替える。入れ替えに失敗したら前のものへ戻す
 export function place(from, dir) {
   const next = dir + '.next', prev = dir + '.prev';
   if (!existsSync(join(from, 'index.html')) || !existsSync(join(from, 'data/meta.json'))) throw new Error('組み立てたものがそろっていない');
   // 隣の作業用フォルダは、このサイトのもの（か空）のときだけ片づける
-  for (const p of [next, prev]) if (existsSync(p) && readdirSync(p).length && !existsSync(join(p, 'data/meta.json')) && !existsSync(join(p, 'index.html'))) throw new Error('隣の作業用フォルダに、このサイトではないものが入っている');
+  for (const p of [next, prev]) if (lstatSync(p, { throwIfNoEntry: false })?.isSymbolicLink() || (existsSync(p) && readdirSync(p).length && !existsSync(join(p, WORKING)) && !(existsSync(join(p, 'data/meta.json')) && existsSync(join(p, 'index.html'))))) throw new Error('隣の作業用フォルダに、このサイトではないものが入っている');
   rmSync(next, { recursive: true, force: true });
+  mkdirSync(next, { recursive: true });
+  writeFileSync(join(next, WORKING), ''); // 写している途中の印。途中で止まっても、次の回に片づけられる
   cpSync(from, next, { recursive: true });
+  rmSync(join(next, WORKING), { force: true });
   if (!existsSync(dir) && existsSync(prev)) renameSync(prev, dir); // 前の回が、入れ替えの途中で止まっていたとき
   rmSync(prev, { recursive: true, force: true });
   const had = existsSync(dir);
@@ -94,7 +106,7 @@ async function main() {
   if (onGithub()) { console.log('GitHub Actions の上では、何もしない'); return 0; }
   if (!rehearse && !switchedOn()) { console.log(`切ってあるので、何もしない（使うときは ${SWITCH} を置く。docs/MOVING.md）`); return 0; }
   if (!rehearse && !siteBase(process.env.SITE_URL)) { console.error('公開する場所のアドレス（SITE_URL。https:// で始まる）を設定してください'); return 2; }
-  if (dir || mode === 'auto' || rehearse) { const bad = checkTarget(process.env.TA_PUBLISH_DIR); if (bad) { console.error(bad); return 2; } mkdirSync(dirname(dir), { recursive: true }); }
+  if (dir || mode === 'auto' || rehearse) { const bad = checkTarget(process.env.TA_PUBLISH_DIR); if (bad) { console.error(bad); return 2; } if (rehearse && isLive(dir)) { console.error('練習は、公開中の場所には置けない。別の空の場所を TA_PUBLISH_DIR に書く'); return 2; } mkdirSync(dirname(dir), { recursive: true }); }
   const free = lock(dir ? dir + '.lock' : resolve(CODE_ROOT, '.elsewhere.lock'));
   if (!free) { console.log('前の回がまだ動いているので、今回は何もしない'); return 0; }
   try {

@@ -25,6 +25,8 @@ export const FEEDS = [
     maxShown: 8,
   },
   { key: 'ftcConsumer', layer: 'crime', country: 'USA', lang: 'en', host: 'www.ftc.gov', source: 'US Federal Trade Commission (FTC) consumer protection news', maxShown: 6 },
+  // オーストラリアの公的機関（競争・消費者委員会 ACCC）の詐欺の注意喚起。CC BY 4.0（2026-12-28 運用者の依頼で、止めた FTC の代わりに追加）
+  { key: 'scamwatchNews', layer: 'crime', country: 'AUS', lang: 'en', host: 'www.scamwatch.gov.au', source: 'Scamwatch (ACCC, Australia) news and alerts © Commonwealth of Australia', maxShown: 6, path: /^\/about-us\/news-and-alerts\/[a-z0-9-]+\/?$/ },
   { key: 'ncscNews', layer: 'crime', country: 'GBR', lang: 'en', host: 'www.ncsc.gov.uk', source: 'UK National Cyber Security Centre (NCSC) news', maxShown: 6 },
   // 同じ災害の続報（第1報、第2報…）は「以前の情報」として最新の報だけを目立たせる（topicSeries）。
   // 消防庁の災害情報は、リンクが一覧ページへの相対パス＋ページ内の目印（例：/disaster/info/#070300）で、

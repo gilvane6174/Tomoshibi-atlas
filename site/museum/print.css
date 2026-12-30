@@ -1,0 +1,46 @@
+/* 吉岡美術館の展示を紙に刷るときの見た目（全室で共通。画面には関わらない。<link media="print"> で読む）。
+   いま見えている絵を上に、その下に題名・文字の版・やってみてね。操作のボタンは刷らない。
+   毒の棟は、入る前に刷ると、入口の注意だけが出る（中の絵と説明は、入った人だけに） */
+@page { margin: 14mm 15mm 16mm; }
+:root { color-scheme: light !important; }
+html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+body, body * { color: #1d1b24 !important; text-shadow: none !important; box-shadow: none !important; animation: none !important; transition: none !important; }
+body > :not(main), main.mu-room > :not(.st-title, .title, .print-only, #text, #how, #stories, #menu, #gate) { display: none !important; }
+body main.mu-room { display: block; }
+
+/* 絵：刷る直前に写した1枚（museum-print.js）。写せないときは、題名から始まる */
+body main.mu-room > #printPic:not(.ready) { display: none !important; }
+body main.mu-room > #printPic.ready { display: block !important; position: static !important; box-sizing: border-box; width: 100% !important; max-width: none; height: 96mm !important; margin: 0 0 6mm; overflow: hidden; border-radius: 2mm; }
+/* 刷る直前に描いた絵は、枠より少し狭く刷られることがあるので、少し大きくして枠で切る（右に白いすき間を残さない） */
+body main.mu-room > #printPic canvas { display: block !important; position: static !important; width: 106% !important; max-width: none; height: 100% !important; margin: 0 0 0 -1%; object-fit: cover; }
+body main.mu-room #printText { margin: 0 0 5mm; font-size: 10.5pt; line-height: 1.75; }
+
+/* 題名：まんなかに。下に細い線を1本 */
+body main.mu-room > :is(.st-title, .title) { display: block !important; visibility: visible !important; position: static !important; width: auto !important; max-width: none !important; margin: 0 0 6mm; padding: 0 0 4mm; border-bottom: .3mm solid #b9b2c4; opacity: 1 !important; text-align: center; transform: none !important; }
+body main.mu-room > :is(.st-title, .title) h1 { margin: 0; font-size: 20pt !important; font-weight: 500; line-height: 1.4; letter-spacing: .12em; white-space: normal !important; }
+body main.mu-room > :is(.st-title, .title) > span { display: block; width: auto !important; max-width: none !important; margin: 1mm 0 0 !important; padding: 0 !important; background: none !important; font-size: 9pt; letter-spacing: .1em; color: #5b5566 !important; opacity: 1; }
+
+/* 文章：画面の小さな窓を、ふつうの本文に戻す */
+body main.mu-room > :is(#text, #how, #stories, #menu) { display: block !important; visibility: visible !important; position: static !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; margin: 0 0 5mm !important; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; opacity: 1 !important; overflow: visible !important; transform: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body main.mu-room > :is(#text, #how, #stories, #menu) :is(p, li) { margin: 0 0 2mm; font-size: 10.5pt; line-height: 1.75; orphans: 2; widows: 2; }
+body main.mu-room > :is(#text, #how, #stories, #menu) :is(h2, h3) { margin: 4mm 0 1.5mm; font-size: 12pt; font-weight: 600; letter-spacing: .04em; break-after: avoid; }
+body main.mu-room > :is(#text, #how, #stories) > h2:first-of-type { margin-top: 0; }
+body main.mu-room > #how li, body main.mu-room > #stories article { break-inside: avoid; }
+body main.mu-room > #how li b { margin-inline-end: .5em; font-weight: 600; }
+body main.mu-room :is(button, select, input, textarea, audio, .row, .bk, .snd-vol, .mu-q, .gate-btns) { display: none !important; }
+body main.mu-room > #text:has(> #textBody:empty) { display: none !important; }
+
+/* 歌詞は2段に。処方メモは、途中で切らない */
+body main.mu-room > #text :is(.ys-lyrics, .sc-lyrics) { columns: 2; column-gap: 10mm; }
+body main.mu-room > #text :is(.ys-lyrics, .sc-lyrics) p { font-size: 10pt; line-height: 1.6; break-inside: avoid; }
+body main.mu-room .rx { break-inside: avoid; }
+/* 題名が操作の窓の中にある部屋（あかるいみらいの脱皮） */
+body main.mu-room > #menu .t { margin: 0 0 1mm; text-align: center; font-size: 20pt; font-weight: 500; line-height: 1.4; }
+body main.mu-room > #menu .s { margin: 0 0 6mm; padding: 0 0 4mm; border-bottom: .3mm solid #b9b2c4; text-align: center; font-size: 9pt; color: #5b5566 !important; }
+
+/* 毒の棟：入る前は、注意だけ */
+body main.mu-room > #gate { display: none !important; }
+body:has(#gate:not([hidden])) main.mu-room > :not(#gate) { display: none !important; }
+body:has(#gate:not([hidden])) main.mu-room > #gate { display: block !important; position: static !important; padding: 0 !important; background: none !important; opacity: 1 !important; }
+body main.mu-room > #gate .gate-box { max-width: none; margin: 0 !important; padding: 8mm !important; border: .3mm solid #b9b2c4; background: none !important; opacity: 1 !important; }
+body main.mu-room > #gate .gate-box p { font-size: 10.5pt; line-height: 1.8; }

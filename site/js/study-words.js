@@ -62,9 +62,10 @@ function show() {
   pulse();
   const sec = parseFloat($('swSpeed').value) * 1000;
   // 説明は長さに合わせて少し長く見せる（短い説明は速さの設定どおり）
-  const stay = sec + Math.max(0, d.length - 50) * 40;
-  timers.push(setTimeout(() => D.body.classList.add('sw-open'), Math.min(2600, sec * 0.3)));
-  if (paused) { timers.push(setTimeout(() => D.body.classList.add('sw-open'), 0)); return; }
+  const stay = sec + Math.max(0, d.length - 50) * (sec < 8000 ? 28 : 40);
+  // 用語が見えてから説明を出す（止めているときも、用語より先に説明が見えないように、少し待つ）
+  timers.push(setTimeout(() => D.body.classList.add('sw-open'), paused ? 900 : Math.max(1300, Math.min(2600, sec * 0.3))));
+  if (paused) return;
   timers.push(setTimeout(() => D.body.classList.add('sw-out'), stay));
   timers.push(setTimeout(() => { idx = (idx + 1) % list.length; show(); }, stay + 900));
 }
@@ -134,7 +135,9 @@ $('swModeList').addEventListener('click', () => mode('list'));
 
 // ---- 背景 ----
 const cv = $('swSky'), x = cv && cv.getContext ? cv.getContext('2d') : null; // 使えない端末では背景だけを止める（用語のカードと一覧は使える）
-let W = 0, H = 0, DPR = 1, calm = [], kick = -10;
+let W = 0, H = 0, DPR = 1, kick = -10;
+const veil = window.TomoshibiCalm ? window.TomoshibiCalm.create() : { set: () => false, step() {}, at: () => 1, fade() {} }; // 部品が届かなくても、用語は使えるように。 文字のまわりを、なめらかに静かにする（soft-calm.js）
+const layer = D.createElement('canvas'), lx = layer.getContext('2d'); // 輪と波を描く、別の紙（文字の所をぼかしてから重ねる）
 // 背景の動き：止めると、背景は止まった一枚の絵になる（動きを減らす設定のときと同じ。2026-12-18）
 let motionOn = true;
 const still = () => reduce.matches || !motionOn;
@@ -148,14 +151,15 @@ if (motionBtn) motionBtn.addEventListener('click', () => {
 // 波と輪の中心：用語のカードのまんなか（スマートフォン・横向きでも、文字のまわりに広がるように）
 let focus = null;
 function measure() {
-  calm = [];
+  const calm = [];
   const cr = D.querySelector('.sw-card')?.getBoundingClientRect();
   focus = cr && cr.width && cr.bottom > 0 && cr.top < H ? [cr.left + cr.width / 2, cr.top + cr.height / 2] : null;
   for (const el of D.querySelectorAll('.sw-head h1, .sw-lead, .sw-card, .sw-ctrl, .sw-list, .sw-about, .sw-note')) {
     if (el.hidden) continue;
     const r = el.getBoundingClientRect();
-    if (r.width && r.bottom > 0 && r.top < H) calm.push([r.left - 16, r.top - 12, r.right + 16, r.bottom + 12]);
+    if (r.width && r.bottom > 0 && r.top < H) calm.push(el.classList.contains('sw-card') ? [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4, Math.min(170, 70 + W * 0.09)] : [r.left - 8, r.top - 6, r.right + 8, r.bottom + 6, 60]);
   }
+  if (veil.set(W, H, calm) && still()) draw(now);
 }
 function resize() {
   DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
@@ -164,8 +168,8 @@ function resize() {
 }
 addEventListener('resize', resize); addEventListener('scroll', measure, { passive: true });
 setInterval(measure, 800);
-// 文字のある場所では、背景をほとんど消す（明るい表示では完全に消す）
-function quiet(px, py, light) { for (const c of calm) if (px > c[0] && px < c[2] && py > c[1] && py < c[3]) return light ? 0 : 0.1; return 1; }
+// 文字のある場所では、背景をほとんど消し、外へ向かって少しずつ見せる（明るい表示では、文字の上は完全に消す）
+function quiet(px, py, light) { const v = veil.at(px, py); return light ? v : 0.08 + 0.92 * v; }
 let seed = 11;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const t0 = performance.now();
@@ -245,22 +249,21 @@ function drawPS(t, light) {
     }
   }
   // 呼吸の輪と波紋（吉岡美術館「深呼吸の間」の考え方）：細い光の輪が4秒かけて広がり、6秒かけて縮む。
-  // 一定の間隔で、輪から細い光の波が一つずつ外へこぼれ、ゆっくり薄れて消える。線は細く、外側にごく淡いにじみ。文字の上には描かない
+  // 一定の間隔で、輪から細い光の波が一つずつ外へこぼれ、ゆっくり薄れて消える。線は細く、外側にごく淡いにじみ。文字の上は、なめらかに消す
   const cyc = 10, ph = still ? 0.4 : (t % cyc) / cyc;
   const ease = (u) => u * u * (3 - 2 * u);
   const grow = ph < 0.4 ? ease(ph / 0.4) : 1 - ease((ph - 0.4) / 0.6);
   const R0 = M * (0.2 + 0.07 * grow), ry = 0.62;
-  x.save();
-  x.beginPath(); x.rect(0, 0, W, H);
-  for (const c of calm) x.rect(c[0], c[1], c[2] - c[0], c[3] - c[1]);
-  x.clip('evenodd');
+  if (!lx) return; // 別の紙を作れない端末では、輪と波を出さないだけにする
+  if (layer.width !== cv.width || layer.height !== cv.height) { layer.width = cv.width; layer.height = cv.height; }
+  lx.setTransform(DPR, 0, 0, DPR, 0, 0); lx.clearRect(0, 0, W, H);
   const line = (r, a, w) => {
     if (a < 0.004) return;
     const rgb = light ? '120,70,150' : '242,214,255';
-    x.beginPath(); x.ellipse(cx, cy, r, r * ry, 0, 0, Math.PI * 2);
-    x.strokeStyle = `rgba(${rgb},${(a * 0.16).toFixed(3)})`; x.lineWidth = w * 9; x.stroke();
-    x.strokeStyle = `rgba(${rgb},${(a * 0.4).toFixed(3)})`; x.lineWidth = w * 3; x.stroke();
-    x.strokeStyle = `rgba(${rgb},${a.toFixed(3)})`; x.lineWidth = w; x.stroke();
+    lx.beginPath(); lx.ellipse(cx, cy, r, r * ry, 0, 0, Math.PI * 2);
+    lx.strokeStyle = `rgba(${rgb},${(a * 0.16).toFixed(3)})`; lx.lineWidth = w * 9; lx.stroke();
+    lx.strokeStyle = `rgba(${rgb},${(a * 0.4).toFixed(3)})`; lx.lineWidth = w * 3; lx.stroke();
+    lx.strokeStyle = `rgba(${rgb},${a.toFixed(3)})`; lx.lineWidth = w; lx.stroke();
   };
   line(R0, (light ? 0.5 : 0.42) * (0.7 + 0.3 * grow), light ? 1.3 : 1);
   if (!still) {
@@ -272,12 +275,14 @@ function drawPS(t, light) {
       line(r, (light ? 0.4 : 0.32) * Math.pow(1 - u, 1.6) * (0.6 + 0.4 * (1 - k / 3)), light ? 1.1 : 0.9);
     }
   }
-  x.restore();
+  veil.fade(lx);
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(layer, 0, 0); x.restore();
 }
 function draw(t) {
   if (!x) return;
   x.setTransform(DPR, 0, 0, DPR, 0, 0);
   const light = D.documentElement.classList.contains('light');
+  veil.step(still());
   (SET === 'ps' ? drawPS : drawIT)(t, light);
 }
 let drawnLight = null;

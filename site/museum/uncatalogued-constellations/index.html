@@ -20,13 +20,16 @@
   <link rel="alternate" hreflang="en" href="index.en.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="constellations" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="色とりどりの煙のような星雲が流れる暗い宇宙で、色とりどりの架空の星座が、ひとりでに結ばれたり、消えたり、ゆっくりさまよったりする動く絵。長い時間がたつと、星座はつながって、脈打つ赤黒い輪になり、輪には白塗りの道化たちが手をつないで並ぶ。黒い目の穴の奥に小さな赤い点、頬まで裂けた歯の見える赤い口の、ありえない姿の道化たち。輪はゆっくり回りながら、まわりのぼやけた黒い穴へ渦を巻いて吸いこまれる。黒い穴は口を開けて飲みこみ、その中で目が開き、横目のあと、血走った目をかっと見開いてこちらを見つめ、閉じる。穴は少しずつ増え、最後には画面を埋めつくして真っ暗になる。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>誰も知らない星座</h1><span>毒の棟 P-01 · UNCATALOGUED CONSTELLATIONS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">誰も知らない星座</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。ピエロ（道化）がたくさん出ます。輪になって回るピエロの顔が少しずつくずれていく場面、黒い穴に吸いこまれる場面、画面いっぱいの大きなピエロが高笑いする場面があります。ピエロや、くずれた顔が苦手な方はご注意ください。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
@@ -50,9 +53,12 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　待ってください。最初の輪までに一分ほど、最後まで見るには、十二分ほどかかります。</p><p><b>用量</b>　穴が一つ増えるまで、星座が五回、輪になります。そのあとは、輪のたびに。</p><p><b>注意</b>　一度入ると、帰り道は左上にしかありません。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>待つ</b>最初は真っ暗。一行の文字が消えるまで、待ってね</li><li><b>画面に触れる</b>そこに星がひとつ。続けて置くと、線でつながって星座になるよ</li><li><b>黒い穴に触れる</b>まわりの星を、ごくり。しばらく待つと、何かを吐き出すよ</li><li><b>じっと眺める</b>星座が生まれて、消えて、さまようよ。急がないでね</li><li><b>もっと待つ</b>いつか星座が輪になって、道化たちが黒い穴へ。穴が口を開けたら、中をよく見てね</li><li><b>まだ待つ</b>五回目から、穴がひとつずつ増えるよ。増えきると……</li><li><b>「動きを止める」</b>いつでも、ぴたっと止まるよ</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="constellations"></script>
 <script src="../museum-ui.js"></script>
 </body>

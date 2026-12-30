@@ -1486,7 +1486,7 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
   // ============================================================
   //  音（すべて合成。外部の音ファイルは使わない）
   // ============================================================
-  var AC = null, master = null, mfilt = null, verb = null, noiseBuf = null, rainG = null, sndOn = true;
+  var AC = null, quiet = null, master = null, mfilt = null, verb = null, noiseBuf = null, rainG = null, sndOn = true;
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function initAudio() {
     var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1495,7 +1495,7 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
     master = AC.createGain(); master.gain.value = 0;
     mfilt = AC.createBiquadFilter(); mfilt.type = 'lowpass'; mfilt.frequency.value = 18000; mfilt.Q.value = 0.4;
     var comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.2;
-    master.connect(mfilt); mfilt.connect(comp); comp.connect(AC.destination);
+    master.connect(mfilt); mfilt.connect(comp); quiet = window.TomoshibiSound.exit(AC, { isOn: function () { return playing; } }); comp.connect(quiet.node);
     var len = AC.sampleRate * 2, i;
     noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
     var nd = noiseBuf.getChannelData(0); for (i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
@@ -1558,7 +1558,7 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
     s.connect(f); f.connect(gn); gn.connect(master); gn.connect(verb); s.start(t); s.stop(t + dur + 0.1);
   }
   function crash(t) { nz(t, 'highpass', 4000, 0.5, 0.2, 1.8, true); }
-  function creak() { if (!AC || !sndOn) return; var t = AC.currentTime + 0.01; var s = AC.createBufferSource(); s.buffer = noiseBuf; var f = AC.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 14; f.frequency.setValueAtTime(240, t); f.frequency.linearRampToValueAtTime(620, t + 0.35); var gn = AC.createGain(); env(gn, t, 0.02, 0.5, 0.38); s.connect(f); f.connect(gn); gn.connect(master); s.start(t); s.stop(t + 0.45); }
+  function creak() { if (!AC || !sndOn || !playing) return; /* 一時停止中にためた音が、再開したときに一度に鳴らないように */ var t = AC.currentTime + 0.01; var s = AC.createBufferSource(); s.buffer = noiseBuf; var f = AC.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 14; f.frequency.setValueAtTime(240, t); f.frequency.linearRampToValueAtTime(620, t + 0.35); var gn = AC.createGain(); env(gn, t, 0.02, 0.5, 0.38); s.connect(f); f.connect(gn); gn.connect(master); s.start(t); s.stop(t + 0.45); }
 
   var MINOR = [[38, [62, 65, 69]], [34, [58, 62, 65]], [41, [60, 65, 69]], [36, [60, 64, 67]]];
   var LEARN = [[38, [62, 65, 69]], [36, [60, 65, 69]], [34, [58, 62, 65]], [33, [61, 64, 69]]];
@@ -1648,7 +1648,7 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
     sndOn = on;
     if (on && !AC) { var p0 = songPos(); if (initAudio()) reanchor(p0); }
     if (AC) {
-      if (on && AC.state === 'suspended' && playing) AC.resume();
+      if (on && AC.state === 'suspended' && playing) quiet.free();
       master.gain.cancelScheduledValues(AC.currentTime);
       master.gain.setTargetAtTime(on ? 0.85 : 0, AC.currentTime, 0.08);
       if (on) nextStep = Math.ceil(songPos() / STEP);
@@ -1660,14 +1660,14 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
     if (playing) return;
     var p = anchorSong;
     playing = true;
-    if (AC && AC.state === 'suspended') { AC.resume().then(function () { reanchor(p); }); }
+    if (AC) { quiet.free().then(function () { reanchor(p); }); }
     reanchor(p);
     ui.play.textContent = TX('一時停止', 'Pause');
   }
   function pause() {
     if (!playing) return;
     var p = songPos(); playing = false; anchorSong = p;
-    if (AC) AC.suspend();
+    if (AC) quiet.hold(); // 音を下げてから止める（いきなり切ると雑音になる）
     ui.play.textContent = TX('再生', 'Play');
   }
 
@@ -1703,6 +1703,7 @@ try { if (window.top !== window.self) document.documentElement.classList.add('fr
     ui.burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     poke();
   });
+  document.getElementById('menuClose').addEventListener('click', function (e) { e.stopPropagation(); ui.burger.click(); ui.burger.focus(); });
   ui.play.addEventListener('click', function (e) { e.stopPropagation(); if (playing) pause(); else play(); });
   ui.snd.addEventListener('click', function (e) { e.stopPropagation(); setSound(!sndOn); });
   ui.cap.addEventListener('click', function (e) { e.stopPropagation(); capsOn = !capsOn; ui.cap.textContent = capsOn ? TX('字幕：あり', 'Subtitles: on') : TX('字幕：なし', 'Subtitles: off'); ui.cap.setAttribute('aria-pressed', capsOn ? 'true' : 'false'); if (!capsOn) { ui.sub.textContent = ''; lastSub = ''; } });

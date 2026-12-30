@@ -12,7 +12,7 @@ body.no-gl #scene { display: none; }
 body.immersive .ui { opacity: 0; pointer-events: none; }
 .st-title { top: 18px; left: 20px; max-width: 60vw; pointer-events: none; }
 .st-title h1 { margin: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; font-size: clamp(20px, 3.2vw, 30px); letter-spacing: 0.16em; text-shadow: 0 0 18px rgba(0, 0, 0, 0.8); }
-.st-title span { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: 0.32em; color: var(--lime); opacity: 0.8; }
+.st-title span { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 0.32em; color: var(--lime); opacity: 0.8; }
 .st-nav { top: 88px; left: 20px; display: flex; gap: 14px; font-size: 12.5px; }
 .st-nav a { color: var(--dim); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 1px; }
 .st-nav a:hover, .st-nav a:focus-visible { color: var(--ink); }
@@ -37,7 +37,7 @@ body.immersive .ui { opacity: 0; pointer-events: none; }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 #restore { position: fixed; z-index: 3; bottom: 20px; right: 20px; display: none; opacity: 0.55; }
 body.immersive #restore { display: block; }
-.st-note { bottom: 66px; left: 20px; max-width: 360px; font-size: 11px; line-height: 1.6; color: var(--faint); pointer-events: none; }
+.st-note { bottom: 66px; left: 20px; max-width: 360px; font-size: 12px; line-height: 1.6; color: var(--faint); pointer-events: none; }
 body[data-work="sea"] .st-note { display: none; }
 
 #text { top: 124px; right: 20px; width: min(400px, 92vw); max-height: calc(100vh - 210px); overflow: auto; padding: 16px 18px; border-radius: 10px; background: rgba(10, 6, 16, 0.86); border: 1px solid var(--line); display: none; }
@@ -110,7 +110,7 @@ body.sea-ended .ui, body.sea-ended #restore, body.sea-ended #boats { display: no
 #gate[hidden] { display: none; }
 body.gated .ui, body.gated #restore { visibility: hidden; }
 .gate-box { max-width: 460px; padding: 26px 26px 22px; border: 1px solid rgba(240, 138, 208, 0.35); border-radius: 10px; background: rgba(16, 8, 20, 0.95); }
-.gate-wing { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.4em; color: var(--pink); }
+.gate-wing { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.4em; color: var(--pink); }
 .gate-box h2 { margin: 0 0 12px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; font-size: 21px; letter-spacing: 0.12em; }
 .gate-box p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.85; color: var(--ink); }
 .gate-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
