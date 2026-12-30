@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
-  </head>
+    <script src="js/back.js" defer></script>
+</head>
 <body class="doc">
   <a class="skip" href="#main">本文へ移動</a>
   <div class="doc-top">
@@ -39,7 +40,7 @@
       <a href="connections.html">テーマで読む</a>
     </nav>
     <h1>世界をくらべる（表・3Dグラフ）</h1>
-    <p class="lead">貧困・格差・経済・失業・物価・飲み水とトイレ・教育（子どもの小学校修了率と、大人も含む高等教育の就学率）について、国際機関が公表している統計を国ごとに並べて比べられます。値は世界銀行の公開データから自動で取得したもので、本サイトが推計したり、足りない国を埋めたりはしていません。「働く人の暮らしとAI（SI）」では、最低賃金・平均の月収・労働時間・社会保障と、企業のAIの利用（ヨーロッパ）などを2つずつ選んで並べられます（国際労働機関（ILO）・欧州統計局（Eurostat）の公開データ）。</p>
+    <p class="lead">貧困・格差・経済・失業・物価・飲み水とトイレ・教育（子どもの小学校修了率と、大人も含む高等教育の就学率）について、国際機関が公表している統計を国ごとに並べて比べられます。値は世界銀行の公開データから自動で取得したもので、本サイトが推計したり、足りない国を埋めたりはしていません。「働く人の暮らしとAI（SI）」では、最低賃金・労働時間・企業のAIの利用（いずれもヨーロッパ）と、社会保障・失業・格差・貧困を2つずつ選んで並べられます（欧州統計局（Eurostat）・世界銀行の公開データ）。</p>
 
     <div class="view-tabs" role="tablist" aria-label="表示の切り替え">
       <button type="button" role="tab" id="tab-table" aria-controls="view-table" aria-selected="true">表で見る<small>指標ごとの表と出典</small></button>
@@ -111,7 +112,7 @@
     </div>
     <div id="view-work" role="tabpanel" aria-labelledby="tab-work" hidden>
     <div id="work-view">
-      <p>働く人の暮らしに関わる統計（最低賃金・平均の月収・労働時間・社会保障・失業・格差・貧困）と、企業のAIの利用を、国ごとに並べて見比べるための図です。2つの指標を選ぶと、2つの値がそろっている国・地域を点で描きます。</p>
+      <p>働く人の暮らしに関わる統計（最低賃金・労働時間・社会保障・失業・格差・貧困）と、企業のAIの利用を、国ごとに並べて見比べるための図です。2つの指標を選ぶと、2つの値がそろっている国・地域を点で描きます。</p>
       <div class="w3d-controls wk-controls">
         <label><span id="wk-x-label"></span> <select id="wk-x"></select></label>
         <label><span id="wk-y-label"></span> <select id="wk-y"></select></label>
@@ -128,13 +129,13 @@
           <li><strong>国の順位や優劣を示すものではありません。</strong>このため、値の大きい順の並べ替えや「上位10か国」のような一覧は出していません（表は名前の順です）。</li>
           <li>点1つが1つの国・地域です。日本は暖かい色の少し大きな点です。点を押すか、Tab キーで選ぶと、値と調査年を表示します。</li>
           <li>2つの値がそろっている国・地域だけを描きます。値の無い国を推計で埋めることはしません。調査の年と方法は、国ごと・指標ごとに違います。</li>
-          <li>企業のAIの利用は、欧州統計局の調査のため、EUの加盟国と周辺のいくつかの国にしか値がありません（日本は「データなし」）。</li>
-          <li>お金の指標（平均の月収・最低賃金）は、物価の違いをならした購買力平価のドルで、桁が大きく違うため対数目盛りで描きます。</li>
+          <li>最低賃金・労働時間・企業のAIの利用は、欧州統計局の統計のため、EUの加盟国と周辺のいくつかの国にしか値がありません（日本は「データなし」）。社会保障は、所得の低い国と中くらいの国が中心です。この2つの組み合わせでは、点が少ししか出ないことや、出ないことがあります。</li>
+          <li>お金の指標（最低賃金）は、物価の違いをならした購買力標準（PPS）という単位で、国による差が大きいため対数目盛りで描きます。</li>
         </ul>
       </section>
       <section>
         <h2>出典と利用条件</h2>
-        <p>最低賃金・平均の月収・労働時間・社会保障は、国際労働機関（ILO）の統計データベース <a href="https://ilostat.ilo.org/topics/wages/" target="_blank" rel="noopener noreferrer">ILOSTAT</a> の値です。ILO のデータは2023年5月3日から、クリエイティブ・コモンズ 表示 4.0（CC BY 4.0）で公開されています。企業のAIの利用は、欧州統計局（Eurostat）の<a href="https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm" target="_blank" rel="noopener noreferrer">企業のICT利用調査</a>の値で、出典を示して利用しています。失業率・格差・貧困は世界銀行の公開データ（「表で見る」と同じ）です。指標の名前と説明の日本語は本サイトによる翻訳・要約で、値そのものは変えていません。ILO・欧州統計局・世界銀行が本サイトを推薦・承認しているものではありません。</p>
+        <p>最低賃金・労働時間・企業のAIの利用は、欧州統計局（Eurostat）の<a href="https://ec.europa.eu/eurostat/cache/metadata/en/earn_minw_esms.htm" target="_blank" rel="noopener noreferrer">最低賃金の統計</a>、<a href="https://ec.europa.eu/eurostat/cache/metadata/en/lfsa_esms.htm" target="_blank" rel="noopener noreferrer">労働力調査</a>、<a href="https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm" target="_blank" rel="noopener noreferrer">企業のICT利用調査</a>の値で、<a href="https://ec.europa.eu/eurostat/help/copyright-notice" target="_blank" rel="noopener noreferrer">利用条件（CC BY 4.0）</a>に沿って、出典を示して利用しています。社会保障は、世界銀行の<a href="https://data.worldbank.org/indicator/per_allsp.cov_pop_tot" target="_blank" rel="noopener noreferrer">社会保護・労働の制度の対象の割合</a>（ASPIRE。CC BY 4.0）です。平均の月収は、自動で受け取れる公式の統計が見つかっていないため、載せていません。失業率・格差・貧困は世界銀行の公開データ（「表で見る」と同じ）です。指標の名前と説明の日本語は本サイトによる翻訳・要約で、値そのものは変えていません。欧州統計局・世界銀行が本サイトを推薦・承認しているものではありません。</p>
       </section>
     </div>
     </div>

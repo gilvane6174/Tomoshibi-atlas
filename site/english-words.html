@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/english-words.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
+  <script src="js/back.js" defer></script>
 </head>
 <body class="doc ew">
   <a class="skip" href="#main">本文へ移動</a>
@@ -54,7 +55,7 @@
       <button id="ewNext" type="button">次へ →</button>
       <label>レベル <select id="ewLevel"><option value="all">すべて</option><option value="01" selected>中学1年相当</option><option value="02">中学2年相当</option><option value="03">中学3年相当</option><option value="04">高校1年相当</option><option value="05">高校2年相当</option><option value="06">高校3年相当</option><option value="07">大学1年相当</option><option value="08">大学2年相当</option><option value="09">大学3年相当</option><option value="10">大学4年・留学相当</option><option value="11">ビジネス・実務</option></select></label>
       <label>順番 <select id="ewOrder"><option value="shuffle">ばらばら</option><option value="seq">本の順</option></select></label>
-      <label>速さ <select id="ewSpeed"><option value="11">とてもゆっくり</option><option value="8" selected>ゆっくり</option><option value="5.5">ふつう</option></select></label>
+      <label>速さ <select id="ewSpeed"><option value="11">とてもゆっくり</option><option value="8" selected>ゆっくり</option><option value="5.5">ふつう</option><option value="3">はやく</option></select></label>
       <label>出し方 <select id="ewDir"><option value="en">英語 → 意味</option><option value="ja">意味 → 英語</option></select></label>
       <span class="ew-jump"><label>番号 <input id="ewNum" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label><button id="ewGo" type="button">この番号へ</button></span>
       <button id="ewBeat" type="button" aria-pressed="true">背景の鼓動：あり</button>
@@ -65,15 +66,9 @@
     <section class="ew-about">
       <h2>このページについて</h2>
       <ul>
-        <li>単語は、運営者が作った英単語帳（中学1年相当〜大学・留学相当、ビジネス・実務の11冊、約1万2千語）から、英語と日本語の中心の意味だけを載せています（言葉の使い方に特に注意が要る一部の語は、ここでは出していません）。学年などは運営者の独自の目安で、学校や試験の公式のものではありません。</li>
-        <li>参考資料：難しさの区分を考えるときに「CEFR-J Wordlist Version 1.6」（東京外国語大学 投野由紀夫研究室、www.cefr-j.org）を、意味をまとめるときに英和辞書データ「EJDict」（CC0・パブリックドメイン）を参考にしました。単語の選び方と意味の書き方は運営者が編集しています。</li>
-        <li>意味は、よく使う中心の意味だけです。文によっては別の意味になることがあります。大事な場面では辞書でも確かめてください。</li>
-        <li>何番目から見るかは「番号」に入れて「この番号へ」。レベルや順番を切り替えて戻ると、そのレベルで見ていたところから続きます（ページを開いているあいだだけ）。</li>
-        <li>選んだレベルや進み具合は、ブラウザに保存しません。「本の順」のときは、ページのアドレスの「#」のあとに今の番号が入るので、そのページをブックマークしておくと、次もその番号から始まります（「ばらばら」は毎回並びが変わるので番号は入りません）。BGMは最初は鳴りません。「BGM」のボタンで、いつでも流したり止めたりできます（歌詞のない音楽を、このページの中で作って鳴らしています）。</li>
-        <li>「背景の動き：なし」で、背景の粒と輪を止めた一枚の絵にできます。</li>
-        <li><strong>ことばの注意</strong>：実際の英文を読んで分かるように、下品な言い方、古い言い方、人を差別したり傷つけたりする言い方も、注意を付けて載せています。使うことをすすめるものではありません。つらい意味の語（自殺、性暴力、虐殺など）は、自動で流れるときには出しません。「前へ」「次へ」や番号で進めると出ることがあります。体や病気、障がい、性別、出身などを表す語は、人によって受け取り方が違うので、使う前に確かめてください。</li>
-        <li>キーボード：スペースで一時停止、← → で前へ・次へ。</li>
-        <li>単語のつづりや意味がまちがっていたら、<a href="about.html#feedback">ご意見・修正依頼フォーム（このサイトについて）</a>から気軽にお知らせください。</li>
+        <li>意味は、よく使う中心の意味だけです。大事な場面では辞書でも確かめてください。</li>
+        <li><strong>ことばの注意</strong>：下品な言い方や、人を傷つける言い方も、読んで分かるように注意つきで載せています。使うことをすすめるものではありません。つらい意味の語は、自動で流れるときには出しません。</li>
+        <li>くわしい使い方は<a href="notes.html#study">学習のページの注意事項</a>と<a href="notes.html#english">このページの注意事項</a>、参考にした資料は<a href="sources.html#study">出典と利用条件</a>へ。</li>
       </ul>
       <p class="ew-back"><a href="learning.html#lang">← 学び直し・仕事の準備のページ（語学）へ</a></p>
     </section>
@@ -89,6 +84,8 @@
   <script src="js/ew-09.js" defer></script>
   <script src="js/ew-10.js" defer></script>
   <script src="js/ew-11.js" defer></script>
+  <script src="js/soft-calm.js" defer></script>
+  <script src="js/sound-exit.js" defer></script>
   <script src="js/study-bgm.js" defer></script>
   <script src="js/english-words.js" type="module"></script>
 </body>

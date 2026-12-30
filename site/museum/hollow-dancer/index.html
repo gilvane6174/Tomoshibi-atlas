@@ -21,12 +21,15 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="hollow-dancer.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="hollow" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="鉛筆と木炭で古い紙に描いたような、白黒の動く絵。どこまでも平らな白っぽい地面と、低すぎる地平線。空のどこからか二本の細い線で吊られた蛍光灯が一本だけ灯り、その下で、少し大きすぎる背広を着たおじさんが、ずれた拍子でいつまでも踊っている。顔は青白く、目は底の見えない黒い穴のようで、口の端だけが少し上がっている。左には扉が一枚だけ立ち、遠くには細い柱が二本。地平線のすぐ上に白い円が浮かび、おじさんや扉や柱の影は、ありえないほど長く、その白い光のほうへ伸びている。空には、どこにも着かない階段が浮かんでいる。ときどき、鞄を持った一人が書類を宙にばらまいて逃げ、ほかの人に追いかけられていく。文字の版は「文字で見る」から読めます。"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>踊り続ける<wbr>空っぽの<wbr>おじさん</h1><span>毒の棟 P-09 · HOLLOW</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">踊り続ける<wbr>空っぽの<wbr>おじさん</h2><p>この展示には、不穏・不気味な演出があります（表情のない顔、黒い穴のような目、人の体がありえない形に伸びたり曲がったりする場面、影が頭を抱えて苦しむ場面など）。急に驚かせる場面はありません。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -60,14 +63,17 @@
   <li><b>画面を長押しする</b>オルゴールがほどけるように拍子が遅くなり、紙が茶色く焼けたように暗くなって、首と手足がのびていきます。影も、もっと長く。離すと戻ります。</li>
   <li><b>地面に触れる</b>石のような地面に、水のような輪が広がって、長い影がゆらぎます。</li>
   <li><b>オルゴールをつまんで動かす</b>地面の上のどこへでも。軽く触れるだけなら、ねじを巻いて踊りが少し速くなります。</li>
-  <li><b>キーを押す（「扉をたたく」）</b>扉が開くと、中はまっ白。奥から、同じ彼が踊りながら出てきます。たたくたびに一人ずつ増え、画面がいっぱいになると、もう出てきません。ときどき、鞄の人が書類を宙にばらまいて逃げ、ほかの人に追いかけられていくので、また増やせます。</li>
+  <li><b>扉に触れる、または「扉をたたく」</b>扉が開くと、中はまっ白。奥から、同じ彼が踊りながら出てきます。たたくたびに一人ずつ増え、画面がいっぱいになると、もう出てきません。ときどき、鞄の人が書類を宙にばらまいて逃げ、ほかの人に追いかけられていくので、また増やせます。</li>
   <li><b>マウスを動かす・指でなぞる</b>空から吊られた蛍光灯が、振り子のようにゆっくり揺れます。</li>
   <li><b>何もしないで、待つ</b>遠くに、自分の蛍光灯を吊られた同じ人が一人ずつ増えて、同じ踊りを踊ります。しばらく待ってから触れてみてね。</li>
   <li><b>じっと見る</b>ときどき針のない腕時計を見ます。ときどき、ありえない形で固まります。それでも、長い影だけは踊りつづけています。ときどき、踊っている誰かの影だけが起きあがり、頭を抱えて苦しみます。ときどき、鞄を持った誰かが書類をばらまいて、逃げていきます。</li>
 </ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="hollow-dancer.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="hollow"></script>
 <script src="../museum-ui.js"></script>
 </body>

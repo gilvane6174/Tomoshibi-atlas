@@ -1,0 +1,50 @@
+// 世界が眠っている間に（静寂の棟 S-05）で、ギミックや自動で出てくる言葉。直すときは、このファイルだけを直せばよい（動きのプログラム sleep-city.js は、さわらなくてよい）。
+// ・1行が1つの言葉。ja が日本語、en が英語。両方そろえる。足すときは行を足す。消すときは行を消す（どの組も、1つ以上は残す）
+// ・静寂の棟の、休むための部屋です。特定の人や団体、実在の事件を思わせる言葉、死や自分を傷つけることを思わせる言葉、ほかの人の歌詞や詩は書かない
+// ・1行は短く（日本語は35文字くらいまで）
+// ・HTML は使えない（文字としてそのまま出る）。直したら npm test を通す
+window.MU_WORDS = {
+  // 街に触れると見える、架空の誰かの夜（どれか一つが、ばらばらに出る）
+  lines: [
+    { ja: '明日のために、米を研いでいる人。', en: 'Someone washing rice for tomorrow.' },
+    { ja: '読みかけの小説を閉じた人。', en: 'Someone closing a half-read novel.' },
+    { ja: '眠れずに、温かい珈琲を飲んでいる人。', en: 'Someone who cannot sleep, drinking a warm coffee.' },
+    { ja: '今日は何もせず、一日を終えた人。', en: 'Someone who did nothing today and ended the day anyway.' },
+    { ja: '面接のために、シャツにアイロンをかけている人。', en: 'Someone ironing a shirt for an interview.' },
+    { ja: '雨の音を聞きながら、目を閉じている人。', en: 'Someone listening to the rain they cannot hear from here.' },
+    { ja: '子どもの小さな靴下をたたんでいる人。', en: 'Someone folding a child’s small socks.' },
+    { ja: '古いメッセージを読み返して、少し笑った人。', en: 'Someone rereading an old message and smiling.' },
+    { ja: '遅く帰ってきた猫に、ごはんをあげている人。', en: 'Someone feeding a cat that came back late.' },
+    { ja: '出すかどうか分からない手紙を書いている人。', en: 'Someone writing a letter they may never send.' },
+    { ja: '夜勤の休憩に、冷めたおにぎりを食べている人。', en: 'Someone on a night shift, eating a cold rice ball.' },
+    { ja: '朝あげ忘れた植木に、水をやっている人。', en: 'Someone watering a plant they forgot this morning.' },
+    { ja: '明日は休もうと決めた人。', en: 'Someone deciding to rest tomorrow.' },
+    { ja: '天井のしみを、また数えている人。', en: 'Someone counting the ceiling’s stains again.' },
+    { ja: '昔の歌を、小さく口ずさんでいる人。', en: 'Someone humming a song from long ago.' },
+    { ja: 'やかんのお湯が沸くのを待っている人。', en: 'Someone waiting for the kettle to boil.' },
+    { ja: '小さな声で、あいさつの練習をしている人。', en: 'Someone practicing a speech in a whisper.' },
+    { ja: 'やっと泣けて、そのまま眠った人。', en: 'Someone who finally cried, and then slept.' },
+    { ja: '壊れた傘を直している人。', en: 'Someone fixing a broken umbrella.' },
+    { ja: '同じページを三回読んでいる人。', en: 'Someone reading the same page for the third time.' },
+    { ja: 'テレビを消して、静けさを聞いている人。', en: 'Someone turning off the TV and listening to the quiet.' },
+    { ja: '犬の耳をなでて、寝かしつけている人。', en: 'Someone stroking a dog’s ear until it sleeps.' },
+    { ja: '最後のお皿をしまった人。', en: 'Someone putting away the last plate.' },
+    { ja: 'あなたと同じ窓を見ている人。', en: 'Someone looking at the same window you are.' },
+    { ja: '少し早めに、贈り物を包んでいる人。', en: 'Someone wrapping a present early.' },
+    { ja: 'こわばった背中を伸ばしている人。', en: 'Someone stretching a stiff back.' },
+    { ja: '明日のやることを書いて、半分を消した人。', en: 'Someone writing tomorrow’s to-do list, then crossing out half.' },
+    { ja: 'ただ息をしているだけの人。それで十分な人。', en: 'Someone who is just breathing, and that is enough.' },
+    { ja: '暗い部屋で、みかんをむいている人。', en: 'Someone peeling a mandarin in the dark.' },
+    { ja: '古いラジオの番組を聞いている人。', en: 'Someone listening to an old radio program.' },
+    { ja: 'とれたボタンを付け直している人。', en: 'Someone sewing a button back on.' },
+    { ja: '長風呂をして、時間を忘れた人。', en: 'Someone who took a long bath and forgot the time.' },
+    { ja: '赤ちゃんの寝息を確かめている人。', en: 'Someone checking that the baby is breathing.' },
+    { ja: '詩を一語ずつ訳している人。', en: 'Someone translating a poem, one word at a time.' },
+    { ja: '行けるか分からない旅の計画を立てている人。', en: 'Someone lying awake, planning a trip they may never take.' },
+    { ja: '今日、ごめんねと言えた人。', en: 'Someone who said sorry today.' },
+    { ja: '誰にも見せないスケッチを描いている人。', en: 'Someone drawing in a sketchbook nobody will see.' },
+    { ja: 'アイスを容器のまま食べている人。', en: 'Someone eating ice cream straight from the tub.' },
+    { ja: '朝のパンを焼いている人。', en: 'Someone baking bread for the morning.' },
+    { ja: 'やっと明かりを消した人。', en: 'Someone switching off the light at last.' },
+  ],
+};

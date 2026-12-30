@@ -277,6 +277,215 @@
       },
       "reason": "policy",
       "decidedAt": "2026-12-25"
+    },
+    {
+      "id": "nl-auto-nasa",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "NASA（米国航空宇宙局）の報道発表の見出し",
+        "en": "NASA news-release headlines"
+      },
+      "reason": "autofetch",
+      "decidedAt": "2026-12-28"
+    },
+    {
+      "id": "nl-auto-nih",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "NIH（米国国立衛生研究所）の報道発表の見出し",
+        "en": "US National Institutes of Health (NIH) news-release headlines"
+      },
+      "reason": "autofetch",
+      "decidedAt": "2026-12-28"
+    },
+    {
+      "id": "nl-auto-ilo-earnings",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "ILO（国際労働機関）の平均の月収の統計（世界をくらべる）",
+        "en": "ILO average monthly earnings (Compare the world)"
+      },
+      "reason": "autofetch",
+      "decidedAt": "2026-12-28"
+    },
+    {
+      "id": "nl-contact-houterasu",
+      "scope": "country",
+      "target": "JPN",
+      "name": {
+        "ja": "法テラス（日本司法支援センター。お金や契約などの法律の相談）",
+        "en": "Houterasu (Japan Legal Support Center)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-nichibenren",
+      "scope": "country",
+      "target": "JPN",
+      "name": {
+        "ja": "日本弁護士連合会（全国の法律相談センターの案内）",
+        "en": "Japan Federation of Bar Associations (legal consultation centers)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-ncasa",
+      "scope": "country",
+      "target": "JPN",
+      "name": {
+        "ja": "依存症対策全国センター（相談の窓口と医療機関の地図）",
+        "en": "National Center for Addiction Services (map of help and clinics)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-jpcert",
+      "scope": "country",
+      "target": "JPN",
+      "name": {
+        "ja": "JPCERTコーディネーションセンター（JPCERT/CC。注意喚起）",
+        "en": "JPCERT Coordination Center (JPCERT/CC, security alerts)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-shoubo-shiken",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "消防試験研究センター（危険物取扱者・消防設備士の試験。学び直しのページ）",
+        "en": "Fire Service Examination Research Center (learning page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-miyagi-shakyo",
+      "scope": "prefecture",
+      "target": "04",
+      "name": {
+        "ja": "宮城県社会福祉協議会（生活福祉資金の貸付などの案内）",
+        "en": "Miyagi Prefectural Council of Social Welfare (welfare loans)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-kanagawa-shakyo",
+      "scope": "prefecture",
+      "target": "14",
+      "name": {
+        "ja": "神奈川県社会福祉協議会（生活福祉資金の貸付の案内）",
+        "en": "Kanagawa Prefectural Council of Social Welfare (welfare loans)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-jrc-nagasaki",
+      "scope": "prefecture",
+      "target": "42",
+      "name": {
+        "ja": "日本赤十字社 長崎県支部（防災セミナーの案内）",
+        "en": "Japanese Red Cross Society, Nagasaki Chapter (disaster seminars)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-eiken",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "日本英語検定協会（英検。学び直しのページ）",
+        "en": "Eiken Foundation of Japan (learning page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-kanken",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "日本漢字能力検定協会（漢検。学び直しのページ）",
+        "en": "Japan Kanji Aptitude Testing Foundation (learning page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-jaeic",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "建築技術教育普及センター（建築士の試験。学び直しのページ）",
+        "en": "JAEIC, architect exams (learning page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-career-shiken",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "キャリアコンサルティング協議会（国家試験。学び直しのページ）",
+        "en": "Career Consulting Council, national exam (learning page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-jald",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "日本LD学会（障がいのページ）",
+        "en": "Japan Academy of Learning Disabilities (disability page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-sapie",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "サピエ（視覚障がいのある人などの図書の情報。障がいのページ）",
+        "en": "Sapie, library network for people with visual impairments"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-inochi",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "日本いのちの電話連盟（番号は厚生労働省のページから）",
+        "en": "Federation of Inochi no Denwa (numbers via the Ministry of Health)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
+    },
+    {
+      "id": "nl-contact-poison",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "日本中毒情報センター（中毒110番の番号は、こども家庭庁のページから）",
+        "en": "Japan Poison Information Center (numbers via a government page)"
+      },
+      "reason": "contact",
+      "decidedAt": "2026-12-30"
     }
   ]
 }

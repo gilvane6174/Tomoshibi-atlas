@@ -18,12 +18,15 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="ja" href="index.html">
 <link rel="stylesheet" href="bright-future.css">
+<link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A music video of about 2 minutes 45 seconds, drawn with countless fine specks of light floating in the dark. On a rainy street a man in a suit stands with his back to you, turns only his head all the way round and smiles at you. A crowd with heads bowed walks down a passage of phone frames that runs into the distance, and the man dances stiffly, as if frame by frame. People stretch their necks to eat a heart-shaped like made of glowing red specks floating over a table; there are hands with too many fingers. Inside a black stone tablet where text flows, a shadow copies the man's dance and before long starts dancing ahead of him. A golden morning spreads from the tablet, and in a field of flowers everyone dances and smiles with the same face. A single door with no wall stands in the street, golden light leaking from the gap. A phone with a glowing screen inside a glass umbrella trails its charging cable and threads of light and swims upward like a jellyfish; an upside-down chair floats over the table, and drops fall upward. There is a second floor in the sky where an upside-down procession walks. The sun of the golden morning keeps turning, ringed by a loading circle, until a corner of the sky peels away like wallpaper and the rainy night shows through. Red tears begin to run from the eyes of the smiling people in the flower field. At the end the bright world and the dark world nest inside each other in a phone screen, and you can no longer tell which is outside. In the closing words, the first line melts and drips."></canvas>
-<nav id="nv" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav id="nv" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="top"><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
-<div id="menu" role="dialog" aria-label="Menu">
+<div id="menu" role="dialog" aria-label="Menu"><button id="menuClose" type="button" aria-label="Close the menu">×</button>
   <p class="t">A Bright Future Sheds Its Skin</p>
   <p class="s">Wing of Poison MV · <span lang="ja">あかるいみらいの脱皮</span></p>
   <div class="row">
@@ -78,10 +81,15 @@
     <p class="w">About 2 minutes 45 seconds; when it ends it starts again from the beginning. It contains eerie faces and unsettling imagery, such as necks stretching and teeth falling out. Near the end, red tears run from smiling eyes. There is no strong flashing. Some people may feel unwell while watching.</p>
     <p class="w">Watching with sound is recommended (the sound is also made on this page). The subtitles show an English translation of the Japanese lyrics.</p>
     <div class="gate-btns"><button id="goSnd" class="main" type="button">Play with sound</button><button id="goMute" type="button">Play without sound</button><a href="../index.en.html">Back to the Yoshioka Museum</a></div>
+    <p class="gate-help"><a href="../../safety.en.html">If things feel hard: places to talk (Tomoshibi Atlas)</a></p>
   </div>
 </div>
 <noscript><p>This music video plays when JavaScript is enabled.</p></noscript>
+</main>
+
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bright-future.js"></script>
 </body>
 </html>

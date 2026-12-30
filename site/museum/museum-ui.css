@@ -43,7 +43,7 @@ body.mui.compact.immersive #menuBtn { display: none; }
 
 /* スマホ・タブレット：操作ボタンは、メニューを開いたときだけ縦に並べて出す */
 body.mui.compact #ctrl { display: none !important; }
-body.mui.compact.menu-open #ctrl { display: flex !important; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px;
+body.mui.compact.menu-open #ctrl { display: flex !important; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 6px; /* 上からそろえる（まんなかにそろえると、画面が低いとき、上の項目が切れて押せない） */
   left: auto !important; right: max(14px, env(safe-area-inset-right)) !important; top: auto !important; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px) !important;
   transform: none !important; width: min(240px, 72vw) !important; max-width: none !important; max-height: calc(100vh - 150px); overflow: auto;
   padding: 8px; border-radius: 14px; background: rgba(8, 6, 14, 0.88); border: 1px solid rgba(255, 255, 255, 0.14); z-index: 7; opacity: 1 !important; pointer-events: auto !important;
@@ -53,11 +53,11 @@ body.mui.compact #how { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58
 /* スマホ・タブレットでは、下の小さな説明文を出さず、上の題名も小さく */
 body.mui.compact .st-note { display: none; }
 body.mui.compact .st-hint { top: auto !important; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 8px) !important; left: 14px !important; right: 72px !important; transform: none !important;
-  width: auto !important; max-width: none !important; text-align: left !important; font-size: 11.5px; }
+  width: auto !important; max-width: none !important; text-align: left !important; font-size: 12px; }
 body.mui.compact #restore { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
 @media (max-width: 720px) {
   body.mui .st-title h1 { font-size: 19px; letter-spacing: 0.12em; }
-  body.mui .st-title span { font-size: 11px; letter-spacing: 0.12em; }
+  body.mui .st-title span { font-size: 12px; letter-spacing: 0.12em; }
   body.mui .st-nav { top: 66px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { body.mui #ctrl, body.mui .st-hint, body.mui .st-note, body.mui #menuBtn span { transition: none; } }
@@ -65,7 +65,7 @@ body.mui.compact #restore { right: 14px; bottom: max(14px, env(safe-area-inset-b
 /* 光の絵筆（深呼吸の間と同じ描き方の層）：絵の上に重ね、操作は下の絵に通す */
 #paint { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
 body.mu-paint #fx { visibility: hidden; }
-body.no-gl #paint { display: none; }
+body.no-gl #paint, body.no-gl .st-say { display: none; }
 
 
 /* 仕掛けごとの説明の吹き出し（#notice）は画面に出さない。読み上げ（role=status）のためだけに残す */
@@ -85,6 +85,7 @@ body.no-gl #paint { display: none; }
   box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5); color: #eee6f2; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
 .mu-ask-q { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.06em; }
+.mu-ask-n { margin: -4px 0 12px; font-size: 12.5px; line-height: 1.6; color: #cfc4d6; }
 .mu-ask-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .mu-ask-btns button { flex: 1 1 120px; min-height: 44px; padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.06);
   color: #eee6f2; font: inherit; font-size: 14px; cursor: pointer; }
@@ -108,6 +109,12 @@ body.no-gl #paint { display: none; }
 /* ほかのサイトの枠の中に埋め込まれたときは、中身を出さない（サイトのほかのページと同じ） */
 html.framed body > * { display: none !important; }
 html.framed body::before { content: "このページは、ほかのサイトの中では表示しません。ともしびアトラスを直接開いてください。 / Please open Tomoshibi Atlas directly."; display: block; padding: 32px 24px; color: #f1e7d4; font-size: 15px; line-height: 1.8; }
+/* 「文字で見る」の×：下まで読んでも、右上に残る。動く絵を出せない端末では、文章がこのページの中身なので出さない */
+#text .text-close { position: sticky; z-index: 1; top: 0; float: right; width: 40px; height: 40px; margin: -6px -6px 4px 10px; padding: 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 50%; background: #3a3344; color: #fff; font: inherit; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+#text .text-close span { display: block; transform: translateY(-1px); }
+#text .text-close:is(:hover, :focus-visible) { background: #554c62; border-color: #fff; }
+body:is(.no-gl, .fallback) #text .text-close { display: none; }
 /* 横向きのスマホ：「文字で見る」の窓を、読める高さにする */
 @media (max-height: 500px) {
   body.mui #text { z-index: 6; top: max(10px, env(safe-area-inset-top)) !important; right: max(14px, env(safe-area-inset-right)) !important; left: auto !important; width: min(560px, calc(100vw - 28px)) !important; max-height: calc(100vh - 84px) !important; max-height: calc(100dvh - 84px) !important; }
@@ -146,3 +153,57 @@ body:is([data-work="paint"], [data-work="forest"], [data-work="sound"], [data-wo
 }
 @keyframes mu-late-v { to { visibility: visible; } }
 @keyframes mu-late-o { to { opacity: 1; } }
+
+/* 音の大きさ（このページだけ）。音のボタンのとなりに、js/sound-exit.js が置く */
+.snd-vol { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 36px; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; line-height: 1.4; color: #eee6f2; background: rgba(8, 6, 14, 0.6); border: 1px solid rgba(255, 255, 255, 0.22); white-space: nowrap; }
+.snd-vol input { flex: 1; width: 96px; min-width: 72px; height: 28px; margin: 0; accent-color: #f0c98a; cursor: pointer; }
+body.mui.br:not(.compact) #ctrl .snd-vol { min-height: 32px; padding: 2px 11px; border-radius: 9px; font-size: 12px; } body.mui.br:not(.compact) #ctrl .snd-vol input { height: 24px; }
+body.mui.compact.menu-open #ctrl > * { flex: none; }
+body.mui.br.compact.menu-open #ctrl { max-height: calc(100vh - 178px); max-height: calc(100dvh - 178px); } /* 題名にかからないように */
+body.mui.compact.menu-open #ctrl .snd-vol { width: 100%; min-height: 48px; border-radius: 10px; font-size: 13.5px; }
+/* 操作のボタンが2段になる幅（つまみの分だけ長くなった）では、すぐ上の説明や欄を上へよける */
+@media (min-width: 1025px) and (max-width: 1270px) { body.mui:not(.compact) :is(.st-note, .demo-note, .st-say, .stn-help) { bottom: 116px; } }
+
+body.mui.br:not(.dark) .snd-vol { color: #233b48; background: rgba(249, 252, 251, 0.88); border-color: rgba(42, 69, 83, 0.24); }
+body.mui.br:not(.dark) .snd-vol input { accent-color: #b9791f; }
+
+/* 「←」前のページへ戻る（js/back.js）。絵の上でも読める、うすい下地の丸いボタン */
+.app-back.on-art { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; background: rgba(8, 10, 20, 0.62); color: #f4f1ea; font: 400 17px/1 system-ui, sans-serif; cursor: pointer; position: relative; }
+.app-back.on-art::after { content: ""; position: absolute; inset: -5px; } /* 押せる広さは46px */
+.app-back.on-art:hover { background: rgba(60, 66, 96, 0.85); }
+.app-back.on-art:focus-visible { outline: 2px solid #ffe0a0; outline-offset: 2px; }
+.st-nav:has(.app-back), .br-nav:has(.app-back), #nv:has(.app-back) { align-items: center; }
+/* 入る前の確認の窓が出ている間も、戻る矢印と館へのリンクは使えるように、窓の上の左上へ出す */
+body:has(#gate:not([hidden])) :is(.st-nav, #nv) { visibility: visible; opacity: 1; z-index: 60; top: max(12px, env(safe-area-inset-top)) !important; animation: none; }
+body.ask-open :is(.br-nav, .st-nav) { visibility: visible; opacity: 1; z-index: 60; } /* 「音を出して見ますか？」の間は、いつもの場所のまま使えるようにする（上へ動かすと、題名に重なる） */
+/* せまい画面では、上の矢印の分だけ窓の上をあける（広い画面では重ならないので、まんなかのまま） */
+@media (max-width: 980px) { body #gate:not([hidden]) { padding-top: calc(max(12px, env(safe-area-inset-top)) + 48px); } }
+/* 読み上げ用の目印（main）。並びと見た目には関わらない */
+.mu-room { display: contents; }
+
+/* ボタンの文字を、書体のくせ（上下の余り）に関係なく、上下のまんなかに置く。使えないブラウザでは今までどおり */
+button:not(#roomBtn), .snd-vol > span, #wx > span, .br-nav a, .st-nav a { text-box: trim-both cap alphabetic; }
+body.mui:not(.compact) #ctrl select { padding-bottom: calc(5px + .16em); } /* 選ぶ欄には上の指定が効かないので、下の余白で上げる */
+
+/* 左上の「吉岡美術館」「English」は、となりの「←」と同じ高さに */
+body.mui .st-nav a, body.br .br-nav a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 36px; padding: 0 13px 2px; } /* 下の2px：和文は下へはみ出す分だけ低く見えるので、文字を1px上げる */
+/* 題名（日本語）と、その下の英語名：ひとまとまりに見えるよう、行の余りを削って近づける。どの部屋・どの幅でも同じ間にする */
+body.mui :is(.st-title, .ui.title) h1 { margin: 0; line-height: 1.22; }
+body.mui :is(.st-title, .ui.title) > span { margin-top: 2px; line-height: 1.4; }
+body.mui :is(.st-title, .ui.title) > span span { display: inline; margin: 0; padding: 0; background: none; } /* 英語のページ：棟の名前と日本語の題は、1行に続ける */
+/* その部屋でいちばん使うボタン：左下に置く（右下のメニューと同じ高さ）。パソコンでは、下の操作の帯のすぐ上 */
+.mu-corner { position: fixed; z-index: 6; left: max(20px, env(safe-area-inset-left)); bottom: calc(34px + var(--ctrl-h, 50px)); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 17px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(8, 6, 14, 0.72); color: #f4eef6; font: inherit; font-size: 13px; line-height: 1.4; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity 0.6s ease; }
+.mu-corner[hidden] { display: none; }
+.mu-corner:hover { border-color: #fff; }
+.mu-corner:focus-visible { outline: 2px solid #f4e2b0; outline-offset: 2px; }
+body.mui.compact .mu-corner { left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); min-height: 48px; max-width: calc(100vw - 92px); }
+body.immersive .mu-corner, body.gated .mu-corner, body.ask-open .mu-corner { opacity: 0; pointer-events: none; }
+body.mui.ui-idle:not(.compact) .mu-corner:not(:focus-visible) { opacity: 0; } /* キーボードで選んでいる間は、消さない */
+body.mui:not(.compact):has(.mu-corner) :is(.st-note, .demo-note) { bottom: calc(92px + var(--ctrl-h, 50px)) !important; }
+@media (prefers-reduced-motion: reduce) { .mu-corner { transition: none; } }
+/* 入る前の確認のいちばん下：相談先への小さなリンク */
+#gate .gate-box .gate-help { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid rgba(150, 138, 160, 0.4); font-size: 12.5px; line-height: 1.6; text-align: center; }
+#gate .gate-help a { display: inline-block; padding: 4px 6px; color: inherit; opacity: 0.86; text-underline-offset: 3px; }
+#gate .gate-help a:is(:hover, :focus-visible) { opacity: 1; }
+@media (max-height: 500px) { #gate .gate-box .gate-help { margin-top: 8px; padding-top: 4px; } }

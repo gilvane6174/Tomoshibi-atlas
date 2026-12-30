@@ -218,7 +218,7 @@ export function parseWorldBank(doc, ind, countryIds, now = Date.now()) {
   for (const r of rows) {
     try {
       if (!r || typeof r !== 'object') throw new Error('row');
-      if (r.indicator?.id !== ind.code) throw new Error('indicator');
+      if (String(r.indicator?.id).toLowerCase() !== ind.code.toLowerCase()) throw new Error('indicator');
       const iso = typeof r.countryiso3code === 'string' ? r.countryiso3code : '';
       if (!countryIds.has(iso)) continue; // 地域の集計・地図に無い地域は除く（正常な除外）
       if (r.value === null || r.value === undefined || r.value === '') continue; // 値なし（正常）

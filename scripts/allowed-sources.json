@@ -495,11 +495,6 @@
       "host": "www.fukushi-kumamoto.or.jp",
       "path": "^/kvc/$",
       "label": "熊本県社会福祉協議会（災害ボランティア情報1ページだけ。2026-12-29 運用者の決定）"
-    },
-    {
-      "host": "data.worldbank.org",
-      "path": "^/indicator/[A-Z0-9.]+$",
-      "label": "世界銀行のデータ（指標の説明ページだけ）"
     }
   ],
   "_directoryNote": "国・分野別の相談先リンク集（data/directory/links.json）に載せてよいURLの許可リスト。追加・削除は運用者の個別承認が必要。",
@@ -508,14 +503,6 @@
       "host": "go.jp",
       "subdomains": true,
       "label": "日本の政府機関（.go.jp）"
-    },
-    {
-      "host": "www.houterasu.or.jp",
-      "label": "法テラス（日本司法支援センター）"
-    },
-    {
-      "host": "www.jpcert.or.jp",
-      "label": "JPCERTコーディネーションセンター"
     },
     {
       "host": "www.riken.jp",
@@ -1547,10 +1534,6 @@
       "label": "社会福祉協議会（岩手県社会福祉協議会）"
     },
     {
-      "host": "www.miyagi-sfk.net",
-      "label": "社会福祉協議会（宮城県社会福祉協議会）"
-    },
-    {
       "host": "www.akitakenshakyo.or.jp",
       "label": "社会福祉協議会（秋田県社会福祉協議会）"
     },
@@ -1581,10 +1564,6 @@
     {
       "host": "www.tcsw.tvac.or.jp",
       "label": "社会福祉協議会（東京都社会福祉協議会）"
-    },
-    {
-      "host": "knsyk.jp",
-      "label": "社会福祉協議会（神奈川県社会福祉協議会）"
     },
     {
       "host": "www.fukushiniigata.or.jp",
@@ -2146,10 +2125,6 @@
       "host": "www.since2011.net",
       "path": "^/yorisoi/$",
       "label": "よりそいホットライン（一般社団法人 社会的包摂サポートセンター。厚生労働省の補助事業。2026-12-11 確認）"
-    },
-    {
-      "host": "www.inochinodenwa.org",
-      "label": "いのちの電話（一般社団法人 日本いのちの電話連盟。2026-12-11 確認）"
     },
     {
       "host": "nwsnet.or.jp",
@@ -3196,10 +3171,6 @@
       "label": "社会福祉協議会（香川県社会福祉協議会）"
     },
     {
-      "host": "www.j-poison-ic.jp",
-      "label": "日本中毒情報センター（公益財団法人）"
-    },
-    {
       "host": "www.moj.go.jp",
       "label": "法務省"
     }
@@ -3265,15 +3236,15 @@
   "enabledFetchers": {
     "whoDon": true,
     "cisaKev": true,
-    "jpcertRss": true,
+    "jpcertRss": false,
     "usgsQuakes": true,
     "ncscNews": true,
     "fsaNews": true,
-    "ftcConsumer": true,
+    "ftcConsumer": false,
     "fdmaDisaster": true,
     "cdcMmwr": false,
-    "nasaNews": true,
-    "nihNews": true,
+    "nasaNews": false,
+    "nihNews": false,
     "ipaAlert": true,
     "gdacsAlerts": true,
     "jmaWarnings": true,
@@ -3291,22 +3262,27 @@
     "wbInternet": false,
     "wbGdpGrowth": true,
     "wbCentralDebt": true,
-    "iloEarnings": true,
-    "iloMinWage": true,
-    "iloHours": true,
-    "iloSocProt": true,
+    "iloEarnings": false,
+    "iloMinWage": false,
+    "iloHours": false,
+    "iloSocProt": false,
     "euAiUse": true,
     "metar": true,
     "owidArticles": true,
     "owidInsights": true,
-    "scidevNews": true,
+    "scidevNews": false,
     "swpcScales": true,
     "reliefwebDisasters": false,
     "whoNewsPrevent": true,
     "whoNewsDays": true,
     "jmaRegular": true,
     "bodikEvents": true,
-    "metNorway": false
+    "metNorway": false,
+    "scamwatchNews": true,
+    "futurityNews": true,
+    "wbSocProt": true,
+    "euMinWage": true,
+    "euHours": true
   },
   "_forbiddenNote": "断定・誇大・優劣表現の仕掛け線。日本語は全角半角・見えない文字・空白を除いた形で部分一致、英語は単語境界つきの正規表現。最終確認は運用者のレビュー。",
   "forbiddenPhrases": [
@@ -3785,14 +3761,6 @@
       "label": "国家サイバー統括室の公式X（今日の世界の「公式リンク」）"
     },
     {
-      "url": "https://x.com/jpcert",
-      "pages": [
-        "today.html",
-        "today.en.html"
-      ],
-      "label": "JPCERT/CCの公式X（今日の世界の「公式リンク」）"
-    },
-    {
       "url": "https://x.com/IPAjp",
       "pages": [
         "today.html",
@@ -4144,14 +4112,6 @@
       "label": "学び直し・仕事の準備のページ：アロマテラピー検定（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://www.career-shiken.org/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：キャリアコンサルタント試験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
-    },
-    {
       "url": "https://www.chuken.gr.jp/",
       "pages": [
         "learning.html",
@@ -4408,14 +4368,6 @@
       "label": "学び直し・仕事の準備のページ：電気工事士・電験（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
     },
     {
-      "url": "https://www.shoubo-shiken.or.jp/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：危険物取扱者・消防設備士（公的。2026-12-05 に原典を開いて確認。2026-12-17 運用者が承認）"
-    },
-    {
       "url": "https://www.soka.ac.jp/",
       "pages": [
         "learning.html",
@@ -4559,15 +4511,6 @@
         "safety.html"
       ],
       "label": "安全に暮らすページの「民間の公式の情報（参考）」：日本赤十字社（2026-12-07 AIが公式ページを開いて確認。運用者が決めた民間の4種類の範囲）"
-    },
-    {
-      "url": "https://www.inochinodenwa.org/",
-      "pages": [
-        "kokoro-care.en.html",
-        "kokoro-care.html",
-        "safety.html"
-      ],
-      "label": "安全に暮らすページの「民間の公式の情報（参考）」：日本いのちの電話連盟（2026-12-07 AIが公式ページを開いて確認。運用者が決めた民間の4種類の範囲。こころの応急手当（日英）への掲載は 2026-12-18 運用者が承認）"
     },
     {
       "url": "https://www.dpri.kyoto-u.ac.jp/",
@@ -4784,14 +4727,6 @@
       "label": "学び直し・仕事の準備のページ：サービス接遇検定（実務技能検定協会。民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
     },
     {
-      "url": "https://www.eiken.or.jp/eiken/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：英検（民間。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
-    },
-    {
       "url": "https://www.hoyokyo.or.jp/exam/",
       "pages": [
         "learning.html",
@@ -4814,14 +4749,6 @@
         "learning.en.html"
       ],
       "label": "学び直し・仕事の準備のページ：技能検定（中央職業能力開発協会。公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
-    },
-    {
-      "url": "https://www.kanken.or.jp/kanken/",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "学び直し・仕事の準備のページ：漢字検定（公的。2026-12-11 に原典を開いて確認。2026-12-12 運営者が掲載を承認）"
     },
     {
       "url": "https://www.kindai.ac.jp/tsushin/",
@@ -5008,14 +4935,6 @@
       "label": "学ぶことの困りごと（学習障害など）の節：漢字ペディア（日本漢字能力検定協会の無料の辞典。民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.jald.or.jp/",
-      "pages": [
-        "disability-services.html",
-        "disability-services.en.html"
-      ],
-      "label": "学ぶことの困りごと（学習障害など）の節：日本LD学会（学会）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
-    },
-    {
       "url": "https://www.jpald.net/",
       "pages": [
         "disability-services.html",
@@ -5040,14 +4959,6 @@
       "label": "学ぶことの困りごと（学習障害など）の節：日本自閉症協会（民間）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.sapie.or.jp/cgi-bin/CN1WWW",
-      "pages": [
-        "disability-services.html",
-        "disability-services.en.html"
-      ],
-      "label": "学ぶことの困りごと（学習障害など）の節：サピエ（視覚障害者等情報総合ネットワーク）。2026-12-15 運用者の依頼で追加、AIが原典を開いて確認"
-    },
-    {
       "url": "https://www.npomoyai.or.jp/help",
       "pages": [
         "troubles.html",
@@ -5056,28 +4967,12 @@
       "label": "困りごとの逆引き・住まい：自立生活サポートセンター・もやい（民間）の相談ページ。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
     },
     {
-      "url": "https://www.ncasa-japan.jp/you-do/treatment/treatment-map/",
-      "pages": [
-        "troubles.html",
-        "troubles.en.html"
-      ],
-      "label": "困りごとの逆引き・生活費：依存症対策全国センター（久里浜医療センター運営）の相談窓口・医療機関マップ。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
-    },
-    {
       "url": "https://www.zenginkyo.or.jp/hanzai/7323/",
       "pages": [
         "troubles.html",
         "troubles.en.html"
       ],
       "label": "困りごとの逆引き・生活費：全国銀行協会「口座の売買」注意喚起。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
-    },
-    {
-      "url": "https://www.nichibenren.or.jp/legal_advice/",
-      "pages": [
-        "troubles.html",
-        "troubles.en.html"
-      ],
-      "label": "困りごとの逆引き・差別いじめ：日本弁護士連合会 法律相談のご案内。2026-12-15 N回 運用者の承認（まとめて承認）、AIが原典を開いて確認"
     },
     {
       "url": "https://nwsnet.or.jp/",
@@ -5096,28 +4991,12 @@
       "label": "国立天文台 暦Wiki「北と南」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
     },
     {
-      "url": "https://www.j-poison-ic.jp/",
-      "pages": [
-        "offline-survival.html",
-        "offline-survival.en.html"
-      ],
-      "label": "日本中毒情報センター（公益財団法人）（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
-    },
-    {
       "url": "https://www.jrc.or.jp/about/publication/news/20230705_034149.html",
       "pages": [
         "offline-survival.html",
         "offline-survival.en.html"
       ],
       "label": "日本赤十字社「こころのケア活動」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
-    },
-    {
-      "url": "https://www.jrc.or.jp/chapter/nagasaki/study/seminar/",
-      "pages": [
-        "offline-survival.html",
-        "offline-survival.en.html"
-      ],
-      "label": "日本赤十字社 長崎県支部「防災セミナー」（電気もネットもない日の知識の出典。公的機関・公益法人などの公式ページ。2026-12-17 運用者の承認）"
     },
     {
       "url": "https://www.police.pref.chiba.jp/seisoka/safe-life_protect-lady.html",
@@ -5212,16 +5091,6 @@
       "label": "公益財団法人日本武道館「現代武道9種目紹介」（文明リスタート・ノートの「身を守る」。武道の各全国団体への入口。2026-12-17 追加、同日に運用者が承認）"
     },
     {
-      "url": "https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/",
-      "pages": [
-        "hidden-support.en.html",
-        "hidden-support.html",
-        "life-restart.en.html",
-        "life-restart.html"
-      ],
-      "label": "全国健康保険協会（協会けんぽ）「傷病手当金」（人生の再建ノート・知らないと受けられない支援。公的な医療保険の保険者。2026-12-17 に追加、同日に運用者が承認）"
-    },
-    {
       "url": "https://www.jarl.org/Japanese/6_Hajimeyo/JARL_AMAdonnamono.pdf",
       "pages": [
         "offline-survival.en.html",
@@ -5282,22 +5151,6 @@
       "label": "兵庫県警察「避難スイッチ」の資料（人はなぜ間違えるのか。正常性バイアス・同調・オオカミ少年効果。2026-12-17 に追加、同日に運用者が承認）"
     },
     {
-      "url": "https://www.kyoukaikenpo.or.jp/faq/benefit/index.html",
-      "pages": [
-        "hidden-support.en.html",
-        "hidden-support.html"
-      ],
-      "label": "全国健康保険協会（協会けんぽ）「よくあるご質問（給付）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 に追加。2026-12-18 運用者が承認）"
-    },
-    {
-      "url": "https://www.kyoukaikenpo.or.jp/benefit/burial_charges/",
-      "pages": [
-        "hidden-support.en.html",
-        "hidden-support.html"
-      ],
-      "label": "全国健康保険協会（協会けんぽ）「埋葬料（費）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 に運用者が承認した同じ公式サイトの「よくあるご質問」から、2026-12-30 に、金額と申請先が載っているページへ差し替え）"
-    },
-    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/security/personal_info.html",
       "pages": [
         "crime-prevention.en.html",
@@ -5312,14 +5165,6 @@
         "learning.html"
       ],
       "label": "大学ポートレート（独立行政法人 大学改革支援・学位授与機構。学び直しの大学をさがす。トップページだが検索の入口として注意書きつきで掲載。2026-12-18 に運用者の依頼により追加。2026-12-18 運用者が承認）"
-    },
-    {
-      "url": "https://www.jaeic.or.jp/about/1k2kmk.html",
-      "pages": [
-        "learning.html",
-        "learning.en.html"
-      ],
-      "label": "建築技術教育普及センター（建築士試験の実施機関）"
     },
     {
       "url": "https://telljp.com/lifeline/",
@@ -5870,13 +5715,6 @@
       "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
     },
     {
-      "url": "https://www.miyagi-kankou.or.jp/calendar/",
-      "pages": [
-        "js/local-links.js"
-      ],
-      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
-    },
-    {
       "url": "https://www.miyagi-kankou.or.jp/",
       "pages": [
         "js/local-links.js"
@@ -6024,20 +5862,6 @@
       "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
     },
     {
-      "url": "https://www.info-toyama.com/events",
-      "pages": [
-        "js/local-links.js"
-      ],
-      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
-    },
-    {
-      "url": "https://www.info-toyama.com/attractions",
-      "pages": [
-        "js/local-links.js"
-      ],
-      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
-    },
-    {
       "url": "https://www.japan47go.travel/ja/area/toyama",
       "pages": [
         "js/local-links.js"
@@ -6137,20 +5961,6 @@
     },
     {
       "url": "https://www.japan47go.travel/ja/area/mie",
-      "pages": [
-        "js/local-links.js"
-      ],
-      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
-    },
-    {
-      "url": "https://www.biwako-visitors.jp/event/",
-      "pages": [
-        "js/local-links.js"
-      ],
-      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
-    },
-    {
-      "url": "https://www.biwako-visitors.jp/spot/",
       "pages": [
         "js/local-links.js"
       ],

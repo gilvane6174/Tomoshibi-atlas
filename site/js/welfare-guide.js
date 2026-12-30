@@ -91,7 +91,7 @@ const AREAS = [
   { ja: 'こころの健康', kana: 'こころの けんこう', en: 'Mental health', ids: ['jp-w-seishin-center'] },
   { ja: '子ども・子育て', kana: 'こども・こそだて', en: 'Children and parenting', ids: ['jp-w-189'] },
   { ja: '障がい・発達の特性', kana: 'しょうがい・はったつの とくせい', en: 'Disability and developmental differences', ids: ['jp-w-shogai', 'jp-w-hattatsu'] },
-  { ja: '高齢・介護', kana: 'こうれい・かいご', en: 'Older people and care', ids: ['jp-w-kaigo'] },
+  { ja: '高齢・介護', kana: 'こうれい・かいご', en: 'Older people and care', ids: [], note: ['市区町村の介護保険の窓口か、地域包括支援センターへ（事業所を探す国のサイトは止まっています）', 'しくちょうそんの かいご ほけんの まどぐちか、ちいき ほうかつ しえん センターへ（じぎょうしょを さがす くにの サイトは とまって います）', 'Ask your city office (long-term care insurance) or a community general support center. The national search site is suspended.'] }, // 検索サイトの再開を確かめたら、リンク集に戻す（docs/OPERATIONS.md）
   { ja: 'DV・暴力', kana: 'DV・ぼうりょく', en: 'Domestic violence and abuse', ids: ['jp-w-dv-center', 'jp-w-seibouryoku'] },
 ];
 function areaFinder(dir) {
@@ -102,10 +102,11 @@ function areaFinder(dir) {
   const ul = el('ul', 'guide-links');
   for (const a of AREAS) {
     const shown = a.ids.map((id) => links.get(id)).filter(Boolean).map((l) => link(l.url, pick(l.name))).filter(Boolean);
-    if (!shown.length) continue;
+    if (!shown.length && !a.note) continue;
     const li = el('li');
     li.append(el('strong', 'guide-pref', isEn ? a.en : kana ? a.kana : a.ja));
     for (const x of shown) li.append(x);
+    if (a.note) li.append(el('span', null, a.note[isEn ? 2 : kana ? 1 : 0]));
     ul.append(li);
   }
   wrap.append(ul);

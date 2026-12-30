@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-29",
   "items": [
     {
       "id": "research-2025-ai-who-tb-cad",
@@ -352,7 +352,7 @@
       },
       "summary": {
         "ja": "厚生労働省によれば、自殺予防週間（9月10日〜16日）に電話・SNS相談の体制を拡充し、主にこども・若者に向けて相談を呼びかける啓発を行うとした。相談窓口は「まもろうよ こころ」で紹介している。",
-        "en": "MHLW said it would expand phone and social media counselling in Suicide Prevention Week (10–16 Sept) and run campaigns urging mainly children and youth to seek help. See its Mamorouyo Kokoro site."
+        "en": "MHLW said it would expand phone and social media counseling in Suicide Prevention Week (10–16 Sept) and run campaigns urging mainly children and youth to seek help. See its Mamorouyo Kokoro site."
       },
       "attribution": {
         "ja": "厚生労働省の発表（2026年9月）によれば",
@@ -780,7 +780,7 @@
       },
       "summary": {
         "ja": "これまで体外診断薬や男性割礼用器具を対象としてきた制度で、品質が保証された医療機器の範囲を広げる。",
-        "en": "The programme, which already covers in vitro diagnostics and male circumcision devices, widens the range of quality-assured medical devices it covers."
+        "en": "The program, which already covers in vitro diagnostics and male circumcision devices, widens the range of quality-assured medical devices it covers."
       },
       "attribution": {
         "ja": "WHOの発表（2026年9月）によれば",
@@ -1229,7 +1229,7 @@
       },
       "summary": {
         "ja": "政府の推進本部が、2026年7月10日に重点計画を一部改定した。会議の資料では、こども・若者の孤立予防、身近な人を支える「つながりサポーター」の普及、電話・SNS相談の24時間対応の推進などを挙げている。",
-        "en": "Japan partly revised its plan on July 10, 2026. Meeting papers list preventing youth isolation, more 'connection supporters' who help people nearby, and 24-hour phone and online counselling."
+        "en": "Japan partly revised its plan on July 10, 2026. Meeting papers list preventing youth isolation, more 'connection supporters' who help people nearby, and 24-hour phone and online counseling."
       },
       "attribution": {
         "ja": "内閣府の案内（2026年7月改定）によれば",
@@ -1327,7 +1327,7 @@
       },
       "summary": {
         "ja": "改正自殺対策基本法に基づき、学校や児童相談所、医療機関などが連携する地域協議会の設置・運営ガイドラインを自治体に通知。関連規定は2026年4月1日施行です。",
-        "en": "Under the amended suicide prevention law, a guideline was sent to local governments on councils linking schools, child guidance centres and medical institutions. The rules took effect 1 April 2026."
+        "en": "Under the amended suicide prevention law, a guideline was sent to local governments on councils linking schools, child guidance centers and medical institutions. The rules took effect 1 April 2026."
       },
       "attribution": {
         "ja": "こども家庭庁の通知（2026年3月）によれば",
@@ -1356,11 +1356,11 @@
       "layer": "mental",
       "title": {
         "ja": "3月の自殺対策強化月間、相談支援を拡充",
-        "en": "Japan's March awareness month expands counselling support"
+        "en": "Japan's March awareness month expands counseling support"
       },
       "summary": {
         "ja": "厚生労働省は3月の自殺対策強化月間に、電話・SNS相談の拡充や中高年向けの啓発を実施。2025年の暫定値で全体は減少した一方、児童生徒は深刻な状況としています。",
-        "en": "In March, Japan's MHLW expanded phone and social media counselling and outreach to middle-aged and older adults. Provisional 2025 totals fell, but it calls the student situation serious."
+        "en": "In March, Japan's MHLW expanded phone and social media counseling and outreach to middle-aged and older adults. Provisional 2025 totals fell, but it calls the student situation serious."
       },
       "attribution": {
         "ja": "厚生労働省の発表（2026年2月）によれば",
@@ -2000,52 +2000,19 @@
       "sourceType": "intl_org"
     },
     {
-      "id": "research-2026-brotli-fix-advisory",
-      "layer": "research",
-      "title": {
-        "ja": "Brotli（C言語実装）の脆弱性、修正版への更新を呼びかけ",
-        "en": "JPCERT/CC urges updating Brotli C library to fixed versions"
-      },
-      "summary": {
-        "ja": "Brotliの展開処理の脆弱性について、v1.2.1・v1.1.1・v1.0.10への更新と、Node.js等の組み込み製品は各開発元の更新を確認・適用するよう求めた。",
-        "en": "For a flaw in Brotli decompression, it advised updating to v1.2.1, v1.1.1 or v1.0.10, and checking and applying vendor updates for products embedding it, such as Node.js."
-      },
-      "attribution": {
-        "ja": "JPCERT/CCの注意喚起（2026年10月）によれば",
-        "en": "According to JPCERT/CC (October 2026)"
-      },
-      "tags": [
-        "security",
-        "policy"
-      ],
-      "topic": "brotli-fix-advisory",
-      "countries": [
-        "JPN"
-      ],
-      "placeBasis": "reported_country",
-      "importance": "minor",
-      "publishedAt": "2026-10-26",
-      "checkedAt": "2026-12-24",
-      "source": {
-        "name": "JPCERTコーディネーションセンター / JPCERT/CC",
-        "url": "https://www.jpcert.or.jp/at/2026/at260034.html"
-      },
-      "sourceType": "public_agency"
-    },
-    {
       "id": "research-2026-php-security-update-advisory",
       "layer": "research",
       "title": {
-        "ja": "PHPの複数の脆弱性、修正版の速やかな適用を推奨",
-        "en": "JPCERT/CC recommends prompt PHP updates for multiple flaws"
+        "ja": "PHPの脆弱性、修正版への更新を呼びかけ",
+        "en": "IPA urges updating PHP to fixed versions"
       },
       "summary": {
-        "ja": "10月22日の注意喚起が11月20日に更新され、PHP 8.5.13・8.4.28・8.3.37・8.2.36以降への更新を推奨している。修正版のない8.1以前は、サポート中の版へ移るよう求め、侵害の有無の調査も呼びかけた。",
-        "en": "Updated on 20 Nov: it advises PHP 8.5.13, 8.4.28, 8.3.37, 8.2.36 or later. Versions 8.1 and older get no fix and should be replaced with supported ones. It also urges checks for compromise."
+        "ja": "PHP 8.2〜8.5の各系に、脆弱性を直した版が出ている。使っている系のいちばん新しい版へ更新する。8.1以前はサポートが終わっていて修正が出ないため、サポート中の版などへ移るよう求めている。",
+        "en": "Fixed versions are out for PHP 8.2 to 8.5. Update to the newest release of your branch. Versions 8.1 and older are out of support and get no fix, so move to a supported version."
       },
       "attribution": {
-        "ja": "JPCERT/CCの注意喚起（2026年10月、11月更新）によれば",
-        "en": "According to JPCERT/CC (October 2026, updated in November)"
+        "ja": "IPA（情報処理推進機構）の2026年10月22日の発表によれば",
+        "en": "According to IPA, Japan (22 October 2026)"
       },
       "tags": [
         "security",
@@ -2058,10 +2025,10 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-22",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-30",
       "source": {
-        "name": "JPCERTコーディネーションセンター / JPCERT/CC",
-        "url": "https://www.jpcert.or.jp/at/2026/at260033.html"
+        "name": "情報処理推進機構（IPA）/ Information-technology Promotion Agency, Japan",
+        "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html"
       },
       "sourceType": "public_agency"
     },
@@ -2070,15 +2037,15 @@
       "layer": "research",
       "title": {
         "ja": "2026年10月のマイクロソフト更新プログラム、適用を呼びかけ",
-        "en": "JPCERT/CC urges applying Microsoft's October 2026 security updates"
+        "en": "IPA urges applying Microsoft's October 2026 security updates"
       },
       "summary": {
-        "ja": "マイクロソフトが製品の脆弱性を修正する更新を公開した。うち1件は悪用が確認されているとされ、Microsoft UpdateやWindows Updateでの適用を求めた。",
-        "en": "Microsoft released updates fixing vulnerabilities in its products, one reportedly exploited. JPCERT/CC urged applying them via Microsoft Update or Windows Update."
+        "ja": "マイクロソフトが製品の脆弱性を修正する更新を公開した。うち1件は悪用が確認されているとして、Windows Updateでの早めの適用を求めている。",
+        "en": "Microsoft released updates fixing vulnerabilities in its products, one confirmed as exploited. IPA asks users to apply them promptly through Windows Update."
       },
       "attribution": {
-        "ja": "JPCERT/CCの注意喚起（2026年10月）によれば",
-        "en": "According to JPCERT/CC (October 2026)"
+        "ja": "IPA（情報処理推進機構）の2026年10月14日の発表によれば",
+        "en": "According to IPA, Japan (14 October 2026)"
       },
       "tags": [
         "security"
@@ -2090,10 +2057,10 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-14",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-30",
       "source": {
-        "name": "JPCERTコーディネーションセンター / JPCERT/CC",
-        "url": "https://www.jpcert.or.jp/at/2026/at260031.html"
+        "name": "情報処理推進機構（IPA）/ Information-technology Promotion Agency, Japan",
+        "url": "https://www.ipa.go.jp/security/security-alert/2026/1014-ms.html"
       },
       "sourceType": "public_agency"
     },
@@ -3175,7 +3142,7 @@
       },
       "summary": {
         "ja": "金融庁の金融サービス利用者相談室が2026年4～6月に受け付けた相談等は15,418件。このうち投資商品・暗号資産等の詐欺的な投資勧誘に関するものが1,961件で、うち1,616件は何らかの被害があったものである。",
-        "en": "Japan's FSA counselling office received 15,418 inquiries in Apr–Jun 2026; 1,961 concerned fraudulent investment solicitation (incl. crypto), of which 1,616 involved some damage."
+        "en": "Japan's FSA counseling office received 15,418 inquiries in Apr–Jun 2026; 1,961 concerned fraudulent investment solicitation (incl. crypto), of which 1,616 involved some damage."
       },
       "attribution": {
         "ja": "金融庁の発表（2026年9月）によれば",
@@ -3835,16 +3802,16 @@
       "id": "research-2026-siteguard-server-update-advisory",
       "layer": "research",
       "title": {
-        "ja": "JPCERT/CC、SiteGuard Server Editionの脆弱性で修正版への更新を呼びかけ",
-        "en": "JPCERT/CC urges SiteGuard Server Edition users to update to a fixed version"
+        "ja": "SiteGuard Server Editionの脆弱性、修正版への更新を",
+        "en": "Update SiteGuard Server Edition to a fixed version"
       },
       "summary": {
-        "ja": "SiteGuard Server Editionの一部の版（Apache版などはVer8.00 Update5より前）に脆弱性があり、修正版への更新を推奨。更新で侵害の痕跡が消える可能性があるため、開発元は更新前の「診断情報」の取得による痕跡の保全を勧めている。",
-        "en": "Some SiteGuard Server Edition versions (e.g. Apache before Ver8.00 Update5) are vulnerable. As updating may erase traces of compromise, the developer advises saving diagnostic data before updating."
+        "ja": "SiteGuard Server Editionの一部の版（Apache版などはVer8.00 Update5より前、FreeBSD版はVer7.00 Update6より前）に脆弱性があり、悪用も確認されている。最新の版へ更新し、難しい場合は開発元のパッチを使う。",
+        "en": "Some SiteGuard Server Edition versions (before Ver8.00 Update5, or Ver7.00 Update6 on FreeBSD) are vulnerable, and exploitation is confirmed. Update, or use the developer’s patch."
       },
       "attribution": {
-        "ja": "JPCERT/CCの注意喚起（2026年10月）によれば",
-        "en": "According to a JPCERT/CC alert (October 2026)"
+        "ja": "JVN（脆弱性対策情報）の2026年10月14日の公表によれば",
+        "en": "According to JVN, Japan Vulnerability Notes (14 October 2026)"
       },
       "tags": [
         "security"
@@ -3855,10 +3822,10 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-14",
-      "checkedAt": "2026-11-03",
+      "checkedAt": "2026-12-30",
       "source": {
-        "name": "JPCERTコーディネーションセンター / JPCERT Coordination Center (JPCERT/CC)",
-        "url": "https://www.jpcert.or.jp/at/2026/at260032.html"
+        "name": "JVN（脆弱性対策情報） / Japan Vulnerability Notes",
+        "url": "https://jvn.jp/jp/JVN88474777/"
       },
       "sourceType": "public_agency"
     },
@@ -3871,7 +3838,7 @@
       },
       "summary": {
         "ja": "国民生活センターによれば、海産物を強引に勧める電話勧誘販売・送り付けの相談は2023年度2,875件、2024年度3,539件、2025年度4,377件、2026年度は9月30日までで1,075件。70歳代以上のトラブルが目立つとして、不要な契約は断り、消費生活センターや警察に相談するよう呼びかけている。",
-        "en": "Japan's NCAC: 2,875 (FY2023), 3,539 (FY2024), 4,377 (FY2025) and 1,075 (FY2026 to 30 Sept) cases, many involving people aged 70+. Refuse unwanted contracts; ask a consumer centre or police."
+        "en": "Japan's NCAC: 2,875 (FY2023), 3,539 (FY2024), 4,377 (FY2025) and 1,075 (FY2026 to 30 Sept) cases, many involving people aged 70+. Refuse unwanted contracts; ask a consumer center or police."
       },
       "tags": [
         "crime",
@@ -4498,7 +4465,7 @@
       },
       "summary": {
         "ja": "WHOの顧みられない熱帯病（NTD）の世界報告2026（中間評価）の要約によれば、多くの指標が2030年の目標を下回り、根絶を目指す2つの計画はいずれも予定どおりに進んでおらず、外部からの資金も大きく減った。",
-        "en": "WHO's Global report on NTDs 2026 (mid-term evaluation) says most indicators remain below 2030 targets, neither eradication programme is on track, and external financing has contracted sharply."
+        "en": "WHO's Global report on NTDs 2026 (mid-term evaluation) says most indicators remain below 2030 targets, neither eradication program is on track, and external financing has contracted sharply."
       },
       "attribution": {
         "ja": "WHOの報告書（2026年）によれば",
@@ -4803,11 +4770,11 @@
       "layer": "volunteer",
       "title": {
         "ja": "日本：台風25号などの被害で、千葉県に約20の災害ボランティアセンター（2026年9月時点）",
-        "en": "Japan: ~20 disaster volunteer centres in Chiba after Typhoon 25 (Sept 2026)"
+        "en": "Japan: ~20 disaster volunteer centers in Chiba after Typhoon 25 (Sept 2026)"
       },
       "summary": {
         "ja": "台風25号・26号などで7都県に被害が出て、千葉県では約20の災害ボランティアセンターが開設された。募集の範囲はセンターごとに変わるため、行く前に必ず最新の案内を確かめる。",
-        "en": "Typhoons No. 25 and 26 and a front caused damage in seven prefectures; about 20 disaster volunteer centres opened in Chiba. Who centres accept changes, so check the latest notice first."
+        "en": "Typhoons No. 25 and 26 and a front caused damage in seven prefectures; about 20 disaster volunteer centers opened in Chiba. Who centers accept changes, so check the latest notice first."
       },
       "attribution": {
         "ja": "全国社会福祉協議会の発表（2026年9月）によれば",
@@ -4902,7 +4869,7 @@
       },
       "summary": {
         "ja": "保育所などに通っていない0歳6か月から満3歳未満のこどもが、親の就労に関係なく、月一定時間まで保育所・幼稚園・認定こども園などを利用できる。2026年度からすべての市町村で実施。利用できる時間や申し込みは市町村で確かめる。",
-        "en": "Children aged 6 months to under 3 not attending nursery can use nurseries, kindergartens or centres for a set number of hours a month, whatever their parents' work. Ask your municipality how to apply."
+        "en": "Children aged 6 months to under 3 not attending nursery can use nurseries, kindergartens or centers for a set number of hours a month, whatever their parents' work. Ask your municipality how to apply."
       },
       "attribution": {
         "ja": "こども家庭庁の案内によれば",
@@ -5028,7 +4995,7 @@
       },
       "summary": {
         "ja": "開発途上国で現地の人と暮らし、課題の解決に取り組む国のボランティア派遣。応募できるのは日本国籍を持つ人で、一般案件は20〜69歳。派遣は1か月から2年。募集の時期と条件は、JICAの最新の募集要項で確かめる。",
-        "en": "A government programme to live and work with people in developing countries. Open to Japanese nationals; general posts for ages 20 to 69, for 1 month to 2 years. See JICA's latest guidelines."
+        "en": "A government program to live and work with people in developing countries. Open to Japanese nationals; general posts for ages 20 to 69, for 1 month to 2 years. See JICA's latest guidelines."
       },
       "attribution": {
         "ja": "国際協力機構（JICA）の募集要項によれば",
@@ -5786,7 +5753,7 @@
       },
       "summary": {
         "ja": "まず現地の社会福祉協議会などの募集の条件を確かめる。そのうえで、被災地への行き方や天候、被災状況を調べ、作業に合う服装と持ち物（飲み物、長袖・長ズボン、安全な靴、ヘルメット、皮手袋など）を自分で用意する。軍手は危険とされている。",
-        "en": "First check the local volunteer centre’s conditions. Then check access and weather, and bring your own gear (drink, long sleeves and trousers, safe shoes, helmet, leather gloves). Avoid cotton gloves."
+        "en": "First check the local volunteer center’s conditions. Then check access and weather, and bring your own gear (drink, long sleeves and trousers, safe shoes, helmet, leather gloves). Avoid cotton gloves."
       },
       "attribution": {
         "ja": "内閣府（防災担当）の広報誌によれば",
@@ -6244,8 +6211,8 @@
         "en": "Japan: winter bathing and choking accidents among older people"
       },
       "summary": {
-        "ja": "2025年に65歳以上で亡くなった人は、不慮の溺死・溺水が9,318人、不慮の窒息が7,248人（入浴や餅だけの数ではない）。どちらも1月に多い。消費者庁は、寒い時期の入浴と、餅を食べる機会が増える年末年始に注意を呼びかけている。",
-        "en": "In 2025, 9,318 people aged 65+ in Japan died from accidental drowning and 7,248 from accidental choking (all causes), peaking in January. Take care with baths in the cold and with mochi."
+        "ja": "2025年に65歳以上で亡くなった人は、不慮の溺死・溺水が9,318人、不慮の窒息が7,248人（入浴や餅だけの数ではない）。どちらも1月に多い。餅は小さく切り、お茶や汁物でのどをうるおしてから、よくかむ。まわりの人は様子を見守る。入浴の前に脱衣所と浴室を暖め、熱い湯と長湯は避ける。",
+        "en": "Aged 65+, 2025: 9,318 drowned by accident and 7,248 choked (all causes). Cut mochi small, sip tea first and chew well; watch older people as they eat. Warm the bathroom; avoid hot or long baths."
       },
       "attribution": {
         "ja": "消費者庁の案内（2026年12月11日）によれば",
@@ -6264,6 +6231,38 @@
       "source": {
         "name": "消費者庁 / Consumer Affairs Agency, Japan",
         "url": "https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20261211"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "prevent-2026-jpn-cancer-screening-portal",
+      "layer": "prevent",
+      "title": {
+        "ja": "がん検診：国がすすめる5つの検診と、受ける年齢（厚生労働省）",
+        "en": "Japan: five cancer screenings the government recommends"
+      },
+      "summary": {
+        "ja": "肺・大腸は40歳から年1回。乳は40歳から2年に1回。胃は50歳から2年に1回（胃のX線は40歳からの所もある）。子宮頸は20歳から2年に1回。費用の多くは公費で、住んでいる市区町村か職場で受ける。「要精密検査」と出たら、症状が無くても必ず受ける。項目は市区町村で違うので、先に確かめてください。",
+        "en": "Lung and bowel: yearly from 40. Breast: every 2 years from 40. Stomach: every 2 years from 50. Cervix: every 2 years from 20. Offered by your city or workplace. If told to get further tests, go."
+      },
+      "attribution": {
+        "ja": "厚生労働省のがん検診のページ（2026年12月に新設の案内）によれば",
+        "en": "According to the MHLW cancer screening page (December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000059490.html"
       },
       "sourceType": "public_agency",
       "nature": "official"
@@ -6626,8 +6625,8 @@
         "en": "Mt. Tokachidake: volcanic alert level lowered from 3 to 2 (16 Oct 2026)"
       },
       "summary": {
-        "ja": "気象庁は10月16日、十勝岳の噴火警戒レベルを3（入山規制）から2（火口周辺規制）に下げた。12月18日の発表でもレベル2が続いている。62-2火口からおおむね1.5kmの範囲では、大きな噴石に警戒が必要。登る前に、最新の発表を確かめてください。",
-        "en": "JMA lowered the alert from Level 3 to 2 on 16 Oct 2026; Level 2 continued on 18 Dec. Beware of large rocks within about 1.5 km of the 62-2 crater. Check JMA before climbing."
+        "ja": "気象庁は10月16日、十勝岳の噴火警戒レベルを3（入山規制）から2（火口周辺規制）に下げた。12月25日の発表でもレベル2が続いている。雪のある時期は、レベル3を通らずに4へ上がることがある。62-2火口からおおむね1.5kmの範囲では、大きな噴石に警戒が必要。登る前に、最新の発表を確かめてください。",
+        "en": "JMA lowered the alert from Level 3 to 2 on 16 Oct 2026; still 2 on 25 Dec. In the snow season it can jump straight to 4. Beware of large rocks within about 1.5 km of the crater. Check JMA first."
       },
       "attribution": {
         "ja": "気象庁の発表（2026年10月・12月）によれば",
@@ -6643,7 +6642,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-10-16",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-29",
       "source": {
         "name": "気象庁 / Japan Meteorological Agency",
         "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/108.html"
@@ -6654,16 +6653,16 @@
       "id": "disaster-2026-jpn-new-year-heavy-snow",
       "layer": "disaster",
       "title": {
-        "ja": "年末年始は大雪のおそれ、12月26〜27日が中心（国土交通省・気象庁）",
-        "en": "Japan: heavy snow possible over New Year, mainly 26-27 Dec 2026"
+        "ja": "年明けは、北日本から西日本で大荒れ・大雪のおそれ（気象庁）",
+        "en": "Japan: storms and heavy snow possible at New Year"
       },
       "summary": {
-        "ja": "12月24日の発表によれば、26日から27日を中心に、北日本から西日本の日本海側で大雪のおそれがあり、年明けにかけて寒気が続く見込み。九州や太平洋側でも雪が降る所がある。不要不急の外出を控え、車は冬用タイヤとチェーンを。最新の予想は気象庁で確かめてください。",
-        "en": "Japan’s government warned on 24 Dec of heavy snow, mainly on the Sea of Japan side on 26-27 Dec, with cold air into the New Year. Avoid non-essential trips; carry winter tyres and chains. Check JMA."
+        "ja": "1月1日から3日ごろ、北日本から西日本で大荒れや大しけ、警報級の大雪のおそれがある（気象庁・12月30日の時点）。1日夕方から2日夕方の雪は、多い所で東北・関東甲信・北陸70cm、北海道・東海・近畿50cm。その後も大雪の所がある見込み。急がない外出は控え、車は冬用タイヤとチェーンを。出かける前に最新の天気と交通を確かめてください。",
+        "en": "Jan 1–3: storms, high waves and heavy snow likely (JMA, as of Dec 30), up to 70 cm in 24 hours in places. Avoid non-essential trips; use winter tires and chains."
       },
       "attribution": {
-        "ja": "気象庁・国土交通省の発表（2026年12月24日）によれば",
-        "en": "According to JMA and MLIT (24 December 2026)"
+        "ja": "気象庁の発表（2026年12月30日）によれば",
+        "en": "According to JMA (30 December 2026)"
       },
       "tags": [
         "disaster"
@@ -6673,11 +6672,11 @@
       ],
       "placeBasis": "reported_country",
       "importance": "minor",
-      "publishedAt": "2026-12-24",
-      "checkedAt": "2026-12-24",
+      "publishedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
       "source": {
         "name": "気象庁 / Japan Meteorological Agency",
-        "url": "https://www.jma.go.jp/jma/press/2612/24a/20261224.html"
+        "url": "https://www.jma.go.jp/bosai/information/"
       },
       "sourceType": "public_agency"
     },
@@ -6819,8 +6818,8 @@
         "en": "Japan: Myna Portal breach may affect 300,000 people; applications down"
       },
       "summary": {
-        "ja": "デジタル庁は、約30万人分の氏名・住所などが漏れたおそれがあると発表した（一部はマイナンバーや口座番号も。数は変わることがある）。年金・雇用保険・引っ越しなどの電子申請は停止中で、急ぐときは窓口か郵送で。同庁などを名乗る連絡のリンクは開かない。再開は1月のできるだけ早い時期を目指している。マイナ保険証は使える。",
-        "en": "Data of about 300,000 people may have leaked. Online applications are down: apply in person or by post. Beware of messages posing as the agency. Health insurance cards still work."
+        "ja": "デジタル庁は、約30万人分の氏名・住所などが漏れたおそれがあると発表した（一部はマイナンバーや口座番号も。数は変わることがある）。年金・雇用保険・引っ越しなどの電子申請は停止中で、急ぐときは窓口か郵送で。期限のある手続きは、国が役所に柔軟な対応を頼んでいる。同庁などを名乗る連絡のリンクは開かない。再開は1月の早い時期が目標。マイナ保険証は使える。",
+        "en": "Names, addresses and, for some, My Number or bank details of about 300,000 people may have leaked. Online filing is down: apply in person or by post; ask about deadlines. Open no links in messages."
       },
       "attribution": {
         "ja": "厚生労働省とデジタル庁の案内（2026年12月25日）によれば",
@@ -6858,12 +6857,12 @@
         "en": "Japan: Myna Portal to go offline over the New Year holidays"
       },
       "summary": {
-        "ja": "マイナポータルは、12月29日0時〜1月4日8時30分に全体が使えない予定。国家資格の登録・申請、審査の状況の確認、デジタル証明書の取得は、12月28日12時〜1月5日9時に止まる。資格の手続きは紙でもできる。登録ずみのマイナ保険証は使える（停止中の新しい登録はできない）。",
-        "en": "Offline 29 Dec 0:00 to 4 Jan 8:30 (JST). National qualification procedures stop 28 Dec noon to 5 Jan 9:00; paper is accepted. Registered health insurance cards still work."
+        "ja": "マイナポータルは、12月29日0時〜1月4日8時30分に全体が使えない予定。これとは別に、不正アクセスで止まっている年金や引っ越しなどの電子申請は、1月4日のあとも復旧まで使えない（再開は1月の早い時期が目標）。国家資格の申請などは1月5日9時まで。期限が近いときは、先に担当の窓口へ。登録ずみのマイナ保険証は使える（停止中の新しい登録はできない）。",
+        "en": "Offline Dec 29, 12 a.m. to Jan 4, 8:30 a.m. (JST). Online filing halted by the breach stays closed after that. Ask about deadlines. My Number cards already set as insurance cards still work."
       },
       "attribution": {
-        "ja": "厚生労働省の案内と、デジタル庁の国家資格の手続きのページ（12月25日更新）によれば",
-        "en": "According to the MHLW and the Digital Agency (25 December 2026)"
+        "ja": "デジタル庁の発表（2026年12月28日）と、厚生労働省の案内によれば",
+        "en": "According to the Digital Agency (28 December 2026) and the MHLW"
       },
       "tags": [
         "support"
@@ -6874,10 +6873,10 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-12-25",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-29",
       "source": {
-        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
-        "url": "https://www.mhlw.go.jp/stf/newpage_78404.html"
+        "name": "デジタル庁 / Digital Agency",
+        "url": "https://www.digital.go.jp/press/20261228_01"
       },
       "sourceType": "public_agency",
       "nature": "official"
@@ -7121,7 +7120,7 @@
       },
       "summary": {
         "ja": "市販薬と成分などが同じ一部の処方薬は、2027年3月1日から、薬の値段の4分の1を別に払う。残りの4分の3には、いままでどおりの割合（3割など）がかかる。18歳になったあとの最初の3月31日までの子どもや、がん・指定難病などの治療で使う人などは対象外。薬をやめる前に、医師や薬剤師に相談を。",
-        "en": "From 1 March 2027, patients pay a quarter of the price of some prescription drugs like those sold over the counter, plus the usual share of the rest. Children and people treated for cancer are exempt."
+        "en": "From March 1, 2027 you pay 1/4 of the price of some prescription drugs plus your usual share. Exempt: children to the March 31 after turning 18, and drugs used to treat cancer or listed diseases."
       },
       "attribution": {
         "ja": "厚生労働省の特設サイト（2026年12月）によれば",
@@ -7137,7 +7136,7 @@
       "placeBasis": "reported_country",
       "importance": "major",
       "publishedAt": "2026-12-24",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-29",
       "source": {
         "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
         "url": "https://www.mhlw.go.jp/iryouhoken_otc/index.html"
@@ -7252,8 +7251,8 @@
         "en": "Japan: preventing power bank fires"
       },
       "summary": {
-        "ja": "買うときはPSEマークと会社名を確かめる。暑い所に置かず、強い衝撃を与えない。目の届く所で充電し、リコールの対象でないかも調べる。ふくらみや変なにおいがあれば、すぐ使うのをやめる。火が出たら、身の安全を守り、消火器や大量の水で消して119番へ。",
-        "en": "Look for the PSE mark. Keep power banks away from heat and knocks. Charge them where you can see them. Stop using one that swells or smells. If it catches fire, get safe, use lots of water, call 119."
+        "ja": "買うときはPSEマークと会社名を確かめる。暑い所に置かず、強い衝撃を与えない。目の届く所で充電し、リコールの対象でないかも調べる。ふくらみや変なにおいがあれば、すぐ使うのをやめる。火が出たら、まず離れて身の安全を守る。消せないと思ったら、無理をせずすぐ119番へ。安全にできるときだけ、大量の水や消火器で消す。",
+        "en": "Look for the PSE mark. Keep it away from heat and knocks, and charge where you can see it. Stop using one that swells or smells. If it burns, move away and call 119; use lots of water only if safe."
       },
       "attribution": {
         "ja": "国民生活センターの案内（2026年12月3日）によれば",
@@ -7268,7 +7267,7 @@
       "placeBasis": "reported_country",
       "importance": "minor",
       "publishedAt": "2026-12-03",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-29",
       "source": {
         "name": "国民生活センター / National Consumer Affairs Center of Japan",
         "url": "https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen559.html"
@@ -7338,6 +7337,332 @@
       "source": {
         "name": "JVN（脆弱性対策情報） / Japan Vulnerability Notes",
         "url": "https://jvn.jp/jp/JVN42431444/"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-kokusen-celebrity-investment",
+      "layer": "crime",
+      "title": {
+        "ja": "有名人になりすました広告から誘う投資詐欺に注意（国民生活センター・デジタル庁）",
+        "en": "Japan: investment scams using fake celebrity ads"
+      },
+      "summary": {
+        "ja": "有名人の画像を無断で使った広告から、メッセージアプリの投資グループへ誘う手口。はじめに少し出金できて信用させ、そのあと大金を送らせる。デジタル庁は12月28日、生成AIで本人そっくりに作った映像や音声もあると注意した。振込先が個人名義なら詐欺を疑い、振り込まない。相談は188か #9110 へ。",
+        "en": "Ads use celebrity images, some made with AI, to lead people into chat-app investment groups. Small payouts win trust, then big sums are lost. Never pay a personal account. In Japan, call 188 or #9110."
+      },
+      "attribution": {
+        "ja": "国民生活センター「見守り新鮮情報」第560号（2026年12月17日）と、デジタル庁の注意喚起（12月28日）によれば",
+        "en": "According to Japan’s consumer affairs center and Digital Agency (December 2026)"
+      },
+      "tags": [
+        "crime",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-28",
+      "source": {
+        "name": "国民生活センター / National Consumer Affairs Center of Japan",
+        "url": "https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen560.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-tax-return-myna-link",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：確定申告の自動入力、年金の書類2つがマイナポータルから取り込めない状態",
+        "en": "Japan: two pension papers cannot auto-fill tax returns for now"
+      },
+      "summary": {
+        "ja": "マイナポータルの一部停止で、確定申告書等作成コーナーに、日本年金機構の「公的年金等の源泉徴収票」と「国民年金保険料の控除証明書」を自動で取り込めない（12月28日の時点）。届いた書類を見て入力すれば、申告はできる。書類は、申告が終わるまで取っておくと安心。再開は、国税庁とデジタル庁の案内で確かめてください。",
+        "en": "As of Dec 28, the online form cannot import the pension income slip or the National Pension premium certificate from Myna Portal. You can still file by typing in the figures. Keep the paper copies."
+      },
+      "attribution": {
+        "ja": "国税庁の発表（2026年12月25日）によれば",
+        "en": "According to the National Tax Agency (25 December 2026)"
+      },
+      "tags": [
+        "support",
+        "security"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "国税庁 / National Tax Agency",
+        "url": "https://www.nta.go.jp/files/000047979.pdf"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-inheritance-registration",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：相続した土地や家の登記、昔の相続の期限は2027年3月31日",
+        "en": "Japan: register inherited land and homes by March 31, 2027"
+      },
+      "summary": {
+        "ja": "2024年4月から、相続で不動産を取得したと知った日から3年以内の登記が義務になった。それより前の相続も対象で、まだの人の期限は2027年3月31日（取得を後から知ったときは、その日から3年以内）。正当な理由なく怠ると10万円以下の過料の対象。話し合いがまとまらないときは「相続人申告登記」もある。相談は法務局へ。",
+        "en": "Register inherited property within 3 years of learning of it. If you learned of it before April 2024, the deadline is March 31, 2027. Without a good reason, the penalty is up to 100,000 yen."
+      },
+      "attribution": {
+        "ja": "法務省の案内によれば",
+        "en": "According to the Ministry of Justice"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2024-03-28",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "法務省 / Ministry of Justice",
+        "url": "https://www.moj.go.jp/MINJI/minji05_00599.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-food-consumption-tax",
+      "layer": "welfare",
+      "title": {
+        "ja": "日本：食料品の消費税、2027年4月から2年間は1%に",
+        "en": "Japan: consumption tax on food to be 1% for two years from April 2027"
+      },
+      "summary": {
+        "ja": "飲食料品の消費税が、2027年4月1日から2029年3月31日まで1%になる。対象は、いま8%の飲食料品と同じ。酒類と外食は、いまも8%の対象ではない。2026年中に契約し、2027年3月までに代金を払う定期購入などは、8%のままのことがある。税率を口実に、口座や個人情報を聞く連絡には答えない。",
+        "en": "The tax on food now taxed at 8% will be 1% from April 1, 2027 to March 31, 2029. Some subscriptions signed in 2026 and paid by March 2027 stay at 8%. Give no bank details to anyone citing this."
+      },
+      "attribution": {
+        "ja": "国税庁の特設サイト（2026年12月）によれば",
+        "en": "According to the National Tax Agency (December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "国税庁 / National Tax Agency",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "crime-2026-jpn-myna-portal-phishing",
+      "layer": "crime",
+      "title": {
+        "ja": "日本：「電子証明書がまもなく失効します」はマイナポータルをかたる偽メール",
+        "en": "Japan: fake Myna Portal emails say your certificate is about to expire"
+      },
+      "summary": {
+        "ja": "「マイナンバーカードの電子証明書がまもなく失効します」などの文で、マイナポータルそっくりの別のサイトへ誘う偽メールが確認されている。リンクや添付ファイルを開かず、暗証番号や個人情報を入れずに削除する。有効期限は、デジタル庁の公式の案内で確かめる。",
+        "en": "Emails claiming your My Number Card certificate will soon expire lead to a fake portal. Do not open links or files, never enter your PIN, and delete them. Check expiry dates on the official site."
+      },
+      "attribution": {
+        "ja": "デジタル庁の注意喚起（2026年11月30日）によれば",
+        "en": "According to the Digital Agency (30 November 2026)"
+      },
+      "tags": [
+        "security",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-11-30",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "デジタル庁 / Digital Agency",
+        "url": "https://services.digital.go.jp/mynaportal/news/88492d419c2a902c4f27f"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "welfare-2026-jpn-kumamoto-emergency-repair",
+      "layer": "welfare",
+      "title": {
+        "ja": "令和8年熊本地震：熊本市の住宅の応急修理、完了の期限は2028年1月27日",
+        "en": "Kumamoto quake: city emergency home repairs must finish by Jan 27, 2028"
+      },
+      "summary": {
+        "ja": "準半壊以上の家に住み続けるための応急修理の費用を、熊本市が業者へ直接払う。上限は1世帯で半壊以上75万7千円、準半壊36万7千円。準半壊〜中規模半壊は、自分のお金では直せない世帯が対象。先に代金を払うと対象外になるので、支払いの前に市へ相談し、修理の前に写真を撮る。書類の提出も期限までに。",
+        "en": "The city pays contractors up to 757,000 yen (half-destroyed or worse) or 367,000 yen (the level just below). Short of large-scale damage, only if you cannot afford it. Ask first; take photos."
+      },
+      "attribution": {
+        "ja": "熊本市の案内（2026年12月25日更新）によれば",
+        "en": "According to the City of Kumamoto (updated 25 December 2026)"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-25",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "熊本市 / City of Kumamoto",
+        "url": "https://www.city.kumamoto.jp/kiji00372104/index.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "disaster-2026-jpn-kumamoto-volunteers",
+      "layer": "disaster",
+      "title": {
+        "ja": "令和8年熊本地震：災害ボランティアは、行く前に募集と申し込み方を確かめて",
+        "en": "Kumamoto quake: check with volunteer centers before you go"
+      },
+      "summary": {
+        "ja": "熊本県社会福祉協議会が、市や町の災害ボランティアセンターの情報をまとめている。募集の範囲や申し込み方は市や町で違うので、行く前にそれぞれの案内を見る。県の事前登録だけでは、活動の予約にはならない。ボランティア活動保険には、出発の前に入る。",
+        "en": "The prefectural social welfare council lists each town’s volunteer center. Check who can join and how to apply before you go. Pre-registration is not a booking. Get volunteer insurance first."
+      },
+      "attribution": {
+        "ja": "熊本県社会福祉協議会の案内によれば",
+        "en": "According to the Kumamoto Council of Social Welfare"
+      },
+      "tags": [
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "minor",
+      "publishedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "熊本県社会福祉協議会 / Kumamoto Prefectural Council of Social Welfare",
+        "url": "https://www.fukushi-kumamoto.or.jp/kvc/"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "programs-2026-jpn-care-disability-fee-revision-rate",
+      "layer": "programs",
+      "title": {
+        "ja": "日本：介護と障がい福祉の報酬、2027年6月などに改定（厚生労働省）",
+        "en": "Japan: long-term care and disability service fees to change from June 2027"
+      },
+      "summary": {
+        "ja": "厚生労働省が、介護報酬と障がい福祉サービス等報酬の改定の内容を公表した。2年平均で介護は3.71%、障がい福祉は3.01%の引き上げ。働く人の賃上げのための分が中心で、施行は2027年6月など。介護の施設では、食費と居住費の基準の額も上がる見込み。自分の負担がどう変わるかは、利用している事業所や市区町村に確かめてください。",
+        "en": "Over two years, care fees rise 3.71% and disability service fees 3.01% on average, mostly to raise staff pay, from June 2027 and later. Standard meal and room costs also rise. Ask your provider."
+      },
+      "attribution": {
+        "ja": "厚生労働省の12月24日の発表によれば",
+        "en": "According to a Dec 24 announcement by Japan’s MHLW"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/newpage_78346.html"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "programs-2027-jpn-social-insurance-pay-drop",
+      "layer": "programs",
+      "title": {
+        "ja": "日本：療養・育児・介護で給料が急に減ったとき、社会保険料を早く下げられる特例",
+        "en": "Japan: faster cut in social insurance when pay drops for treatment or caregiving"
+      },
+      "summary": {
+        "ja": "2027年1月から。療養・育児・介護と仕事を両立するために働く時間などを減らし、標準報酬月額が2等級以上下がって3か月以上続く見込みのとき、下がった月の次の月から保険料のもとになる額を下げられる。将来の年金なども減るので、本人が説明を受けて書面で同意したときだけ使える。手続きは勤め先が、下がった月かその次の月のうちにする。",
+        "en": "If cutting hours for treatment, childcare or caregiving lowers your standard pay by 2+ grades for 3+ months, premiums can fall the next month. Future pension falls too; you must agree."
+      },
+      "attribution": {
+        "ja": "厚生労働省の通知（2026年7月、12月22日改正）によれば",
+        "en": "According to a notice by Japan’s MHLW"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-30",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/content/001784990.pdf"
+      },
+      "sourceType": "public_agency",
+      "nature": "official"
+    },
+    {
+      "id": "programs-2027-jpn-self-medication-tax",
+      "layer": "programs",
+      "title": {
+        "ja": "日本：市販薬の税の特例、2027年1月から胃腸薬や一部の検査薬も対象",
+        "en": "Japan: tax break on over-the-counter medicine covers more items from 2027"
+      },
+      "summary": {
+        "ja": "セルフメディケーション税制は、対象の市販薬を1年に1万2千円を超えて買い、健康診断などを受けている人が、超えた分（8万8千円まで）を所得から引ける制度。2027年1月からは、胃腸薬、生薬のせき止め、新型コロナなどの一部の検査薬も対象になった。外れる薬もある。医療費控除とは、どちらか一つを選ぶ。レシートは取っておく。",
+        "en": "You can deduct what you spend above 12,000 yen a year (up to 88,000) on listed medicine if you have had a checkup. From 2027 it covers stomach medicine and some test kits. Keep your receipts."
+      },
+      "attribution": {
+        "ja": "厚生労働省の案内によれば",
+        "en": "According to Japan’s MHLW"
+      },
+      "tags": [
+        "policy",
+        "support"
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "placeBasis": "reported_country",
+      "importance": "major",
+      "publishedAt": "2026-08-07",
+      "checkedAt": "2026-12-29",
+      "source": {
+        "name": "厚生労働省 / Ministry of Health, Labour and Welfare",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124853.html"
       },
       "sourceType": "public_agency",
       "nature": "official"

@@ -77,6 +77,9 @@
     // 散らばった本を置かない所（椅子・開いた本・ランタン）
     const c0 = LY.chair, cs = c0.s, rb = LY.readBook, fl = LY.flLantern;
     LY.excl = [{ x: c0.x - 160 * cs, y: c0.y - 140 * cs, w: 320 * cs, h: 170 * cs }, { x: rb.x - 34, y: rb.y - 26, w: rb.w + 68, h: rb.h + 50 }, { x: fl.x - 46 * fl.s, y: fl.y - 50 * fl.s, w: 92 * fl.s, h: 70 * fl.s }];
+    // 左下の「あかりをともす」のうしろにも、本を置かない
+    const cp = window.matchMedia('(max-width: 1024px), (pointer: coarse)').matches, bt = H - (cp ? 62 : 128), bb = cp ? H : H - 84;
+    LY.excl.push({ x: -ox / k, y: (bt - 14 - oy) / k, w: ((cp ? 14 : 20) + 156) / k, h: (bb - bt + 28) / k });
   }
   const inExcl = (x, y, px, py) => LY.excl.some((r) => x > r.x - (px || 0) && x < r.x + r.w + (px || 0) && y > r.y - (py || 0) && y < r.y + r.h + (py || 0));
   // 落ちる先が椅子や開いた本の上なら、その本のもとの場所へ
@@ -1717,9 +1720,10 @@
     CH.swell = CH.on ? ease((q - 2.4) / 2.4) * (1 - ease((q - 6.5) / 7)) : Math.max(0, CH.swell - dt / 2.4);
     for (let i = 0; i < 16; i++) { const v = CH.b[i] || 0; CH.b[i] = v + ((CH.on && q > 1.3 + i * 0.15 ? 1 : 0) - v) * Math.min(1, dt * (CH.on ? 1.9 : 1.3)); }
   }
+  function lampLabel() { const b = $('lightBtn'), l = $('lampBtn'); if (b) b.setAttribute('aria-pressed', String(CH.on)); if (l) l.textContent = CH.on ? L('あかりを消す', 'Turn off the light') : L('あかりをともす', 'Light the lamps'); }
   function toggleLight() {
     CH.on = !CH.on; OFFSH.t = -1; if (CH.on) CH.sq = 0; else if (fullShown && slots.every((q) => q.book)) { if (paused) shakeDrop(); else OFFSH.t = 0; } if (paused) { CH.lv = CH.open = CH.on ? 1 : 0; CH.swell = 0; CH.sq = CH.on ? 30 : 0; for (let i = 0; i < 16; i++) CH.b[i] = CH.lv; } emit(CH.on ? 'light' : 'dark');
-    const b = $('lightBtn'); if (b) { b.setAttribute('aria-pressed', String(CH.on)); }
+    lampLabel();
     if (CH.on && !reduce) showNotice(L('シャンデリアに、灯がひとつずつともり、光が部屋いっぱいにひろがっていきます。', 'One by one the chandelier’s lights come on, and the glow opens out across the whole room.'), 5000);
     dirty = true;
   }
@@ -1752,6 +1756,7 @@
   const shakeBtn = $('shake');
   if (shakeBtn) shakeBtn.addEventListener('click', () => { if (!shakeDrop()) showNotice(L('本棚に本がありません。', 'There are no books on the shelf.'), 5000); });
   const lightBtn = $('lightBtn'); if (lightBtn) lightBtn.addEventListener('click', toggleLight);
+  const lampBtn = $('lampBtn'); if (lampBtn) lampBtn.addEventListener('click', toggleLight); // 左下のボタン（メニューの「明かりのスイッチ」と同じ働き）
   const petBtn = $('pet'); if (petBtn) petBtn.addEventListener('click', petCat);
   const restart = $('restart');
   if (restart) restart.addEventListener('click', () => { seed(); dirty = true; });
@@ -1764,7 +1769,7 @@
 
   // ---- 床に開いた本（短い言葉がひとつ読める） ----
   let bookOpen = false, lastLine = -1;
-  function placeBookBtn() { const b = $('bookBtn'); if (!b) return; const r = LY.readBook; b.style.left = `${ox + r.x * k}px`; b.style.top = `${oy + r.y * k}px`; b.style.width = `${Math.max(36, r.w * k)}px`; b.style.height = `${Math.max(28, r.h * k)}px`; }
+  function placeBookBtn() { const b = $('bookBtn'); if (!b) return; const r = LY.readBook, up = B.classList.contains('compact') ? 0 : 26; b.style.left = `${ox + r.x * k}px`; b.style.top = `${oy + r.y * k - up}px`; b.style.width = `${Math.max(36, r.w * k)}px`; b.style.height = `${Math.max(28, r.h * k) + up}px`; } // up：パソコンでは、本の下のほうが操作のボタンに隠れることがあるので、押せる所を上へ広げる
   function openBook() {
     const box = $('book'); if (!box || bookOpen) return;
     const lines = Array.isArray(G.SNOW_BOOK) ? G.SNOW_BOOK.filter((v) => v && typeof v.ja === 'string' && typeof v.en === 'string') : [];
@@ -1782,7 +1787,7 @@
     box.classList.remove('on'); box.classList.add('closing');
     setTimeout(() => { box.hidden = true; box.classList.remove('closing'); bookOpen = false; B.classList.remove('book-open'); const b = $('bookBtn'); if (b) b.focus(); }, 900);
   }
-  if ($('bookBtn')) { $('bookBtn').addEventListener('click', openBook); const c = $('bookClose'); if (c) c.addEventListener('click', closeBook); D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bookOpen) closeBook(); }); }
+  if ($('bookBtn')) { $('bookBtn').addEventListener('click', openBook); const c = $('bookClose'); if (c) c.addEventListener('click', closeBook); $('book').addEventListener('click', (e) => { if (!e.target.closest('.book-sheet')) closeBook(); }); D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bookOpen) closeBook(); }); }
 
   // =====================================================================
   // 大きさ・はじまり
@@ -1801,7 +1806,7 @@
   function seed() {
     seedSnow(); seedStars();
     Object.assign(FIRE, { fuel: 2.6, lv: 0.9, lvShow: 0.9, ember: 0, flare: 0, out: false, logs: 6, sparks: [], wisps: [], wispT: 0, logAnim: null, crackT: 1.5, emitT: 0, toldOut: false, toldLogs: false });
-    CH.on = false; CH.lv = CH.sq = CH.open = CH.swell = 0; CH.b.length = 0; LENS.length = 0; FULL.on = false; FULL.lv = 0; OFFSH.t = CAT.t = -1; CAT.mood = 0; for (const n of ['room', 'fire', 'cat']) Object.assign(GR[n], { lv: 0, on: 0, z: null, dark: null }); const lb = $('lightBtn'); if (lb) lb.setAttribute('aria-pressed', 'false');
+    CH.on = false; lampLabel(); CH.lv = CH.sq = CH.open = CH.swell = 0; CH.b.length = 0; LENS.length = 0; FULL.on = false; FULL.lv = 0; OFFSH.t = CAT.t = -1; CAT.mood = 0; for (const n of ['room', 'fire', 'cat']) Object.assign(GR[n], { lv: 0, on: 0, z: null, dark: null }); const lb = $('lightBtn'); if (lb) lb.setAttribute('aria-pressed', 'false');
     SHK.dx = 0; SHK.v = 0; HOLD = null; B.classList.remove('sr-grab');
     seedBooks();
   }

@@ -21,13 +21,16 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="lamps.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="lamps" data-wing="poison" data-paint="hearth">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="月のない夜の庭の動く絵。白熱電球の形をした花が、庭じゅうにひとりでに、ばらばらに咲いていく。電球のガラスの中には目玉があり、目はひとつずつ、ばらばらの方向を、ばらばらの速さで見回し、まばたきし、ときどき一つ、また一つと、画面のこちらをぎょろりとにらむ。ときどき奥の景色がカラフルにまぶしく照らされ、次に光の粒の塊でできた地獄の炎が燃え上がって、火の粉が舞い、花も画面も燃える。雨がやみ、ぼろぼろのアーチが奥へ下がり、もっと気味の悪い電球の花が生える。くり返すたびに、色と動きは病んでいく。最後にアーチは崩れて消え、上から目玉が降ってきて積もり、画面を覆い、暗くなって「だれかは　あなたを　みている」という文字が浮かぶ。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>ともしびの庭</h1><span>毒の棟 P-05 · A GARDEN OF LAMPS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">ともしびの庭</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -52,10 +55,13 @@
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>庭に触れる</b>そこに電球の花が咲く。ガラスの中の目が、咲いたとたんにこちらを見る</li><li><b>「灯をひとつ」</b>ボタンからも、花を咲かせられる</li><li><b>じっと見ている</b>花はひとりでに増えていく。目はひとつずつ勝手な方を見回し、ときどき、ふいにこちらをにらむ</li><li><b>しばらく何もしない</b>はじめのうちは、アーチの奥から提灯が近づいてくる……でも、姿は見えない</li><li><b>最後まで見る</b>庭は光の粒の炎で何度も燃え、花はそのたびに恐ろしく生まれ変わる。そして……</li><li><b>こわくなったら</b>「動きを止める」で、いつでも止められる</li></ul></section>
 
 <div id="lampsEnd" hidden><p id="lampsEndQ" aria-live="polite"></p><a id="lampsTop" href="../index.html">トップへ</a></div>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="lamps"></script>
 <script src="../museum-ui.js"></script>
 </body>

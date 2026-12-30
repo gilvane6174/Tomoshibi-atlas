@@ -28,13 +28,14 @@
   <script src="js/theme.js"></script>
   <script src="js/harbor-wait.js"></script>
   <script src="js/site-dialog.js" defer></script>
+  <script src="js/back.js" defer></script>
 </head>
 <body class="doc survival notes kokoro mh-body">
   <a class="skip" href="#main">本文へ移動</a>
   <main id="main" class="mh-page" data-kana-box>
     <div id="harbor" class="mh">
       <canvas id="scene" role="img" aria-label="夜の港の絵。左の岸に、図書室と喫茶店と手紙屋の窓の灯り。右の岬に、煙突から煙のあがる小屋と、観測所のドームと、ゆっくり光を回す灯台。沖に帆船。空に天の川と今夜の月。手前は、波の寄せる浜辺。"></canvas>
-      <header class="mh-title"><h1><span class="kana-std">夜の港</span><span class="kana-alt">よるの みなと</span></h1><p><span lang="en">MIDNIGHT HARBOR</span></p><nav aria-label="ページの移動"><a href="./#return">← <span class="kana-std">地球儀に戻る</span><span class="kana-alt">ちきゅうぎに もどる</span></a><a class="mh-lang" href="midnight-harbor.en.html" hreflang="en" lang="en">English</a></nav></header>
+      <header class="mh-title"><h1><span class="kana-std">夜の港</span><span class="kana-alt">よるの みなと</span></h1><p><span lang="en">MIDNIGHT HARBOR</span></p><nav aria-label="ページの移動"><a href="./#return"><span class="kana-std">地球儀に戻る</span><span class="kana-alt">ちきゅうぎに もどる</span></a><a class="mh-lang" href="midnight-harbor.en.html" hreflang="en" lang="en">English</a></nav></header>
       <div class="mh-spots" role="group" aria-label="港の場所">
         <button type="button" class="mh-spot" data-go="library"><span class="kana-std">図書室</span><span class="kana-alt">としょしつ</span></button>
         <button type="button" class="mh-spot" data-go="cafe"><span class="kana-std">深夜喫茶</span><span class="kana-alt">しんや きっさ</span></button>
@@ -83,7 +84,7 @@
         <p><a href="kokoro-care.html"><span class="kana-std">眠れないとき、考えが止まらないときの過ごし方</span><span class="kana-alt">ねむれない とき、かんがえが とまらない ときの すごしかた</span></a></p>
         <h3><span class="kana-std">だれかと話したくなったら</span><span class="kana-alt">だれかと はなしたく なったら</span></h3>
         <p><span class="kana-std">さびしい、というだけで話してかまいません。名前を言わなくてもよい窓口があります。</span><span class="kana-alt">さびしい、と いう だけで はなして かまいません。なまえを いわなくても よい まどぐちが あります。</span></p>
-        <ul class="mh-links"><li><a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer"><span class="kana-std">厚生労働省「まもろうよ こころ」</span><span class="kana-alt">こうせい ろうどうしょう「まもろうよ こころ」</span></a><br><span class="kana-std">電話・SNS・チャットの窓口が、まとまっています</span><span class="kana-alt">でんわ・SNS・チャットの まどぐちが、まとまって います</span></li><li><a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html" target="_blank" rel="noopener noreferrer"><span class="kana-std">電話の相談窓口の一覧（よりそいホットラインなど）</span><span class="kana-alt">でんわの そうだん まどぐちの いちらん（よりそい ホットライン など）</span></a><br><span class="kana-std">夜や休みの日にかけられる窓口も、ここで確かめられます</span><span class="kana-alt">よるや やすみの ひに かけられる まどぐちも、ここで たしかめられます</span></li><li><a href="kokoro-care.html#talk"><span class="kana-std">くわしい相談先と、年末年始の受付</span><span class="kana-alt">くわしい そうだんさきと、ねんまつ ねんしの うけつけ</span></a><br><span class="kana-std">このサイトの「こころの応急手当」</span><span class="kana-alt">この サイトの「こころの おうきゅう てあて」</span></li></ul>
+        <ul class="mh-links"><li><a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer"><span class="kana-std">厚生労働省「まもろうよ こころ」</span><span class="kana-alt">こうせい ろうどうしょう「まもろうよ こころ」</span></a><br><span class="kana-std">電話・SNS・チャットの窓口が、まとまっています</span><span class="kana-alt">でんわ・SNS・チャットの まどぐちが、まとまって います</span></li><li><a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html" target="_blank" rel="noopener noreferrer"><span class="kana-std">電話の相談窓口の一覧（よりそいホットラインなど）</span><span class="kana-alt">でんわの そうだん まどぐちの いちらん（よりそい ホットライン など）</span></a><br><span class="kana-std">夜や休みの日にかけられる窓口も、ここで確かめられます</span><span class="kana-alt">よるや やすみの ひに かけられる まどぐちも、ここで たしかめられます</span></li><li><a href="kokoro-care.html#talk"><span class="kana-std">くわしい相談先と、受付の時間</span><span class="kana-alt">くわしい そうだんさきと、うけつけの じかん</span></a><br><span class="kana-std">このサイトの「こころの応急手当」</span><span class="kana-alt">この サイトの「こころの おうきゅう てあて」</span></li></ul>
         <p class="item-meta"><span class="kana-std">命の危険が迫っているときは、ためらわず119番か110番へ。</span><span class="kana-alt">いのちの きけんが せまって いる ときは、ためらわず 119ばんか 110ばんへ。</span></p>
         <p class="mh-next"><button type="button" data-next><span class="kana-std">となりの灯りへ</span><span class="kana-alt">となりの あかりへ</span></button></p>
       </section>
@@ -175,6 +176,7 @@
     </div>
   </main>
   <script src="js/quiet-kit.js"></script>
+  <script src="js/sound-exit.js"></script>
   <script src="js/harbor-bgm.js"></script>
   <script src="js/harbor.js" type="module"></script>
   <script src="js/night.js" type="module"></script>

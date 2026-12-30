@@ -10,7 +10,7 @@
       },
       "summary": {
         "ja": "各国の政府や国際機関が公表した、子どもの貧困に関する統計・試算です。",
-        "en": "Statistics and projections on child poverty published by governments and international organisations."
+        "en": "Statistics and projections on child poverty published by governments and international organizations."
       },
       "note": {
         "ja": "貧困の定義（相対的貧困・多次元貧困など）や調査年は国ごとに違うため、数字をそのまま比べることはできません。",
@@ -58,7 +58,7 @@
       },
       "summary": {
         "ja": "生活保護・社会手当・年金など、暮らしを支える制度の利用や広がりについての、各国と国際機関の情報です。",
-        "en": "Information from countries and international organisations on the use and reach of systems that support daily life, such as public assistance, social grants and pensions."
+        "en": "Information from countries and international organizations on the use and reach of systems that support daily life, such as public assistance, social grants and pensions."
       },
       "items": [
         "welfare-2026-jpn-public-assistance-fy2024",
@@ -140,7 +140,7 @@
       },
       "summary": {
         "ja": "各国のサイバーセキュリティ機関が、AIを使う組織に向けて出した指針・行動の呼びかけです。",
-        "en": "Guidance and calls to action from national cyber security agencies for organisations that use AI."
+        "en": "Guidance and calls to action from national cyber security agencies for organizations that use AI."
       },
       "items": [
         "research-2026-agentic-ai-joint-guidance",
@@ -258,7 +258,7 @@
       },
       "summary": {
         "ja": "妊婦・新生児・子どもの健康についての、WHOなど国際機関の指針・枠組みです。",
-        "en": "Guidelines and frameworks from WHO and other international organisations on the health of pregnant women, newborns and children."
+        "en": "Guidelines and frameworks from WHO and other international organizations on the health of pregnant women, newborns and children."
       },
       "items": [
         "research-2026-who-hypertension-pregnancy-roadmap",
@@ -274,7 +274,7 @@
       },
       "summary": {
         "ja": "夏の高温の記録と、暑さによる健康への影響に関する公的機関・国際機関の情報です。",
-        "en": "Records of summer heat and information from public bodies and international organisations on the health effects of heat."
+        "en": "Records of summer heat and information from public bodies and international organizations on the health effects of heat."
       },
       "items": [
         "disaster-2026-jpn-summer-weather-heat",

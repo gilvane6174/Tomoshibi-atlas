@@ -20,13 +20,16 @@
   <link rel="alternate" hreflang="en" href="index.en.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="window" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="暗い部屋の窓の外に、太陽が二つある夕暮れと世界の名所のシルエットが見える動く絵。左上にいまの時刻と「録画中」の表示。ときどき、見開いた目で歯をむいて笑う知らない人が、首だけこちらに向けたまま、コマ送りのようなぎこちない足どりで窓の外を通り過ぎる。通る人は毎回ちがう姿と職業。その人に触れると、窓のすぐ前まで近づいてきて、曇ったガラスに読めないほど汚い字で殴り書きをする。部屋の中では、同じ顔をした子どもが、長い間をおいて、来るたびに年をとりながら横切り、老人になると闇の中から顔だけで近づいてきて口を開け、画面が白い息で埋まっていく。「逃げる」と、手描きの古い扉が開き、その向こうに何もかも吸いこむ底の見えない穴。黒地に白いチョークで描き直したような絵。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>世界のどこかの窓辺</h1><span>毒の棟 P-04 · WINDOW TO NOWHERE</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="hud" class="ui"><p id="clock"></p><p id="rec"><span class="rec-dot" aria-hidden="true"></span><span class="rec-en" aria-hidden="true">REC</span> 録画中<span class="sr-only">（演出です。カメラは使っていません）</span></p></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">世界のどこかの窓辺</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="escape" hidden role="dialog" aria-modal="true" aria-labelledby="esc-q"><div class="esc-dark"></div><div class="esc-door"><div class="esc-in"><p id="esc-q">ほんとうに逃げるの？</p></div><div class="esc-leaf"><span class="esc-knob"></span></div></div><div class="esc-btns"><button type="button" data-c="no">逃げられない</button><button type="button" data-c="no">逃げられない</button><button type="button" data-c="yes">逃げる</button></div><div class="esc-fall" aria-hidden="true"></div><a class="esc-top" href="index.html">トップに戻る</a></div>
@@ -54,9 +57,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　外に出るのがしんどい日に。窓の外を眺めるだけの旅として、5分ほどどうぞ。</p><p><b>用量</b>　何度も窓を変えていると、見なくていいものまで見えてきます。</p><p><b>注意</b>　名所は実在しますが、窓辺と、そこを通る人たちは実在しません。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>画面に触れる／「別の窓辺へ」</b>　窓の外が、別の国の夕暮れにすべっていくよ。</li><li><b>窓の外を通る人に触れる</b>　トン、トン。その人が窓のすぐ前まで来て、曇ったガラスに、読めないくらいの殴り書きをしていくよ。通る人も、書くことも、毎回ちがう。</li><li><b>しばらく待つ</b>　ときどき、部屋の中を、子どもが通るよ。来るたびに、少しずつ年をとっていく。最後まで、目をそらさずにいられるかな。</li><li><b>真っ白になったら「にげる」</b>　子どもの頃から、もう一度はじまるよ。</li><li><b>「逃げる」</b>　奥から古い扉が開くよ。開いた扉の向こうには、なにもかも吸いこむ、底の見えない穴。「逃げられない」を選ぶと……。「トップに戻る」は、この窓辺の最初に戻るだけ。外へ出られるのは「← 吉岡美術館」だけだよ。</li><li><b>「動きを止める」</b>　いつでも、ぴたっと止まるよ。</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="window"></script>
 <script src="../museum-ui.js"></script>
 </body>

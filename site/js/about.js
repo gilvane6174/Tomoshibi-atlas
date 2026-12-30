@@ -6,7 +6,7 @@ const isEn = document.documentElement.lang === 'en';
 const NAMES = isEn
   ? { outbreak: 'Infectious diseases', research: 'Research & Response', care: 'Mental health & Welfare', security: 'IT security', crime: 'Crime prevention', disaster: 'Disasters', quake: 'Earthquakes', prevent: 'Prevention & Preparedness', programs: 'New support programs', observances: 'International days', volunteer: 'Helping & Volunteering', animals: "Today's animals" }
   : { outbreak: '感染症', research: '研究と対策', care: 'こころと福祉', security: 'ITセキュリティ', crime: '防犯', disaster: '防災', quake: '地震', prevent: '予防と医療の備え', programs: '新しい支援の制度', observances: '国際デー・啓発の日', volunteer: '助け合い・ボランティア', animals: '今日の動物たち' };
-const BY = isEn ? { operator: 'Operator', ai: 'AI assistant (reviewed by the operator)', bot: 'Bot (reviewed by the operator)' } : { operator: '運用者', ai: 'AIによる作業（運用者が確認）', bot: 'ボットによる作業（運用者が確認）' };
+const BY = isEn ? 'Operator' : '運用者'; // 表示は「運用者」にそろえる（確かめて載せると決めた責任者の意味。2026-12-28 運用者の決定）。記録の印 by は、検査が使うのでデータに残す
 const locale = isEn ? 'en-US' : 'ja-JP';
 const fmt = (iso, time) =>
   iso
@@ -59,7 +59,7 @@ async function showLog() {
     target.replaceChildren();
     const ul = el('ul');
     for (const e of log.entries.slice(0, 30)) {
-      const who = BY[e.by.split('-')[0]] || e.by;
+      const who = BY;
       const text = (isEn ? e.summary.en : e.summary.ja) || e.summary.ja;
       ul.append(el('li', isEn ? `${fmt(e.date)} — ${text} (${who})` : `${fmt(e.date)} — ${text}（${who}）`));
     }

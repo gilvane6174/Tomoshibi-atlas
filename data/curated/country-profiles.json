@@ -1,5 +1,5 @@
 {
-  "_note": "国の基本情報（首都・言語・通貨・政体・議会）と、政府観光局の公式サイト。首都・言語・政体・議会は外務省「国・地域」の基礎データの記載に沿う（評価や印象は書かない）。通貨は外務省の記載、記載のない国は ISO 4217 の通貨。観光局は、各国の公的な観光振興組織などが運営する公式観光サイトであることを、ページで確かめたものだけ。AI・botは変更しない（AGENTS.md参照）。",
+  "_note": "国の基本情報（首都・言語・通貨・政体・議会）と、政府観光局の公式サイト。首都・言語・政体・議会は外務省「国・地域」の基礎データの記載に沿う（評価や印象は書かない）。通貨は外務省の記載、記載のない国は ISO 4217 の通貨。観光局は、各国の公的な観光振興組織などが運営する公式観光サイトであることを、ページで確かめたものだけ。AI・botは変更しない（AGENTS.md参照）。 tourism の hold: true は、週1回のリンク確認で行き先が変わっていて、確かめ直すまで画面に出さない印（2026-12-28 運用者の判断）。",
   "reviewedAt": "2026-11-24",
   "countries": {
     "USA": {
@@ -68,7 +68,8 @@
           "ja": "英国政府観光庁（VisitBritain）",
           "en": "VisitBritain"
         },
-        "url": "https://www.visitbritain.com/"
+        "url": "https://www.visitbritain.com/",
+        "hold": true
       },
       "whc": "gb"
     },
@@ -103,7 +104,8 @@
           "ja": "フランス観光開発機構（Atout France）",
           "en": "Atout France (France.fr)"
         },
-        "url": "https://www.france.fr/"
+        "url": "https://www.france.fr/",
+        "hold": true
       },
       "whc": "fr"
     },
@@ -138,7 +140,8 @@
           "ja": "ドイツ観光局（GNTB）",
           "en": "German National Tourist Board (GNTB)"
         },
-        "url": "https://www.germany.travel/"
+        "url": "https://www.germany.travel/",
+        "hold": true
       },
       "whc": "de"
     },
@@ -173,7 +176,8 @@
           "ja": "イタリア観光公式サイト（Italia.it）",
           "en": "Italia.it (official tourism website)"
         },
-        "url": "https://www.italia.it/"
+        "url": "https://www.italia.it/",
+        "hold": true
       },
       "whc": "it"
     },
@@ -208,7 +212,8 @@
           "ja": "カナダ観光局（Destination Canada）",
           "en": "Destination Canada"
         },
-        "url": "https://travel.destinationcanada.com/"
+        "url": "https://travel.destinationcanada.com/",
+        "hold": true
       },
       "whc": "ca"
     },
@@ -243,7 +248,8 @@
           "ja": "韓国観光公社（VISITKOREA）",
           "en": "Korea Tourism Organization (VISITKOREA)"
         },
-        "url": "https://english.visitkorea.or.kr/"
+        "url": "https://english.visitkorea.or.kr/",
+        "hold": true
       },
       "whc": "kr"
     },
@@ -306,7 +312,8 @@
           "ja": "オーストラリア政府観光局（Tourism Australia）",
           "en": "Tourism Australia"
         },
-        "url": "https://www.australia.com/"
+        "url": "https://www.australia.com/",
+        "hold": true
       },
       "whc": "au"
     },
@@ -341,7 +348,8 @@
           "ja": "インド政府観光局（Incredible India）",
           "en": "Incredible India (Ministry of Tourism)"
         },
-        "url": "https://www.incredibleindia.gov.in/"
+        "url": "https://www.incredibleindia.gov.in/",
+        "hold": true
       },
       "whc": "in"
     },
@@ -496,7 +504,8 @@
           "ja": "インドネシア観光省（公式観光サイト）",
           "en": "Ministry of Tourism, Republic of Indonesia"
         },
-        "url": "https://www.indonesia.travel/"
+        "url": "https://www.indonesia.travel/",
+        "hold": true
       }
     },
     "SGP": {

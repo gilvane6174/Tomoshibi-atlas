@@ -20,11 +20,14 @@
 <link rel="stylesheet" href="../stillness.css">
 <link rel="stylesheet" href="../museum-ui.css">
 <link rel="stylesheet" href="soft-cage.css">
+<link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-wing="poison" class="gated" data-paint="ink">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A music video of about 3 minutes 10 seconds, as if printed on cream-colored paper. There is no singing voice; the lyrics appear one line at a time in English, set sideways in a vertical column, and fade away. Red threads cross the picture one by one, and a vermilion sun rises. A woman with black hair looks at you with one eye. The threads stitch her mouth shut, a soft cage and a white cocoon wrap her body, and the sun turns into a large eye. The cocoon splits, moths swirl, and one lands on her eye. At the end only one red thread and an eye-shaped stain remain on blank paper, and it blinks once."></canvas>
 <div class="ui st-title"><h1>Soft Cage</h1><span>Wing of Poison MV · <span lang="ja">柔らかな檻</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 <div id="ctrl" class="ui">
   <button id="bPlay" type="button">Pause</button>
@@ -114,9 +117,13 @@
   </div>
 </div>
 <noscript><p>This music video needs JavaScript.</p></noscript>
+</main>
+
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="soft-cage-lyrics.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="soft-cage.js"></script>
 <script src="../museum-ui.js"></script>
 </body>

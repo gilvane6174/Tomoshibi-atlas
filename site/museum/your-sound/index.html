@@ -21,11 +21,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="your-sound.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="yoursound" data-wing="quiet">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="歌に合わせて流れる映像。夜の雨の窓と街のぼけた明かり、ランプのともる部屋の隅の、空いた座布団。午後の金色の光の中で、座布団の上に丸まった柔らかな光が、ゆっくり息をしている。過去と今が二つに分かれた部屋、夢の中に近づいてくる光の足あと、薬の棚とめくれていくカレンダー、涙でにじむ景色、星空のような光の粒、夜明けにふりかえる光、朝の日だまりに残るぬくもり。最後に、選んだ「君」がこちらを見上げ、首をかしげ、うれしそうに目を細めてから、金色の光の粒になってほどけ、小さな光の足あとが朝の窓へ続いていく。絵はどれも、細い筆あとを光を含んだ色で重ねて描いている。文字の版は「文字で見る」から読めます。"></canvas>
 <div class="ui st-title"><h1>君の音</h1><span>静寂の棟 S-06 · THE SOUND OF YOU</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="lyric" aria-hidden="true"></div>
 <div id="spoken" aria-hidden="true"></div>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
@@ -72,7 +75,7 @@
     <p>撫でる手だけが上手くなって<br>助ける手は遅かった<br>同じ窓　同じ雨なのに<br>音の温度だけ違う<br>君の音はもうしない</p>
     <p>君がいた時間と<br>今の時間は別世界だ<br>新しい名前を呼ぶたびに<br>喉の奥で古い音と僕の心が苦しくなる<br>君が僕の心の救いだったんだ、本当に</p>
     <p>「次はちゃんとするよ」なんて<br>遅すぎる言葉だな<br>新しい足音が<br>許しみたいで怖い<br>僕は君にまだ会いたい<br>もっと、ずっと<br>側にいて欲しかった<br>君の居場所はまだあるんだ<br>どうか夢にでも出てきて<br>まだ、心からいなくならないで</p>
-    <p>今度は早く気づけるように<br>部屋だけは綺麗にした<br>同じ失敗をしないように<br>薬の場所だけ覚えた<br>「あの時に戻れたら」と<br>毎晩思い出して、日々遠ざかっていく<br>カレンダーを毎晩見て、辛さから遠ざかることが、つらい<br>目の前が涙で見えなくなるんだ</p>
+    <p>今度は早く気づけるように<br>部屋だけは綺麗にした<br>同じ失敗をしないように<br>薬の場所だけ覚えた<br>「あの時に戻れたら」と<br>毎晩思い出して、日々遠ざかっていく<br>カレンダーを毎晩見て、つらさから遠ざかることが、つらい<br>目の前が涙で見えなくなるんだ</p>
     <p>君にしてやれなかったことを<br>別の体温に押し付ける<br>似ていないところに<br>少し救われてしまった</p>
     <p class="ys-spk">「健康で長生きして、ずっとそばにいてね」<br>「愛してるよ」<br>「本当に愛しているよ」<br>「君だけが僕の味方だよ」<br>「ありがとう」<br>「……ごめん」<br>「また会いたいよ」<br>「どうか夢にでてきて」<br>「寂しいよ」<br>「つらい、会いたいよ」<br>「……生まれ変わったら、どうか、幸せになってください」<br>「忘れないよ」</p>
     <p>愛していた<br>だから許されると思ってた<br>撫でた回数だけで<br>救えた気になっていた<br>君の寝顔は心の底にまだ昔のまま、今もずっと</p>
@@ -82,12 +85,15 @@
   <p class="ys-small">語りの部分は、紫がかった色で示しています（音楽では、この部分は声を入れず、ピアノと雨の音と、小さな鐘だけです）。</p>
   <p><a href="../../safety.html">つらいときに話せる窓口（ともしびアトラス）</a></p>
 </section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="song-tl.js"></script>
 <script src="pets.js"></script>
 <script src="song-chords.js"></script>
 <script src="song-melody.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="orchestra.js"></script>
 <script src="your-sound.js"></script>
 <script src="../museum-ui.js"></script>

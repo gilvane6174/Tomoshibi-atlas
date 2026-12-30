@@ -9,12 +9,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .ui{position:fixed;z-index:3}
 
 /* 題と戻り道 */
-.title{top:max(24px,env(safe-area-inset-top));left:var(--side);font-size:10px;letter-spacing:.23em;color:var(--dim);text-shadow:0 1px 12px #7895a355}
+/* 左上は2段：上の段＝戻る・美術館・言語、下の段＝題名。どの画面でも重ねない */
+.title{top:calc(max(20px,env(safe-area-inset-top)) + 50px);left:var(--side);font-size:12px;letter-spacing:.23em;color:var(--dim);text-shadow:0 1px 12px #7895a355}
 .title h1{display:block;margin:0 0 7px;font-family:serif;font-size:clamp(19px,3vw,29px);font-weight:400;letter-spacing:.16em;color:var(--ink)}
 .title span{display:block}
 body.dark .title{color:#8fa5b8}
 body.dark .title h1{color:#dbe7f0}
-.br-nav{top:calc(max(24px,env(safe-area-inset-top)) + 64px);left:var(--side);display:flex;gap:14px;font-size:12px;letter-spacing:.06em}
+.br-nav{top:max(20px,env(safe-area-inset-top));left:var(--side);display:flex;gap:14px;font-size:12px;letter-spacing:.06em}
 .br-nav a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);padding:2px 0}
 .br-nav a:hover,.br-nav a:focus-visible{color:var(--ink);border-bottom-color:currentColor}
 .br-nav a:focus-visible{outline:2px solid #58a8c6;outline-offset:3px}
@@ -26,16 +27,17 @@ button:hover{background:var(--glass);border-color:currentColor}
 button:focus-visible,select:focus-visible{outline:2px solid #58a8c6;outline-offset:3px}
 
 /* 景色（天気）を選ぶ */
-#wx{top:26px;right:var(--side);display:flex;align-items:center;gap:7px;opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden}
-#wx.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+#wx{display:flex;align-items:center;gap:7px;opacity:0;pointer-events:none;visibility:hidden}
+#wx.show{opacity:1;pointer-events:auto;visibility:visible}
 #wx svg{width:15px;height:15px;flex:none}
-#wxLabel{top:75px;right:var(--side);font-size:11px;color:var(--dim);text-align:right;opacity:0;transition:opacity 1.2s}
+#wxLabel{bottom:100px;left:160px;font-size:12px;color:var(--dim);opacity:0;transition:opacity 1.2s}
 #wxLabel.show{opacity:1}
-#chips{top:99px;right:var(--side);display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:min(90vw,380px);padding:12px;border:1px solid var(--line);
+#chips{bottom:144px;left:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;box-sizing:border-box;width:min(90vw,384px);max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border:1px solid var(--line);
   background:var(--glass);border-radius:12px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s}
 #chips.show{opacity:1;pointer-events:auto;visibility:visible}
-#chips .cap{width:100%;text-align:right;font-size:11px;color:var(--dim);line-height:1.6}
-#chips button{font-size:12px;padding:6px 11px}
+#chips .cap{grid-column:1/-1;font-size:12px;color:var(--dim);line-height:1.6}
+#chips .grp{grid-column:1/-1;margin:6px 0 0;font-size:12px;font-weight:600;color:var(--ink);line-height:1.5}
+#chips button{min-height:44px;font-size:12px;line-height:1.35;padding:5px 6px;text-align:center;overflow-wrap:anywhere}
 #chips button[aria-pressed="true"]{background:#326477;color:#fff;border-color:rgba(60,120,170,.45)}
 
 /* お知らせ・操作・文字の版 */
@@ -44,20 +46,23 @@ button:focus-visible,select:focus-visible{outline:2px solid #58a8c6;outline-offs
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #notice.show{opacity:1;transform:translate(-50%,0)}
 #ctrl{left:50%;transform:translateX(-50%);bottom:max(22px,env(safe-area-inset-bottom));width:max-content;max-width:94vw;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;z-index:5}
-#skip{bottom:88px;right:var(--side)}
 #skip.hide{opacity:0;pointer-events:none;visibility:hidden}
-.demo-note{bottom:78px;left:var(--side);max-width:min(560px,60vw);font-size:10px;line-height:1.6;color:var(--dim);opacity:.85}
+.demo-note{bottom:142px;left:20px;max-width:min(560px,60vw);font-size:12px;line-height:1.6;color:var(--dim);opacity:.85}
 body.dark .demo-note{color:#8fa5b8}
-#text{bottom:138px;left:var(--side);max-width:min(86vw,380px);max-height:40vh;overflow:auto;font-size:13px;line-height:1.85;background:var(--glass);color:var(--ink);
+#text{bottom:144px;left:20px;max-width:min(86vw,380px);max-height:40vh;overflow:auto;font-size:13px;line-height:1.85;background:var(--glass);color:var(--ink);
   border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:none}
 #text.show{display:block}
 #text h2{font-size:13px;margin:0 0 4px;font-weight:600}
 #text p{margin:0}
 
-/* 鑑賞モード：操作をすべて隠す */
+/* 明るさ：景色の絵だけを変える（文字とボタンはそのまま） */
+#scene.br-dim1{filter:brightness(.82)}#scene.br-dim2{filter:brightness(.66)}#scene.br-up{filter:brightness(1.14)}
+/* 全画面：操作をすべて隠す。戻り方の案内は、3秒ほどで薄れる（キーボードで選ぶと、また見える） */
 #restore{display:none;position:fixed;right:16px;bottom:max(20px,env(safe-area-inset-bottom));z-index:10}
 body.immersive .ui,body.immersive #wx.show,body.immersive #chips.show,body.immersive #wxLabel.show{visibility:hidden!important;pointer-events:none!important}
-body.immersive #restore{display:block}
+body.immersive #restore{display:block;transition:opacity 1s}
+body.immersive #restore.faded{opacity:0;pointer-events:none}
+body.immersive #restore.faded:focus-visible{opacity:1}
 
 /* 映像が出せないとき */
 #fallback{position:fixed;inset:0;display:none;place-items:center;background:radial-gradient(ellipse at 45% 25%,#276278,#071c2e 55%,#02080f);color:#d9edf0}
@@ -70,33 +75,26 @@ body.fallback #text{display:block;bottom:25px}
 /* スマホ：上は「題・戻り道」と「景色を選ぶ」を左右に、下は操作を2段の格子にまとめ、そのすぐ上に「とばす」 */
 @media (max-width:600px){
   :root{--side:14px}
-  .title{top:max(16px,env(safe-area-inset-top));font-size:9px;letter-spacing:.18em}
+  .title{top:calc(max(12px,env(safe-area-inset-top)) + 48px);font-size:12px;letter-spacing:.18em}
   .title h1{font-size:19px;margin-bottom:4px}
-  .br-nav{top:calc(max(16px,env(safe-area-inset-top)) + 50px);gap:12px;font-size:11.5px}
-  #wx{top:max(16px,env(safe-area-inset-top));padding:8px 11px;font-size:11.5px}
+  .br-nav{top:max(12px,env(safe-area-inset-top));gap:8px;font-size:12px}
   #wxLabel{display:none}
-  #chips{top:calc(max(16px,env(safe-area-inset-top)) + 46px);left:var(--side);right:var(--side);max-width:none;justify-content:flex-start}
-  #chips .cap{text-align:left}
-  #notice{top:calc(max(16px,env(safe-area-inset-top)) + 84px);max-width:calc(100vw - 28px);font-size:11.5px}
+  #chips{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px);left:var(--side);right:var(--side);width:auto;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}
+  #chips button{min-height:44px}
+  #notice{top:calc(max(16px,env(safe-area-inset-top)) + 84px);max-width:calc(100vw - 28px);font-size:12px}
   #ctrl{left:var(--side);right:var(--side);transform:none;width:auto;max-width:none;bottom:max(12px,env(safe-area-inset-bottom));
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  #ctrl button,#ctrl select{width:100%;min-height:40px;font-size:11px;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #skip{left:50%;right:auto;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 98px);font-size:11.5px;padding:9px 16px;white-space:nowrap}
-  #skip.hide{transform:translateX(-50%)}
+  #ctrl button,#ctrl select{width:100%;min-height:40px;font-size:12px;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .demo-note{display:none}
   #text{left:var(--side);right:var(--side);max-width:none;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 100px);max-height:34vh;font-size:12.5px}
   #restore{right:14px}
 }
 /* 横向きのスマホ（高さが低い）：操作を1段に */
 @media (max-height:500px) and (orientation:landscape){
-  .title{top:12px}.title h1{font-size:17px;margin-bottom:2px}.title span{display:none}
-  .br-nav{top:44px}
-  #wx{top:12px}#wxLabel{display:none}#chips{top:56px}
+  #wxLabel{display:none}#chips{top:auto;bottom:72px;left:max(20px,env(safe-area-inset-left));right:auto;width:min(70vw,560px);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);grid-template-columns:repeat(5,minmax(0,1fr));z-index:8}
   #notice{top:12px}
   #ctrl{bottom:10px;display:flex;grid-template-columns:none;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96vw}
-  #ctrl button,#ctrl select{width:auto;min-height:34px;padding:6px 10px;font-size:11px}
-  #skip{bottom:74px;left:auto;right:14px;transform:none}
-  #skip.hide{transform:none}
+  #ctrl button,#ctrl select{width:auto;min-height:34px;padding:6px 10px;font-size:12px}
   #text{bottom:56px;max-height:52vh}
   .demo-note{display:none}
 }
@@ -117,7 +115,28 @@ body.mui:not(.dark):not(.compact) #ctrl { background: rgba(255, 255, 255, 0.42);
 body.mui:not(.dark):not(.compact) #ctrl button, body.mui:not(.dark):not(.compact) #ctrl select, body.mui:not(.dark) #skip, body.mui:not(.dark) #restore, body.mui:not(.dark) #wx { background: rgba(250, 252, 252, 0.88); color: #1e3442; border-color: rgba(30, 52, 66, 0.28); }
 body.mui.dark:not(.compact) #ctrl { background: rgba(4, 8, 14, 0.42); }
 body.mui.dark:not(.compact) #ctrl button, body.mui.dark:not(.compact) #ctrl select, body.mui.dark #skip, body.mui.dark #restore, body.mui.dark #wx { background: rgba(8, 14, 22, 0.66); color: #e7eff5; border-color: rgba(220, 235, 245, 0.28); }
-body.mui:not(.dark) #menuBtn span { background: #1e3442; }
+html body.mui.compact:not(.dark) #menuBtn span { background: #1e3442; }
 body.mui.compact:not(.dark) #menuBtn { background: rgba(250, 252, 252, 0.88); border-color: rgba(30, 52, 66, 0.28); }
 body.mui.compact.menu-open:not(.dark) #ctrl { background: rgba(250, 252, 252, 0.94); }
 body.mui.compact.menu-open:not(.dark) #ctrl button, body.mui.compact.menu-open:not(.dark) #ctrl select { background: rgba(255, 255, 255, 0.9); color: #1e3442; }
+/* 左上の題と戻り道：海や夕方の景色でも読めるように、文字のうしろへうすい下地を敷く */
+.br-nav{gap:8px;align-items:center}
+.br-nav a{display:inline-block;align-content:center;box-sizing:border-box;min-height:36px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--ink)}
+body .title,body.dark .title{color:var(--ink);text-shadow:0 0 3px rgba(255,255,255,.75),0 0 10px rgba(255,255,255,.55)}
+body.dark .title,body.dark .title h1{color:#eef6fa;text-shadow:0 0 3px rgba(2,10,18,.95),0 0 12px rgba(2,10,18,.85)}
+#wx,#skip,#restore{min-height:44px}
+@media (max-width:430px) and (orientation:portrait){.title span{letter-spacing:.06em;font-size:12px;max-width:calc(100vw - 160px)}}
+.br-nav .app-back.on-art{border-color:var(--line);background:var(--glass);color:var(--ink)} /* 「←」も、となりのボタンと同じ色に */
+/* 左上の題名と戻るボタンは、ほかの部屋（stillness.css・museum-ui.css）と同じ並び・大きさ：題名 → 小さい緑の文字 → 戻るボタン */
+.title{top:max(18px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));max-width:calc(100vw - 40px);pointer-events:none}
+.title h1{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(20px,3.2vw,30px);letter-spacing:.16em}
+.title span{margin-top:4px;font-size:12px;letter-spacing:.32em;max-width:none}
+.title span span{display:inline;margin:0}
+
+.br-nav{top:92px;left:max(20px,env(safe-area-inset-left));font-size:12.5px;letter-spacing:0}
+body .title span,body .title span span{color:#35631a;text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.85)}
+body.dark .title span,body.dark .title span span{color:#c4f08a;opacity:.9;text-shadow:0 0 3px rgba(2,10,18,.95),0 0 10px rgba(2,10,18,.9)}
+@media (max-width:720px){.title h1{font-size:19px;letter-spacing:.12em}.title span{letter-spacing:.12em}.br-nav{top:74px;font-size:12px}}
+@media (max-width:380px){.title:lang(en) span{letter-spacing:.04em}}
+body.mui:not(.compact) :is(#chips,#text){bottom:calc(94px + var(--ctrl-h,50px))}body.mui:not(.compact) #chips{max-height:calc(100vh - 112px - var(--ctrl-h,50px));max-height:calc(100dvh - 112px - var(--ctrl-h,50px))}body.mui:not(.compact) #wxLabel{bottom:calc(48px + var(--ctrl-h,50px))}
+body:has(#chips.show) :is(.demo-note,#wxLabel){opacity:0!important;visibility:hidden}#chips{z-index:8}.demo-note,#wxLabel{pointer-events:none} /* 見えない説明が、下の段のボタン（夕風の草原・雨の庭）にかぶさって押せなくなるのを防ぐ */

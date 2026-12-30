@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "_note": "日本の47都道府県の、福祉・生活支援の公式ページ（福祉の探し方ページで表示）。各都道府県の公式ドメインのページだけ。確認の記録は evidence.json。リンクがない県は、全国共通の窓口の案内を表示する。",
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-28",
   "prefectures": [
     {
       "code": "01",
@@ -915,20 +915,6 @@
             "en": "Osaki City: consultation support for people in hardship"
           },
           "url": "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/minseibu/shakaifukushika/7/17783.html"
-        },
-        {
-          "id": "jp-local-04-miyagi-prefectural-shakyo",
-          "kind": "shakyo",
-          "name": {
-            "ja": "宮城県社会福祉協議会",
-            "en": "Miyagi Prefectural Council of Social Welfare"
-          },
-          "nameKana": "みやぎけんしゃかいふくしきょうぎかい",
-          "title": {
-            "ja": "宮城県社会福祉協議会「生活福祉資金の貸付」",
-            "en": "Miyagi Prefectural Council of Social Welfare: welfare loans (Seikatsu Fukushi Shikin)"
-          },
-          "url": "https://www.miyagi-sfk.net/consultation/283/"
         },
         {
           "id": "jp-local-04-ishinomaki",
@@ -3550,20 +3536,6 @@
             "en": "Yokohama City: disaster prevention"
           },
           "url": "https://www.city.yokohama.lg.jp/bousai-kyukyu-bohan/bousai-saigai/index.html"
-        },
-        {
-          "id": "jp-local-14-kanagawa-prefectural-shakyo",
-          "kind": "shakyo",
-          "name": {
-            "ja": "神奈川県社会福祉協議会",
-            "en": "Kanagawa Prefectural Council of Social Welfare"
-          },
-          "nameKana": "かながわけんしゃかいふくしきょうぎかい",
-          "title": {
-            "ja": "神奈川県社会福祉協議会「生活福祉資金の貸付」",
-            "en": "Kanagawa Prefectural Council of Social Welfare: welfare loans (Seikatsu Fukushi Shikin)"
-          },
-          "url": "https://knsyk.jp/service/fukushi-shikin"
         },
         {
           "id": "jp-local-14-kawasaki-bousai",

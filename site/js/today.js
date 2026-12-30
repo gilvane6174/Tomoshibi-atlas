@@ -1,6 +1,6 @@
 // 今日の世界：日付・時刻・月・日の出・祝日はこの画面の中で計算し、できごと・天気・何の日は同じサイトの中のデータだけを読む（外部への通信・保存なし）。
 // 日本の外から見たときは、端末の時刻の設定（時刻帯）から国を選び、その国の時刻・天気・公式サイトを先に出す
-import { isOver } from './until.js';
+import { isOver, nextUntil } from './until.js';
 import { setupKanaSwitch } from './kana-switch.js';
 import { setupExtra } from './today-extra.js';
 import { setupLife } from './today-life.js';
@@ -158,8 +158,8 @@ function drawDay(now, force) {
 
 // ---- 最初は5件だけ出し、「もっと見る」で20件まで開く。開いたかどうかは、描き直しても覚えておく ----
 const FIRST = 5, MOST = 20, opened = new Set();
-function more(id, rows) {
-  const box = $(id), list = rows.slice(0, MOST), extra = list.length - FIRST, host = box.closest('table') || box;
+function more(id, rows, most = MOST) { // rows の数の上限は、呼ぶ側がもっと少なくしてよい（期限は10件）
+  const box = $(id), list = rows.slice(0, most), extra = list.length - FIRST, host = box.closest('table') || box;
   let b = host.nextElementSibling?.classList.contains('td-more') ? host.nextElementSibling : null;
   const show = () => list.forEach((x, k) => { x.hidden = k >= FIRST && !opened.has(id); });
   box.replaceChildren(...list);
@@ -183,13 +183,13 @@ const WORLD = [
   [['シンガポール', '', 'Singapore'], ['東南アジア', 'とうなん アジア', 'Southeast Asia'], 'Asia/Singapore', 'WSSS'], [['ニューデリー', '', 'New Delhi'], ['インド', '', 'India'], 'Asia/Kolkata', 'VIDP'], [['ドバイ', '', 'Dubai'], ['アラブ首長国連邦', 'アラブ しゅちょうこく れんぽう', 'UAE'], 'Asia/Dubai', 'OMDB'],
   [['ナイロビ', '', 'Nairobi'], ['ケニア', '', 'Kenya'], 'Africa/Nairobi', 'HKJK'], [['カイロ', '', 'Cairo'], ['エジプト', '', 'Egypt'], 'Africa/Cairo', 'HECA'], [['ベルリン', '', 'Berlin'], ['ドイツ', '', 'Germany'], 'Europe/Berlin', 'EDDB'],
   [['パリ', '', 'Paris'], ['フランス', '', 'France'], 'Europe/Paris', 'LFPG'], [['ロンドン', '', 'London'], ['イギリス', '', 'United Kingdom'], 'Europe/London', 'EGLL'], [['サンパウロ', '', 'São Paulo'], ['ブラジル', '', 'Brazil'], 'America/Sao_Paulo', 'SBGR'],
-  [['ニューヨーク', '', 'New York'], ['アメリカ東部', 'アメリカ とうぶ', 'US East'], 'America/New_York', 'KJFK'], [['ロサンゼルス', '', 'Los Angeles'], ['アメリカ西部', 'アメリカ せいぶ', 'US West'], 'America/Los_Angeles', 'KLAX'], [['ホノルル', '', 'Honolulu'], ['ハワイ', '', 'Hawaii'], 'Pacific/Honolulu', 'PHNL'],
+  [['ニューヨーク', '', 'New York'], ['アメリカ東部', 'アメリカ とうぶ', 'US East'], 'America/New_York', 'KJFK'], [['ボストン', '', 'Boston'], ['マサチューセッツ州', 'マサチューセッツしゅう', 'Massachusetts'], 'America/New_York', 'KBOS'], [['ロサンゼルス', '', 'Los Angeles'], ['アメリカ西部', 'アメリカ せいぶ', 'US West'], 'America/Los_Angeles', 'KLAX'], [['サンフランシスコ', '', 'San Francisco'], ['カリフォルニア州', 'カリフォルニアしゅう', 'California'], 'America/Los_Angeles', 'KSFO'], [['ホノルル', '', 'Honolulu'], ['ハワイ', '', 'Hawaii'], 'Pacific/Honolulu', 'PHNL'],
   [['オークランド', '', 'Auckland'], ['ニュージーランド', '', 'New Zealand'], 'Pacific/Auckland', 'NZAA'], [['シドニー', '', 'Sydney'], ['オーストラリア', '', 'Australia'], 'Australia/Sydney', 'YSSY'],
   [['バンコク', '', 'Bangkok'], ['タイ', '', 'Thailand'], 'Asia/Bangkok', 'VTBS'], [['ヨハネスブルク', '', 'Johannesburg'], ['南アフリカ', 'みなみ アフリカ', 'South Africa'], 'Africa/Johannesburg', 'FAOR'], [['メキシコシティ', '', 'Mexico City'], ['メキシコ', '', 'Mexico'], 'America/Mexico_City', 'MMMX'],
 ];
 const JAPAN = [[['札幌（新千歳）', 'さっぽろ（しんちとせ）', 'Sapporo'], 'RJCC'], [['仙台', 'せんだい', 'Sendai'], 'RJSS'], [['東京（羽田）', 'とうきょう（はねだ）', 'Tokyo'], 'RJTT'], [['名古屋（中部）', 'なごや（ちゅうぶ）', 'Nagoya'], 'RJGG'], [['大阪（伊丹）', 'おおさか（いたみ）', 'Osaka'], 'RJOO'], [['広島', 'ひろしま', 'Hiroshima'], 'RJOA'], [['福岡', 'ふくおか', 'Fukuoka'], 'RJFF'], [['那覇', 'なは', 'Naha'], 'ROAH']];
 // 日本の外の国の観測（空港の名前ではなく、近くの都市の名前で出す）
-const CITY = Object.fromEntries(`USA ニューヨーク/New York KJFK ロサンゼルス/Los Angeles KLAX シカゴ/Chicago KORD マイアミ/Miami KMIA デンバー/Denver KDEN シアトル/Seattle KSEA アンカレジ/Anchorage PANC ホノルル/Honolulu PHNL
+const CITY = Object.fromEntries(`USA ニューヨーク/New York KJFK ボストン/Boston KBOS ロサンゼルス/Los Angeles KLAX サンフランシスコ/San Francisco KSFO シカゴ/Chicago KORD マイアミ/Miami KMIA デンバー/Denver KDEN シアトル/Seattle KSEA アンカレジ/Anchorage PANC ホノルル/Honolulu PHNL
 CAN トロント/Toronto CYYZ モントリオール/Montreal CYUL バンクーバー/Vancouver CYVR|MEX メキシコシティ/Mexico City MMMX|BRA サンパウロ/São Paulo SBGR ブラジリア/Brasília SBBR|ARG ブエノスアイレス/Buenos Aires SAEZ|CHL サンティアゴ/Santiago SCEL|COL ボゴタ/Bogotá SKBO|PER リマ/Lima SPJC
 GBR ロンドン/London EGLL エディンバラ/Edinburgh EGPH|IRL ダブリン/Dublin EIDW|FRA パリ/Paris LFPG マルセイユ/Marseille LFML|DEU ベルリン/Berlin EDDB ミュンヘン/Munich EDDM|ESP マドリード/Madrid LEMD|PRT リスボン/Lisbon LPPT|ITA ローマ/Rome LIRF|NLD アムステルダム/Amsterdam EHAM|BEL ブリュッセル/Brussels EBBR|CHE チューリッヒ/Zurich LSZH|AUT ウィーン/Vienna LOWW
 DNK コペンハーゲン/Copenhagen EKCH|NOR オスロ/Oslo ENGM|SWE ストックホルム/Stockholm ESSA|FIN ヘルシンキ/Helsinki EFHK|POL ワルシャワ/Warsaw EPWA|CZE プラハ/Prague LKPR|HUN ブダペスト/Budapest LHBP|ROU ブカレスト/Bucharest LROP|GRC アテネ/Athens LGAV|TUR イスタンブール/Istanbul LTFM|RUS モスクワ/Moscow UUEE
@@ -233,7 +233,7 @@ function drawWorld(now) {
     if (iso !== today) day.append(el('small', '', say(iso < today ? ['前の日', 'まえの ひ', 'Previous day'] : ['次の日', 'つぎの ひ', 'Next day']))); // 日付の違いを、色だけにしない
     tr.append(rowHead(c, n), day, el('td', 't', fmt(tz, HM).format(now)), el('td', 'x', diffText(offMin(tz, now) - base, tz)), ...cells(id, tz));
     return tr;
-  }));
+  }), WORLD.length);
 }
 // 国の中に時刻帯がいくつもあるときは、世界の都市の表にある時刻帯が分かる所だけ、その土地の時間で出す。分からない所は時刻を出さない
 const obsTz = (id) => WORLD.find((x) => x[3] === id)?.[2] || (PLACES.get(place.id).length === 1 ? place.tz : null);
@@ -285,11 +285,12 @@ function item({ k, i, day }) {
   const li = el('li'), h = k === 'open' ? { text: i.title.en, lang: 'en', extra: say(['英語', 'えいご', '']) } : headline(k, i), a = el('a', '', h.text);
   a.href = safe(i.source.url); a.target = '_blank'; a.rel = 'noopener noreferrer';
   if (h.lang) a.lang = h.lang;
-  li.append(a, el('p', '', [k === 'open' ? say(['非営利のサイト', 'ひえいりの サイト', 'Non-profit site']) : say(NAMES[k]), dateText(day), sourceName(i.source.name), h.extra].filter(Boolean).join(EN ? ' · ' : '・')));
+  li.append(a, el('p', '', [k === 'open' ? say(['研究・データのサイト', 'けんきゅうと データの サイト', 'Research and data site']) : say(NAMES[k]), dateText(day), sourceName(i.source.name), h.extra].filter(Boolean).join(EN ? ' · ' : '・')));
   return li;
 }
 function drawEvents() {
   if (!got) return;
+  evUntil = nextUntil(got.flatMap(([, d]) => d?.items || []));
   const today = dayNo(ymd(new Date(base))), seen = new Set(), here = (x) => x.i.countries?.length === 1 && x.i.countries[0] === place.id;
   // 日付の新しい順。日本の外では、同じ日ならその国のものを先にする
   const byDay = (a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : abroad() ? here(b) - here(a) : 0);
@@ -385,19 +386,20 @@ const flu = () => { // 載せてある、いちばん新しい週のインフル
   const d = got?.find(([k]) => k === 'prevent')?.[1]?.items?.filter((i) => /-influenza-week\d+$/.test(i.id) && safe(i.source?.url)).sort((x, y) => (x.publishedAt < y.publishedAt ? 1 : -1))[0];
   return d && Date.now() - Date.parse(d.publishedAt) < 21 * DAY ? { url: safe(d.source.url), text: EN ? d.title.en : d.title.ja } : null;
 };
-const life = setupLife({ say, el, dateText, sunLon, sunTimes, hol: (s) => holidays(+s.slice(0, 4)).has(s), clock: (ms) => fmt(JST, HM).format(new Date(ms + 3e4)) });
+const life = setupLife({ more, todayOf: () => ymd(new Date()), say, el, dateText, sunLon, sunTimes, hol: (s) => holidays(+s.slice(0, 4)).has(s), clock: (ms) => fmt(JST, HM).format(new Date(ms + 3e4)) });
 const moonAt = (s) => moon(Date.parse(s + 'T21:00:00+09:00'));
 const extra = setupExtra({ after: ({ tomorrow, spot, name }) => { // 日本のときだけ：明日のしたく・くらし・空と海・こよみ
   if (abroad()) return;
   const s = ymd(new Date());
-  life.drawPrep(tomorrow); life.drawLife(s); life.drawSky(s, spot, name, moonAt(s)); life.drawCal(s);
-},  say, el, ymd, dayNo, isoAt, dateText, EN, more, linkBtn, abroad, id: () => place.id, tz: () => place.tz, hm: (d) => fmt(JST, HM).format(d), moon: () => moon(Date.parse(ymd(new Date(), place.tz) + 'T21:00:00Z') - (place.lon / 15) * 36e5), nextHoliday, offToday, flu });
+  life.drawPrep(tomorrow, spot); life.drawLife(s); life.drawSky(s, spot, name, moonAt(s)); life.drawCal(s);
+}, sunLon, say, el, ymd, dayNo, isoAt, dateText, EN, more, abroad, id: () => place.id, tz: () => place.tz, hm: (d) => fmt(JST, HM).format(d), moon: () => moon(Date.parse(ymd(new Date(), place.tz) + 'T21:00:00Z') - (place.lon / 15) * 36e5), nextHoliday, offToday, flu });
 function drawAll() { const now = new Date(); drawPlace(); drawDay(now, true); drawWorld(now); drawJapan(); drawEvents(); drawRest(); extra.draw(); }
+let evUntil = Infinity; // 出している中で、いちばん近い期限（過ぎたら描き直す）
 let minute = '', loadedAt = Date.now(), openLost = false;
 function tick() {
   const now = new Date(), m = String(Math.floor(now / 6e4));
   $('tdClock').textContent = fmt(place.tz, { ...HM, second: '2-digit' }).format(now);
-  if (m !== minute) { minute = m; drawDay(now); drawWorld(now); drawJapan(); }
+  if (m !== minute) { minute = m; drawDay(now); drawWorld(now); drawJapan(); if (now >= evUntil) drawEvents(); }
   if (now - loadedAt > 36e5) load(); // 開いたままのときは、1時間に1回だけ、サイトのデータを読み直す
 }
 if (!EN) setupKanaSwitch((on) => { kana = on; drawAll(); });
@@ -409,7 +411,7 @@ function load() {
   loadedAt = Date.now();
   json('data/today.json').then((d) => { DAYS = Array.isArray(d.days) ? d.days : []; daysState = 'ok'; word = d.word || null; open = Array.isArray(d.open) ? d.open : []; openLost = false; wx = d.weather; wxState = wx?.stations ? 'ok' : 'none'; extra.set(d, true); }, () => { extra.set(null, false); if (!wx) wxState = 'none'; if (daysState !== 'ok') daysState = 'none'; openLost = true; }).then(drawAll);
   json('data/layers/animals.json').then((d) => { animal = d.items?.[0] || null; drawRest(); }, () => {});
-  Promise.all([...Object.keys(NAMES).map((k) => json(`data/layers/${k}.json`).then((d) => [k, d], () => [k, null])), json('data/geo/country-index.json').then((l) => { countries = new Map(l.map((c) => [c.id, c])); return ['_', null]; }, () => ['_', null])])
+  Promise.all([...Object.keys(NAMES).map((k) => json(`data/layers/${k}.json`).then((d) => [k, d], () => [k, null])), json('data/geo/country-index.json').then((l) => { countries = new Map((Array.isArray(l) ? l : []).map((c) => [c.id, c])); return ['_', null]; }, () => ['_', null])])
     .then((r) => { failed = new Set(r.filter(([k, d]) => k !== '_' && !d).map(([k]) => k)); const old = new Map(got || []); got = r.filter(([k]) => k !== '_').map(([k, d]) => [k, d || old.get(k) || null]); base = Math.max(0, ...got.map(([, d]) => Date.parse(d?.retrievedAt || '') || 0)) || Date.now(); drawAll(); });
 }
 load();

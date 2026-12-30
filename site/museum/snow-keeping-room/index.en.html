@@ -21,13 +21,17 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="snow-room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="snowroom2" data-wing="quiet">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving picture of a log-cabin room on a snowy night, with heavy beams overhead. The room sinks into night-time dark; the only light comes from the stone fireplace, the candles on the mantel and two lanterns, and only the places near them glow a warm orange. On the right wall a large frosted window looks out on a pale, bright snowy forest where snow falls softly. In front of the window stands a deep-red armchair draped with a sheepskin, turned toward the fire, with a white Persian cat curled up on it. The fire is reflected in the floorboards; a book lies open on the floor in front of the fireplace, with colorful books scattered around it. A bookcase stands against the wall. No one is in the room."></canvas>
 <div class="ui st-title"><h1>A Room That Keeps the Snow</h1><span>Wing of Stillness S-02 · <span lang="ja">雪の保管部屋</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
 <button id="bookBtn" class="hot-btn" type="button"><span>Read the book open on the floor</span></button><div id="book" hidden role="dialog" aria-modal="true" aria-label="The book open on the floor"><div class="book-sheet"><div class="book-page l"><div class="book-orn" aria-hidden="true"></div></div><div class="book-page r"><p id="bookText" aria-live="polite"></p></div><div class="book-turn" aria-hidden="true"></div><button id="bookClose" type="button" aria-label="Close the book">×</button><p class="book-link"><a href="../../safety.en.html">Places to talk when things are hard (Tomoshibi Atlas)</a></p></div></div>
+<button id="lampBtn" class="mu-corner" type="button">Light the lamps</button>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="ctrl" class="ui">
@@ -53,12 +57,15 @@
   <div class="rx"><p><b>Prescription</b></p><p><b>Use</b>　You do not have to fill the shelf. A messy room is still a warm room.</p><p><b>Dose</b>　Time spent just watching the fire is your time too.</p><p><b>Caution</b>　You may read the book open on the floor as many times as you like.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Carry a book to the shelf</b>Pick up a book and bring it to the bookcase; the places it fits glow softly with specks of light, and when you put it away, the specks drift up. Some books stand upright, some show their covers, thin ones hang on the wall hooks, some fit only in the gaps between books, and one fits only beside the globe. A book goes only where its size fits.</li><li><b>Shake the bookcase</b>When the shelf is full, grab the bookcase and shake it from side to side a few times: the books fall back near where they were. If it is not full, a big, repeated shake does the same. A light touch will not shake them down. The “Shake the bookcase” button works too.</li><li><b>Carry a log to the fireplace</b>A log from the basket beside the fireplace makes the fire flare up. Left alone, the fire slowly dies down and goes out; a log lights it again. For a while afterwards the flames and the stones, all the way up the chimney, shimmer as fine grains of light. The “Add a log” button works too.</li><li><b>Touch the window</b>Just that spot turns sharp and finely detailed; trace with a finger to clear more. It slowly returns to frosted glass.</li><li><b>Put every book away</b>The bookcase glows as a mass of fine grains of light.</li><li><b>The wall switch</b>Press the switch on the wall between the fireplace and the window (on a tall screen, below the window, between the fireplace and the bookcase). The chandelier’s lights come on one by one, and a wave of light spreads until the whole room turns into a picture made of fine grains of light.</li><li><b>Put every book away, then turn on the light</b>Many more bands of grains flow through the room of light. Turn the light off and the bookcase shakes by itself, the books fall, and the room is as it was at the start.</li><li><b>Pet the cat</b>Touch or stroke the white cat on the armchair. It narrows its eyes and relaxes, and the cat and the chair glitter as grains of light. The “Pet the cat” button works too.</li><li><b>Touch the open book on the floor</b>Touch the book lying open in front of the fireplace to read one short line. Close it with “×”.</li><li><b>Touch the fire</b>Sparks fly up.</li><li><b>Sound</b>Press “Sound: off” for gentle music and the soft, occasional crackle of the logs. Pet the cat and you will hear a quiet purr.</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="book-lines.js"></script>
 <script src="snow-grain.js"></script>
 <script src="snow-cat.js"></script>
 <script src="snow-room.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="snowroom"></script>
 <script src="../museum-ui.js"></script>
 </body>

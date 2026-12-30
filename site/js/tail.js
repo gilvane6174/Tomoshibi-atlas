@@ -33,6 +33,10 @@ export function phrases(text) {
   return out;
 }
 
+// 数と単位の間、カタカナの言葉の途中では分けない
+const cuts = (a, b) => (/[0-9０-９億万]$/u.test(a) && /^[年月日時分秒円回人件号％%]/u.test(b))
+  || (/(?:^|[^ァ-ヶー])[ァ-ヶー]{1,2}$/u.test(a) && /^[ァ-ヶー]/u.test(b))
+  || (/[ァ-ヶー]$/u.test(a) && /^[ァ-ヶー]{1,2}(?:[^ァ-ヶー]|$)/u.test(b));
 // 文の終わりで、分けずに置くひとまとまり。4・5文字を先に探し、無ければ3〜7文字（「対策」」「事務所です。」など）。それより長いものは、前の行が大きく余るので付けない。無ければ空
 export function tailOf(text) {
   const lists = [phrases(text), words(text)];
@@ -40,7 +44,7 @@ export function tailOf(text) {
     for (const list of lists) {
       let t = '';
       for (let i = list.length - 1; i > 0 && t.length < min; i--) t = list[i] + t;
-      if (t.length >= min && t.length <= max && !SMALL.test(t) && !CLOSE.test(t)) return t;
+      if (t.length >= min && t.length <= max && !SMALL.test(t) && !CLOSE.test(t) && !cuts(text.slice(0, -t.length), t)) return t;
     }
   }
   return '';

@@ -97,7 +97,7 @@
     // かごに入った糸玉（足もと）
     const ball = (px, py, sz, h) => { g = x.createRadialGradient(px - sz * 0.35, py - sz * 0.4, sz * 0.1, px, py, sz); g.addColorStop(0, `hsl(${h},62%,68%)`); g.addColorStop(0.55, `hsl(${h},50%,42%)`); g.addColorStop(1, `hsl(${h},45%,14%)`); x.fillStyle = g; x.beginPath(); x.arc(px, py, sz, 0, TAU); x.fill(); x.save(); x.clip(); x.strokeStyle = `hsla(${h},70%,82%,.32)`; x.lineWidth = Math.max(0.6, sz * 0.06); for (let k = 0; k < 9; k++) { x.beginPath(); x.ellipse(px, py, sz, sz * (0.2 + 0.1 * k), k * 0.7, 0, Math.PI); x.stroke(); } x.restore(); };
     const bk = (px, py, sz) => { blob(x, px, py + sz * 0.6, sz * 1.9, sz * 0.5, '0,0,0', 0.6); [[-0.6, -0.25, 0.5], [0.55, -0.3, 0.48], [0, -0.6, 0.56]].forEach(([dx, dy, k], i) => ball(px + dx * sz, py + dy * sz, sz * k, HU[(i * 3 + Math.round(px)) % 8])); g = x.createLinearGradient(px - sz, 0, px + sz, 0); g.addColorStop(0, '#2e1c10'); g.addColorStop(0.4, '#9a6c40'); g.addColorStop(1, '#2a180e'); x.fillStyle = g; x.beginPath(); x.moveTo(px - sz * 1.15, py - sz * 0.15); x.quadraticCurveTo(px, py + sz * 0.15, px + sz * 1.15, py - sz * 0.15); x.lineTo(px + sz * 0.85, py + sz * 0.62); x.quadraticCurveTo(px, py + sz * 0.85, px - sz * 0.85, py + sz * 0.62); x.closePath(); x.fill(); x.strokeStyle = 'rgba(30,16,8,.5)'; x.lineWidth = 1; for (let k = -5; k <= 5; k++) { x.beginPath(); x.moveTo(px + k * sz * 0.2, py - sz * 0.02); x.lineTo(px + k * sz * 0.15, py + sz * 0.7); x.stroke(); } };
-    if (port) { bk(W * 0.17, H * 0.9, W * 0.075); ball(W * 0.36, H * 0.93, W * 0.032, 28); } else { bk(W * 0.105, H * 0.8, H * 0.05); bk(W * 0.895, H * 0.81, H * 0.046); ball(W * 0.165, H * 0.855, H * 0.022, 330); }
+    if (port) { bk(W * 0.17, Math.min(H * 0.9, H - 72 - W * 0.064), W * 0.075); ball(W * 0.38, H * 0.93, W * 0.032, 28); } else { bk(W * 0.105, H * 0.8, H * 0.05); bk(W * 0.895, H * 0.81, H * 0.046); ball(W * 0.165, H * 0.855, H * 0.022, 330); }
     // 吊りランプ
     S.lamps = port ? [[W * 0.1, H * 0.585], [W * 0.95, H * 0.6]] : [[W * 0.228, H * 0.12], [W * 0.772, H * 0.12]];
     for (const [lx, ly] of S.lamps) { const lz = port ? W * 0.032 : H * 0.03; if (!port) { x.strokeStyle = '#1a1012'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, ly - lz); x.stroke(); }
@@ -145,7 +145,27 @@
     const o = S.cloth, x = o.x, rh = S.rowH;
     x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'copy'; x.drawImage(o.c, 0, -Math.round(rh * S.dpr)); x.restore();
     x.save(); x.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); weave(x, o.h - rh - 0.5, rh + 0.5, S.rowN, hue, mode, o.w, mess); x.restore();
-    S.rowN++;
+    S.rowN++; if (S.txt) S.txt.r++;
+  }
+  // 布に織りこまれていく文字「メンテナンスしてください」。布の糸の目で、下の織り口から一段ずつ出てくる（文字の上のほうが先）。布といっしょにのぼり、まんなかまで来たら、機が止まる
+  function maintArt() {
+    const Lr = S.L, k = S.dpr, key = [Lr.fw, Lr.fh, k].join(); if (S.mArt && S.mArt.key === key) return S.mArt;
+    const LN = Lr.port ? L('メンテナンス|してください', 'MAINTENANCE|REQUIRED').split('|') : [MAINT], len = Math.max(...LN.map((t) => t.length)), fs = Math.min(Lr.fh * (LN.length > 1 ? 0.17 : 0.21), Lr.fw * (EN ? 1.4 : 0.9) / len), lh = fs * 1.32, h = Math.ceil(lh * LN.length + fs * 0.3), o = mk(Lr.fw, h), x = o.x, rh = S.rowH;
+    x.font = `600 ${fs}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+    LN.forEach((t, i) => { const y = fs * 0.15 + lh * (i + 0.5); x.strokeStyle = 'rgba(8,9,18,.62)'; x.lineWidth = fs * 0.24; x.strokeText(t, Lr.fw / 2, y); x.strokeStyle = 'rgba(8,9,18,.8)'; x.lineWidth = fs * 0.1; x.strokeText(t, Lr.fw / 2, y); });
+    LN.forEach((t, i) => { x.fillStyle = '#fbf2dc'; x.fillText(t, Lr.fw / 2, fs * 0.15 + lh * (i + 0.5)); });
+    // 糸の目：横糸のすき間と、たて糸の細い影、糸ごとのわずかな色のちがい
+    x.globalCompositeOperation = 'source-atop'; const th = Math.max(1.6, rh / 3);
+    for (let y = 0, j = 0; y < h; y += th, j++) { x.fillStyle = hsh(j, 61) < 0.5 ? `rgba(255,206,150,${0.1 + 0.2 * hsh(j, 62)})` : `rgba(150,190,230,${0.06 + 0.16 * hsh(j, 62)})`; x.fillRect(0, y, Lr.fw, th * 0.6); x.fillStyle = 'rgba(10,10,20,.34)'; x.fillRect(0, y + th * 0.72, Lr.fw, th * 0.28); }
+    for (let u = 0; u < Lr.fw; u += 3.1) { x.fillStyle = 'rgba(10,10,20,.12)'; x.fillRect(u + hsh(u, 63), 0, 0.8, h); }
+    // かすれた下絵（織り出したばかりのところに使う）
+    const f = mk(Lr.fw, h); f.x.drawImage(o.c, 0, 0, Lr.fw, h); f.x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < Lr.fw * h / 26; i++) { f.x.globalAlpha = 0.5 + 0.5 * hsh(i, 64); f.x.fillRect(Lr.fw * hsh(i, 65), Math.floor(h * hsh(i, 66) / th) * th, 4 + 16 * hsh(i, 67), th); }
+    return (S.mArt = { key, o, f, h, step: Math.round(rh * k) / k, need: Math.ceil((Lr.fh * 0.48 + h / 2) / (Math.round(rh * k) / k)) });
+  }
+  function drawMaint(c) {
+    const t = S.txt; if (!t) return; const Lr = S.L, M = maintArt(), y = Lr.fy + Lr.fh - t.r * M.step; if (y + M.h < Lr.fy) { S.txt = null; return; }
+    c.save(); c.beginPath(); c.rect(Lr.fx, Lr.fy, Lr.fw, Lr.fh); c.clip();
+    const q = clamp(t.r / M.need, 0, 1), a = 0.55 + 0.45 * ease(q / 0.6), sharp = ease((q - 0.25) / 0.55); c.globalAlpha = a * (1 - sharp); c.drawImage(M.f.c, Lr.fx, y, Lr.fw, M.h); c.globalAlpha = a * sharp; c.drawImage(M.o.c, Lr.fx, y, Lr.fw, M.h); c.restore();
   }
   // ===================== 人とロボット =====================
   const CLOTH = ['#33405e', '#6e3a2c', '#8a6a34', '#4c5a48', '#5b3d5a', '#3e4e66', '#7a4a3a'];
@@ -357,7 +377,9 @@
     if (kind === 'human') swapBtn.textContent = L('人間に代わる', 'Change to people');
     if (had) { if (kind === 'end') toTop.focus(); else if (!kind && btnAdd) btnAdd.focus(); }
   }
-  const setMode = (m) => { S.mode = m; S.mt = 0; setButtons(); };
+  const brkEnd = $('brkEnd'); // 休憩のあいだだけ、左下に出る小さなボタン
+  const setMode = (m) => { S.mode = m; S.mt = 0; setButtons(); if (brkEnd && brkEnd.hidden !== (m !== 'break')) { if (m !== 'break' && D.activeElement === brkEnd && btnAdd) btnAdd.focus(); brkEnd.hidden = m !== 'break'; } };
+  if (brkEnd) brkEnd.addEventListener('click', () => { if (S.mode !== 'break') return; S.idle = 0; startWork('leave'); emit('loop'); say('休憩は、おしまい。みんな席にもどって、また織りはじめた。', 'Break is over. Everyone returns to their seats and begins to weave again.', 7000); dirty = true; });
   function goBreak() { S.brkAt = Date.now(); S.thin = 0; setMode('break'); emit('heal'); say('機が止まった。みんなで、一時間の休憩。コーヒーをのんだり、本を読んだり、ねこをなでたり。時計は、本物の時刻。', 'The loom stops. Everyone takes a one-hour break: coffee, books, a cat on a lap. The clock shows the real time.', 9000); }
   function startWork(next) { S.wt = 0; S.next = next; setMode('work'); }
   function arrive() { const Lr = S.L; S.thin = 0; S.folk = Lr.xs.map((x, i) => ({ i, x: -Lr.wh * 0.5 - (6 - i) * Lr.sp * 0.7, tx: x, ph: i * 1.3, go: 0 })); setMode('arrive'); say('織り手たちが、出社してきた。', 'The weavers come to work.', 5000); }
@@ -369,7 +391,7 @@
     hello: ['光を織る部屋。足もとの織り手たちが、光の糸で布を織っています。', 'A room that weaves light. Weavers at the foot of the loom work it with threads of light.'],
     init(S) {
       S.thin = 0; S.life = 1; S.spd = 1; S.shut = 0; S.ship = 0; S.rowN = 0; S.hue = S.base = 222; S.motes = []; S.robots = []; S.parts = []; S.folk = []; S.ph = 0; S.wW = 1; S.wB = 0; S.wF = 0; S.dim = 0; S.dark = 0; S.mess = 0; S.push = 0; S.rt = 0; S.mode = 'work'; S.sweep = null; S.seat = 1;
-      layout(); makeBg(); makeCloth(); startWork('break'); S.oW = S.W; S.tapT = -9; S.rip = []; S.boost = 0; showTurn('');
+      layout(); makeBg(); makeCloth(); startWork('break'); S.oW = S.W; S.tapT = -9; S.rip = []; S.boost = 0; S.txt = null; showTurn('');
     },
     resize(S) { if (!S.cloth) return; const ow = S.oW || S.W, oh = S.oH || S.H; layout(); makeBg(); const kx = S.W / ow, ky = S.H / oh; S.robots.forEach((r, i) => { const away = r.x - r.tx; r.tx = S.L.xs[r.i]; r.x = r.tx + away * kx; }); for (const f of S.folk) { const away = f.x - f.tx; f.tx = f.tx < 0 ? f.tx : S.L.xs[f.i]; f.x = f.tx + away * kx; } for (const p of S.parts) { p.x *= kx; p.y *= ky; p.fl = S.L.feet + (p.fl - S.L.feet) * 0; } S.oW = S.W; S.oH = S.H; const keep = S.rowN; makeCloth(); S.rowN = keep; },
     tap(S, U, x, y) {
@@ -395,7 +417,7 @@
     },
     swap(S) {
       if (swapTo === 'robot' && S.mode === 'text') {
-        showTurn(''); const Lr = S.L; S.robots = Lr.xs.map((x, i) => ({ i, x: S.W + Lr.sp * 0.6 + i * Lr.sp * 0.55, tx: x, wph: R(0, 6), ph: 0, brk: 0 })); S.push = 0; S.rt = 0; setMode('robotIn'); emit('thud');
+        showTurn(''); const Lr = S.L; S.txt = null; S.robots = Lr.xs.map((x, i) => ({ i, x: S.W + Lr.sp * 0.6 + i * Lr.sp * 0.55, tx: x, wph: R(0, 6), ph: 0, brk: 0 })); S.push = 0; S.rt = 0; setMode('robotIn'); emit('thud');
         say('横から、ロボットたちがやってきて並び、人のかわりに織りはじめた。', 'From the side, robots came and lined up, and began to weave in place of the people.', 7000);
       } else if (swapTo === 'human') {
         showTurn(''); emit('heal');
@@ -413,7 +435,7 @@
       to('dim', m === 'away' ? 0.62 : m === 'leave' ? 0.3 : m === 'break' ? 0.1 : 0, 0.7);
       // 速さ
       const nR = S.robots.filter((r) => !r.brk).length;
-      let spd = m === 'work' ? 1 + S.thin * 1.25 : m === 'text' ? 0.35 : m === 'robot' ? (3.4 + S.push * 1.1) * (nR / 7) * (1 - 0.92 * ease((S.mess - 0.72) / 0.28)) : 0;
+      let spd = m === 'work' ? 1 + S.thin * 1.25 : m === 'text' ? 0.35 : m === 'robot' ? (3.4 + S.push * 1.1) * (nR / 7) * (1 - 0.8 * ease((S.mess - 0.72) / 0.28)) : 0;
       S.boost = Math.max(0, S.boost - dt * 0.35); if (busy) spd *= 1 + S.boost * 0.8;
       for (const p of S.rip) p.t += dt; S.rip = S.rip.filter((p) => p.t < 1.4);
       to('spd', spd, 1.6);
@@ -436,7 +458,8 @@
       else if (m === 'robotIn') { let done = true; for (const r of S.robots) { r.x = Math.max(r.tx, r.x - dt * S.W * 0.2); r.wph += dt * 7; if (r.x > r.tx + 0.5) done = false; } if (done && S.mt > 2) setMode('robot'); }
       else if (m === 'robot') {
         S.rt += dt; for (const r of S.robots) if (!r.brk) r.ph += dt * (4 + S.spd * 0.5);
-        if (S.rt > 16 && nR) S.mess = Math.min(1, S.mess + dt / 42);
+        if (!S.txt && S.rt > 16 && nR) { S.mess = Math.min(0.5, S.mess + dt / 42); if (S.mess >= 0.5) S.txt = { r: reduce ? maintArt().need : 0 }; }
+        else if (S.txt && nR) S.mess = Math.max(S.mess, Math.min(1, 0.5 + 0.5 * S.txt.r / maintArt().need)); // 文字がまんなかまでのぼるほど、布がつまっていく
         if (S.mess >= 1) { setMode('jam'); emit('thud'); say('布がつまって、機が止まった。布に「メンテナンスしてください」の文字。ロボットたちは困っている。', 'The cloth jams and the loom stops. The cloth reads “maintenance required”. The robots are puzzled.', 8000); }
         if (!nR && !S.robots.length) { setMode('wreck'); emit('crash'); }
       } else if (m === 'jam') { for (const r of S.robots) r.ph += dt; if (S.mt > 7) S.dark = 0.72 * ease((S.mt - 7) / 7); if (S.mt > 12) showTurn('human'); }
@@ -464,7 +487,7 @@
       g.addColorStop(0, hsla(hue, warm ? 70 : 20, 55, 0.26 * lightK)); g.addColorStop(1, hsla(hue, 50, 30, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
       const [wx, wy, ww, wh] = Lr.win;
       drawClock(c, S, m === 'break' || S.wB > 0.03 ? S.wB : 0);
-      c.save(); c.font = `${Math.max(14, S.M * 0.022)}px ${FONT}`; c.textAlign = 'center'; c.fillStyle = 'rgba(246,232,206,.9)'; if (Lr.port) c.fillText(L(`出荷 ${S.ship} 反`, `${S.ship} bolt${S.ship === 1 ? '' : 's'} shipped`), Lr.ck[0], Lr.ck[1] + Lr.ck[2] * 3.1); else c.fillText(L(`出荷 ${S.ship} 反`, `${S.ship} bolt${S.ship === 1 ? '' : 's'} shipped`), W * 0.88, H * 0.2); c.restore();
+      c.save(); c.font = `600 ${Math.max(16, S.M * 0.022)}px ${FONT}`; const wr = (t, x, y) => { c.strokeStyle = 'rgba(10,6,12,.85)'; c.lineWidth = 4; c.strokeText(t, x, y); c.fillStyle = '#fff4dc'; c.fillText(t, x, y); }; c.textAlign = 'center'; c.lineJoin = 'round'; if (Lr.port) { const y = Lr.ck[1] + Lr.ck[2] * 3.1 + S.wB * 26; /* 休憩中は「あと◯分」のぶん、下へ */ wr(L(`出荷 ${S.ship} 反`, `${S.ship} bolt${S.ship === 1 ? '' : 's'}`), Lr.ck[0], y); if (L('', 'en')) wr('shipped', Lr.ck[0], y + Math.max(16, S.M * 0.022) * 1.3); } else wr(L(`出荷 ${S.ship} 反`, `${S.ship} bolt${S.ship === 1 ? '' : 's'} shipped`), W * 0.88, H * 0.2); c.restore();
       // 機の柱と梁
       const px0 = Lr.fx - Lr.fw * 0.09, px1 = Lr.fx + Lr.fw * 1.09, pw = Math.max(6, Lr.fw * 0.035);
       for (const xx of [px0, px1]) limb(c, xx, Lr.fy - H * 0.03, xx, Lr.feet - H * 0.02, pw / 2, pw / 2, '#3a2618', hsla(hue, 60, 70, 0.6 * lightK));
@@ -480,8 +503,7 @@
       for (let k = 0; k < 120; k++) { const v = (hsh(k, 1) + S.T * (0.008 + 0.014 * hsh(k, 2))) % 1, x = Lr.fx + Lr.fw * (hsh(k, 3) * 1.16 - 0.08) + Math.sin(S.T * 0.3 + k) * 9, y = lerp(Lr.fell, wy + 8, v), a = Math.sin(v * Math.PI) * (0.35 + 0.35 * Math.sin(S.T * (0.4 + hsh(k, 4)) + k)) * lightK, r = 0.7 + 1.5 * hsh(k, 5) * hsh(k, 6); if (a > 0.02) { c.fillStyle = warm ? hsla(hue + (k % 3 === 0 ? 150 : 20), 80, 82, a) : `rgba(176,212,240,${(a * 0.6).toFixed(3)})`; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); } }
       c.restore();
       // 布につまった文字
-      const mk1 = robo ? ease((S.mess - 0.5) / 0.42) : 0;
-      if (mk1 > 0.01) { const fs = Math.min(Lr.fh * 0.2, Lr.fw * (EN ? 1.45 : 0.94) / MAINT.length), y = Lr.fy + Lr.fh * 0.52; c.save(); c.globalAlpha = mk1; g = c.createLinearGradient(0, y - fs * 1.5, 0, y + fs * 1.5); g.addColorStop(0, 'rgba(8,8,14,0)'); g.addColorStop(0.5, 'rgba(8,8,14,.72)'); g.addColorStop(1, 'rgba(8,8,14,0)'); c.fillStyle = g; c.fillRect(Lr.fx, y - fs * 1.5, Lr.fw, fs * 3); c.font = `${fs}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ece6d6'; c.fillText(MAINT, Lr.fx + Lr.fw / 2, y); c.strokeStyle = 'rgba(10,8,14,.28)'; c.lineWidth = 0.8; for (let q = y - fs; q < y + fs; q += 3) { c.beginPath(); c.moveTo(Lr.fx, q); c.lineTo(Lr.fx + Lr.fw, q); c.stroke(); } c.restore(); }
+      drawMaint(c);
       // 磨かれた床に、布の色がうつる
       { const ry = Lr.feet - H * 0.02, rh = H - ry; c.save(); c.beginPath(); c.rect(0, ry, W, rh); c.clip(); c.globalAlpha = 0.24 * lightK; c.translate(0, ry); c.scale(1, -0.42); c.drawImage(S.cloth.c, Lr.fx - Lr.fw * 0.05, -Lr.fh, Lr.fw * 1.1, Lr.fh); c.restore();
         g = c.createLinearGradient(0, ry, 0, H); g.addColorStop(0, 'rgba(20,12,18,0)'); g.addColorStop(0.62, 'rgba(12,7,12,.9)'); g.addColorStop(1, 'rgba(8,5,9,.96)'); c.fillStyle = g; c.fillRect(0, ry, W, rh); }
@@ -539,7 +561,7 @@
     c.fillStyle = '#c89a4e'; c.beginPath(); c.arc(x, y, r * 0.07, 0, TAU); c.fill();
     if (rest > 0.01) {
       const p = clamp((Date.now() - S.brkAt) / BREAK_MS, 0, 1), s = new Date(S.brkAt), a0 = (s.getMinutes() + s.getSeconds() / 60) / 60 * TAU - Math.PI / 2; c.globalAlpha = rest; c.strokeStyle = 'rgba(255,220,160,.2)'; c.lineWidth = r * 0.07; c.beginPath(); c.arc(x, y, r * 1.14, 0, TAU); c.stroke(); c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,190,104,.95)'; c.beginPath(); c.arc(x, y, r * 1.14, a0, a0 + Math.max(0.02, p * TAU)); c.stroke(); blob(c, x + Math.cos(a0 + p * TAU) * r * 1.14, y + Math.sin(a0 + p * TAU) * r * 1.14, r * 0.28, r * 0.28, '255,214,150', 0.8); c.restore();
-      const f = Math.max(15, r * 0.36), left = Math.max(1, Math.ceil((1 - p) * 60)); c.textAlign = 'center'; c.fillStyle = '#f4dcb4'; c.font = `${f}px ${FONT}`; c.fillText(L('休憩中', 'On a break'), x, y + r * 1.24 + f * 1.1); c.fillStyle = 'rgba(255,232,196,.95)'; c.font = `${f * 0.82}px ${FONT}`; c.fillText(L(`あと ${left} 分`, `${left} min left`), x, y + r * 1.24 + f * 2.3);
+      const f = Math.max(S.L.port ? (EN ? 13.5 : 16) : 17, r * 0.36), left = Math.max(1, Math.ceil((1 - p) * 60)), wr = (t, yy, z) => { c.font = `600 ${z}px ${FONT}`; c.strokeStyle = 'rgba(10,6,12,.85)'; c.lineWidth = 4; const xx = Math.max(x, c.measureText(t).width / 2 + 7); c.strokeText(t, xx, yy); c.fillStyle = '#fff4dc'; c.fillText(t, xx, yy); }; c.textAlign = 'center'; c.lineJoin = 'round'; wr(L('休憩中', 'On a break'), y + r * 1.24 + f * 1.1, f); wr(L(`あと ${left} 分`, `${left} min left`), y + r * 1.24 + f * 2.35, f * 0.95);
     }
     c.restore();
   }

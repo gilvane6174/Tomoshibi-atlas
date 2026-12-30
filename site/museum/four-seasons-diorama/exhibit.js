@@ -67,7 +67,7 @@
   function palMix(a, b, t) { const o = {}; for (const k in a) o[k] = Array.isArray(a[k][0]) ? a[k].map((c, i) => mix(c, b[k][i], t)) : mix(a[k], b[k], t); return o; }
 
   const YEARS = 3, SEA = 8; // 三年（十二季節）で箱の交換
-  const S = { W: 1, H: 1, M: 100, T: 0, dpr: 1, phase: 'garden', pt: 0, boxK: 1, year: 1, season: 0, st: 0 };
+  const S = { diceN: 0, W: 1, H: 1, M: 100, T: 0, dpr: 1, phase: 'garden', pt: 0, boxK: 1, year: 1, season: 0, st: 0 };
   const pickBox = $('dicePick'), pickBuild = $('pickBuild'), pickNo = $('pickNo'), endMsg = $('endMsg'), addBtn = $('add');
 
   // ===================== 箱庭 =====================
@@ -96,12 +96,15 @@
     for (let i = 0; i < 46; i++) S.motes.push({ u: r(), v: r(), ph: r() * TAU, s: 0.5 + r() });
   }
   function heat() { return clamp((S.year - 1 + (S.season % 4) / 4) / (YEARS - 0.25), 0, 1); }
+  let NAVB = 0, NAVT = -1; // 左上のボタンの下の端（ときどき測る）
+  function navBottom() { if (NAVT < 0 || S.T - NAVT > 2 || S.T < NAVT) { const n = D.querySelector('.st-nav'); if (n) { const q = n.getBoundingClientRect(); if (q.height) NAVB = q.bottom; } NAVT = S.T; } return NAVB; }
   function geo(k0) {
     const W = S.W, H = S.H, port = H > W * 1.15;
     const k = k0 || Math.pow(0.94, S.year - 1) * S.boxK;
     const w = (port ? Math.min(W * 0.9, H * 0.6) : Math.min(W * 0.56, H * 0.96)) * k;
     const h = w * (port ? 1.12 : 0.6);
-    const cxm = W / 2, cy = H * (port ? 0.46 : 0.48);
+    const cxm = W / 2; let cy = H * (port ? 0.46 : 0.48);
+    if (port && !k0) cy += clamp(navBottom() + 9 - (cy - h / 2), 0, Math.max(0, H - 78 - w * 0.13 - (cy + h / 2))); // 縦の画面では、箱の金の枠が、題名やボタンに重ならない高さまで下げる
     const x0 = cxm - w / 2, y0 = cy - h / 2, x1 = cxm + w / 2, y1 = cy + h / 2;
     const bs = 0.8, bw = w * bs, bh = h * bs, bcy = cy - h * 0.22;
     const bx0 = cxm - bw / 2, bx1 = cxm + bw / 2, by0 = bcy - bh / 2, by1 = bcy + bh / 2;
@@ -136,16 +139,17 @@
     const z = clamp((y - g.yB) / (g.yF - g.yB), 0.05, 0.95);
     const s = 0.8 + 0.2 * z;
     const u = clamp((x - g.cx) / (g.w * s * 0.94) + 0.5, 0.04, 0.96);
-    if (S.trees.filter((t) => t.g).length < 26) S.trees.push(newTree(u, z, 0.06, true));
+    if (S.trees.filter((t) => t.g).length < 26 && !S.trees.some((t) => t.g && Math.hypot(t.u - u, (t.z - z) * 0.4) < 0.035)) S.trees.push(newTree(u, z, 0.06, true));
     emit('tap');
   }
   function dropBuilding() {
     if (S.fall) landFall(geo(), palette());
-    const live = S.trees.filter((t) => t.g && !t.doomed);
-    const t = live.length ? pick(live) : null;
+    // 落ちる場所：もう建っているビルから、いちばん遠い所のうちのどれか（同じ所を何度さわって木を植えても、同じ位置に落ち続けない）
+    const bw0 = R(0.09, 0.14), room = (u) => S.blds.reduce((m, b) => Math.min(m, Math.abs(b.u - u)), 1);
+    const far = Array.from({ length: 9 }, (_, i) => clamp(0.12 + i * 0.095 + R(-0.03, 0.03), 0.06 + bw0 / 2, 0.92 - bw0 / 2)).sort((a, b) => room(b) - room(a)), u0 = S.blds.length ? pick(far.slice(0, 2)) : pick(far);
+    const near = S.trees.filter((t) => t.g && !t.doomed && Math.abs(t.u - u0) < 0.09), t = near.length ? pick(near) : null; // その場所に木があれば、その木の上に落ちる
     if (t) t.doomed = true;
-    const bw0 = R(0.09, 0.14);
-    S.fall = { u: clamp(t ? t.u : R(0.12, 0.88), 0.06 + bw0 / 2, 0.92 - bw0 / 2), z: t ? t.z : R(0.2, 0.8), t, p: 0, b: { w: bw0, h: R(0.6, 1.0), seed: Math.floor(Math.random() * 1e6), roof: Math.random() } };
+    S.fall = { u: clamp(t ? t.u : u0, 0.06 + bw0 / 2, 0.92 - bw0 / 2), z: t ? t.z : R(0.2, 0.8), t, p: 0, b: { w: bw0, h: R(0.6, 1.0), seed: Math.floor(Math.random() * 1e6), roof: Math.random() } };
     emit('bad');
   }
   function seasonEnd() {
@@ -302,6 +306,7 @@
     const n = seasonN() + 1, sea = n % 4, hs = heatStep(n);
     if (!ART.has(`sc:${sea}:${hs}`)) { sceneArt(sea, hs); return; }
     for (const t of S.trees) if (t.g) { if (!t.id || !ART.has(`t:${t.id}:${sea}:${sea === 0 ? 0 : hs}`)) { treeArt(t, sea, hs); return; } }
+    for (const b of S.blds) if (b.lastH && !ART.has(`b:${b.seed}:${b.lastH}:${sea}:${sea === 0 ? 0 : hs}`)) { bldArt(b, b.lastH, sea, hs); trodArt(b, sea, hs); return; }
   }
   function blend(c, fn) { // いまの季節の絵に、次の季節の絵を、少しずつ重ねる
     const sea = S.season % 4, f = S.phase === 'garden' ? ease((S.st - (SEA - 1.8)) / 1.8) : 0, n = seasonN();
@@ -349,42 +354,62 @@
     c.restore();
   }
   function hash3(a, b, cc) { let h = (a * 374761393 + b * 668265263 + cc * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+  // ビル：いかつい、汚れたコンクリートの塊。4種類（段々の塔・分厚い板・鉄骨をかついだ塔・煙突のある塊）。木と同じように季節の光で描き、同じ細かな粒に置きかえる
+  // 下絵の幅は 100（正面 78＋右の側面 15）、高さは h。足もとは下から 6 の所
+  function bldArt(b, h, sea, hs) {
+    return art(`b:${b.seed}:${h}:${sea}:${sea === 0 ? 0 : hs}`, () => {
+      const TOP = 74, o = mkc(110, h + TOP + 8, 1.35), x = o.x, r = rng(b.seed * 3 + 11), p = seasonPal(sea, hs), kind = Math.floor(b.roof * 4) % 4, base = h + TOP;
+      const con = mix(mix([112, 104, 98], [96, 100, 108], r()), p.sun, 0.07), sky = mix(p.skyB, [120, 124, 140], 0.5);
+      const face = (x0, y0, w, hh, k) => { const q = x.createLinearGradient(x0, 0, x0 + w, 0), v = x.createLinearGradient(0, y0, 0, y0 + hh); q.addColorStop(0, rgba(shade(con, 0.5 + k))); q.addColorStop(0.5, rgba(shade(con, 0.3 + k))); q.addColorStop(1, rgba(shade(mix(con, p.sun, 0.1), 0.16 + k))); x.fillStyle = q; x.fillRect(x0, y0, w, hh); v.addColorStop(0, rgba(sky, 0.14)); v.addColorStop(0.35, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(14,10,14,.42)'); x.fillStyle = v; x.fillRect(x0, y0, w, hh); };
+      const side = (x0, y0, d, hh) => { const q = x.createLinearGradient(0, y0, 0, y0 + hh); q.addColorStop(0, rgba(mix(con, p.sun, 0.4))); q.addColorStop(1, rgba(shade(mix(con, p.sun, 0.2), 0.42))); x.fillStyle = q; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x0 + d, y0 - d * 0.5); x.lineTo(x0 + d, y0 + hh - d * 0.32); x.lineTo(x0, y0 + hh); x.fill(); };
+      const roof = (x0, y0, w, d) => { x.fillStyle = rgba(p.snow > 0.05 ? mix(shade(con, 0.2), [250, 252, 255], 0.9 * p.snow) : shade(con, 0.34)); x.beginPath(); x.moveTo(x0, y0); x.lineTo(x0 + d, y0 - d * 0.5); x.lineTo(x0 + w + d, y0 - d * 0.5); x.lineTo(x0 + w, y0); x.fill(); };
+      const ledge = (x0, y0, w, d, t) => { x.fillStyle = 'rgba(8,6,12,.5)'; x.fillRect(x0 - 2, y0 + t, w + 3, t * 0.9); x.fillStyle = rgba(shade(con, 0.24)); x.fillRect(x0 - 3, y0, w + 4, t); x.fillStyle = rgba(mix(con, p.sun, 0.34), 0.8); x.fillRect(x0 - 3, y0, w + 4, 0.9); x.fillStyle = rgba(mix(con, p.sun, 0.3)); x.beginPath(); x.moveTo(x0 + w + 1, y0); x.lineTo(x0 + w + d + 2, y0 - d * 0.5 - 0.5); x.lineTo(x0 + w + d + 2, y0 - d * 0.5 + t - 0.5); x.lineTo(x0 + w + 1, y0 + t); x.fill(); if (p.snow > 0.05) { x.fillStyle = `rgba(250,252,255,${0.85 * p.snow})`; x.fillRect(x0 - 3, y0 - 1.4, w + 4, 1.9); } };
+      // 一つの塊：角の太い柱、階ごとの出っ張り、小さく深い窓、まばらな灯り
+      const block = (x0, y0, w, hh, d, fl, k) => {
+        side(x0 + w, y0, d, hh); face(x0, y0, w, hh, k); roof(x0, y0, w, d);
+        const col = Math.max(5, w * 0.13), n = Math.max(1, Math.floor((hh - 6) / fl)), wn = Math.max(2, Math.floor((w - col * 2) / 9.5)), gx = (w - col * 2) / wn;
+        for (let f = 0; f < n; f++) {
+          const yy = y0 + 5 + f * fl; for (let m = 0; m < wn; m++) { const wx = x0 + col + gx * (m + 0.24), ww = gx * 0.52, wh = fl * 0.42; if (r() < 0.07) continue; x.fillStyle = 'rgba(10,8,14,.92)'; x.fillRect(wx, yy + fl * 0.2, ww, wh); x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(wx - 0.8, yy + fl * 0.2 - 1.2, ww + 1.6, 1.4); if (r() < 0.1) { x.fillStyle = r() < 0.7 ? 'rgba(255,190,104,.95)' : 'rgba(228,214,170,.8)'; x.fillRect(wx + 0.5, yy + fl * 0.2 + 0.6, ww - 1, wh - 1); } else { x.fillStyle = rgba(sky, 0.2); x.fillRect(wx + 0.5, yy + fl * 0.2 + wh * 0.55, ww * 0.4, wh * 0.35); } x.fillStyle = rgba(mix(con, p.sun, 0.2), 0.7); x.fillRect(wx - 0.8, yy + fl * 0.2 + wh, ww + 1.6, 1.1); if (r() < 0.07) { x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(wx, yy + fl * 0.2 + wh + 1.4, ww, 5); x.fillStyle = rgba(shade([150, 148, 142], 0.25)); x.fillRect(wx - 0.4, yy + fl * 0.2 + wh + 0.6, ww, 4.2); } }
+          for (let m = 0; m < 2; m++) { x.fillStyle = 'rgba(8,8,12,.6)'; x.beginPath(); x.moveTo(x0 + w + d * (0.2 + m * 0.4), yy + fl * 0.2 - d * (0.1 + m * 0.2)); x.lineTo(x0 + w + d * (0.42 + m * 0.4), yy + fl * 0.2 - d * (0.21 + m * 0.2)); x.lineTo(x0 + w + d * (0.42 + m * 0.4), yy + fl * 0.6 - d * (0.21 + m * 0.2)); x.lineTo(x0 + w + d * (0.2 + m * 0.4), yy + fl * 0.6 - d * (0.1 + m * 0.2)); x.fill(); }
+          if (f % 4 === 3) ledge(x0, yy + fl - 2.4, w, d, 3.2);
+        }
+        for (const cx of [x0, x0 + w - col]) { const q = x.createLinearGradient(cx, 0, cx + col, 0); q.addColorStop(0, rgba(shade(con, 0.42 + k))); q.addColorStop(0.72, rgba(mix(con, p.sun, 0.12))); q.addColorStop(1, rgba(shade(con, 0.5))); x.fillStyle = q; x.fillRect(cx, y0, col, hh); for (let f = 0; f < hh; f += 13) { x.fillStyle = 'rgba(8,6,10,.3)'; x.fillRect(cx, y0 + f, col, 0.8); } }
+        ledge(x0 - 1, y0, w + 2, d, 4.5);
+      };
+      const X0 = 9, W0 = 74, D = 15, fl = 15; let top = TOP, tx = X0 + 40;
+      if (kind === 0) { const a = Math.min(h * 0.24, 110), q = Math.min(h * 0.56, 300); block(X0 + 13, TOP, W0 - 26, h, D * 0.7, fl, 0.02); block(X0 + 6, TOP + a, W0 - 12, h - a, D * 0.85, fl, 0); block(X0, TOP + q, W0, h - q, D, fl, 0); }
+      else if (kind === 1) { block(X0, TOP, W0, h, D, fl * 0.86, 0.03); for (let f = 1; f < h / 70; f++) ledge(X0 - 1, TOP + f * 70, W0 + 2, D, 7); }
+      else if (kind === 2) { block(X0 + 8, TOP + 10, W0 - 16, h - 10, D, fl, 0.03); for (const q of [X0 + 4, X0 + W0 - 9]) { x.fillStyle = rgba(shade(con, 0.6)); x.fillRect(q, TOP - 2, 5, h + 2); x.fillStyle = rgba(mix(con, p.sun, 0.3), 0.7); x.fillRect(q + 4, TOP - 2, 1, h + 2); } x.strokeStyle = 'rgba(26,18,18,.85)'; x.lineWidth = 2.2; for (let y = TOP; y < base - 50; y += 52) { x.beginPath(); x.moveTo(X0 + 7, y); x.lineTo(X0 + W0 - 7, y + 48); x.moveTo(X0 + W0 - 7, y); x.lineTo(X0 + 7, y + 48); x.stroke(); } }
+      else { const q = Math.min(h * 0.2, 90); block(X0, TOP + q, W0, h - q, D, fl, 0); for (const [cx, hh, w] of [[X0 + 14, q + 24, 13], [X0 + 36, q + 8, 11]]) { const g2 = x.createLinearGradient(cx, 0, cx + w, 0); g2.addColorStop(0, rgba(shade(con, 0.6))); g2.addColorStop(0.7, rgba(mix(con, p.sun, 0.2))); g2.addColorStop(1, rgba(shade(con, 0.4))); x.fillStyle = g2; x.fillRect(cx, TOP + q - hh, w, hh); x.fillStyle = 'rgba(120,44,30,.8)'; x.fillRect(cx, TOP + q - hh + 6, w, 4); x.fillRect(cx, TOP + q - hh + 14, w, 4); x.fillStyle = 'rgba(10,8,10,.9)'; x.fillRect(cx - 1, TOP + q - hh - 1, w + 2, 2.6); } top = TOP + q; tx = X0 + 60; }
+      // 屋上：給水塔・鉄骨・室外機
+      { const t0 = top, k = kind === 0 ? X0 + 28 : tx, dk = rgba(shade(con, 0.68)); x.strokeStyle = 'rgba(22,16,18,.95)'; x.lineWidth = 1.6; if (kind !== 2) { x.beginPath(); for (const v of [-8, 0, 8]) { x.moveTo(k + v, t0 - 3); x.lineTo(k + v * 0.9, t0 - 17); } x.moveTo(k - 8, t0 - 4); x.lineTo(k + 8, t0 - 15); x.stroke(); const g2 = x.createLinearGradient(k - 10, 0, k + 10, 0); g2.addColorStop(0, dk); g2.addColorStop(0.7, rgba(mix([134, 92, 66], p.sun, 0.25))); g2.addColorStop(1, dk); x.fillStyle = g2; x.fillRect(k - 10, t0 - 36, 20, 20); x.beginPath(); x.moveTo(k - 11, t0 - 36); x.lineTo(k, t0 - 43); x.lineTo(k + 11, t0 - 36); x.fill(); if (p.snow > 0.05) { x.strokeStyle = `rgba(250,252,255,${0.9 * p.snow})`; x.lineWidth = 2; x.beginPath(); x.moveTo(k - 10, t0 - 37); x.lineTo(k, t0 - 43); x.lineTo(k + 10, t0 - 37); x.stroke(); } }
+        else { x.lineWidth = 1.9; const a0 = X0 + 22, a1 = X0 + 52; x.beginPath(); x.moveTo(a0, t0 + 6); x.lineTo(a0 + 9, t0 - 62); x.moveTo(a1, t0 + 6); x.lineTo(a1 - 9, t0 - 62); x.stroke(); x.lineWidth = 1.1; x.beginPath(); for (let v = 0; v < 6; v++) { const y = t0 + 4 - v * 11, e = 9 * v / 6; x.moveTo(a0 + e, y); x.lineTo(a1 - e - 1.5, y - 11); x.moveTo(a1 - e, y); x.lineTo(a0 + e + 1.5, y - 11); x.moveTo(a0 + e, y); x.lineTo(a1 - e, y); } x.stroke(); x.fillStyle = dk; x.fillRect(a0 + 7, t0 - 66, 16, 5); }
+        for (let m = 0; m < 3; m++) { const ux = X0 + 18 + m * 9 + (kind === 0 ? 14 : 0); if (kind === 3 || Math.abs(ux - k) < 14) continue; x.fillStyle = rgba(shade([140, 138, 132], 0.3)); x.fillRect(ux, t0 - 10, 7, 7); x.fillStyle = 'rgba(10,8,10,.8)'; x.beginPath(); x.arc(ux + 3.5, t0 - 6.5, 2.2, 0, TAU); x.fill(); } }
+      // 汚れ：雨だれ・さび・ひび。描いた所の上だけに
+      x.globalCompositeOperation = 'source-atop'; const G2 = 28 + h / 9;
+      for (let i = 0; i < G2; i++) { const px = X0 + W0 * r(), py = TOP + (h * 0.92) * r(), l = 14 + 60 * r(), q = x.createLinearGradient(0, py, 0, py + l), rust = r() < 0.24; q.addColorStop(0, rust ? 'rgba(124,56,28,.5)' : 'rgba(14,10,14,.42)'); q.addColorStop(1, 'rgba(14,10,14,0)'); x.fillStyle = q; x.fillRect(px, py, 0.8 + 2.6 * r(), l); }
+      for (let i = 0; i < 5 + h / 90; i++) { let px = X0 + W0 * r(), py = TOP + h * r(); x.strokeStyle = 'rgba(8,6,10,.62)'; x.lineWidth = 0.9; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 5; k++) { px += (r() - 0.5) * 9; py += 5 + 8 * r(); x.lineTo(px, py); } x.stroke(); }
+      for (let i = 0; i < 40; i++) { const px = X0 + W0 * r(), py = TOP + h * r(), rr = 6 + 16 * r(), q = x.createRadialGradient(px, py, 0, px, py, rr); q.addColorStop(0, r() < 0.6 ? 'rgba(10,8,14,.2)' : rgba(mix(con, p.sun, 0.3), 0.14)); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(px - rr, py - rr, rr * 2, rr * 2); }
+      { const q = x.createLinearGradient(0, base - 34, 0, base); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, rgba(mix([20, 14, 16], p.grassD, 0.35), 0.7)); x.fillStyle = q; x.fillRect(0, base - 34, 110, 36); }
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = rgba(shade(con, 0.52)); x.fillRect(X0 - 5, base - 15, W0 + 8, 15); x.fillStyle = rgba(mix(shade(con, 0.2), p.sun, 0.2)); x.fillRect(X0 - 5, base - 15, W0 + 8, 1.4); x.fillStyle = rgba(shade(mix(con, p.sun, 0.2), 0.3)); x.beginPath(); x.moveTo(X0 + W0 + 3, base - 15); x.lineTo(X0 + W0 + D + 5, base - 23); x.lineTo(X0 + W0 + D + 5, base - 7); x.lineTo(X0 + W0 + 3, base); x.fill(); // 下の太い土台
+      o.top = TOP; o.kind = kind; return o;
+    });
+  }
+  // 足もとの、つぶれた草（冬は、踏まれた雪）
+  function trodArt(b, sea, hs) {
+    return art(`bg:${b.seed}:${sea}:${sea === 0 ? 0 : hs}`, () => { const o = mkc(150, 40, 1.35), x = o.x, r = rng(b.seed + 5), p = seasonPal(sea, hs); for (let i = 0; i < 420; i++) { const px = 8 + 134 * r(), edge = Math.abs(px - 75) / 67, py = 14 + 16 * r() * (1 - edge * 0.6), out = (px - 75) / 67, a = -Math.PI / 2 + out * 1.25 + (r() - 0.5) * 0.7; const c0 = p.snow > 0.05 ? mix(mix(p.grass, [250, 252, 255], p.snow), [150, 160, 190], 0.45 * r()) : mix(r() < 0.5 ? shade(p.grassD, 0.3) : p.grass, p.sun, 0.12 * r()); stroke(x, px, py, a, 6 + 8 * r(), 1 + r(), rgba(c0), 0.9); } x.globalAlpha = 1; return o; });
+  }
   function drawBld(c, g, b, yOff, a, pal) {
     const p = Pz(g, b.u, b.z), s = 0.8 + 0.2 * b.z;
-    const bw = b.w * g.w * s, bh = b.h * (g.yF - g.y0) * 0.78 * s;
-    const x = p.x - bw / 2, y = p.y - bh + yOff, sd = bw * 0.16;
-    c.globalAlpha = a;
-    if (!yOff) { c.fillStyle = 'rgba(8,10,12,0.35)'; c.beginPath(); c.ellipse(p.x + bw * 0.25, p.y + 1, bw * 0.85, bw * 0.12, 0, 0, TAU); c.fill(); }
-    const lt = pal.light;
-    // 側面と屋上
-    c.fillStyle = rgba(mix([44, 46, 52], lt, 0.04));
-    c.beginPath(); c.moveTo(x + bw, y); c.lineTo(x + bw + sd, y - sd * 0.5); c.lineTo(x + bw + sd, y + bh - sd * 0.5); c.lineTo(x + bw, y + bh); c.closePath(); c.fill();
-    c.fillStyle = rgba(mix([132, 136, 144], lt, 0.12));
-    c.beginPath(); c.moveTo(x, y); c.lineTo(x + sd, y - sd * 0.5); c.lineTo(x + bw + sd, y - sd * 0.5); c.lineTo(x + bw, y); c.closePath(); c.fill();
-    // 正面
-    let gr = c.createLinearGradient(x, y, x + bw, y + bh);
-    gr.addColorStop(0, rgba(mix([118, 122, 130], lt, 0.1))); gr.addColorStop(1, 'rgb(58,61,68)');
-    c.fillStyle = gr; c.fillRect(x, y, bw, bh);
-    // 雨だれのしみ
-    c.fillStyle = 'rgba(20,22,26,0.12)';
-    for (let i = 0; i < 3; i++) { const sx = x + bw * hash3(b.seed, i, 7); c.fillRect(sx, y + 2, Math.max(1, bw * 0.03), bh * (0.3 + 0.5 * hash3(b.seed, i, 9))); }
-    // 窓
-    const ww = Math.max(1.2, bw * 0.1), wh = Math.max(1.6, ww * 1.3), gx = ww * 2.1, gy = wh * 1.9;
-    const cols = Math.max(1, Math.floor((bw - ww) / gx)), rows = Math.max(1, Math.floor((bh - wh * 1.5) / gy));
-    const ox = x + (bw - (cols - 1) * gx - ww) / 2;
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const on = hash3(b.seed, i, j) < 0.42, wx = ox + i * gx, wy = y + wh * 0.9 + j * gy;
-      c.fillStyle = on ? 'rgba(255,214,150,0.92)' : 'rgba(30,34,42,0.85)';
-      c.fillRect(wx, wy, ww, wh);
+    const bw = b.w * g.w * s, bh = b.h * (g.yF - g.y0) * 0.78 * s, k = bw / 78, h = Math.round(clamp(bh / k, 150, 900) / 10) * 10, ky = bh / h, y = p.y + yOff;
+    if (!yOff) { // 影：木と同じ向き（太陽と反対の、手前の左）へ
+      c.save(); c.translate(p.x, p.y); const q = c.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, 'rgba(20,14,36,.55)'); q.addColorStop(0.55, 'rgba(20,14,36,.34)'); q.addColorStop(1, 'rgba(20,14,36,0)'); c.fillStyle = q; c.save(); c.translate(-bw * 0.5, bw * 0.05); c.rotate(-0.05); c.scale(bw * 1.25, bw * 0.17); c.beginPath(); c.arc(0, 0, 1, 0, TAU); c.fill(); c.restore(); c.restore();
     }
-    c.globalCompositeOperation = 'lighter';
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) if (hash3(b.seed, i, j) < 0.42 && (i + j) % 2 === 0) dot(c, [255, 196, 120], ox + i * gx + ww / 2, y + wh * 1.4 + j * gy, ww * 2.4, 0.22 * a);
-    c.globalCompositeOperation = 'source-over';
-    // 屋上の柵とアンテナ
-    c.strokeStyle = 'rgba(30,32,36,0.8)'; c.lineWidth = 1;
-    if (b.roof > 0.5) { c.beginPath(); c.moveTo(x + bw * 0.7, y - sd * 0.3); c.lineTo(x + bw * 0.7, y - sd * 0.3 - bh * 0.12); c.stroke(); }
-    c.globalAlpha = 1;
-    return { top: y - sd * 0.5, x: p.x + sd * 0.5 };
+    b.lastH = h;
+    blend(c, (sea, hs) => { const o = bldArt(b, h, sea, hs); c.drawImage(o.c, p.x - (46 * k), y - (h + o.top) * ky, o.w * k, o.h * ky); });
+    if (!yOff) blend(c, (sea, hs) => { const o = trodArt(b, sea, hs); c.drawImage(o.c, p.x - bw * 0.86, p.y - bw * 0.27, bw * 1.72, bw * 0.4); });
+    (S.bldR = S.bldR || []).push([p.x - bw * 0.52, y - bh, bw * 1.2, bh]);
+    return { top: y - bh - 40 * ky, x: p.x };
   }
   function drawSprout(c, g, sp) {
     const p = Pz(g, sp.u, sp.z), s = p.s, k = ease(sp.t);
@@ -504,7 +529,9 @@
     drawRoom(c, g, roomA);
     if (g.w < 2) return;
     c.save(); hull(c, g); c.clip();
-    drawBackdrop(c, g, pal);
+    drawBackdrop(c, g, pal); S.bldR = [];
+    // 夏の熱の光は、ビルと木のうしろに（前に重ねると、ビルが透けて見える）
+    if (pal.hot > 0 && pal.wS > 0) { c.globalCompositeOperation = 'lighter'; dot(c, [255, 90, 40], g.cx, g.yB, g.w * 0.7, 0.22 * pal.hot * pal.wS); c.globalCompositeOperation = 'source-over'; }
     const items = [];
     for (const t of S.trees) if (t.g) items.push({ z: t.z, f: () => drawTree(c, g, t, pal) });
     for (const b of S.blds) items.push({ z: b.z + 0.001, f: () => drawBld(c, g, b, 0, 1, pal) });
@@ -514,9 +541,6 @@
     drawParts(c, g, pal);
     // 夏の熱
     if (pal.hot > 0 && pal.wS > 0) {
-      c.globalCompositeOperation = 'lighter';
-      dot(c, [255, 90, 40], g.cx, g.yB, g.w * 0.7, 0.22 * pal.hot * pal.wS);
-      c.globalCompositeOperation = 'source-over';
       c.fillStyle = `rgba(150,30,10,${(0.16 * pal.hot * pal.wS).toFixed(3)})`; c.fillRect(g.x0, g.by0, g.w, g.y1 - g.by0);
     }
     c.restore();
@@ -549,8 +573,11 @@
       const sz = sizes[i] * M * (port ? 0.1 : 0.085) * R(0.94, 1.06);
       const spots = [];
       for (let k = 0; k < 8; k++) spots.push({ x: R(-0.4, 0.4), y: R(-0.4, 0.4), r: R(0.1, 0.24), t0: R(0, 0.55) });
-      S.dice.push({ i, sz, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rot: R(-0.4, 0.4), vr: 0, face: 1 + Math.floor(Math.random() * 6), final: 1 + Math.floor(Math.random() * 6), ft: 0, hand: i === 3 ? 1 : i, held: true, settled: false, spots, rk: 0, gone: false });
+      S.dice.push({ i, sz, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rot: R(-0.4, 0.4), vr: 0, face: 1 + Math.floor(Math.random() * 6), final: 1 + Math.floor(Math.random() * 6), p: 0, next: 0, way: 1, done: false, hand: i === 3 ? 1 : i, held: true, settled: false, spots, rk: 0, gone: false });
     }
+    // このページを開いて最初の1回は、合計が必ず偶数になり、「箱を作る・作らない」を選べる。2回目からは、出た目しだい
+    if (S.diceN === 0 && S.dice.reduce((a, d) => a + d.final, 0) % 2) { const d = S.dice[0]; d.final = d.final === 6 ? 5 : d.final + 1; }
+    S.diceN++;
     emit('hands');
   }
   function handPose(h) {
@@ -589,10 +616,16 @@
       const [hx, hy] = heldPos(h, pose, idx === 3 ? 1 : 0);
       const gy = H * (H > W * 1.15 ? 0.64 : 0.66) + R(-0.025, 0.04) * H;
       const tx = W / 2 + (idx - (n - 1) / 2) * M * 0.15 * (idx === 0 ? 0.6 : 1) + R(-1, 1) * M * 0.02;
-      d.held = false; d.x = hx; d.y = gy; d.z = Math.max(6, gy - hy);
+      d.held = false; d.done = false; d.p = 0; d.next = turnTo(d, false); d.x = hx; d.y = gy; d.z = Math.max(6, gy - hy);
       d.vx = (tx - hx) * R(1.25, 1.45); d.vy = R(-1, 1) * M * 0.04; d.vz = M * R(0.3, 0.7); d.vr = R(-1, 1) * 11;
     });
     emit('throw');
+  }
+  // 転がったあとに上へ来る目。となりの面だけ（裏の面へは、いちどに変わらない）。toFinal：止まる目へ向かう
+  function turnTo(d, toFinal) {
+    if (toFinal && d.final !== d.face && d.final !== 7 - d.face) return d.final;
+    let f; do f = 1 + Math.floor(Math.random() * 6); while (f === d.face || f === 7 - d.face || (!toFinal && f === d.final));
+    return f;
   }
   function updateDice(dt) {
     const M = S.M, gr = M * 5.2;
@@ -606,9 +639,15 @@
       }
       if (d.z === 0) { const fr = Math.exp(-3.4 * dt); d.vx *= fr; d.vy *= fr; d.vr *= Math.exp(-4.5 * dt); }
       d.x = clamp(d.x, Math.max(d.sz, S.W * 0.1), Math.min(S.W - d.sz, S.W * 0.9)); d.y = clamp(d.y, S.H * 0.52, S.H * 0.84);
-      const moving = d.z > 0.5 || Math.hypot(d.vx, d.vy) > M * 0.035 || Math.abs(d.vr) > 0.7;
-      if (moving) { d.settled = false; d.ft -= dt; if (d.ft <= 0) { d.ft = R(0.05, 0.09); let f = d.face; while (f === d.face) f = 1 + Math.floor(Math.random() * 6); d.face = f; } }
-      else if (!d.settled) { d.settled = true; d.face = d.final; d.vx = d.vy = d.vr = 0; emit('settle'); }
+      // ころがり：体ごと1面ずつ倒れて、となりの目が上に来る。遅くなってきたら、止まる目へ向けて倒れ、倒れきった所で止まる（止まってから目が変わることはない）
+      const v = Math.hypot(d.vx, d.vy), slow = d.z === 0 && v < M * 0.42;
+      if (!d.done) {
+        d.settled = false;
+        if (d.p === 0) d.way = d.vx * Math.cos(d.rot) + d.vy * Math.sin(d.rot) < 0 ? -1 : 1;
+        d.p += dt * clamp(v / d.sz * 1.05 + (d.z > 0.5 ? 3 : 0), 2.3, 9);
+        if (d.p >= 1) { d.face = d.next; d.p = 0; if (slow && d.face === d.final) { d.done = true; d.vx *= 0.35; d.vy *= 0.35; d.vr *= 0.35; emit('settle'); } else d.next = turnTo(d, slow); }
+        else if (d.z === 0 && v < d.sz * 1.7) { const w = v || 1, g = d.sz * 1.7 / w; d.vx = v ? d.vx * g : d.sz * 1.7 * d.way; d.vy *= g; } // 倒れているあいだは、そのぶん前へ進む
+      } else if (!d.settled && v < M * 0.02 && Math.abs(d.vr) < 0.25) { d.settled = true; d.vx = d.vy = d.vr = 0; }
     }
     // 重ならないように
     for (let i = 0; i < S.dice.length; i++) for (let j = i + 1; j < S.dice.length; j++) {
@@ -771,35 +810,39 @@
     dot(c, [190, 200, 230], x, yy, sz * 1.5, 0.08 * a * (1 - rk));
     c.globalCompositeOperation = 'source-over';
     c.save(); c.translate(x, yy + sz * rk * 0.1); c.scale(1 + rk * 0.14, 1 - rk * 0.2);
-    const dep = sz * 0.26, moving = ground && !d.settled && !d.held;
-    const oa = moving ? d.rot * 1.7 : Math.PI / 2;
-    const ox = Math.cos(oa) * dep * (moving ? 0.6 : 0.15), oy = Math.max(Math.sin(oa), 0.35) * dep;
+    // 転がりのとちゅう：真上から見た立方体。倒れていく面（ww1）と、上がってくる面（ww2）の幅
+    const tip = ground && !d.held && d.p > 0 ? d.p * Math.PI / 2 : 0, ww1 = Math.cos(tip), ww2 = Math.sin(tip), wide = ww1 + ww2;
+    const dep = sz * 0.26, ox = 0, oy = dep;
     const ivory = mix(mix([244, 236, 218], [196, 170, 92], ease(rk * 1.6)), [78, 66, 34], ease((rk - 0.45) * 1.8));
     // 側面（立体の厚み）
     for (const k of [1, 0.84, 0.68, 0.52, 0.36]) {
       c.save(); c.translate(ox * k, oy * k); c.rotate(rot);
-      rrect(c, -sz / 2, -sz / 2, sz, sz, sz * (0.2 + rk * 0.15));
+      rrect(c, -sz * wide / 2, -sz / 2, sz * wide, sz, sz * (0.2 + rk * 0.15));
       c.fillStyle = rgba(shade(ivory, 0.42 - k * 0.12), a); c.fill(); c.restore();
     }
     // 上の面
     c.rotate(rot);
-    rrect(c, -sz / 2, -sz / 2, sz, sz, sz * (0.2 + rk * 0.15));
-    const gr = c.createRadialGradient(-sz * 0.22, -sz * 0.25, sz * 0.05, 0, 0, sz * 0.78);
-    gr.addColorStop(0, rgba(lit(ivory, 0.25), a)); gr.addColorStop(0.6, rgba(ivory, a)); gr.addColorStop(1, rgba(shade(ivory, 0.25), a));
-    c.fillStyle = gr; c.fill();
-    c.strokeStyle = rgba(lit(ivory, 0.4), 0.35 * a); c.lineWidth = Math.max(0.6, sz * 0.025); c.stroke();
-    // 目（くぼみ）
-    const face = d.face;
-    for (const p of PIPS[face]) {
-      const r = sz * (face === 1 ? 0.15 : 0.085) * (1 + rk * 0.45), qx = p[0] * sz * 0.27, qy = p[1] * sz * 0.27;
-      const red = face === 1;
-      const g2 = c.createRadialGradient(qx - r * 0.2, qy - r * 0.2, r * 0.1, qx, qy, r);
-      const c0 = red ? mix([150, 14, 26], [70, 50, 20], rk) : mix([16, 8, 10], [44, 34, 14], rk), c1 = red ? mix([80, 6, 14], [50, 36, 14], rk) : mix([46, 30, 30], [60, 48, 22], rk);
-      g2.addColorStop(0, rgba(c0, a)); g2.addColorStop(0.75, rgba(c1, a)); g2.addColorStop(1, rgba(c1, 0.2 * a));
-      c.fillStyle = g2; c.beginPath(); c.arc(qx, qy, r * (1 + rk * 0.3), 0, TAU); c.fill();
-      c.strokeStyle = rgba([255, 250, 240], 0.3 * a * (1 - rk)); c.lineWidth = Math.max(0.5, r * 0.18);
-      c.beginPath(); c.arc(qx, qy, r * 0.82, 0.2, 1.4); c.stroke();
-    }
+    const top = (face, dim) => {
+      rrect(c, -sz / 2, -sz / 2, sz, sz, sz * (0.2 + rk * 0.15));
+      const gr = c.createRadialGradient(-sz * 0.22, -sz * 0.25, sz * 0.05, 0, 0, sz * 0.78);
+      gr.addColorStop(0, rgba(lit(ivory, 0.25), a)); gr.addColorStop(0.6, rgba(ivory, a)); gr.addColorStop(1, rgba(shade(ivory, 0.25), a));
+      c.fillStyle = gr; c.fill();
+      c.strokeStyle = rgba(lit(ivory, 0.4), 0.35 * a); c.lineWidth = Math.max(0.6, sz * 0.025); c.stroke();
+      // 目（くぼみ）
+      for (const p of PIPS[face]) {
+        const r = sz * (face === 1 ? 0.15 : 0.085) * (1 + rk * 0.45), qx = p[0] * sz * 0.27, qy = p[1] * sz * 0.27;
+        const red = face === 1;
+        const g2 = c.createRadialGradient(qx - r * 0.2, qy - r * 0.2, r * 0.1, qx, qy, r);
+        const c0 = red ? mix([150, 14, 26], [70, 50, 20], rk) : mix([16, 8, 10], [44, 34, 14], rk), c1 = red ? mix([80, 6, 14], [50, 36, 14], rk) : mix([46, 30, 30], [60, 48, 22], rk);
+        g2.addColorStop(0, rgba(c0, a)); g2.addColorStop(0.75, rgba(c1, a)); g2.addColorStop(1, rgba(c1, 0.2 * a));
+        c.fillStyle = g2; c.beginPath(); c.arc(qx, qy, r * (1 + rk * 0.3), 0, TAU); c.fill();
+        c.strokeStyle = rgba([255, 250, 240], 0.3 * a * (1 - rk)); c.lineWidth = Math.max(0.5, r * 0.18);
+        c.beginPath(); c.arc(qx, qy, r * 0.82, 0.2, 1.4); c.stroke();
+      }
+      if (dim > 0) { rrect(c, -sz / 2, -sz / 2, sz, sz, sz * (0.2 + rk * 0.15)); c.fillStyle = `rgba(40,28,18,${(dim * a).toFixed(3)})`; c.fill(); }
+    };
+    if (!tip) top(d.face, 0);
+    else for (const [face, w, at, dim] of [[d.next, ww2, -ww1 / 2, 0.42 * ww1], [d.face, ww1, ww2 / 2, 0.42 * ww2]]) { if (w < 0.03) continue; c.save(); c.translate(at * sz * d.way, 0); c.scale(w, 1); top(face, dim); c.restore(); }
     // 腐り：かびの斑点
     if (rk > 0) {
       for (const sp of d.spots) {
@@ -890,7 +933,7 @@
     hidePick();
     S.phase = 'rot'; S.pt = 0; S.splat = false; S.stains = []; S.drops = []; S.endShown = false; S.shake = 0;
     S.flies = [];
-    for (let i = 0; i < 4; i++) S.flies.push({ ph: R(0, TAU), f1: R(1.1, 2.2), f2: R(1.4, 2.6), rx: R(0.1, 0.22), ry: R(0.05, 0.12) });
+    for (let i = 0; i < 7; i++) S.flies.push({ ph: R(0, TAU), f1: R(1.0, 2.2), f2: R(1.3, 2.6), rx: R(0.12, 0.32), ry: R(0.06, 0.18) }); // 7ひき。まわりを少し広く飛ぶ
     S.mold = [];
     for (let i = 0; i < 140; i++) S.mold.push({ x: Math.random(), y: Math.random(), th: Math.random(), s: R(0.5, 1.6) });
     emit('rot');
@@ -1067,7 +1110,7 @@
     if (!MG) return; const eco = quality === 'eco', rot = S.phase === 'rot', dice = S.phase === 'dice' || S.phase === 'choose' || S.phase === 'odd';
     MG.pass(c, S.T, { dark: rot ? 0.2 : dice ? 0.1 : 0.1, gain: rot ? 0.42 : dice ? 0.4 : 0.26, eco, dpr: S.dpr });
     if (S.phase === 'garden' && S.plate) { c.font = S.plate[1]; c.fillStyle = 'rgba(30,16,4,.95)'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.plate[0], S.plate[2], S.plate[3]); c.textAlign = 'start'; c.textBaseline = 'alphabetic'; } // 札の文字は、粒の上からもう一度
-    if (S.phase === 'garden' || S.phase === 'build') { const g = geo(); MG.twinkle(c, S.T, [g.x0, g.by0, g.w, g.y1 - g.by0], eco ? 50 : 190, { size: g.w / 900 + 0.3, a: 0.85 }); MG.twinkle(c, S.T + 40, [0, 0, S.W, S.H], eco ? 24 : 80, { a: 0.3 }); }
+    if (S.phase === 'garden' || S.phase === 'build') { const g = geo(); c.save(); if (S.bldR && S.bldR.length) { for (const q of S.bldR) { c.beginPath(); c.rect(0, 0, S.W, S.H); c.rect(q[0], q[1], q[2], q[3]); c.clip('evenodd'); } } MG.twinkle(c, S.T, [g.x0, g.by0, g.w, g.y1 - g.by0], eco ? 50 : 190, { size: g.w / 900 + 0.3, a: 0.85 }); c.restore(); /* きらめきは、ビルの上には重ねない */ MG.twinkle(c, S.T + 40, [0, 0, S.W, S.H], eco ? 24 : 80, { a: 0.3 }); }
     else if (dice) MG.twinkle(c, S.T, [0, 0, S.W, S.H], eco ? 24 : 90, { a: 0.4 });
   }
 

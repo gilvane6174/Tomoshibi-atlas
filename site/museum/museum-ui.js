@@ -62,6 +62,14 @@
         if (D.readyState === 'complete') setTimeout(check, 0); else window.addEventListener('load', check);
       }
     }
+    // 入るか迷ったときのために、相談先への小さなリンクを、選ぶボタンの下に置く
+    const box = gate.querySelector('.gate-box');
+    if (box && !box.querySelector('.gate-help')) {
+      const p = D.createElement('p'), a = D.createElement('a');
+      p.className = 'gate-help'; a.href = EN ? '../../safety.en.html' : '../../safety.html';
+      a.textContent = EN ? 'If things feel hard: places to talk (Tomoshibi Atlas)' : 'つらいときに話せる窓口（ともしびアトラス）';
+      p.append(a); box.append(p);
+    }
     // ゲートのどこに触れても入れる（音なしで）。中のリンク・ボタンはそのまま動く
     const quietEnter = () => gateEnter || $('goMute') || $('playSilent');
     gate.addEventListener('click', (e) => {
@@ -81,6 +89,7 @@
   let askOpen = false;
   function askSound() {
     if (hasOwnSoundGate || askOpen || $('soundAsk')) return;
+    if (B.classList.contains('no-gl')) return; // 絵を出せない端末では、文章に窓が重なるので、たずねない（音は、メニューの「音」から出せる）
     if (gateUsed || gateVisible() || B.classList.contains('gated')) return;
     const b = bgmBtn();
     if (!b || b.disabled || bgmIsOn(b)) return;
@@ -102,7 +111,9 @@
     no.type = 'button'; no.className = 'mu-ask-no'; no.textContent = EN ? 'Without sound' : '音なしで見る';
     row.appendChild(yes); row.appendChild(no);
     if (window.MuQ) card.appendChild(window.MuQ.picker()); // 画質（軽い・ふつう・きれい）
-    card.appendChild(h); card.appendChild(row); wrap.appendChild(card);
+    card.appendChild(h);
+    if (B.dataset.note) { const n = D.createElement('p'); n.className = 'mu-ask-n'; n.textContent = B.dataset.note; card.appendChild(n); } // その部屋だけの、短い注意
+    card.appendChild(row); wrap.appendChild(card);
     B.appendChild(wrap);
     B.classList.add('ask-open');
     const done = (withSound) => {
@@ -155,14 +166,16 @@
     how.insertBefore(close, how.firstChild);
     how.classList.add('how-tap');
     const setHow = (on) => { how.hidden = !on; hb.setAttribute('aria-expanded', on ? 'true' : 'false'); B.classList.toggle('how-open', on); if (on) { setMenu(false, true); close.focus(); } };
+    // 閉じたあと：ボタンがメニューの中に隠れているときは、メニューのボタンへ戻す
+    const back = () => { const m = $('menuBtn') || D.querySelector('.mu-menu-btn'), to = hb.getClientRects().length ? hb : m; try { if (to) to.focus({ preventScroll: true }); } catch (er) { } };
     hb.addEventListener('click', () => setHow(how.hidden));
-    close.addEventListener('click', (e) => { e.stopPropagation(); setHow(false); hb.focus(); });
+    close.addEventListener('click', (e) => { e.stopPropagation(); setHow(false); back(); });
     // 説明のどこに触れても閉じる（中のリンクはそのまま開く）
     how.addEventListener('click', (e) => {
       if (how.hidden) return;
       const t = e.target;
       setHow(false);
-      if (!(t && t.closest && t.closest('a'))) { try { hb.focus({ preventScroll: true }); } catch (er) { } }
+      if (!(t && t.closest && t.closest('a'))) { back(); }
     });
     // 外側に触れても閉じる
     D.addEventListener('pointerdown', (e) => {
@@ -170,9 +183,29 @@
       if (how.contains(e.target) || hb.contains(e.target)) return;
       setHow(false);
     }, true);
-    D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !how.hidden) { setHow(false); hb.focus(); } });
+    D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !how.hidden) { setHow(false); back(); } });
     // 文字で見るを開いたら、仕掛けの説明は閉じる（重ならないように）
     const tb = $('textBtn'); if (tb) tb.addEventListener('click', () => setHow(false));
+  }
+
+  // ---- 「文字で見る」の閉じ方：右上の×・外側に触れる・Esc（どの部屋でも同じ。開け閉めの本体は、各部屋の「文字で見る」ボタン） ----
+  const textOpen = $('textBtn');
+  if (textBox && textOpen) {
+    const x = D.createElement('button'), s = D.createElement('span');
+    x.type = 'button'; x.className = 'text-close';
+    x.setAttribute('aria-label', EN ? 'Close' : '閉じる');
+    s.setAttribute('aria-hidden', 'true'); s.textContent = '×'; x.append(s);
+    textBox.prepend(x);
+    const isOpen = () => textOpen.getAttribute('aria-expanded') === 'true';
+    const shut = (focus) => {
+      if (!isOpen()) return;
+      textOpen.click();
+      if (focus) { const to = textOpen.getClientRects().length ? textOpen : $('menuBtn'); if (to) to.focus({ preventScroll: true }); }
+    };
+    x.addEventListener('click', (e) => { e.stopPropagation(); shut(true); });
+    D.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+    D.addEventListener('pointerdown', (e) => { const t = e.target; if (t && t.tagName === 'CANVAS') shut(false); }, true);
+    textOpen.addEventListener('click', () => { textBox.scrollTop = 0; });
   }
 
   // ---- メニュー（スマホ・タブレット） ----
@@ -196,7 +229,7 @@
   ctrl.addEventListener('click', (e) => {
     const t = e.target;
     if (!B.classList.contains('compact') || !t || t.tagName !== 'BUTTON') return;
-    if (t.id === 'speed' || t.id === 'bolt') return;
+    if (t.id === 'speed' || t.id === 'bolt' || t.id === 'bright') return;
     setTimeout(() => setMenu(false, true), 120);
   });
   D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && B.classList.contains('menu-open')) { setMenu(false, true); mb.focus(); } });
@@ -227,13 +260,13 @@
   // 題名をなるべく1行に収め、下の「← 吉岡美術館」などのリンクと重ならないようにする（2026-12-17 運用者の依頼）
   // 題名の右にある画面の部品（音や天気のボタンなど）にかからない幅に、文字の大きさだけを小さくして合わせる。
   // 小さくしすぎると読めないので 13px より小さくはしない（そのときは折り返し、下のリンクを題名の下へずらす）
-  const title = D.querySelector('.st-title'), th = title && title.querySelector('h1'), nav = D.querySelector('.st-nav');
+  const title = D.querySelector('.st-title, .ui.title'), th = title && title.querySelector('h1'), nav = D.querySelector('.st-nav, .br-nav');
   function fitTitle() {
     if (!th) return;
     th.style.fontSize = ''; th.style.whiteSpace = 'nowrap'; title.style.maxWidth = 'none';
     const tr = title.getBoundingClientRect();
     let right = window.innerWidth - 14;
-    for (const el of B.children) {
+    for (const el of D.querySelectorAll('body > :not(main), body > main > *')) {
       if (el === title || el === nav || el.contains(title) || el.tagName === 'CANVAS' || el.tagName === 'SCRIPT') continue;
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden' || !/fixed|absolute/.test(cs.position)) continue;
@@ -249,13 +282,16 @@
     }
     title.style.maxWidth = Math.max(120, avail) + 'px';
     if (nav) {
-      nav.style.top = '';
-      const tb = title.getBoundingClientRect().bottom, nt = nav.getBoundingClientRect().top;
-      if (nt < tb + 6) nav.style.top = Math.ceil(tb + 8) + 'px';
+      nav.style.top = Math.ceil(title.getBoundingClientRect().bottom + 8) + 'px'; // どの部屋でも、題名のすぐ下に同じ間をあけて置く
+      B.style.setProperty('--nav-b', Math.ceil(nav.getBoundingClientRect().bottom) + 'px'); // 左上のボタンの下に置くもの（窓辺の時刻など）の目安
     }
   }
   fitTitle();
   window.addEventListener('resize', fitTitle);
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitTitle);
   setTimeout(fitTitle, 400);
+  { const gt = D.getElementById('gate'); if (gt && window.MutationObserver) new MutationObserver(() => requestAnimationFrame(fitTitle)).observe(gt, { attributes: true, attributeFilter: ['hidden'] }); } // 確認の画面が閉じると、左上のボタンの位置が変わるので、測り直す
+
+  // 左下のボタン（.mu-corner）がある部屋：パソコンでは、下の操作の帯が1段でも2段でも、そのすぐ上に置く
+  if (D.querySelector('.mu-corner') && window.ResizeObserver) new ResizeObserver(() => { if (!B.classList.contains('compact')) B.style.setProperty('--ctrl-h', `${ctrl.offsetHeight}px`); }).observe(ctrl);
 })();

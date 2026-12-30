@@ -96,17 +96,17 @@ html.framed body > * { display: none !important; }
 html.framed body::before { content: "このページは、ほかのサイトの中では表示しません。ともしびアトラスを直接開いてください。 / Please open Tomoshibi Atlas directly."; display: block; padding: 32px 24px; color: #f1e7d4; font-size: 15px; line-height: 1.8; }
 
 /* 展示のまぶしさの注意（小さく） */
-.mu-caution { display: block; margin-top: 6px; font-size: 11px; line-height: 1.6; color: var(--text-faint, #8a96a8); letter-spacing: 0.02em; }
+.mu-caution { display: block; margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--text-faint, #8a96a8); letter-spacing: 0.02em; }
 
 /* 美術館の入口の言葉（情報は薬にも毒にもなる）。処方箋の紙のような小さな札 */
 .mu-dose { position: relative; margin: 6px auto 20px; padding: 16px 22px 14px; max-width: 560px; text-align: left;
   border: 1px solid rgba(190, 230, 150, 0.28); border-left: 3px solid rgba(206, 120, 210, 0.55); border-radius: 3px;
   background: linear-gradient(135deg, rgba(120, 190, 110, 0.06), rgba(170, 80, 170, 0.06)); }
-.mu-dose-label { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.3em; color: #b9dc93; }
+.mu-dose-label { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.3em; color: #b9dc93; }
 .mu-dose-main { margin: 0 0 8px; font-family: var(--mu-serif); font-size: 15.5px; line-height: 1.9; color: #efe6d6; }
 .museum .nb { white-space: nowrap; }
 .mu-dose-sub { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--mu-dim); }
-.mu-title-en { display: block; margin-top: 2px; font-size: 11px; letter-spacing: 0.45em; color: var(--mu-faint); }
+.mu-title-en { display: block; margin-top: 2px; font-size: 12px; letter-spacing: 0.45em; color: var(--mu-faint); }
 .mu-cp .mu-glow { width: 64%; border-radius: 47% 53% 44% 56%; }
 .mu-t1 .mu-glow { background: radial-gradient(circle at 44% 46%, rgba(196, 244, 120, 0.42), rgba(190, 70, 190, 0.22) 50%, transparent 72%); }
 .mu-t2 .mu-glow { background: radial-gradient(circle at 54% 50%, rgba(240, 96, 190, 0.40), rgba(80, 40, 150, 0.24) 50%, transparent 72%); animation-delay: -2s; }
@@ -132,7 +132,7 @@ html[lang="ja"] .mu-title-sub { letter-spacing: 0.6em; padding-left: 0.6em; }
     animation: mu-top-sway 4.8s ease-in-out infinite;
   }
   .to-top-arrow { font-size: 18px; line-height: 1; }
-  .to-top-text { font-size: 10.5px; letter-spacing: 0.08em; line-height: 1.2; }
+  .to-top-text { font-size: 12px; letter-spacing: 0.08em; line-height: 1.2; }
   .to-top:hover { animation-play-state: paused; border-color: rgba(196, 240, 138, 0.75); }
   .to-top:focus-visible { outline: 2px solid #c4f08a; outline-offset: 3px; }
 }
@@ -142,7 +142,7 @@ html[lang="ja"] .mu-title-sub { letter-spacing: 0.6em; padding-left: 0.6em; }
 /* 静寂の棟と毒の棟 */
 .mu-wing { margin: 10px auto 46px; }
 .mu-wing-h { margin: 0 0 6px; text-align: center; font-family: var(--mu-serif); font-weight: 400; font-size: 22px; letter-spacing: 0.4em; color: #efe6d6; }
-.mu-wing-h span { display: block; margin-top: 4px; font-family: inherit; font-size: 11px; letter-spacing: 0.4em; color: var(--mu-faint); }
+.mu-wing-h span { display: block; margin-top: 4px; font-family: inherit; font-size: 12px; letter-spacing: 0.4em; color: var(--mu-faint); }
 .mu-wing-lead { max-width: 660px; text-wrap: balance; margin: 0 auto 24px; text-align: center; font-size: 13.5px; line-height: 1.85; color: var(--mu-dim); }
 .mu-wing-quiet .mu-wing-h { color: #dfeee6; }
 .mu-wing-poison .mu-wing-h { color: #f0c8e6; }
@@ -310,3 +310,6 @@ html.light .mu-tab-q:is([aria-selected="true"], [aria-current]) { color: #2f4539
 html.light .mu-tab-p[aria-selected="true"] { color: #5c3358; border-color: #9a6c98; background: #f0e2ee; }
 html.light .museum .mu-warn { color: #54404f; background: #f8eff6; border-color: rgba(140, 90, 138, 0.45); }
 html.light .mu-warn strong { color: #6b3d67; }
+.mu-top .app-back { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--mu-line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: var(--mu-text); font: 400 18px/1 system-ui, sans-serif; cursor: pointer; }
+.mu-top .app-back:hover { border-color: rgba(226, 189, 127, 0.55); }
+.mu-top .app-back:focus-visible { outline: 2px solid var(--mu-focus); outline-offset: 3px; }

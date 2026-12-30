@@ -3,7 +3,7 @@
 // の手直し：鯨の頭の形、回らずに膨らんではじける動き、透明な小魚、立方体の平行投影、
 // 立方体の中の景色（小川・池）、画面全体の天気（雨・雪・星・雲）、英語版。
 // 粒を細かく多く（被写界深度・やわらかな光・奥行きのかすみ）、一本ずつ見分けられる木々（幹・枝・重なる樹冠）、
-// 水の立方体の中を泳ぐ鯨、画面の大きさに合わせた構図（スマホ・iPad）、触れると鯨がふり向いて歌う波紋、長押しで森が息を吸う、呼吸の光の輪。
+// 水の立方体の中を泳ぐ鯨、画面の大きさに合わせた構図（スマホ・iPad）、触れると鯨がふり向いて歌う波紋、長押しで森が息を吸う。
 (() => {
 'use strict';
 
@@ -81,6 +81,7 @@ const M4 = {
 /* ---------- WebGL の準備 ---------- */
 const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
 function noGL(msg) {
+  if (document.body.classList.contains('immersive')) immersion(false); // 操作を隠したままだと、戻るボタンも説明も見えない
   document.body.classList.add('fallback'); $('text').classList.add('show');
   $('textBody').textContent = msg;
   $('skip').classList.add('hide');
@@ -230,13 +231,19 @@ const VS_QUAD = `attribute vec2 aQ; varying vec2 vUv; void main(){ vUv=aQ*.5+.5;
 
 /* 背景：暗い深海・白い呼吸する壁・水中・青空（太陽は左上） */
 const FS_BG = `precision highp float; float sq(float x){return x*x;}  varying vec2 vUv;
-uniform vec3 uTop, uBot; uniform float uLand, uWall, uCaus, uTime, uBreath, uAspect, uGreyWall, uNightWall, uRip, uPulse, uSakura;
+uniform vec3 uTop, uBot; uniform float uLand, uWall, uCaus, uTime, uBreath, uAspect, uGreyWall, uNightWall, uRip, uPulse, uSakura, uToneK, uSeaW, uEve, uFire; uniform vec3 uToneA, uToneB;
 uniform vec4 uDrop[16];
 uniform vec2 uSolarUV; uniform float uSolar;
 uniform vec2 uPar; uniform float uBokeh; uniform vec3 uBokehCol;
 uniform float uWxRain, uWxSnow, uWxStars, uWxCloud, uWxSlant, uWxWind, uWxFlash, uWxClear, uConst, uMeteor, uWarp, uWxLeaf, uBolt, uBoltSeed, uBoltX, uBoltGrow;
 ${GLSL_COMMON}
 ${GLSL_SKY}
+// 夜の木立：丸い葉の房が重なってできる塊。p＝丘の線からの位置、n＝房の細かさ。x＝房の内側か、y＝月に照らされた明るさ
+vec2 grove(vec2 p,float n,float k,vec2 md){ vec2 o=vec2(0.,.0), q0=p*n; float lf=fbm(q0*3.1+k*7.), tx=fbm(q0*9.+k*3.); p+=(vec2(fbm(q0*1.9+31.),fbm(q0*1.9+57.))-.5)*.55/n; // lf・tx＝葉の細かなむら
+  for(int r=0;r<4;r++){ float fr=float(r); for(int j=-1;j<2;j++){ float id=floor(p.x*n+fr*.37)+float(j); vec2 s=vec2(id+k*13.,fr*7.+k); float a=h21(s),b=h21(s+3.7),c=h21(s+8.1), rd=(.50+.42*a)/n; vec2 d=(p-vec2((id+.5-fr*.37+.5*(b-.5))/n, rd*(.15+1.05*c)-fr*.62/n))/rd; d+=.13*(vec2(h21(floor(p*n*26.)+s),h21(floor(p*n*26.)+s+5.))-.5);
+  float l=length(d), m=1.-smoothstep(.90,1.02,l); if(m>.01){ float z=sqrt(max(0.,1.-min(1.,l*l))), sh=.16+.84*pow(clamp(dot(vec3(d,z),normalize(vec3(md,.75))),0.,1.),1.4); sh*=(.72+.5*c)*(.35+.75*smoothstep(.34,.62,lf)+.55*smoothstep(.40,.66,tx)); o.y=mix(o.y,sh,m); o.x=max(o.x,m); } } } return o; }
+// 細かな光の粒：ます目ごとに、場所・大きさ・明るさをずらした小さな丸。ゆっくり明るさが移ろう
+float grainL(vec2 p,float n,float k){ float t=.5+k; vec2 g=mat2(cos(t),sin(t),-sin(t),cos(t))*p*n+vec2(k*17.3,k*9.1), id=floor(g), f=fract(g)-.5; float r=h21(id+k); vec2 o=(vec2(h21(id+3.1+k),h21(id+7.7+k))-.5)*.62; return smoothstep(.20+.26*r,.04,length(f-o))*(.30+.95*r*r)*(.80+.20*sin(uTime*(.25+.5*r)+r*40.)); }
 void main(){
   vec2 uv=vUv; float shade=0., spec=0.;
   if(uRip>0.){
@@ -274,7 +281,7 @@ void main(){
     vec3 wc=vec3(.952,.958,.955)+.02*w*(.55+.7*uBreath)+.012*uBreath;
     wc=mix(wc, vec3(.82,.85,.88)+.02*w, uGreyWall);
     // 夜：深い藍色の空に、星と天の川（立方体の外の画面全体）
-    vec2 qa=uv*vec2(uAspect,1.);
+    vec2 qa=vUv*vec2(uAspect,1.); // 空の星は、鼓動の波ではゆがめない（星ぜんぶが一度に動いて見えるため）
     vec3 night=mix(vec3(.012,.02,.055),vec3(.06,.085,.17),pow(max(uv.y,0.),1.4))+.012*w;
     float band=exp(-sq((qa.y-.62-.32*(qa.x/uAspect-.5))*3.1));
     float neb=fbm(qa*3.+vec2(uTime*.004,0.));
@@ -310,6 +317,60 @@ void main(){
       wc=mix(wc,vec3(1.,.995,.94),clamp(uBolt*(bl.x*.97+bl.y*.48),0.,1.));
       wc+=uBolt*vec3(.14,.085,.035)*bl.z; }
     wc=mix(wc,wc*mix(vec3(.985,.86,.9),vec3(1.,.93,.95),smoothstep(0.,1.,uv.y)),uSakura); // 桜：壁がほのかな桜色に
+    if(uToneK>0.) wc=mix(wc,wc*mix(uToneA,uToneB,smoothstep(0.,1.,uv.y)),uToneK); // 特別な景色：壁の下と上の色
+    if(uSeaW>0.) wc+=uSeaW*vec3(.045,.115,.125)*cau(sp2*4.,uTime)*smoothstep(-.1,1.,uv.y); // 水の中の光のゆらぎ
+    if(uEve>0.){ // 夕風の草原：地平線の近くまで下りた夕日と、下から照らされる細い雲。その下は、どこまでも続く草原
+      vec2 q=uv*vec2(uAspect,1.); float hz=.575+.010*sin(q.x*3.1+1.)+.006*sin(q.x*7.3), y=(uv.y-hz)/(1.-hz); vec2 sp=vec2(uAspect*(uAspect<1.05?.80:.83),.655), d=(q-sp); float r=length(d), one=smoothstep(.50,.95,uEve); // one：ほかの景色と入れ替わる間に、太陽が2つ見えないように、夕日を先に消し、あとから出す
+      vec3 sky=mix(vec3(1.,.70,.30),vec3(1.,.58,.36),smoothstep(0.,.24,y)); sky=mix(sky,vec3(.97,.54,.58),smoothstep(.16,.50,y)); sky=mix(sky,vec3(.74,.55,.80),smoothstep(.44,.78,y)); sky=mix(sky,vec3(.55,.52,.84),smoothstep(.76,1.1,y));
+      sky=mix(sky,vec3(1.,.66,.34),one*.80*exp(-r*r*3.4)); sky=mix(sky,vec3(1.,.76,.44),one*.62*exp(-d.y*d.y*70.)*exp(-d.x*d.x*1.2)); vec3 li=vec3(0.); // 夕日のまわりと、地平線にそって、明るい光が大きく広がる
+      float n=fbm(vec2(q.x*1.5+uTime*.005,uv.y*11.+.6*fbm(q*2.3))), cl=smoothstep(.46,.76,n)*smoothstep(-.02,.10,y)*(1.-smoothstep(.72,1.05,y));
+      float ur=fbm(vec2(q.x*7.+uTime*.006,uv.y*24.+1.5*fbm(q*3.1))), uz=smoothstep(.44,.66,ur)*smoothstep(.30,.50,y)*(1.-smoothstep(.86,1.10,y)); // 高い空の、うろこ雲
+      float fire=clamp(exp(-r*r*1.1)*1.15+.30*(1.-y),0.,1.); // 夕日に近い雲ほど、下から照らされて燃えるように光る
+      sky=mix(sky,mix(vec3(.76,.34,.52),vec3(.98,.47,.24),fire),cl*.74); li+=vec3(.34,.15,.05)*cl*smoothstep(.76,.52,n)*fire; sky=mix(sky,mix(vec3(.96,.56,.64),vec3(1.,.72,.46),fire),uz*.55);
+      { float a=atan(d.y,d.x+1e-4), ry=.5+.5*sin(a*9.+1.7*sin(a*4.+uTime*.045)+uTime*.03), r2=.5+.5*sin(a*23.-uTime*.05+2.*sin(a*5.)); li+=vec3(.40,.25,.13)*(ry*ry+.35*r2*r2*r2)*exp(-r*1.7)*smoothstep(-.02,.06,d.y+.03); } // 光の筋
+      li+=vec3(.36,.25,.14)*exp(-d.x*d.x*900.)*exp(-max(0.,d.y)*3.2)*step(-.02,d.y); // 太陽柱：夕日の上に立つ、光の柱
+      float disk=1.-smoothstep(.052,.070,r), sh=1.+.05*sin(uTime*.6); li+=sh*(vec3(1.,.90,.66)*exp(-r*r*62.)+vec3(.55,.34,.16)*exp(-r*r*11.)+vec3(.34,.24,.13)*exp(-d.y*d.y*1800.)*exp(-abs(d.x)*2.6)); sky=1.-(1.-clamp(sky,0.,1.))*(1.-one*clamp(li,0.,1.)); sky=mix(sky,vec3(1.,.995,.95),one*disk); // 光は、白く飛んで色がなくならないように重ねる
+      float dep=clamp((hz-uv.y)/hz,0.,1.), pr=1./(dep+.06); vec2 g=vec2((q.x-.5*uAspect)*pr*2.2,pr*3.2);
+      float wind=fbm(g*vec2(.55,.8)+vec2(uTime*.10,uTime*.05)), wv=smoothstep(.32,.70,wind), bl=fbm(vec2(g.x*26.+3.*wind,g.y*5.)), pat=fbm(g*.42+7.); // 風が通った所だけ、草の穂が明るくなびく
+      vec3 fd=mix(vec3(.93,.70,.42),vec3(.66,.58,.27),smoothstep(0.,.32,dep)); fd=mix(fd,vec3(.36,.38,.17),smoothstep(.22,.95,dep)); fd=mix(fd,fd*vec3(.82,.94,.80),smoothstep(.45,.65,pat));
+      fd*=.80+.34*wv*(1.-.35*dep)+.55*(bl-.5)*smoothstep(.02,.4,dep); fd=mix(fd,fd*vec3(1.10,.92,.78),.6); fd+=mix(.35,1.,one)*(vec3(.60,.32,.12)*exp(-sq((q.x-sp.x)*(2.5-1.6*dep)))*(1.-dep)*(.35+.65*wv)+vec3(.55,.36,.20)*exp(-sq((q.x-sp.x)*(6.5-3.*dep)))*pow(1.-dep,3.)*(.5+.5*wv));
+      float rg=smoothstep(.0,.05,dep); fd=mix(vec3(.84,.60,.48),fd,rg); // 遠くの丘は、かすんだ紫
+      vec3 ev=mix(fd,sky,smoothstep(-.0035,.0035,uv.y-hz)); wc=mix(wc,ev+.010*w,uEve); }
+    if(uFire>0.){ // 蛍の夜：月と、かすんで重なる山と林、月の光の道がのびる静かな水面
+      vec2 q=uv*vec2(uAspect,1.), mp=vec2(uAspect*(uAspect<1.05?.72:.79),uAspect<1.05?.765:.70), d=q-mp; float r=length(d), hz=.27, one=smoothstep(.50,.95,uFire); // one：月も、ほかの景色の太陽が消えてから出す
+      vec3 sky=mix(vec3(.17,.31,.44),vec3(.055,.105,.235),smoothstep(hz,.80,uv.y)); sky=mix(sky,vec3(.022,.042,.120),smoothstep(.70,1.1,uv.y)); sky+=max(wc-vec3(.05,.07,.13),0.)*.85*smoothstep(.34,.62,uv.y)*(1.-.8*one*exp(-r*r*9.));
+      sky+=one*(vec3(.15,.20,.22)*exp(-r*r*34.)+vec3(.070,.110,.140)*exp(-r*r*3.4)); float ha=exp(-sq((r-.150)*34.)); sky+=one*vec3(.022,.030,.030)*ha; // 月のまわりの、うすい輪
+      vec3 ev=sky; float near=one*exp(-sq((q.x-mp.x)*1.5)), den=1., star=1.; vec2 md=normalize(mp-vec2(q.x,hz)+vec2(0.,.12));
+      vec2 qs=q+vec2(11.,7.); float cl1=.5*fbm(vec2(qs.x*1.7+qs.y*1.3+uTime*.006,qs.y*3.7+3.))+.5*fbm(vec2(qs.x*2.9-qs.y*.9,qs.y*2.6+qs.x*.7+9.)), cl2=.5*fbm(qs*7.+vec2(4.,uTime*.010))+.5*fbm(vec2(qs.x*8.-qs.y*5.,qs.y*8.+qs.x*4.)+17.); // 空：大きな塊と、小さな塊
+      float lump=smoothstep(.36,.66,cl1)*(.30+.95*smoothstep(.34,.64,cl2)); ev=mix(ev,ev*.78+mix(vec3(.050,.075,.165),vec3(.105,.075,.165),smoothstep(.35,.65,cl2))*lump*1.35,.85); den=.42+1.15*lump;
+      for(int i=0;i<4;i++){ float f=float(i), h=hz+.225-.060*f+(.050-.008*f)*sin(q.x*(2.1+f*.9)+f*2.3)+.026*sin(q.x*(5.3+f)+f*4.1); // 奥の山から、手前の林へ
+        vec3 lo=mix(vec3(.050,.105,.175),vec3(.006,.022,.034),f/3.), hi=mix(vec3(.165,.300,.420),vec3(.110,.330,.330),f/3.); float in1, sh;
+        if(i<2){ float tr=.62*fbm(vec2(q.x*(16.+f*12.),f*7.))+.38*fbm(vec2(q.x*(70.+f*30.),f*3.+1.)); h+=(tr-.5)*(.012+.022*f); in1=smoothstep(.0045,-.0045,uv.y-h+(h21(floor(q*260.))-.5)*.012); float rdg=fbm(vec2(q.x*(7.+5.*f)+uv.y*6.,uv.y*22.+f*3.)); sh=.20+.95*smoothstep(h-.085,h,uv.y)*smoothstep(.30,.70,rdg)+.45*smoothstep(h-.012,h,uv.y); }
+        else if(uv.y>h+.075) { in1=0.; sh=0.; } // 木立より上では計算しない（軽くするため）
+        else { vec2 gv=grove(vec2(q.x,uv.y-h+.020),i==2?34.:22.,f,md); in1=max(gv.x,smoothstep(.002,-.002,uv.y-h+.085)); sh=gv.x>.01?gv.y:.10; }
+        vec3 lc=mix(lo,hi,clamp(sh*(.72+.55*near),0.,1.25)); lc+=vec3(.10,.115,.090)*near*pow(clamp(sh,0.,1.),3.); ev=mix(ev,lc,in1); den=mix(den,.35+1.25*sh,in1); star=mix(star,.12,in1); }
+      // 岸：まっすぐな線にせず、入り江のようにゆるく出入りさせ、ふちは砂つぶのように、ばらばらの粒で水にとける
+      float bay=.030*(fbm(vec2(q.x*2.3+5.,2.))-.5)+.016*(fbm(vec2(q.x*9.+1.,6.))-.5), jit=(h21(floor(q*330.))-.5)*.020+(h21(floor(q*150.)+3.)-.5)*.018, sy=hz-.006+bay, wet=smoothstep(.003,-.003,uv.y-sy+jit);
+      if(uv.y<hz+.05){ float bk=exp(-sq((uv.y-sy-.006)*46.)), cl=smoothstep(.34,.66,fbm(vec2(q.x*26.,uv.y*60.+4.))); ev=mix(ev,vec3(.020,.052,.060)+vec3(.105,.200,.180)*cl*(.45+.75*near),bk*.80); den=mix(den,.55+1.5*cl,bk); star=mix(star,.35,bk); } // 水ぎわの草と小石
+      if(wet>.001){ float dep=max(0.,(sy-uv.y+.004)/hz), wx=q.x-mp.x; // 波のない静かな水面。月のあたりだけ、光の粒が淡く映る
+        vec3 wa=mix(vec3(.050,.105,.150),vec3(.020,.044,.092),smoothstep(0.,1.,dep)); wa=mix(wa,vec3(.022,.052,.078),smoothstep(.20,.0,dep)*.7);
+        float my=exp(-sq((dep-.42)*2.3)), pathW=exp(-sq(wx*(7.5-2.6*dep)));
+        wa+=one*(vec3(.30,.34,.31)*pathW*(.25+.75*my)+vec3(.050,.075,.085)*exp(-sq(wx*2.1)));
+        float rf=exp(-dep*7.5)*(.55+.45*fbm(vec2(q.x*30.,uv.y*9.+uTime*.02))); wa=mix(wa,vec3(.010,.038,.046)+vec3(.030,.085,.080)*smoothstep(.40,.70,fbm(vec2(q.x*17.,uv.y*34.))),rf*.85*(1.-.6*pathW*one)); // 岸の木々が、ぼんやり水に映る
+        wa+=vec3(.10,.17,.17)*exp(-sq((uv.y-sy+.010)*90.))*smoothstep(.45,.75,fbm(vec2(q.x*34.+uTime*.05,8.)))*(.5+near); // 岸に寄せた、小さな光
+        ev=mix(ev,wa,wet); star=mix(star,.25,wet); den=mix(den,.32+1.55*pathW*one*(.45+.55*smoothstep(.34,.62,fbm(q*13.+3.)))+.5*rf,wet); }
+      float fg=exp(-sq((uv.y-hz-.008)*24.)); ev+=vec3(.060,.095,.110)*fg*(.55+.45*fbm(vec2(q.x*2.2-uTime*.012,3.))); // 水ぎわの、うすい霧
+      // 景色ぜんぶを、大きさと明るさのちがう細かな光の粒の集まりにする。粒は一面に均すのではなく、光の雲・葉の房・月の光の所に、塊になって集まる
+      float moonL=one*exp(-r*r*16.)*star; float dn=den+moonL*.9;
+      float g0=grainL(q,430.,1.), g1=grainL(q,300.,0.), g2=grainL(q,190.,5.), g4=grainL(q,118.,7.), g3=grainL(q,52.,9.);
+      vec3 hue=vec3(1.)+.42*(vec3(h21(floor(q*118.)+1.),h21(floor(q*118.)+2.),h21(floor(q*118.)+3.))-.5);
+      vec3 lit=ev*1.12+vec3(.012,.022,.034)+moonL*vec3(.10,.10,.07);
+      ev=ev*.44+lit*hue*(g0*.85+g1*.95+g2*1.0)*dn+lit*g4*g4*1.1*dn+(lit*.8+vec3(.20,.22,.24))*pow(g3,5.)*.55*star*(.35+dn*.6);
+      // 月：濃い粒の玉。白く飛ばさず、海の模様と、ふちの丸みを出す
+      float mr=.0455, mo=1.-smoothstep(mr-.0035,mr+.0015,r+(h21(floor(q*420.))-.5)*.0035); float lim=sqrt(max(0.,1.-r*r/(mr*mr)));
+      vec3 mc=mix(vec3(.80,.77,.66),vec3(1.,.975,.88),.25+.75*lim)*(1.-.20*smoothstep(.40,.64,fbm(d*42.+3.))); mc*=.80+.26*grainL(q,420.,2.)+.18*grainL(q,260.,4.);
+      ev=mix(ev,mc,mo*one); ev+=one*(1.-mo)*vec3(.95,.92,.78)*(exp(-sq((r-mr)*24.))*(.10+g1*.75+g0*.45)+exp(-sq((r-mr)*9.))*(g2*.22+g0*.16)); // 月のまわりにも、粒の輪が広がる // ふちからこぼれる粒
+      wc=mix(wc,ev+.006*w,uFire); }
     c=mix(c,wc,uWall);
   }
   // Layered underwater light, with a soft falloff instead of a hard flare.
@@ -345,7 +406,7 @@ const VS_P = `precision highp float; float sq(float x){return x*x;}
 attribute vec4 aFrom, aTo, aCF, aCT, aRnd;
 uniform mat4 uProj, uView, uMF, uMT;
 uniform float uMix, uTime, uBreath, uPx, uSize, uMaxPt, uSF, uST, uCloudOff;
-uniform float uWind, uSnow, uLight, uFlood, uFlash, uCloud, uCloudGrey, uNight, uEdgeTint, uLevel, uScatter, uHide;
+uniform float uWind, uSnow, uLight, uFlood, uFlash, uCloud, uCloudGrey, uNight, uEdgeTint, uLevel, uScatter, uHide, uDusk, uSea, uGrass, uSoil;
 uniform vec3 uSkyTop, uSkyBot;
 uniform float uFocus, uDof, uHaze, uHold, uTurn, uSongS, uMaxCoc, uBlurFloor; uniform vec3 uHazeCol, uSongCol; uniform vec4 uSong[3];
 varying vec4 vCol; varying vec2 vMisc; varying float vBlur;
@@ -353,6 +414,7 @@ ${GLSL_COMMON}
 vec4 tint(vec4 c, float tree){
   vec3 rgb=c.rgb*uLight;
   rgb=mix(rgb, rgb*vec3(.62,.74,1.05)+vec3(.01,.015,.03), uNight);
+  rgb=mix(rgb, rgb*vec3(.50,.66,.80)+vec3(.004,.012,.026), uDusk);
   float sn=uSnow*(tree>.5 ? step(.42,aRnd.z)*.85 : .9);
   rgb=mix(rgb, mix(vec3(.53,.69,.84),vec3(.99,.98,1.),clamp(.42+c.r*.85+aRnd.y*.25,0.,1.))*mix(1.,.75,uNight), sn);
   rgb*=1.+uFlash*.8;
@@ -387,19 +449,21 @@ vec3 motion(vec3 p, float k, inout vec4 c){
     float bend=(.014+.03*uWind+.12*uWind*uWind)*h*h*(g+uWind*.8+.35*uWind*sin(t*2.3+ph*1.3)); // 嵐では大きく揺れ、立方体の外へ出てもよい
     p.x+=bend; p.z+=bend*.35*sin(t*.4+ph);
     float fl=.0032*h*(1.+uWind*2.);
+    if(uSea>0.){ float q=max(0.,p.y+.55); p.x+=uSea*.13*q*sin(t*.52+p.x*1.7+p.y*2.6); p.z+=uSea*.10*q*sin(t*.41+p.z*2.1+p.y*2.1+1.7); p.y+=uSea*.02*q*sin(t*.37+p.x*3.); }
+    if(uGrass>0.){ float q=max(0.,p.y+.54); float wv=sin(t*.85-p.x*2.6-p.z*1.4)*.6+sin(t*.5-p.x*1.1+p.z*2.2)*.4; p.x+=uGrass*q*(.30+.34*wv); p.z+=uGrass*q*.10*wv; p.y-=uGrass*q*.10*max(0.,wv); c.rgb*=1.+uGrass*.22*wv*smoothstep(.02,.25,q); }
     p+=fl*vec3(sin(t*3.1+aRnd.w*50.),.5*sin(t*2.7+aRnd.z*40.),cos(t*2.6+aRnd.x*50.));
     // 長押しで息を吸うと、森が少し背伸びして葉がふくらみ、花が咲く
     float hg=max(0.,p.y+.55); p.y+=hg*.14*uHold; p.xz+=.012*uHold*vec2(sin(aRnd.z*40.),cos(aRnd.w*40.))*step(c.r*1.1,c.g);
     float bl=step(.935,aRnd.z)*step(c.r*1.1,c.g)*smoothstep(.15,.35,hg);
     c.rgb=mix(c.rgb,mix(vec3(1.,.70,.80),vec3(1.,.95,.86),aRnd.w),uHold*bl*.92); c.a=mix(c.a,1.,uHold*bl);
     c.rgb*=1.+.12*uHold*step(c.r*1.1,c.g);
-    c=tint(c,1.);
+    c=tint(c,1.); if(uSea>0.) c.rgb*=1.+uSea*(.9*cau(p.xz*1.6,t)-.12);
   } else if(k<4.5){
     float x=mod(p.x+uCloudOff+1.,2.)-1.;
     float w2=uWind*uWind; c.a*=(1.-smoothstep(.78,1.,abs(x)))*step(aRnd.z,.2+.8*uCloud)*(1.+.7*w2);
     p.x=x*(1.+.85*w2); p.z*=1.+.55*w2; p.y+=.02*sin(t*.3+aRnd.w*9.)+.12*w2*(aRnd.w-.3); // 嵐では雲が増え、立方体からはみ出す
     c.rgb=mix(c.rgb,vec3(.45,.48,.53),uCloudGrey)*uLight*(1.+uFlash*1.6);
-    c.rgb=mix(c.rgb,c.rgb*vec3(.45,.5,.7),uNight);
+    c.rgb=mix(c.rgb,c.rgb*vec3(.45,.5,.7),uNight); c.rgb=mix(c.rgb,c.rgb*vec3(.34,.46,.66),uDusk); c.a*=(1.-uSea)*(1.-uDusk); c.rgb=mix(c.rgb,c.rgb*vec3(1.,.80,.70),uGrass);
   } else if(k<5.5){
     p.y=-3.5+mod(p.y+3.5+t*(.35+aRnd.z*.45),6.8);
     p.x+=.06*sin(t*2.+aRnd.w*20.); p.z+=.04*cos(t*1.7+aRnd.x*20.);
@@ -412,17 +476,18 @@ vec3 motion(vec3 p, float k, inout vec4 c){
   } else if(k<8.5){
     p+=.001*vec3(sin(t*1.7+p.y*6.),sin(t*1.5+p.z*6.),sin(t*1.3+p.x*6.));
     c.rgb*=.85+.3*sin(t*2.+aRnd.z*40.);
-    c.rgb=mix(c.rgb,vec3(.46,.6,.72),uEdgeTint*.75); c.a*=1.-uEdgeTint*.25;
+    c.rgb=mix(c.rgb,vec3(.46,.6,.72),uEdgeTint*.75); c.a*=(1.-uEdgeTint*.25)*(1.-.45*uDusk);
   } else if(k<9.5){
     // 立方体の空の壁：見ている人の側の面は薄くして、中の景色が見えるように
     vec3 nr=vec3(step(.95,abs(p.x))*sign(p.x), step(.95,p.y), step(.95,abs(p.z))*sign(p.z));
     float facing=(uView*uMT*vec4(nr,0.)).z;
     c.a*=mix(1.,.1,smoothstep(-.05,.25,facing));
     float hy=clamp((p.y+1.)*.5,0.,1.);
-    c.rgb=mix(uSkyBot,uSkyTop,hy)*(1.+uFlash*1.3); c.a=min(1.,c.a*(1.+uNight*1.4+uCloudGrey*.5));
+    c.rgb=mix(uSkyBot,uSkyTop,hy)*(1.+uFlash*1.3); c.a=min(1.,c.a*(1.+uNight*1.4+uCloudGrey*.5))*(1.-.92*uDusk);
   } else if(k<10.5){
-    c=tint(c,0.);
-    float fl=step(p.y,-.6+uFlood*.22); c.rgb=mix(c.rgb,vec3(.3,.42,.48)*uLight,fl*.6);
+    c=tint(c,0.); if(uSea>0.) c.rgb*=1.+uSea*(1.1*cau(p.xz*1.6,t)-.15);
+    float fl=step(p.y,-.6+uFlood*.22)*(1.-uSoil); // uSoil：特別な景色では、低い所の地面も水びたしの色にしない
+    c.rgb=mix(c.rgb,vec3(.3,.42,.48)*uLight,fl*.6);
   } else if(k<11.5){
     p+=.09*vec3(sin(t*.21+aRnd.z*30.),sin(t*.17+aRnd.w*30.),cos(t*.19+aRnd.x*30.));
   } else if(k<12.5){
@@ -476,6 +541,14 @@ void main(){
     pT+=dir*dl*(1.2+2.6*aRnd.y)+dl*.06*vec3(sin(uTime*.21+aRnd.w*30.),cos(uTime*.17+aRnd.z*30.),sin(uTime*.19+aRnd.x*30.));
     float tw=.55+.45*sin(uTime*(1.3+aRnd.y*2.)+aRnd.z*40.);
     cT.rgb=mix(cT.rgb,mix(vec3(.85,.9,1.),vec3(1.,.93,.8),aRnd.w)*1.25*tw,dl); cT.a*=mix(1.,(aRnd.y>.82?.9:.12)*tw,dl);
+  }
+  // 変わる前の形にも同じだけ、ほどけた位置を使う（形を替えはじめる瞬間に、散った星がいっせいに元の場所へ跳ばないように）
+  if(uHide>0.&&abs(kF-8.)>.5&&abs(kF-14.)>.5&&hideF<.5){
+    float r=smoothstep(0.,1.,uHide), dl=clamp(r*1.25-aRnd.x*.25,0.,1.); dl=dl*dl*(3.-2.*dl);
+    vec3 dir=normalize(vec3(aRnd.z-.5,.35+aRnd.w,aRnd.x-.5));
+    pF+=dir*dl*(1.2+2.6*aRnd.y)+dl*.06*vec3(sin(uTime*.21+aRnd.w*30.),cos(uTime*.17+aRnd.z*30.),sin(uTime*.19+aRnd.x*30.));
+    float tw=.55+.45*sin(uTime*(1.3+aRnd.y*2.)+aRnd.z*40.);
+    cF.rgb=mix(cF.rgb,mix(vec3(.85,.9,1.),vec3(1.,.93,.8),aRnd.w)*1.25*tw,dl); cF.a*=mix(1.,(aRnd.y>.82?.9:.12)*tw,dl);
   }
   // 雪：立方体の中が下から雪で埋まる（輪郭はそのまま）。そのあと上から粒がほどけて雪になって散る
   if(uLevel>-1.5&&abs(kT-14.)>.5){
@@ -596,7 +669,7 @@ void main(){
 /* 立方体の中の天気（雨・雪・葉・水・星） */
 const VS_PET = `precision highp float;
 attribute vec4 aE, aL;
-uniform mat4 uProj, uView, uM; uniform float uTime, uA, uAspect, uRes, uDpr, uFront, uPx, uMaxPt;
+uniform mat4 uProj, uView, uM; uniform float uTime, uA, uAspect, uRes, uDpr, uFront, uPx, uMaxPt, uStyle;
 varying vec4 vCol; varying vec2 vMisc;
 void main(){
   float k=aL.w, t=uTime, dep=pow(aE.z,1.6); vec4 e=aE;
@@ -631,6 +704,13 @@ void main(){
   if(sh<-.4) c=mix(vec3(.93,.62,.3),vec3(.86,.3,.45),step(.0,sh+.7)); // 花の芯
   c=mix(c,c*vec3(.95,.84,.9),fl<0.?.6:0.); // 裏側は、すこし影
   if(fine) c=mix(vec3(1.,.74,.84),vec3(1.,.93,.95),e.w);
+  if(uStyle>.5&&uStyle<1.5){ // もみじ：深い赤・朱・橙・黄
+    vec3 m1=vec3(.72,.07,.07), m2=vec3(.93,.30,.08), m3=vec3(.97,.70,.16); float h=fract(e.y*7.3+e.x*3.1);
+    c=(h<.55?mix(m1,m2,h/.55):mix(m2,m3,(h-.55)/.45))*(.62+.55*sh); c=mix(c,c*vec3(.72,.66,.7),fl<0.?.6:0.);
+    if(fine) c=mix(vec3(.96,.62,.22),vec3(1.,.86,.52),e.w);
+  } else if(uStyle>1.5){ // 青葉と、木もれ日の粒
+    c=mix(vec3(.16,.40,.10),vec3(.55,.76,.24),clamp(sh,0.,1.)); c=mix(c,c*.75,fl<0.?.6:0.); if(fine) c=mix(vec3(.86,.93,.52),vec3(1.,.98,.80),e.w); else al*=step(e.w,.34);
+  }
   vCol=vec4(c,clamp(al,0.,1.)*uA*(flower?.9:.86)); vMisc=vec2(0.);
   gl_PointSize=min(ps,uMaxPt);
 }`;
@@ -679,7 +759,7 @@ void main(){
 
 /* 仕上げ：画面そのものが水の膜のように鼓動し、水滴が落ちる */
 const FS_POST = `precision highp float; float sq(float x){return x*x;}  varying vec2 vUv;
-uniform sampler2D uTex; uniform vec2 uTexel, uSunUV, uBoltUV; uniform vec4 uRing[3], uRingE[3]; uniform float uPile, uBoltFill; uniform float uTime, uAspect, uGlow, uFgRain, uFgSnow, uFgSlant, uFgWind, uSunA, uWhite, uWhiteWarm, uSunC, uSunCR;
+uniform sampler2D uTex; uniform vec2 uTexel, uSunUV, uBoltUV; uniform float uPile, uBoltFill; uniform float uTime, uAspect, uGlow, uFgRain, uFgSnow, uFgSlant, uFgWind, uSunA, uWhite, uWhiteWarm, uSunC, uSunCR;
 ${GLSL_SKY}
 vec3 sunAt(vec3 c, vec2 uv, vec2 sp0, float a, float rs){
   vec2 sp=(uv-sp0)*vec2(uAspect,1.); float r=length(sp)/(rs*min(1.,uAspect*1.25)); // 縦長の画面で太陽が大きくなりすぎないように
@@ -725,18 +805,6 @@ void main(){
     sc+=.06*pow(h21(floor(uv*vec2(uAspect,1.)*300.)),40.);
     float m=clamp(body+(1.-body)*max(grain*.85,grain2*.95),0.,1.);
     c=mix(c,sc*mix(.94+.06*grain2,1.,body),m); }
-  // 呼吸と鼓動の光の輪：一つの大きな輪を、主役のまわりに重なる三つの輪に分けた（スマホでも画面に収まる）。
-  // 広がるあいだに吸って、縮むあいだに吐く。鼓動のたびに、細い光の波が輪から外へ一つずつ順にこぼれる。白い壁では琥珀色の線、暗い空では金色の光
-  for(int i=0;i<3;i++){ vec4 rg=uRing[i]; if(rg.w>0.){ vec4 re=uRingE[i];
-    vec2 hp=(uv-rg.xy)*vec2(uAspect,1.); float r=length(hp); float Rr=rg.z*(.86+.2*re.x);
-    float ring=exp(-sq((r-Rr)/(.003+.0025*re.x))), aura=exp(-sq((r-Rr*.97)/(.022+.012*re.x)));
-    float echo=0.;
-    if(re.y>0.&&re.y<1.8) echo+=exp(-sq((r-Rr-re.y*.075)/(.0026+.005*re.y)))*smoothstep(0.,.25,re.y)*(1.-re.y/1.8);
-    if(re.z>0.&&re.z<1.8) echo+=.62*exp(-sq((r-Rr-re.z*.075)/(.0026+.005*re.z)))*smoothstep(0.,.25,re.z)*(1.-re.z/1.8);
-    echo*=re.w;
-    float k=rg.w*(.55+.45*re.x), lu0=dot(c,vec3(.2126,.7152,.0722));
-    c=mix(c,c*vec3(1.,.8,.52),clamp((ring*.46+aura*.08+echo*.4)*k,0.,.55)*smoothstep(.25,.8,lu0));
-    c+=vec3(1.,.84,.58)*(ring*.24+aura*.07+echo*.22)*k*(1.-smoothstep(.3,.8,lu0)); } }
   if(uWhite>0.) c=mix(c,mix(vec3(1.,.985,.95),vec3(1.,.95,.84),uWhiteWarm),clamp(uWhite,0.,1.));
   // 雷の一瞬の光。画面全体がピカッと明るくなって、すぐ引く（強い点滅にはしない）。光の色は太陽のにじみと同じ、白に近い暖かい色
   if(uBoltFill>0.){ vec2 bp=(uv-uBoltUV)*vec2(uAspect,1.); float r2=dot(bp,bp), halo=exp(-r2*3.), near=exp(-r2*14.);
@@ -781,9 +849,88 @@ void main(){
   gl_PointSize=clamp(uSize*(.7+.5*aF.w)*(1.+1.7*pop*pop)*uPx/-v.z,1.,uMaxPt);
 }`;
 
-let P_BG, P_P, P_FISH, P_WX, P_POST, P_BABY, P_PET;
+// 特別な景色の小さなもの。aE＝そのものの乱数（または位置）、aL＝（種類, a, b, c）
+// 種類：0 立方体の中の蛍／1 画面の蛍／2 木もれ日の筋／3 立方体の中の泡／4 画面の泡／5 綿毛／6 鹿の影／7 灯籠の明かり／8 ししおどしの竹／9 漂う光の粒
+const VS_AMB = `precision highp float;
+attribute vec4 aE, aL;
+uniform mat4 uProj, uView, uM; uniform float uTime, uA, uAspect, uRes, uDpr, uPx, uMaxPt, uTube, uDim, uSun; uniform vec4 uTouch, uPose, uCr[8], uCs[8], uBub[12]; // uCr：生きものの場所と向き、uCs：大きさ・濃さ・動きの位相・上下の傾き、uBub：生きものがこぼした泡の場所と時刻
+vec3 turn(vec3 q,float a){ float c=cos(a), s=sin(a); return vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c); }
+vec3 roll(vec3 q,vec2 o,float a){ float c=cos(a), s=sin(a); vec2 d=q.xy-o; return vec3(o.x+d.x*c-d.y*s,o.y+d.x*s+d.y*c,q.z); }
+varying vec4 vCol; varying vec2 vMisc; varying float vBlur;
+void main(){
+  float k=floor(aL.x+.5), t=uTime, al=1., ps=2., add=0.; vec3 p=vec3(0.), c=vec3(1.); bool scr=false; vec2 sp=vec2(0.); vBlur=0.;
+  vec4 e=aE;
+  if(k<1.5){ // 蛍：ゆっくり明滅しながら、短い光の尾をひいて、ゆらゆら飛ぶ。触れた所へ、しばらくのあいだ寄ってくる
+    float pool=step(19.5,aL.w), lag=pool>.5||aL.w>13.5?0.:max(0.,aL.w-1.)*.13, t0=t; t-=lag;
+    float per=.50+.30*e.w, bl=.5+.5*sin(t*per+aL.y*6.28); bl=bl*bl*(3.-2.*bl); bl=bl*sqrt(bl);
+    vec3 w=vec3(sin(t*.23+aL.y*40.)+.5*sin(t*.51+aL.z*30.), .6*sin(t*.31+aL.z*50.)+.3*sin(t*.67+aL.y*20.), cos(t*.19+aL.z*45.)+.5*cos(t*.43+aL.y*35.));
+    if(k<.5){ p=vec3((e.x*2.-1.)*.82,-.46+.62*e.y*e.y,(e.z*2.-1.)*.82)+.13*w;
+      float age=t0-uTouch.w; if(age>0.&&age<16.){ float g=smoothstep(0.,4.,age)*(1.-smoothstep(9.,16.,age)); p=mix(p,uTouch.xyz+.13*w+.10*(e.xyz-.5),g*.8); }
+      p=clamp(p,vec3(-.95,-.52,-.95),vec3(.95,.8,.95)); }
+    else { scr=true; sp=vec2(e.x*2.4-1.2,-.95+1.5*e.y*e.y)+vec2(.10,.13)*w.xy; al*=.8; }
+    // 群れの明かりが、息を合わせるように、林の端から端へゆっくり渡っていく
+    vec2 fw=k<.5?p.xz:sp; bl*=.30+.70*smoothstep(-.5,.75,sin(t*.52-fw.x*1.7-fw.y*1.1));
+    c=mix(vec3(.72,1.,.34),vec3(1.,.90,.46),e.w*.8); add=.92;
+    if(pool>.5){ float gy=-.55+.05*sin(p.x*2.1+.3)+.04*cos(p.z*2.6+1.)+.02*sin((p.x+p.z)*5.), h=max(0.,p.y-gy); p.y=gy+.012; ps=uPx*(.075+.10*h); al=.30*bl*exp(-h*5.5); }
+    else if(aL.w<.5){ ps=(k<.5?uPx*.0088:uRes*.0062*uDpr)*(.8+.5*e.w); c=mix(c,vec3(1.,1.,.88),.72); al*=.05+.95*bl; } // 芯
+    else if(aL.w<1.5){ ps=(k<.5?uPx*.040:uRes*.026*uDpr)*(.8+.5*e.w); al*=(k<.5?.62:.55)*bl; } // 近くの、あたたかい光
+    else if(aL.w>13.5){ ps=(k<.5?uPx*.150:uRes*.100*uDpr)*(.8+.5*e.w); c=mix(c,vec3(.52,.92,.50),.35); al*=(k<.5?.19:.15)*bl*bl; } // 空気ににじむ、大きくうすい光
+    else { float u=lag/1.56; ps=(k<.5?uPx*.0066:uRes*.0048*uDpr)*(1.15-.75*u); c=mix(c,vec3(.66,.98,.52),u*.6); al*=.50*bl*(1.-u)*(1.-u); } // 光の尾は、細く、長く、ほどける
+  } else if(k<2.5){ // 木もれ日の筋：上から斜めに差し、ゆっくり揺れる
+    float id=aL.y, s=e.x, sw=.10*sin(t*.21+id*2.4)+.05*sin(t*.37+id*5.);
+    p=vec3(aL.z+sw*(1.-s*.4)+(s-.5)*.62, .95-1.44*s, aL.w+.05*sin(t*.17+id)+(e.z-.5)*.13*(.5+s)); p.x+=(e.y-.5)*.17*(.5+s); p=clamp(p,vec3(-.96),vec3(.96));
+    c=uSun>.5?vec3(1.,.88,.56):vec3(1.,.95,.74); al=(uSun>.5?.30:.105)*(.45+.55*sin(t*.33+id*1.9))*(1.-.45*s); al=max(al,.012); ps=uPx*.022; add=uSun>.5?.08:.75;
+  } else if(k<4.5){ // 泡：ひとつひとつが、細かな粒の集まりでできた、中の透けた玉。aL.yz＝玉の中の向き、aL.w＝大きさ
+    float f=fract(e.y+t*(.016+.020*e.w)), r=.006+.022*aL.w*aL.w; vec3 b=vec3((e.x*2.-1.)*.86,-.56+1.5*f,(e.z*2.-1.)*.86);
+    if(k>3.5){ vec4 q=uBub[int(floor(e.x*11.99))]; float age=t-q.w-e.y*1.5; f=clamp(age/5.5,0.,1.); r=.004+.011*aL.w; b=q.xyz+vec3(.05*(e.y-.5),.012+.115*age,.05*(e.z-.5)); al=q.w>0.&&age>0.&&age<5.5?1.:0.; }
+    b.x+=.030*sin(t*(1.1+e.z)+e.x*40.); b.z+=.026*cos(t*(.9+e.w)+e.y*30.); r*=.75+.5*f;
+    float an=aL.y*6.2832, cz=aL.z*2.-1., sr=sqrt(max(0.,1.-cz*cz)); vec3 n=vec3(sr*cos(an),cz,sr*sin(an));
+    n.xz*=1.+.10*sin(t*3.+e.x*30.); n.y*=1.-.10*sin(t*3.+e.x*30.); p=b+n*r;
+    vec3 vn=normalize((uView*uM*vec4(n,0.)).xyz); float rim=1.-abs(vn.z), hl=smoothstep(.90,1.,dot(vn,normalize(vec3(-.5,.62,.6))));
+    al*=smoothstep(0.,.08,f)*(1.-smoothstep(.88,1.,f))*(.10+.85*rim*rim+.95*hl); c=mix(vec3(.55,.88,.97),vec3(1.),clamp(rim*.4+hl,0.,1.)); ps=uPx*(.0034+.0022*hl); add=.35;
+  } else if(k<5.5){ // 風に乗る綿毛
+    float f=fract(e.x+t*(.010+.012*e.w)); scr=true; sp=vec2(-1.2+2.4*f,-.75+1.5*e.y+.10*sin(t*.33+e.z*30.)+.05*sin(t*.9+e.w*20.)); ps=uRes*(.0022+.003*e.z)*uDpr; c=vec3(1.,.93,.78); al=(.35+.4*sin(t*.5+e.z*20.)*sin(t*.23+e.w*9.))*sin(f*3.14159); add=.3;
+  } else if(k<6.5){ // 鹿：aL.y＝0 胴、1〜4 脚（前左・前右・後左・後右）、5 首と頭。uPose＝歩く強さ・水を飲む首の下がり・首のふり・歩みの位相
+    vec3 q=aE.xyz; float part=floor(aL.y+.5);
+    if(part>.5&&part<4.5){ float fr=step(part,2.5), ph=6.2832*(uPose.w+(part<1.5?0.:part<2.5?.5:part<3.5?.75:.25));
+      if(aL.w>.5) q=roll(q,fr>.5?vec2(.27,-.27):vec2(-.40,-.26),-uPose.x*(fr>.5?.95:.70)*max(0.,cos(ph)));
+      q=roll(q,fr>.5?vec2(.26,.02):vec2(-.31,.05),uPose.x*.36*sin(ph)); }
+    else if(part>4.5){ q=roll(q,vec2(.55,.60),uPose.y*.42+.05*sin(t*.7)); q=roll(q,vec2(.30,.15),-uPose.y*1.98+uPose.x*.05*sin(uPose.w*12.566)); q.xy+=uPose.y*vec2(.10,-.20)*smoothstep(.10,.55,length(q.xy-vec2(.30,.15))); q=vec3(q.x,q.y,q.z)+vec3(0.,0.,uPose.z*.28*smoothstep(.2,.7,q.x)); }
+    if(part<.5||part>4.5){ q.y+=uPose.x*.012*sin(uPose.w*12.566)-uPose.y*.055*smoothstep(-.25,.30,min(q.x,.3)); q.yz*=1.+.012*sin(t*1.6)*step(part,.5); }
+    p=uCr[0].xyz+turn(q*uCs[0].x,uCr[0].w); al=uCs[0].y*smoothstep(-.97,-.84,p.x)*(1.-smoothstep(.84,.97,p.x));
+    c=aL.z>1.5?vec3(.90,.86,.78)*(aL.z-1.5):aL.z<0.?vec3(.20,.15,.11):mix(vec3(.13,.085,.055),vec3(.62,.46,.31),aL.z); c=mix(c,vec3(.80,.86,.84),.13); ps=uPx*.0056;
+  } else if(k<7.5){ p=aE.xyz; float fk=.86+.10*sin(t*1.7)+.04*sin(t*4.3); c=vec3(1.,.72,.34); al=aL.y*fk; ps=uPx*aL.z; add=.8; }
+  else if(k<8.5){ // ししおどしの竹：水がたまると傾き、戻って石を打つ
+    float a=uTube, u=aE.x, th=aE.y*6.2832, rr=.029; vec3 q=vec3(u*.364,rr*cos(th),rr*sin(th)); q=vec3(q.x*cos(a)-q.y*sin(a),q.x*sin(a)+q.y*cos(a),q.z);
+    p=vec3(aL.y,aL.z,aL.w)+q; float nd=smoothstep(.03,.0,abs(abs(u)-.42)); c=mix(vec3(.44,.46,.20),vec3(.80,.80,.42),.5+.5*cos(th))*(1.-.45*nd); al=.95; ps=uPx*.0066;
+    if(aE.z>1.5){ float f=fract(aE.x+t*1.5), ms=.182*sin(a), mc=.182*cos(a); vec2 j=vec2(cos(th),sin(th))*.0070; // 注ぐ水・こぼれる水
+      if(aE.z<2.5){ float y0=.165, y1=a>0.?ms+.006:-.210; p=vec3(aL.y+.157+j.x,aL.z+mix(y0,y1,f*f),aL.w-.006-.010*f+j.y); al=.85; }
+      else { p=vec3(aL.y+mc+.045*f+j.x*(1.+f),aL.z+mix(ms,-.210,f*f),aL.w+j.y*2.); al=.9*smoothstep(-.30,-.55,a); }
+      c=mix(vec3(.50,.74,.90),vec3(.95,.99,1.),aE.w); ps=uPx*.0050; }
+  } else if(k<9.5){ p=vec3((e.x*2.-1.)*.9+.05*sin(t*.3+e.w*20.),-.5+1.3*fract(e.y+t*.008),(e.z*2.-1.)*.9); c=vec3(1.,.95,.72); al=.5*max(0.,sin(t*.5+e.w*40.)); ps=uPx*.0045; add=.6;
+  } else if(k<10.5){ // 海の生きもの：aL.y＝だれか、aL.z＝明るさ、aL.w＝しなる度合い（ひれ・足の先ほど大きい）
+    int id=int(aL.y+.5); vec4 cr=uCr[0], cs=uCs[0]; for(int i=1;i<8;i++) if(i==id){ cr=uCr[i]; cs=uCs[i]; }
+    vec3 q=aE.xyz; float ph=cs.z, fx=aL.w;
+    if(id==1){ float g=clamp((.35-q.x)/2.0,0.,1.); q.y+=.26*g*g*sin(ph-g*1.5); q.y+=.02*sin(ph+.6)*smoothstep(.2,1.2,q.x); } // くじら：尾びれを上下に
+    else if(id<5){ float g=clamp((.50-q.x)/1.05,0.,1.); q.z+=.15*g*g*sin(ph-g*3.4)+.015*sin(ph); q.z+=fx*.05*sin(ph*1.3+q.x*9.); } // 魚：体を左右にしならせる
+    else if(id==5){ float fr=step(0.,q.x), a=ph+(fr>.5?0.:2.2); q.y+=fx*(fr>.5?.36:.14)*sin(a)*(.6+.4*fx); q.x-=fx*(fr>.5?.13:.04)*cos(a); } // 海亀：前あしを羽のように
+    else if(id==6){ float pu=.5+.5*sin(ph); pu*=pu; q.yz*=1.+fx*(1.15*pu-.45); q.x+=fx*.12*pu; q.y+=.10*fx*sin(ph*.7-fx*5.+aE.w); q.z+=.10*fx*cos(ph*.7-fx*4.4+aE.w*1.7); q.x*=1.+.05*sin(ph); } // たこ：足を開いて閉じて、すっと進む
+    else { float g=abs(q.z); q.y+=pow(g*1.45,1.7)*.42*sin(ph-g*2.2-q.x*.5); q.y+=fx*.06*sin(ph*.6-fx*4.); q.z+=fx*.05*sin(ph*.45-fx*3.); } // えい：大きな胸びれを羽ばたかせる
+    q=roll(q,vec2(0.),cs.w); p=cr.xyz+turn(q*cs.x,cr.w); al=cs.y*.96;
+    c=mix(vec3(.07,.27,.42),vec3(.70,.95,1.),clamp(aL.z*1.10,0.,1.)); c*=.90+.22*sin(p.x*9.+p.z*7.+t*.8)*sin(p.z*8.-t*.6); ps=uPx*(id==1?.0098:.0056);
+    if(id==1){ c=mix(vec3(.10,.34,.45),vec3(.62,.90,.98),aL.z); al*=.85*smoothstep(.05,-.06,aE.z); }
+  } else if(k<11.5){ // 夜の低い靄（もや）
+    p=vec3(mod((e.x*2.-1.)+t*.006*(.5+e.w)+1.,2.)-1.,-.50+.10*e.y+.015*sin(t*.2+e.z*20.),(e.z*2.-1.)*.92)*vec3(.92,1.,1.); float day=step(.5,uSun); p.y+=day*.05*e.y; c=mix(vec3(.30,.46,.62),vec3(.93,.96,.95),day); al=mix(.050,.115,day)*(.6+.4*sin(t*.13+e.w*30.))*(1.-smoothstep(.70,.95,abs(p.x))); ps=uPx*(.10+.08*e.w); add=.5*(1.-day); vBlur=1.;
+  } else { // 風車の羽根：aE＝羽根の根もとからの長さ・幅・厚み・何枚目、aL.y＝どの風車、aL.z＝明るさ
+    vec4 cr=uCr[0], cs=uCs[0]; if(aL.y>.5){ cr=uCr[1]; cs=uCs[1]; } float a=cs.z+aE.w*1.5708; vec3 q=vec3(aE.z,aE.x*sin(a)+aE.y*cos(a),aE.x*cos(a)-aE.y*sin(a));
+    p=cr.xyz+turn(q*cs.x,cr.w); c=mix(vec3(.40,.24,.17),vec3(1.,.95,.84),aL.z); al=.97; ps=uPx*.0056; }
+  if(scr) gl_Position=vec4(sp,0.,1.);
+  else { vec4 v=uView*uM*vec4(p,1.); gl_Position=uProj*v; ps/=max(.01,-v.z); }
+  vCol=vec4(c*uDim,clamp(al,0.,1.)*uA); vMisc=vec2(0.,add); gl_PointSize=clamp(ps,1.4*uDpr,uMaxPt);
+}`;
+let P_BG, P_P, P_FISH, P_WX, P_POST, P_BABY, P_PET, P_AMB;
 try {
-  P_BG = prog(VS_QUAD, FS_BG); P_P = prog(VS_P, FS_PB); P_FISH = prog(VS_FISH, FS_P); P_WX = prog(VS_WX, FS_P); P_POST = prog(VS_QUAD, FS_POST); P_BABY = prog(VS_BABY, FS_P); P_PET = prog(VS_PET, FS_P);
+  P_BG = prog(VS_QUAD, FS_BG); P_P = prog(VS_P, FS_PB); P_FISH = prog(VS_FISH, FS_P); P_WX = prog(VS_WX, FS_P); P_POST = prog(VS_QUAD, FS_POST); P_BABY = prog(VS_BABY, FS_P); P_PET = prog(VS_PET, FS_P); P_AMB = prog(VS_AMB, FS_PB);
 } catch (e) {
   console.error(String(e && e.message || e));
   noGL(L('この端末では光の粒の映像を準備できませんでした。景色：暗い空間で水の立方体が鯨に変わり、光にほどけて白へ。海の底から森をぬけ、白い空間に景色の立方体が浮かびます。', 'The particle animation could not be prepared on this device. Scene: in a dark space a cube of water turns into a whale and bursts into light, turning white; rising from the sea floor through a forest, a cube holding a landscape floats in a white space.'));
@@ -892,7 +1039,7 @@ function whalePoint(q) {
 }
 function sceneWhale() {
   const s = mk();
-  const nFl = (N * 0.06) | 0, nFin = (N * 0.03) | 0, nEye = 3400, nMouth = (N * 0.045) | 0, nBlow = 600; // 大写しで顔が読めるよう、目と口を濃く
+  const nFl = (N * 0.044) | 0, nFin = (N * 0.03) | 0, nEye = 3400, nMouth = (N * 0.045) | 0, nBlow = 600; // 大写しで顔が読めるよう、目と口を濃く
   const surf = (u, ang) => { const Rr = whaleR(u) * 0.95; let y = Math.sin(ang) * Rr * 0.82; if (y < 0) y *= 0.86; return [(1.6 - u * 2.95) * 0.95, y, Math.cos(ang) * Rr]; };
   for (let i = 0; i < nMouth; i++) {
     const k = rnd(), side = rnd() < 0.5 ? -1 : 1, u = 0.015 + k * 0.23, ang = -0.29 - 0.27 * k + 0.08 * Math.sin(k * Math.PI);
@@ -919,9 +1066,11 @@ function sceneWhale() {
   // 頭の上の稜線：鼻先から噴気孔へ、まっすぐ走るかすかな峰
   for (let i = 0, m = (N * 0.006) | 0; i < m; i++) { const q = surf(R(0.0, 0.13), Math.PI / 2 + gauss() * 0.025); put(s, q[0], q[1] * 1.012, q[2], 2, 0.9, 0.7, 0.92, 1, 0.3); }
   for (let i = 0; i < nFl; i++) {
-    const k = rnd(), w = (0.06 + 0.55 * k * (1 - 0.45 * k)) * (rnd() < 0.5 ? -1 : 1) * Math.sqrt(rnd());
+    // 粒の数を尾びれの幅に合わせ、胴体に重なる根元ほど淡くする（根元だけ粒が詰まって、境目の線に見えないように）
+    let k; do { k = rnd(); } while (rnd() * 0.3625 > 0.06 + 0.55 * k * (1 - 0.45 * k));
+    const w = (0.06 + 0.55 * k * (1 - 0.45 * k)) * (rnd() < 0.5 ? -1 : 1) * Math.sqrt(rnd()), root = clamp((k + Math.abs(w) * 0.9 - 0.02) / 0.3, 0, 1);
     const x = (-1.16 - k * 0.3 - Math.abs(w) * 0.28) * 0.95, y = 0.03 * gauss() + 0.07 * k, z = w * 0.95;
-    put(s, x, y, z, 2, 1, 0.3, 0.68, 1, 0.3);
+    put(s, x, y, z, 2, 1, 0.3, 0.68, 1, 0.05 + 0.25 * root * root * (3 - 2 * root));
   }
   for (let i = 0; i < nFin; i++) {
     const side = rnd() < 0.5 ? -1 : 1, k = rnd(), w = rnd();
@@ -1103,6 +1252,7 @@ function leafPoint(t) {
     if (q < 0.1) f = [1, 0.96, 0.97]; else if (q < 0.15) f = [0.86, 0.3, 0.47];
     return [p[0], p[1], p[2], f[0], f[1], f[2], 0.94];
   }
+  if (t.tone2) { const w = lam * 0.85 + up * 0.25 + (rnd() - 0.5) * 0.24; let f = mix3(t.tone2[0], t.tone2[1], clamp(w, 0, 1)).map((v) => v * (0.62 + 0.38 * ao)); if (t.flower && rnd() < 0.2 && up > 0.4) f = t.flower; else if (rnd() < 0.05 && lam > 0.5) f = f.map((v) => Math.min(1, v * 1.35 + 0.05)); return [p[0], p[1], p[2], f[0], f[1], f[2], 0.94]; }
   const dark = [t.leaf[0] * 0.38, t.leaf[1] * 0.42, t.leaf[2] * 0.55 + 0.02], lit = [t.leaf[0] * 1.45 + 0.07, t.leaf[1] * 1.3 + 0.06, t.leaf[2] * 1.05];
   let c = mix3(dark, lit, clamp(lam * 1.1, 0, 1)).map((v) => v * ao);
   if (rnd() < 0.035 && lam > 0.55) c = [0.62, 0.78, 0.32]; // 日に透ける葉
@@ -1139,6 +1289,201 @@ function makeSakura() {
   let acc = 0; arr.forEach((t) => (t.cum = acc += t.w)); arr.total = acc;
   return (SAKURA = arr);
 }
+/* ---------- 特別な景色（「景色を選ぶ」で押したときだけ作る） ---------- */
+// 木の一そろい：足りなくなるまで置く
+function makeSet(sd, count, one) {
+  seed = sd; const arr = []; let guard = 0;
+  while (arr.length < count && guard++ < 9000) { const t = one(arr, R(-0.82, 0.82), R(-0.82, 0.82)); if (t) arr.push(t); }
+  let acc = 0; arr.forEach((t) => (t.cum = acc += t.w)); arr.total = acc; return arr;
+}
+const apart = (arr, x, z, cr, k) => nearWater(x, z) >= 0.05 && !arr.some((o) => Math.hypot(o.x - x, o.z - z) < (cr + o.cr) * k);
+const MAPLE = [[[0.5, 0.05, 0.05], [0.86, 0.16, 0.08]], [[0.62, 0.16, 0.04], [0.96, 0.46, 0.1]], [[0.6, 0.34, 0.05], [0.98, 0.76, 0.2]], [[0.55, 0.08, 0.08], [0.95, 0.32, 0.12]]];
+// 沈んだ森のまんなかに建つ、海の底の御殿。朱の柱と白い壁、青緑の瓦の反り屋根、金のふち。まわりに珊瑚と、真珠の灯り
+const PAL = [0, 0.02], PAL_ROT = 0.36, PAL_S = 1.3, PAL_UP = 0.075, PEARLS = [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([a, b]) => { const c = Math.cos(PAL_ROT), q = Math.sin(PAL_ROT), x = a * 0.505, z = b * 0.505; return [PAL[0] + x * c - z * q, PAL[1] + x * q + z * c]; });
+function palace(s, n) {
+  const gy = groundY(PAL[0], PAL[1]) - 0.015, C = Math.cos(PAL_ROT), Q = Math.sin(PAL_ROT);
+  const at = (x, y, z, c) => put(s, PAL[0] + (x * C - z * Q) * PAL_S, gy + PAL_UP + y * PAL_S, PAL[1] + (x * Q + z * C) * PAL_S, 10, 0.95, c[0], c[1], c[2], 0.95);
+  // 四つの面のどれか。u：面にそった位置（-1〜1）、r：中心からの距離。面の向きで明るさを変えて、形が読めるようにする
+  const LIT = [1, 0.74, 0.62, 0.86], side = (k, u, r) => (k === 0 ? [u, r] : k === 1 ? [r, -u] : k === 2 ? [-u, -r] : [-r, u]);
+  const mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k], RED = [0.92, 0.20, 0.13], WHITE = [0.92, 0.94, 0.90], GOLD = [1, 0.78, 0.30], LAMP = [1, 0.84, 0.48];
+  const box = (m, half, y0, y1, col) => { for (let i = 0; i < m; i++) { const k = (rnd() * 4) | 0, u = R(-1, 1), y = lerp(y0, y1, rnd()), [x, z] = side(k, u * half, half); at(x, y, z, mul(col(u, (y - y0) / (y1 - y0), k), LIT[k] * R(0.92, 1.06))); } };
+  const deck = (m, half, y, col) => { for (let i = 0; i < m; i++) { const x = R(-half, half), z = R(-half, half); at(x, y, z, mul(col, R(0.8, 1))); } };
+  // 反り屋根：軒はゆるく、上へ行くほど急に。四すみの軒先は、はね上がる
+  const roof = (m, eave, top, y0, h) => { for (let i = 0; i < m; i++) {
+    const v = 1 - Math.sqrt(1 - rnd() * (1 - Math.pow(top / eave, 2)) * 0.98), k = (rnd() * 4) | 0, u = R(-1, 1), half = lerp(eave, top, v), [x, z] = side(k, u * half, half), y = y0 + h * Math.pow(v, 1.65) + 0.075 * Math.pow(Math.abs(u), 5) * Math.pow(1 - v, 2.2);
+    const hip = Math.abs(u) > 1 - 0.016 / Math.max(half, 0.03), rib = Math.abs(((u * half * 34) % 1 + 1) % 1 - 0.5) < 0.16, c = v < 0.045 ? GOLD : hip ? GOLD : mul(lerpc([0.10, 0.56, 0.52], [0.44, 0.94, 0.82], 0.3 + 0.7 * rnd()), rib ? 1.22 : 0.74);
+    at(x, y, z, mul(c, LIT[k])); }
+    for (let i = 0, q = (m * 0.10) | 0; i < q; i++) { const k = (rnd() * 4) | 0, u = R(-1, 1), g = R(0.62, 1), [x, z] = side(k, u * eave * g, eave * g); at(x, y0 - 0.006 + 0.06 * Math.pow(Math.abs(u), 5) * g, z, mul([0.62, 0.15, 0.10], R(0.7, 1))); } }; // 軒の裏は朱
+  const wall = (np, lamp) => (u, h) => { const g = (u + 1) / 2 * np, d = Math.abs(g - Math.round(g)); if (d < 0.11) return RED; if (h > 0.86 || h < 0.07) return RED; const f = g - Math.floor(g), win = h > 0.24 && h < 0.74 && f > 0.24 && f < 0.76; if (!win) return WHITE; const bar = Math.abs(((f * 10) % 1) - 0.5) > 0.38 || Math.abs(((h * 9) % 1) - 0.5) > 0.40; return bar ? [0.50, 0.14, 0.10] : lamp; };
+  const rail = (m, half, y) => box(m, half, y, y + 0.034, (u, h) => (h > 0.72 || Math.abs(((u * half * 26) % 1 + 1) % 1 - 0.5) > 0.36 ? RED : [0.40, 0.10, 0.08]));
+  const M = (k) => (n * k) | 0;
+  box(M(0.05), 0.375, -0.10, 0.006, (u, h) => mul([0.30, 0.42, 0.47], (Math.abs(((h * 4) % 1) - 0.5) > 0.42 ? 0.6 : 1) * (0.7 + 0.35 * h))); deck(M(0.02), 0.375, 0.006, [0.28, 0.40, 0.44]); // 石の台
+  box(M(0.035), 0.34, 0, 0.045, (u, h) => mul([0.36, 0.47, 0.50], h > 0.8 ? 1.15 : 0.85)); deck(M(0.05), 0.34, 0.045, [0.34, 0.45, 0.47]);
+  box(M(0.03), 0.275, 0.045, 0.085, () => [0.42, 0.52, 0.53]); deck(M(0.03), 0.275, 0.085, [0.38, 0.48, 0.48]);
+  rail(M(0.035), 0.262, 0.085);
+  box(M(0.115), 0.19, 0.085, 0.262, wall(5, LAMP));
+  roof(M(0.225), 0.345, 0.135, 0.258, 0.105);
+  rail(M(0.02), 0.150, 0.352); box(M(0.075), 0.118, 0.352, 0.478, wall(3, LAMP));
+  roof(M(0.155), 0.235, 0.012, 0.472, 0.190);
+  for (let i = 0, m = M(0.02); i < m; i++) { const d = unitDir(), hi = rnd() < 0.4, r = hi ? 0.012 : 0.024; at(d[0] * r, (hi ? 0.716 : 0.680) + d[1] * r * 1.2, d[2] * r, mul(GOLD, 0.7 + 0.4 * Math.max(0, d[1]))); } // 屋根の上の金の玉
+  for (let i = 0, m = M(0.03); i < m; i++) { const P = PEARLS[i % 4], y0 = groundY(P[0], P[1]), post = i % 3 === 0; if (post) { const a = R(0, TAU), y = rnd(); put(s, P[0] + Math.cos(a) * 0.009, y0 + y * 0.115, P[1] + Math.sin(a) * 0.009, 10, 0.8, 0.86, 0.19, 0.13, 0.95); } else { const d = unitDir(); put(s, P[0] + d[0] * 0.024, y0 + 0.135 + d[1] * 0.024, P[1] + d[2] * 0.024, 10, 0.8, 1, 0.94, 0.84, 0.95); } } // 柱の上の真珠
+  // 珊瑚：枝分かれしながら扇のように広がる
+  const co = Array.from({ length: 17 }, (_, i) => { const a = (i / 17) * TAU + R(-0.12, 0.12), r = R(0.66, 0.78), segs = [], grow = (x, y, z, dir, len, w, d) => { const e = [x + Math.cos(a + 1.57) * Math.sin(dir) * len, y + Math.cos(dir) * len, z + Math.sin(a + 1.57) * Math.sin(dir) * len]; segs.push([x, y, z, ...e, w]); if (d) for (const o of [R(0.35, 0.6), -R(0.35, 0.6)]) grow(e[0], e[1], e[2], dir + o, len * R(0.62, 0.8), w * 0.68, d - 1); }; const x = PAL[0] + Math.cos(a) * r, z = PAL[1] + Math.sin(a) * r; grow(x, groundY(x, z) - 0.01, z, R(-0.15, 0.15), R(0.05, 0.075), 0.013, 3); return { segs, c: [[1, 0.42, 0.46], [1, 0.60, 0.34], [0.94, 0.52, 0.80], [0.98, 0.84, 0.70]][i % 4] }; });
+  for (let i = 0, m = M(0.17); i < m; i++) { const q = co[i % co.length], g = q.segs[(rnd() * q.segs.length) | 0], u = rnd(), d = unitDir(), lam = 0.6 + 0.45 * Math.max(0, V.dot(d, LDIR)); put(s, clamp(lerp(g[0], g[3], u) + d[0] * g[6], -0.96, 0.96), lerp(g[1], g[4], u) + d[1] * g[6], clamp(lerp(g[2], g[5], u) + d[2] * g[6], -0.96, 0.96), 10, 0.75, q.c[0] * lam, q.c[1] * lam, q.c[2] * lam, 0.95); }
+}
+const lerpc = (a, b, k) => mix3(a, b, clamp(k, 0, 1));
+// 小さな立体の粒：楕円体と、回した形（六角にもできる）
+function blob(s, n, c, rx, ry, rz, kind, size, col) { for (let i = 0; i < n; i++) { const d = unitDir(), lam = 0.35 + 0.65 * Math.max(0, V.dot(d, LDIR)); const q = col(d, lam); put(s, c[0] + d[0] * rx, c[1] + d[1] * ry, c[2] + d[2] * rz, kind, size, q[0], q[1], q[2], 0.95); } }
+function lathe(s, n, c, prof, hex, col) {
+  const w = prof.map((p) => Math.hypot(p[2] - p[0], p[3] - p[1]) * (p[1] + p[3]) + 1e-4), tot = w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < n; i++) {
+    let u = rnd() * tot, j = 0; while (j < w.length - 1 && (u -= w[j]) > 0) j++;
+    const p = prof[j], k = rnd(), a = R(0, TAU), m = ((a % (TAU / 6)) + TAU / 6) % (TAU / 6) - TAU / 12, rr = lerp(p[1], p[3], k) * (hex ? 0.866 / Math.cos(m) : 1), y = lerp(p[0], p[2], k);
+    const up = Math.abs(p[3] - p[1]) > Math.abs(p[2] - p[0]) ? 1 : 0.15, nn = V.norm([Math.cos(a), up, Math.sin(a)]), q = col(y, a, 0.4 + 0.6 * Math.max(0, V.dot(nn, LDIR)), up, j);
+    put(s, c[0] + Math.cos(a) * rr, c[1] + y, c[2] + Math.sin(a) * rr, 10, 0.8, q[0], q[1], q[2], 0.95);
+  }
+}
+const LANT = [-0.02, -0.62], SHISHI = [0.27, -0.39]; // ししおどしは池の西のふち。竹の口（+x 側）が池の上に来る
+// 夕風の草原の風車：[x, z, 大きさ, 羽根の向き, 回る速さ]
+const MILLS = [[0.50, 0.16, 1, -0.95, 0.42], [-0.12, -0.80, 0.56, -1.25, 0.50]];
+const SCN = {
+  sakura: { trees: makeSakura, ground: (c, q) => (q < 0.3 ? [mix3([0.96, 0.66, 0.77], [1, 0.9, 0.94], rnd()), 0.004] : null) },
+  momiji: {
+    trees: () => makeSet(4404, 26, (arr, x, z) => {
+      const big = arr.length < 13, pine = arr.length > 21, h = pine ? R(0.6, 0.86) : big ? R(0.58, 0.94) : R(0.34, 0.54), cr = pine ? h * 0.17 : h * R(0.33, 0.42);
+      if (!apart(arr, x, z, cr, 0.6)) return null;
+      const t = makeTree(pine ? 1 : 0, x, z, h, cr); if (!pine) { t.tone2 = MAPLE[arr.length % 7 === 3 ? 2 : (rnd() * 4) | 0]; t.bark = [0.24, 0.16, 0.12]; t.w *= 1.15; } t.pale = false; t.flower = null; return t;
+    }),
+    ground: (c, q) => { if (q > 0.46) return null; const m = MAPLE[(rnd() * 4) | 0]; return [lerpc(m[0], m[1], 0.35 + rnd() * 0.65), 0.004 + 0.006 * rnd()]; },
+  },
+  natsu: {
+    leafK: 1.34, soilK: 0.13, // 葉の粒を大きめに、地面と土の粒を少し葉へまわす
+    trees: () => makeSet(5505, 54, (arr, x, z) => {
+      const bush = arr.length > 29, h = bush ? R(0.14, 0.25) : R(0.62, 1.04), cr = bush ? R(0.09, 0.14) : h * R(0.32, 0.40);
+      if (!apart(arr, x, z, cr, bush ? 0.42 : 0.46)) return null;
+      const t = makeTree(bush ? 3 : 0, x, z, h, cr); t.pale = false; t.flower = bush && rnd() < 0.4 ? [0.98, 0.8, 0.2] : null; t.tone2 = [[0.03, 0.15, 0.05], mix3([0.20, 0.56, 0.10], [0.46, 0.74, 0.16], rnd())]; t.w *= bush ? 0.9 : 1.35; return t;
+    }),
+    ground: (c, q) => { const k = rnd(); return q < 0.02 ? [[1, 0.86, 0.3], 0.03] : [lerpc([0.06, 0.2, 0.05], [0.3, 0.56, 0.12], k), q < 0.6 ? k * k * 0.05 : 0]; },
+  },
+  hotaru: { // 月に照らされた、夏の水辺。粒がざらついて見えないように、地面と土は色の差を小さくする
+    trees: () => makeSet(4417, 19, (arr, x, z) => {
+      const bush = arr.length > 8, h = bush ? R(0.10, 0.17) : R(0.62, 1.02), cr = bush ? R(0.08, 0.12) : h * R(0.27, 0.33); if (!apart(arr, x, z, cr, bush ? 0.5 : 0.74) || (bush && nearWater(x, z) > 0.17)) return null;
+      const t = makeTree(bush ? 3 : 0, x, z, h, cr); t.pale = false; t.flower = null; t.bark = [0.12, 0.17, 0.22]; t.tone2 = bush ? [[0.03, 0.10, 0.13], [0.16, 0.38, 0.36]] : [[0.03, 0.12, 0.18], [0.52, 0.94, 0.92]]; t.w *= bush ? 1.0 : 1.25; t.hyd = bush; return t;
+    }),
+    ground: (c, q, x, z) => { const k = 0.5 + 0.5 * Math.sin(x * 4.1 + Math.sin(z * 3.3) * 1.4) * Math.cos(z * 3.7 - x * 1.3), m = rnd(); return [lerpc([0.045, 0.145, 0.165], [0.16, 0.36, 0.32], k * 0.72 + 0.28 * m), q < 0.5 ? m * m * 0.028 : 0]; },
+    soil: (dd) => { const k = clamp(dd / 0.45, 0, 1); return lerpc([0.085, 0.120, 0.150], [0.030, 0.050, 0.085], k).map((v) => v * (0.94 + 0.12 * rnd())); },
+    water: (c) => { const k = clamp((c[0] - 0.24) / 0.5, 0, 1); return lerpc([0.16, 0.30, 0.42], [1.25, 1.30, 1.20], k * k); },
+    share: 0.26, noPads: true,
+    extra(s, n0) { // 水辺の草の葉と、あじさいの花
+      const bs = treeSet.filter((t) => t.hyd), nh = bs.length ? (n0 * 0.42) | 0 : 0, HY = [[0.62, 0.74, 1.15], [0.86, 0.72, 1.12], [0.50, 0.86, 1.12]], balls = [];
+      bs.forEach((t, i) => { for (let j = 0; j < 7; j++) { const a = R(0, TAU), r = t.cr * R(0.15, 0.95); balls.push([t.x + Math.cos(a) * r, groundY(t.x, t.z) + t.h * R(0.62, 1.02) - r * 0.25, t.z + Math.sin(a) * r, R(0.022, 0.036), HY[i % 3]]); } });
+      for (let i = 0; i < nh; i++) { const b = balls[i % balls.length], d = unitDir(), up = 0.5 + 0.5 * d[1], pet = 0.82 + 0.18 * Math.sin(d[0] * 19) * Math.sin(d[2] * 19), l = (0.30 + 0.70 * up) * pet; put(s, b[0] + d[0] * b[3], b[1] + d[1] * b[3] * 0.8, b[2] + d[2] * b[3], 3, 0.62, b[4][0] * l, b[4][1] * l, b[4][2] * l, 0.95); }
+      const per = 26, m = ((n0 - nh) / per) | 0;
+      for (let i = 0; i < m; i++) { let x, z, g = 0; do { x = R(-0.95, 0.95); z = R(-0.95, 0.95); g++; } while (g < 60 && (nearWater(x, z) < 0.004 || nearWater(x, z) > (i % 5 ? 0.075 : 0.4)));
+        const h = R(0.05, 0.15), a = R(0, TAU), ln = R(0.02, 0.07), y0 = groundY(x, z), hue = rnd();
+        for (let j = 0; j < per; j++) { const u = rnd(), c = lerpc([0.03, 0.10, 0.12], lerpc([0.30, 0.62, 0.52], [0.52, 0.80, 0.74], hue), u * u); put(s, clamp(x + Math.cos(a) * ln * u * u, -0.965, 0.965), y0 + u * h * (1 - 0.18 * u), clamp(z + Math.sin(a) * ln * u * u, -0.965, 0.965), 3, 0.6, c[0], c[1], c[2], 0.95); } }
+    },
+  },
+  asagiri: {
+    trees: () => makeSet(6606, 30, (arr, x, z) => {
+      const fern = arr.length > 20, h = fern ? R(0.08, 0.14) : R(0.86, 1.32), cr = fern ? R(0.06, 0.1) : R(0.1, 0.14);
+      if (!apart(arr, x, z, cr, fern ? 0.5 : 0.95) || z < -0.44 && z > (fern ? -0.70 : -0.86)) return null; // 奥に、鹿の通り道をあけておく
+      const t = makeTree(fern ? 3 : 1, x, z, h, cr); t.pale = false; t.flower = null; t.bark = [0.3, 0.2, 0.15]; t.far = clamp((0.6 - z) / 1.4, 0, 1);
+      if (!fern) { t.tiers = t.tiers.filter((q) => q.y > h * 0.34); t.segs.forEach((g) => { g.r0 *= 1.25; g.r1 *= 1.25; }); t.w *= 1.3; } return t;
+    }),
+    barkShare: 0.32,
+    ground: (c, q) => { const k = rnd(); return [lerpc([0.09, 0.17, 0.09], [0.3, 0.42, 0.2], k), q < 0.35 ? k * k * 0.04 : 0]; },
+    tree: (t, q) => { const m = 0.12 + 0.3 * t.far; return [lerp(q[3], 0.74, m), lerp(q[4], 0.82, m), lerp(q[5], 0.8, m)]; },
+  },
+  shizumu: {
+    // 海に沈んで、葉のかわりに、長い海藻のような葉がゆれている木々。丸い葉の房は使わない
+    trees: () => makeSet(9909, 9, (arr, x, z) => {
+      const h = R(0.30, 0.52), cr = h * 0.30; if (Math.hypot(x - PAL[0], z - PAL[1]) < 0.86 || !apart(arr, x, z, cr, 0.62)) return null;
+      const t = makeTree(0, x, z, h, cr); t.pale = false; t.flower = null; t.bark = [0.16, 0.24, 0.26]; t.segs.forEach((g) => { g.r0 *= 1.15; g.r1 *= 1.15; });
+      t.blades = []; t.segs.slice(2).forEach((g) => { for (let k = 0; k < 9; k++) { const u = R(0.15, 1), a = R(0, TAU); t.blades.push([V.add(g.a, V.mul(V.sub(g.b, g.a), u)), a, R(0.10, 0.25) * (0.6 + 0.5 * h), R(0.25, 1.05), R(0.0045, 0.0085), rnd()]); } }); t.w *= 1.2; return t;
+    }),
+    trunk: 0.17,
+    leaf(t) { // 細長い一枚の葉：枝から出て、流れにのって上へなびく
+      const b = t.blades[(rnd() * t.blades.length) | 0], u = Math.pow(rnd(), 0.8), v = R(-1, 1), w = b[4] * Math.pow(Math.sin(Math.PI * Math.min(1, 0.10 + 0.88 * u)), 0.7), out = b[2] * (u * Math.cos(b[3]) * (1 - 0.35 * u)), up = b[2] * (u * Math.sin(b[3]) + 0.42 * u * u), c = Math.cos(b[1]), q = Math.sin(b[1]), cr2 = Math.sin(u * 7 + b[5] * 9) * 0.012 * u;
+      const mid = Math.abs(v) < 0.2 ? 0.16 : 0, k = clamp(0.10 + 0.62 * u + mid + 0.14 * rnd(), 0, 1), col = lerpc([0.03, 0.20, 0.23], b[5] < 0.3 ? [0.62, 0.84, 0.80] : [0.30, 0.74, 0.70], k); if (u > 0.93 && b[5] > 0.6) return [b[0][0] + c * out, b[0][1] + up, b[0][2] + q * out, 0.80, 1, 0.94, 0.95];
+      return [b[0][0] + c * out - q * (v * w + cr2), b[0][1] + up, b[0][2] + q * out + c * (v * w + cr2), col[0], col[1], col[2], 0.95];
+    },
+    ground: (c, q) => { const k = rnd(); return q < 0.035 ? [[[0.55, 0.78, 0.84], [0.40, 0.62, 0.74], [0.72, 0.86, 0.86]][(rnd() * 3) | 0], k * 0.03] : [lerpc([0.10, 0.25, 0.28], [0.44, 0.56, 0.50], k * k), 0]; },
+    tree: (t, q, bark) => (bark ? [0.05 + 0.5 * q[3], 0.13 + 0.72 * q[4], 0.17 + 0.74 * q[5]] : [q[3], q[4], q[5]]),
+    share: 0.44,
+    extra(s, n0) { // 海の底の御殿と、地面から立つ、長い海藻
+      const n = (n0 * 0.20) | 0; palace(s, n0 - n);
+      const st = Array.from({ length: 44 }, () => { let x, z; do { x = R(-0.9, 0.9); z = R(-0.9, 0.9); } while (nearWater(x, z) < 0.02 || Math.hypot(x - PAL[0], z - PAL[1]) < 0.70); return [x, z, R(0.12, 0.34), R(0, TAU), rnd()]; });
+      for (let i = 0; i < n; i++) { const q = st[i % 44], u = rnd(), w = 0.017 * Math.sin(Math.PI * Math.min(1, u + 0.12)), v = R(-1, 1), a = q[3] + u * 5; const c = lerpc([0.04, 0.23, 0.24], q[4] < 0.5 ? [0.32, 0.70, 0.56] : [0.36, 0.70, 0.74], u * 0.7 + 0.3 * rnd()); put(s, q[0] + Math.cos(a) * w * v + 0.02 * Math.sin(u * 9 + q[3]), groundY(q[0], q[1]) + u * q[2], q[1] + Math.sin(a) * w * v, 3, 0.7, c[0], c[1], c[2], 0.95); }
+    },
+  },
+  sougen: {
+    trees: () => makeSet(7707, 1, () => { const t = makeTree(0, -0.46, -0.44, 0.92, 0.33); t.pale = false; t.flower = null; t.bark = [0.2, 0.12, 0.1]; t.tone2 = [[0.12, 0.12, 0.05], [0.72, 0.5, 0.16]]; return t; }),
+    ground: () => { const k = rnd(); return [lerpc([0.2, 0.18, 0.06], [0.5, 0.4, 0.15], k), 0]; },
+    share: 0.53, noPads: true,
+    extra(s, n0) { // 風車の塔と、風にそよぐ草と、すすきの穂
+      const nm = (n0 * 0.30) | 0, n = n0 - nm;
+      MILLS.forEach(([x, z, k, dir], id) => { // 塔は、向こうが透けないように、表面へ細かい粒をぎっしり置く
+        const cnt = id ? nm - ((nm * 0.72) | 0) : (nm * 0.72) | 0, gy = groundY(x, z) - 0.02, P = [[0, 0.122, 0.07, 0.112], [0.07, 0.110, 0.50, 0.060], [0.225, 0.094, 0.245, 0.092], [0.50, 0.063, 0.52, 0.063], [0.52, 0.063, 0.60, 0.034], [0.60, 0.034, 0.70, 0.002]].map((q) => q.map((v) => v * k));
+        lathe(s, cnt, [x, gy, z], P, false, (y, a, lam, up, j) => { const h = y / k, da = Math.abs(((a - (Math.PI / 2 + 0.75) + 9.4248) % TAU) - Math.PI), sun = 0.62 + 0.42 * Math.max(0, Math.cos(a - 0.4)), door = h < 0.13 && h > 0.02 && da < 0.26, win = da < 0.20 && (Math.abs(h - 0.20) < 0.022 || Math.abs(h - 0.38) < 0.022), row = Math.abs(((h * 46) % 1) - 0.5) > 0.42 ? 0.86 : 1, g = 0.94 + 0.1 * rnd();
+          const c = win ? [1, 0.82, 0.46] : door ? [0.34, 0.19, 0.12] : j === 0 ? [0.66, 0.58, 0.50] : j === 2 || j === 3 ? [1, 0.92, 0.80] : j >= 4 ? [0.30, 0.17, 0.14] : [0.90, 0.15, 0.10]; // 赤い胴に、白い帯、こげ茶のとがった屋根（丸い屋根は、羽根が横を向いたとき、きのこに見える）
+          return c.map((v) => v * (win ? 1 : sun * row * g)); });
+      });
+      const per = 34, m = (n / per) | 0;
+      for (let i = 0; i < m; i++) {
+        const x = R(-0.96, 0.96), z = R(-0.96, 0.96); if (nearWater(x, z) < 0.012 || MILLS.some((q) => Math.hypot(x - q[0], z - q[1]) < 0.125 * q[2])) { for (let j = 0; j < per; j++) put(s, x, groundY(x, z), z, 10, 0.7, 0.42, 0.36, 0.14, 0.9); continue; }
+        const tall = rnd() < 0.16, h = (tall ? R(0.26, 0.4) : R(0.1, 0.24)) * (0.8 + 0.3 * Math.sin(x * 3 + z * 2)), a = R(0, TAU), ln = R(0.02, 0.09), g = groundY(x, z), hue = rnd();
+        for (let j = 0; j < per; j++) {
+          const plume = tall && j < 20, u = plume ? 0.72 + 0.28 * rnd() : rnd(), sp = plume ? 0.022 * Math.sin((u - 0.7) / 0.3 * Math.PI) : 0.0025;
+          const c = plume ? lerpc([0.86, 0.66, 0.42], [1, 0.9, 0.7], rnd()) : lerpc([0.13, 0.17, 0.05], lerpc([0.62, 0.56, 0.16], [0.86, 0.6, 0.2], hue), u * 0.9 + 0.1 * rnd());
+          put(s, x + Math.cos(a) * ln * u * u + gauss() * sp, g + u * h, z + Math.sin(a) * ln * u * u + gauss() * sp, 3, plume ? 0.75 : 0.62, c[0], c[1], c[2], 0.95);
+        }
+      }
+    },
+  },
+  niwa: {
+    trees: () => makeSet(8808, 13, (arr, x, z) => {
+      const i = arr.length, big = i < 2, at = [[-0.62, 0.45], [0.62, 0.62]][i], h = big ? R(0.5, 0.62) : R(0.1, 0.17), cr = big ? h * 0.42 : R(0.09, 0.14); if (big) { x = at[0]; z = at[1]; }
+      if (!big && (!apart(arr, x, z, cr, 0.7) || nearWater(x, z) < 0.03 || Math.hypot(x - SHISHI[0] - 0.11, z - SHISHI[1] - 0.2) < 0.13 || Math.hypot(x - LANT[0], z - LANT[1]) < 0.2 || Math.hypot(x - SHISHI[0], z - SHISHI[1]) < 0.2 || (x < -0.1 && z < -0.3))) return null;
+      const t = makeTree(big ? 0 : 3, x, z, h, cr); t.pale = false; t.flower = null; t.bark = [0.2, 0.15, 0.11]; t.tone2 = big ? [[0.08, 0.2, 0.05], [0.44, 0.62, 0.18]] : [[0.04, 0.14, 0.05], [0.2, 0.42, 0.14]]; if (!big) t.w *= 1.3; return t;
+    }),
+    ground: (c, q, x, z) => {
+      for (let i = 0; i < 9; i++) { const sx = -0.86 + i * 0.2, sz = 0.72 - 0.1 * i + 0.06 * Math.sin(i * 2.1), d = Math.hypot((x - sx) / 1.25, z - sz); if (d < 0.062) { const g = 0.36 + 0.16 * rnd() - d * 1.2; return [[g, g * 1.02, g * 0.98], 0.014]; } } // 飛び石
+      const k = rnd(); return [lerpc([0.06, 0.17, 0.04], [0.28, 0.44, 0.1], k * 0.7 + 0.3 * (0.5 + 0.5 * Math.sin(x * 9 + Math.sin(z * 7) * 2))), 0.012 * (0.5 + 0.5 * Math.sin(x * 11) * Math.cos(z * 13)) + k * 0.006]; // 苔
+    },
+    share: 0.3,
+    extra(s, n) {
+      const stone = (y, a, lam, up) => { const g = (0.4 + 0.12 * rnd()) * lam + 0.08, moss = up > 0.5 && rnd() < 0.42; return moss ? [0.16 * lam + 0.05, 0.34 * lam + 0.05, 0.09] : [g, g, g * 0.95]; };
+      const gy = groundY(LANT[0], LANT[1]);
+      // 石灯籠：台・竿・中台・火袋・笠・宝珠
+      lathe(s, (n * 0.2) | 0, [LANT[0], gy, LANT[1]], [[0, 0.1, 0.035, 0.1], [0.035, 0.1, 0.05, 0.045], [0.05, 0.036, 0.2, 0.032], [0.2, 0.034, 0.235, 0.085], [0.235, 0.085, 0.255, 0.085], [0.255, 0.058, 0.34, 0.058], [0.335, 0.135, 0.36, 0.125], [0.36, 0.125, 0.425, 0.03], [0.425, 0.03, 0.445, 0.032], [0.445, 0.032, 0.485, 0.004]], true,
+        (y, a, lam, up, j) => { if (j === 5) { const m = ((a % (TAU / 6)) + TAU / 6) % (TAU / 6) - TAU / 12; if (Math.abs(m) < 0.3 && y > 0.268 && y < 0.328) return [1, 0.76, 0.4]; } return stone(y, a, lam, up); });
+      // 苔のついた石
+      [[-0.2, -0.62, 0.12], [0.10, -0.20, 0.08], [0.76, -0.66, 0.1], [0.72, -0.24, 0.07], [-0.5, 0.02, 0.1], [0.2, 0.6, 0.08], [-0.05, 0.5, 0.05]].forEach((b) => blob(s, (n * 0.022) | 0, [b[0], groundY(b[0], b[1]) + b[2] * 0.2, b[1]], b[2] * 1.2, b[2] * 0.75, b[2], 10, 0.8, (d, lam) => stone(0, 0, lam, d[1] > 0.35 ? 1 : 0)));
+      // 竹：節のある幹と、垂れる細い葉
+      const cu = []; let gd = 0; while (cu.length < 30 && gd++ < 4000) { const x = R(-0.94, -0.14), z = R(-0.94, -0.5 + 0.2 * rnd()); if (!cu.some((q) => Math.hypot(q[0] - x, q[1] - z) < 0.055) && Math.hypot(x - LANT[0], z - LANT[1]) > 0.17) cu.push([x, z, R(1.05, 1.42), R(0.011, 0.017), R(-0.05, 0.05), R(-0.05, 0.05), R(0.75, 1.1)]); }
+      for (let i = 0, m = (n * 0.3) | 0; i < m; i++) {
+        const q = cu[i % cu.length], u = rnd(), a = R(0, TAU), y = u * q[2], nd = Math.abs(((y + q[4]) % 0.115 + 0.115) % 0.115 - 0.057), rr = q[3] * (1 - 0.35 * u) * (nd > 0.053 ? 1.16 : 1), lam = 0.35 + 0.65 * Math.max(0, Math.cos(a) * 0.45 + Math.sin(a) * -0.4 + 0.35);
+        const c = nd > 0.053 ? [0.62, 0.68, 0.44] : lerpc([0.12, 0.3, 0.1], [0.42, 0.62, 0.22], lam).map((v) => v * q[6]);
+        put(s, clamp(q[0] + q[4] * u * u + Math.cos(a) * rr, -0.965, 0.965), Math.min(0.965, groundY(q[0], q[1]) + y), clamp(q[1] + q[5] * u * u + Math.sin(a) * rr, -0.965, 0.965), 3, 0.72, c[0] * lam * 1.1, c[1] * lam * 1.1, c[2] * lam * 1.1, 0.95);
+      }
+      for (let i = 0, m = (n * 0.4) | 0, L = null; i < m; i++) {
+        if (i % 9 === 0) { const q = cu[(rnd() * cu.length) | 0], u = R(0.42, 1), a = R(0, TAU), d = R(0.02, 0.15); L = [q[0] + q[4] * u * u + Math.cos(a) * d, groundY(q[0], q[1]) + u * q[2] + R(-0.03, 0.03), q[1] + q[5] * u * u + Math.sin(a) * d, a + R(-0.6, 0.6), R(0.04, 0.075), rnd()]; }
+        const u = (i % 9) / 8, c = lerpc([0.14, 0.34, 0.1], [0.56, 0.74, 0.28], L[5] * 0.7 + 0.3 * rnd());
+        put(s, clamp(L[0] + Math.cos(L[3]) * L[4] * u, -0.965, 0.965), Math.min(0.965, L[1] - L[4] * 0.55 * u * u), clamp(L[2] + Math.sin(L[3]) * L[4] * u, -0.965, 0.965), 3, 0.7, c[0], c[1], c[2], 0.95);
+      }
+      // ししおどしの柱、竹が打つ石、水を注ぐ竹（池のほとりに立てた柱から、竹の口の上まで、切れずにのびる）
+      const sx = SHISHI[0], sz = SHISHI[1], sy = groundY(sx, sz), mx = sx + 0.157, pz = sz + 0.22, py = groundY(mx, pz);
+      blob(s, (n * 0.012) | 0, [sx - 0.168, groundY(sx - 0.168, sz) + 0.046, sz], 0.052, 0.060, 0.048, 10, 0.8, (d, lam) => stone(0, 0, lam, d[1] > 0.6 ? 0.6 : 0));
+      for (let i = 0, m = (n * 0.09) | 0; i < m; i++) {
+        const k = i % 6, u = rnd(), a = R(0, TAU), lam = 0.5 + 0.5 * Math.cos(a - 0.6), nd = Math.abs(((u * 4 + 0.5) % 1) - 0.5) < 0.05, g = nd ? 0.55 : 1, c = [(0.46 * lam + 0.30) * g, (0.46 * lam + 0.30) * g, (0.22 * lam + 0.10) * g];
+        if (k < 2) put(s, sx + Math.cos(a) * 0.015, sy + u * 0.255, sz + (k ? 0.050 : -0.050) + Math.sin(a) * 0.015, 10, 0.8, c[0], c[1], c[2], 0.95);
+        else if (k < 4) put(s, mx + Math.cos(a) * 0.019, py + u * 0.45, pz + Math.sin(a) * 0.019, 10, 0.8, c[0], c[1], c[2], 0.95);
+        else put(s, mx + Math.cos(a) * 0.020, sy + lerp(0.425, 0.385, u) + Math.sin(a) * 0.020, lerp(pz + 0.03, sz - 0.004, u), 10, 0.8, c[0], c[1], c[2], 0.95);
+      }
+    },
+  },
+};
 function pickTree() { const u = rnd() * treeSet.total; for (const t of treeSet) if (u <= t.cum) return t; return treeSet[0]; }
 // 地上の森の木々。立方体の中の木を並べ直すのではなく、地上用に大きさ・形・間隔を変えた木を、手前から奥へ層にして植える。
 // 手前の数本は大きく（幹と枝分かれ、葉の房の輪郭がはっきり見える）、奥ほど高く密になり、空気にかすんで奥行きが出る。
@@ -1175,12 +1520,12 @@ const treeShade = (x, z) => { let k = 1; for (const t of treeSet) { const d = Ma
 
 const SUN_W = [-9, 8, -27];
 const JT = [[0, 0], [1.9, -1.2], [-1.9, -1.2], [0.9, -2.8], [-0.9, -2.8], [2.8, -3.6], [-2.8, -3.6], [0, -4.6]];
-function sceneLand(sx, sz, jungle, sakura) {
-  treeSet = sakura ? makeSakura() : TREES;
+function sceneLand(sx, sz, jungle, kd) { // kd：特別な景色の部品（SCN）
+  treeSet = kd ? kd.trees() : TREES;
   seed = 777;
   const s = mk();
-  const ts = jungle ? 1.5 : small ? 0.74 : 0.6;
-  const nW = (N * (jungle ? 0.08 : 0.045)) | 0, nG = (N * (jungle ? 0.14 : 0.17)) | 0, nSoil = (N * (jungle ? 0.05 : 0.1)) | 0, nC = (N * 0.05) | 0, nE = (N * 0.035) | 0, nDust = (N * (jungle ? 0.03 : 0.012)) | 0;
+  const ts = (jungle ? 1.5 : small ? 0.74 : 0.6) * ((kd && kd.leafK) || 1);
+  const nW = (N * (jungle ? 0.08 : 0.045)) | 0, nG = (N * (jungle ? 0.14 : (kd && kd.gK) || 0.17)) | 0, nSoil = (N * (jungle ? 0.05 : (kd && kd.soilK) || (kd ? 0.15 : 0.1))) | 0, nC = (N * 0.05) | 0, nE = (N * 0.035) | 0, nDust = (N * (jungle ? 0.03 : 0.012)) | 0;
   // 地上の森：遠い空と太陽（いちばん奥なので最初に描く）
   if (jungle) for (let i = 0; i < nW; i++) {
     const q = rnd();
@@ -1214,24 +1559,27 @@ function sceneLand(sx, sz, jungle, sakura) {
     else c = mix3([0.4, 0.35, 0.3], [0.52, 0.46, 0.38], rnd());
     if (rnd() < 0.07) c = c.map((x) => x * R(0.55, 1.5)); // 小石
     if (dd < 0.12 && rnd() < 0.05) c = [0.5, 0.36, 0.22]; // 根
+    if (kd && kd.soil) c = kd.soil(dd);
     const sh = side === 4 ? 0.55 : side === 0 || side === 3 ? 0.72 : 0.92; // 面の向きで明るさを変える（光は右奥から）
-    put(s, px, py, pz, 10, 1.1, c[0] * sh, c[1] * sh, c[2] * sh, 0.95);
+    put(s, px, py, pz, 10, kd ? (kd.soil ? 1.9 : 1.45) : 1.1, c[0] * sh, c[1] * sh, c[2] * sh, 0.95);
   }
   // 地面：草の濃淡、木の下の影、水辺の湿った土、草の穂、落ち葉と小さな花
-  const gs = jungle ? 2.4 : 0.75;
+  const gs = jungle ? 2.4 : kd ? 1.12 : 0.75; // 粒の大きさ。奥行きには掛けない（掛けると、立方体から地面がはみ出したり、端まで届かなかったりする。地上の森だけは、この値で作ってある）
   seed = 1001;
   for (let i = 0; i < nG; i++) {
     const ux = jungle ? R(-2.4, 2.4) : R(-0.975, 0.975), uz = R(-0.975, 0.975), q = rnd(); // 地上の森では地面を左右に広げる
     const pn = 0.5 + 0.5 * Math.sin(ux * 5.1 + Math.sin(uz * 3.7) * 1.3) * Math.cos(uz * 4.3 - ux * 1.7);
     let c = mix3([0.15, 0.3, 0.1], [0.38, 0.54, 0.18], clamp(pn * 0.7 + rnd() * 0.3, 0, 1)), y = groundY(ux, uz) + gauss() * 0.004, sz = gs;
-    if (sakura && q < 0.3) { c = mix3([0.96, 0.66, 0.77], [1, 0.9, 0.94], rnd()); y += 0.004; } // 散った花びらのじゅうたん
+    const own = kd && kd.ground(c, q, ux, uz); // 散った花びら・落ち葉・苔など、その景色の地面
+    if (own) { c = own[0]; y += own[1]; }
     else if (q < 0.012) c = FLOWER[(rnd() * FLOWER.length) | 0];
     else if (q < 0.06) c = mix3([0.5, 0.36, 0.16], [0.66, 0.5, 0.22], rnd());
     else if (q < 0.4 && !jungle) { const k = rnd(); y += k * k * 0.03; c = c.map((v, j) => v * (1 + k * 0.45) + (j === 1 ? k * 0.04 : 0)); }
-    if (!jungle) { const nw = nearWater(ux, uz); if (nw < 0.035) c = mix3([0.36, 0.3, 0.2], [0.55, 0.5, 0.4], rnd()); c = c.map((v) => v * treeShade(ux, uz)); }
+    if (!jungle) { const nw = nearWater(ux, uz); const bed = nw < -0.004 && kd !== SCN.shizumu; // 小川と池の中は、水底の青い色にする（砂や草の粒が水面をかくすと、水が無いように見える）
+      if (bed) { c = mix3([0.10, 0.31, 0.44], [0.34, 0.62, 0.76], Math.pow(rnd(), 1.6)); if (kd && kd.water) c = [0.07, 0.17, 0.26]; y = groundY(ux, uz) - 0.010; } else if (nw < 0.035 && !(kd && kd.water)) c = mix3([0.36, 0.3, 0.2], [0.55, 0.5, 0.4], rnd()); c = c.map((v) => v * treeShade(ux, uz)); }
     // 地上の森：手前は砂浜（海から上がると、砂浜の向こうに森がある）。まぶしくならないよう落ち着いた砂の色に
     if (jungle && uz * sz > 0.9) { const k = clamp((uz * sz - 0.9) / 2.6, 0, 1); c = mix3(mix3([0.8, 0.72, 0.55], [0.9, 0.83, 0.66], rnd()), [0.55, 0.5, 0.4], k * k * 0.8); sz = gs * 0.55; }
-    put(s, ux * sx, y, uz * sz, 10, sz, c[0], c[1], c[2], jungle ? (uz * sz > 0.9 ? 0.4 : 0.55) : 0.95);
+    put(s, ux * sx, y, jungle ? uz * sz : uz, 10, sz, c[0], c[1], c[2], jungle ? (uz * sz > 0.9 ? 0.4 : 0.55) : 0.95);
   }
   if (jungle) {
     // 波打ちぎわと、手前の海（ゆっくり寄せては返す）
@@ -1245,12 +1593,12 @@ function sceneLand(sx, sz, jungle, sakura) {
     seed = 1006;
     for (let i = 0, m = (N * 0.035) | 0; i < m; i++) {
       const x = R(-0.97, 0.97), w = 0.055 + 0.025 * Math.sin(x * 3), z = clamp(riverZ(x) + (rnd() * 2 - 1) * w, -0.97, 0.97);
-      const edge = Math.abs(z - riverZ(x)) / w, c = mix3([0.3, 0.56, 0.8], [0.7, 0.86, 0.95], Math.pow(rnd(), 3) * (1 - edge * 0.5));
+      const edge = Math.abs(z - riverZ(x)) / w, c = mix3([0.3, 0.56, 0.8], [0.7, 0.86, 0.95], Math.pow(rnd(), 3) * (1 - edge * 0.5)); if (kd && kd.water) { const v = kd.water(c); c[0] = v[0]; c[1] = v[1]; c[2] = v[2]; }
       put(s, x, groundY(x, z) + 0.004, z, 10, 1.25, c[0], c[1], c[2], 0.9);
     }
     for (let i = 0, m = (N * 0.012) | 0; i < m; i++) {
       const a = R(0, TAU), r = 0.17 * Math.sqrt(rnd()), x = 0.5 + Math.cos(a) * r * 1.3, z = -0.48 + Math.sin(a) * r;
-      const c = mix3([0.24, 0.48, 0.72], [0.78, 0.9, 0.97], Math.pow(rnd(), 4));
+      const c = mix3([0.24, 0.48, 0.72], [0.78, 0.9, 0.97], Math.pow(rnd(), 4)); if (kd && kd.water) { const v = kd.water(c); c[0] = v[0]; c[1] = v[1]; c[2] = v[2]; }
       put(s, x, groundY(x, z) + 0.003, z, 10, 1.25, c[0], c[1], c[2], 0.9);
     }
     const pads = Array.from({ length: 9 }, () => { const a = R(0, TAU), r = 0.13 * Math.sqrt(rnd()); return [0.5 + Math.cos(a) * r * 1.3, -0.48 + Math.sin(a) * r, R(0.014, 0.024)]; });
@@ -1262,7 +1610,7 @@ function sceneLand(sx, sz, jungle, sakura) {
   }
   // 木々：手前に描くものほど後に（重なりは奥行きの判定で正しく隠れる）
   seed = 1003;
-  const nT = N - s.i - nC - (jungle ? 0 : nW) - nDust - nE;
+  const nX = kd && kd.extra ? (N * kd.share) | 0 : 0, nT = N - s.i - nC - (jungle ? 0 : nW) - nDust - nE - nX;
   for (let i = 0; i < nT; i++) {
     if (jungle) { // 地上の森は、地上用の木（幹を少し多めに）
       const t = pickJTree(), share = t.type === 2 ? 0.22 : t.type === 3 ? 0.03 : t.type === 1 ? 0.09 : 0.2;
@@ -1271,12 +1619,14 @@ function sceneLand(sx, sz, jungle, sakura) {
     }
     const t = pickTree(); let bx = t.x * sx, bz = t.z * sz; const by = groundY(t.x, t.z);
     if (jungle) { const o = JT[(rnd() * JT.length) | 0]; bx += o[0]; bz += o[1]; if (bz > 0.6) { i--; continue; } } // 地上の森：同じ木を奥と左右にも並べる。砂浜には置かない
-    const trunkShare = t.type === 2 ? 0.2 : t.type === 3 ? 0.03 : t.type === 1 ? 0.07 : 0.15;
-    const q = rnd() < trunkShare && t.segs.length ? barkPoint(t) : leafPoint(t);
+    const trunkShare = kd && kd.trunk ? kd.trunk : kd && kd.barkShare && t.type === 1 ? kd.barkShare : t.type === 2 ? 0.2 : t.type === 3 ? 0.03 : t.type === 1 ? 0.07 : 0.15;
+    const bark = rnd() < trunkShare && t.segs.length, q = bark ? barkPoint(t) : kd && kd.leaf ? kd.leaf(t) : leafPoint(t);
     let x = bx + q[0], y = by + q[1], z = bz + q[2];
     if (!jungle) { x = clamp(x, -0.965, 0.965); z = clamp(z, -0.965, 0.965); y = Math.min(y, 0.965); }
+    if (kd && kd.tree) { const c = kd.tree(t, q, bark); q[3] = c[0]; q[4] = c[1]; q[5] = c[2]; }
     put(s, x, y, z, 3, ts, q[3], q[4], q[5], jungle ? q[6] * 0.85 : q[6]);
   }
+  if (nX) { const end = s.i + nX; kd.extra(s, nX); while (s.i < end) put(s, 0, -0.9, 0, 10, 0.5, 0.2, 0.16, 0.1, 0.9); } // 数え残しは、土の中に置いて見えなくする
   seed = 1004;
   const clouds = Array.from({ length: 7 }, () => [R(-0.7, 0.7), R(0.55, 0.84), R(-0.6, 0.6), Array.from({ length: 10 }, () => [gauss() * 0.13, gauss() * 0.04, gauss() * 0.08, R(0.04, 0.085)])]);
   for (let i = 0; i < nC; i++) {
@@ -1319,6 +1669,8 @@ RAW.space = (() => { seed = 515; const s = mk(); const TOX = [[0.83, 1, 0.47], [
 RAW.sunball = (() => { seed = 616; const s = mk();
   while (s.i < N) { const d = unitDir(), r = Math.pow(rnd(), 0.5); const c = mix3([1, 0.97, 0.86], [1, 0.78, 0.42], r); put(s, d[0] * r, d[1] * r, d[2] * r, 11, 1, c[0], c[1], c[2], 0.35); }
   return s; })();
+// 沈んだ森の奥を横切る、遠いくじら：はじめの大きなくじらの粒から、すこしだけ写しておく（場所と明るさ）
+const WHALE_PTS = (() => { const q = RAW.whale, out = [], st = Math.max(1, Math.floor(N / 42000)); for (let i = 0; i < N; i += st) { const x = q.pos[i * 4], y = q.pos[i * 4 + 1], z = q.pos[i * 4 + 2]; if (Math.abs(x) > 2.2 || Math.abs(y) > 0.9 || Math.abs(z) > 1.5) continue; out.push(x, y, z, clamp(0.25 + 0.62 * (0.3 * q.col[i * 4] + 0.5 * q.col[i * 4 + 1] + 0.2 * q.col[i * 4 + 2]), 0, 1), 0); } return out; })();
 const BUF = {};
 for (const k in RAW) {
   const b = { pos: gl.createBuffer(), col: gl.createBuffer() };
@@ -1327,30 +1679,142 @@ for (const k in RAW) {
   BUF[k] = b;
 }
 for (const k in RAW) delete RAW[k];
-// 桜の立方体は、はじめて選ばれたときに作る（ふだんは出さないので、読み込みを重くしない）
-function ensureSakura() {
-  if (BUF.sakura) return;
-  const keep = seed, r = sceneLand(1, 1, false, true), b = { pos: gl.createBuffer(), col: gl.createBuffer() };
-  treeSet = TREES; seed = keep;
-  gl.bindBuffer(gl.ARRAY_BUFFER, b.pos); gl.bufferData(gl.ARRAY_BUFFER, r.pos, gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ARRAY_BUFFER, b.col); gl.bufferData(gl.ARRAY_BUFFER, r.col, gl.STATIC_DRAW);
-  BUF.sakura = b;
+// 桜などの立方体は、はじめて選ばれたときに作る（ふだんは出さないので、読み込みを重くしない）
+const bufOf = (p, c) => { const b = { pos: gl.createBuffer(), col: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, b.pos); gl.bufferData(gl.ARRAY_BUFFER, p, gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, b.col); gl.bufferData(gl.ARRAY_BUFFER, c, gl.STATIC_DRAW); return b; };
+function ensureScene(k) {
+  if (BUF[k]) return;
+  const keep = seed, q = sceneLand(1, 1, false, SCN[k]);
+  treeSet = TREES; seed = keep; BUF[k] = bufOf(q.pos, q.col);
+}
+// 特別な景色の小さなもの（蛍・木もれ日・泡など）も、はじめて選ばれたときに作る
+const AMB = {};
+// 粒でできた生きものの形：表面にだけ、すきまなく粒を置く（中が透けて見えないように）。向こう側は奥行きの判定で隠れる
+const LIFE = (() => {
+  const near = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+  const shadeOf = (n, k) => clamp(0.16 + 0.60 * (0.5 + 0.5 * n[1]) + 0.12 * n[0] + (k || 0) + 0.10 * (rnd() - 0.5), 0.03, 0.98);
+  // 太さの変わる筒（両端は丸い）
+  const limb = (out, n, a, b, r0, r1, tag, sh, flat) => { const d = V.norm(V.sub(b, a)), u0 = V.norm(Math.abs(d[1]) > 0.9 ? [d[1], -d[0], 0] : [-d[2], 0, d[0]]), w0 = [d[1] * u0[2] - d[2] * u0[1], d[2] * u0[0] - d[0] * u0[2], d[0] * u0[1] - d[1] * u0[0]];
+    for (let i = 0; i < n; i++) { const u = rnd(), t = R(0, TAU), cap = rnd() < 0.18, e = cap ? (rnd() < 0.5 ? -1 : 1) : 0, el = cap ? Math.asin(rnd()) : 0, r = lerp(r0, r1, cap ? (e > 0 ? 1 : 0) : u), c = cap ? (e > 0 ? b : a) : [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+      const nn = [0, 1, 2].map((q) => (u0[q] * Math.cos(t) + w0[q] * Math.sin(t)) * Math.cos(el) + d[q] * Math.sin(el) * e), q = [c[0] + nn[0] * r, c[1] + nn[1] * r, c[2] + nn[2] * r * (flat || 1)]; out(q, tag, typeof sh === 'function' ? sh(nn, q, u) : shadeOf(nn, sh), u); } };
+  const ball = (out, n, c, r, tag, sh) => { for (let i = 0; i < n; i++) { const d = unitDir(), q = [c[0] + d[0] * r[0], c[1] + d[1] * r[1], c[2] + d[2] * r[2]]; out(q, tag, typeof sh === 'function' ? sh(d, q) : shadeOf(d, sh), 0); } };
+  function deer(add) { // 横から見て、胸が深く、腰がすこし細い。右（+x）が頭
+    const out = (part, low) => (q, tag, sh) => add([q[0], q[1], q[2], 1], [6, part, sh, low ? 1 : 0]);
+    const spots = Array.from({ length: 34 }, () => [R(-0.40, 0.26), R(0.13, 0.27)]);
+    const coat = (n, q) => { if (q[1] < 0.015 && n[1] < -0.35) return 2.25; if (q[0] < -0.41 && q[1] < 0.2) return 2.35; const sp = spots.some((g) => Math.hypot(q[0] - g[0], q[1] - g[1]) < 0.013) && Math.abs(n[2]) > 0.25; return sp ? 2.3 : clamp(0.20 + 0.62 * (0.5 + 0.5 * n[1]) + 0.08 * (rnd() - 0.5), 0.04, 0.95); };
+    const B = out(0);
+    limb(B, 2600, [-0.33, 0.13, 0], [-0.02, 0.115, 0], 0.145, 0.150, 0, coat, 0.78); limb(B, 2300, [-0.02, 0.115, 0], [0.27, 0.13, 0], 0.150, 0.140, 0, coat, 0.78);
+    limb(B, 180, [-0.46, 0.19, 0], [-0.51, 0.06, 0], 0.035, 0.018, 0, () => 2.3);
+    const H = out(5);
+    limb(H, 1500, [0.29, 0.17, 0], [0.50, 0.53, 0], 0.115, 0.058, 5, (n, q) => (n[0] > 0.72 && q[1] > 0.3 ? 2.1 : clamp(0.24 + 0.6 * (0.5 + 0.5 * n[1]) + 0.06 * rnd(), 0, 0.95)), 0.72);
+    ball(H, 520, [0.53, 0.595, 0], [0.078, 0.062, 0.052], 5, 0.02); limb(H, 520, [0.55, 0.59, 0], [0.71, 0.535, 0], 0.050, 0.024, 5, (n, q) => (q[0] > 0.715 ? -1 : n[1] < -0.55 ? 2.15 : shadeOf(n, 0.02)));
+    for (const z of [1, -1]) {
+      limb(H, 170, [0.49, 0.635, 0.035 * z], [0.415, 0.715, 0.115 * z], 0.024, 0.008, 5, (n) => (n[0] > 0.2 ? 2.0 : 0.3)); ball(H, 26, [0.575, 0.612, 0.046 * z], [0.010, 0.010, 0.006], 5, () => -1);
+      const A = [[0.505, 0.65, 0.022 * z], [0.45, 0.80, 0.075 * z], [0.50, 0.965, 0.130 * z], [0.575, 0.86, 0.075 * z], [0.40, 0.905, 0.105 * z], [0.575, 1.02, 0.12 * z]];
+      limb(H, 170, A[0], A[1], 0.013, 0.010, 5, () => 0.62); limb(H, 170, A[1], A[2], 0.010, 0.005, 5, () => 0.72); limb(H, 90, [0.482, 0.715, 0.045 * z], A[3], 0.009, 0.004, 5, () => 0.74); limb(H, 90, A[1], A[4], 0.008, 0.004, 5, () => 0.74); limb(H, 70, [0.485, 0.90, 0.112 * z], A[5], 0.007, 0.004, 5, () => 0.78);
+    }
+    [[1, 0.075], [2, -0.075]].forEach(([pt, z]) => { limb(out(pt), 520, [0.26, 0.06, z], [0.27, -0.27, z], 0.066, 0.026, pt, -0.02); limb(out(pt, 1), 380, [0.27, -0.27, z], [0.265, -0.60, z], 0.025, 0.018, pt, (n, q) => (q[1] < -0.575 ? -1 : shadeOf(n, -0.12))); });
+    [[3, 0.075], [4, -0.075]].forEach(([pt, z]) => { limb(out(pt), 760, [-0.33, 0.09, z], [-0.40, -0.26, z], 0.105, 0.028, pt, -0.01, 0.8); limb(out(pt, 1), 380, [-0.40, -0.26, z], [-0.355, -0.60, z], 0.026, 0.018, pt, (n, q) => (q[1] < -0.575 ? -1 : shadeOf(n, -0.12))); });
+  }
+  // 海の生きもの（+x が頭）。色はどれも、くじらと同じ青
+  const sea = (add, id) => (q, fx, sh, ph) => add([q[0], q[1], q[2], ph || 0], [10, id, sh, fx]);
+  function fish(add, id, n, H, W, fin) {
+    const o = sea(add, id), hh = (u) => H * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0.001, 0.999), 0.72)), 0.75) * (1 - 0.55 * near(u, 0.72, 1)) + 0.012;
+    for (let i = 0; i < n; i++) {
+      const w = rnd();
+      if (w < 0.70) { const u = Math.pow(rnd(), 0.9), a = R(0, TAU), h = hh(u), y = h * Math.sin(a), z = W * h * Math.cos(a), sc = 0.5 + 0.5 * Math.sin(u * 60 + Math.sin(a) * 9); o([0.5 - 0.92 * u, y, z], 0, clamp(0.34 + 0.34 * -Math.sin(a) + 0.16 * sc + (Math.abs(Math.sin(a)) < 0.10 ? 0.22 : 0) + 0.1 * rnd(), 0, 1)); }
+      else if (w < 0.82) { const v = R(-1, 1), l = Math.sqrt(rnd()); o([-0.40 - 0.26 * l * (0.55 + 0.45 * Math.abs(v)), v * (0.03 + 0.21 * l * (0.6 + fin)), R(-0.004, 0.004)], 0.4 * l, 0.45 + 0.35 * Math.abs(Math.sin(v * 26)) + 0.15 * l); }
+      else if (w < 0.96) { const top = rnd() < 0.6 ? 1 : -1, u = R(0.24, 0.80), l = rnd(), f = Math.sin(Math.PI * near(u, 0.2, 0.86)); o([0.5 - 0.92 * u - 0.12 * l * (1 + fin), top * (hh(u) * 0.95 + l * f * (0.05 + 0.22 * fin)), 0], 0.3 * l, 0.42 + 0.38 * Math.abs(Math.sin(u * 70)) + 0.12 * l); }
+      else { const sd = rnd() < 0.5 ? 1 : -1, l = rnd(), v = R(-1, 1); o([0.18 - 0.16 * l, -0.02 - 0.05 * l + v * 0.035 * (0.4 + l), sd * (W * H * 0.9 + 0.10 * l)], l, 0.6 + 0.2 * rnd()); }
+    }
+    for (const z of [1, -1]) for (let j = 0; j < 34; j++) { const a = R(0, TAU), r = 0.020 * Math.sqrt(rnd()); o([0.36 + r * Math.cos(a), hh(0.15) * 0.22 + r * Math.sin(a), z * (W * hh(0.15) * 0.99 + 0.003)], 0, r > 0.013 ? 0.95 : 0); }
+  }
+  function turtle(add) {
+    const o = sea(add, 5), sc = []; for (let i = -2; i <= 2; i++) sc.push([i * 0.155, 0]); for (let i = -2; i < 2; i++) for (const z of [1, -1]) sc.push([(i + 0.5) * 0.17, z * 0.20]);
+    for (let i = 0; i < 3000; i++) { const d = unitDir(), up = d[1] > 0, x = d[0] * 0.42 * (d[0] > 0 ? 1 : 1.04), z = d[2] * 0.33 * (1 - 0.16 * near(-d[0], 0.3, 1)), y = up ? d[1] * 0.17 : d[1] * 0.07; if (!up && rnd() < 0.45) { i--; continue; }
+      const ds = sc.map((q) => Math.hypot(q[0] - x, (q[1] - z) * 0.9)).sort((a, b) => a - b), seam = ds[1] - ds[0]; o([x, y, z], 0, up ? clamp((seam < 0.022 ? 0.86 : 0.24 + 0.30 * d[1] + 0.9 * ds[0]) + 0.08 * rnd(), 0, 1) : 0.62 + 0.1 * rnd()); }
+    for (let i = 0; i < 620; i++) { const d = unitDir(); o([0.55 + d[0] * 0.125, 0.035 + d[1] * 0.080, d[2] * 0.078], 0, clamp(0.38 + 0.25 * d[1] + 0.26 * Math.abs(Math.sin(d[0] * 11) * Math.sin(d[2] * 11)), 0, 1)); } for (const z of [1, -1]) for (let j = 0; j < 26; j++) o([0.605 + R(-0.012, 0.012), 0.062 + R(-0.012, 0.012), z * 0.066], 0, 0.02);
+    for (const z of [1, -1]) { for (let i = 0; i < 1000; i++) { const l = rnd(), v = R(-1, 1), w = 0.085 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.16 + 0.80 * l)), 0.7); o([0.28 + 0.10 * Math.sin(l * 2.2) - 0.40 * l * l + v * w, 0.005 + 0.016 * R(-1, 1) * (1 - l), z * (0.20 + 0.56 * l)], l, clamp(0.42 + 0.34 * Math.abs(Math.sin(l * 21) * Math.sin(v * 5)) + 0.1 * rnd(), 0, 1)); } for (let i = 0; i < 330; i++) { const l = rnd(), v = R(-1, 1); o([-0.32 - 0.22 * l + v * 0.045, -0.005, z * (0.16 + 0.17 * l) + v * 0.035], l * 0.8, 0.45 + 0.25 * rnd()); } }
+  }
+  function ray(add) {
+    const o = sea(add, 7);
+    for (let i = 0; i < 4600; i++) { const t = R(-1, 1), g = Math.abs(t), c = rnd(), lead = 0.42 - 0.52 * Math.pow(g, 1.35), trail = -0.30 + 0.06 * Math.sin(g * 5) - 0.02 * g, x = lerp(lead, trail, c), th = 0.085 * Math.pow(1 - g, 1.4) * Math.pow(Math.sin(Math.PI * clamp(c, 0.02, 0.98)), 0.7), up = rnd() < 0.62 ? 1 : -1, dot = Math.sin(x * 40 + 3) * Math.sin(t * 34); o([x, up * th, t * 0.80], 0, up > 0 ? clamp(0.24 + 0.22 * g + (dot > 0.72 ? 0.5 : 0) + (c < 0.05 || c > 0.95 ? 0.35 : 0) + 0.08 * rnd(), 0, 1) : 0.75 + 0.15 * rnd()); }
+    for (let i = 0; i < 420; i++) { const u = rnd(); o([-0.30 - 0.70 * u, R(-1, 1) * 0.012 * (1 - u), R(-1, 1) * 0.012 * (1 - u)], u, 0.5 + 0.2 * rnd()); }
+    for (const z of [1, -1]) for (let i = 0; i < 160; i++) { const u = rnd(); o([0.38 + 0.14 * u, -0.012 + R(-1, 1) * 0.022, z * (0.10 - 0.03 * u) + R(-0.008, 0.008)], 0, 0.55 + 0.2 * rnd()); }
+  }
+  function octopus(add) {
+    const o = sea(add, 6);
+    for (let i = 0; i < 2100; i++) { const d = unitDir(), k = d[0] > 0 ? 0.34 : 0.17, y = d[1] * 0.185 * (0.86 + 0.14 * d[0]), z = d[2] * 0.185 * (0.86 + 0.14 * d[0]); o([0.20 + d[0] * k, y, z], 0, clamp(0.28 + 0.34 * (0.5 + 0.5 * d[1]) + (Math.sin(d[0] * 17 + 2) * Math.sin(Math.atan2(d[2], d[1]) * 7) > 0.7 ? 0.32 : 0) + 0.1 * rnd(), 0, 1)); }
+    for (const z of [1, -1]) for (let j = 0; j < 70; j++) { const d = unitDir(); o([0.085 + d[0] * 0.035, 0.095 + d[1] * 0.030, z * (0.135 + 0.022 * d[2] * z)], 0, Math.abs(d[1]) < 0.3 && d[2] * z > 0.5 ? 0.02 : 0.88); }
+    for (let a = 0; a < 8; a++) { const th = (a + 0.5) / 8 * TAU, ph = R(0, TAU); for (let i = 0; i < 560; i++) { const u = Math.pow(rnd(), 0.85), w = 0.046 * Math.pow(1 - u, 0.8) + 0.005, b = R(0, TAU), rr = 0.075 + 0.20 * Math.sin(Math.PI * Math.min(1, u * 0.62)), inn = Math.cos(b); o([0.06 - 0.86 * u + w * 0.4 * Math.sin(b), (rr + w * -inn) * Math.sin(th) + w * Math.sin(b) * Math.cos(th), (rr + w * -inn) * Math.cos(th) - w * Math.sin(b) * Math.sin(th)], u, clamp((inn > 0.55 && Math.sin(u * 95) > 0.1 ? 0.92 : 0.34 + 0.2 * -inn) + 0.1 * rnd(), 0, 1), ph); } }
+  }
+  function whale(add) { for (let i = 0; i < WHALE_PTS.length; i += 5) add([WHALE_PTS[i], WHALE_PTS[i + 1], WHALE_PTS[i + 2], 0], [10, 1, WHALE_PTS[i + 3], 0]); }
+  return { deer, fish, turtle, ray, octopus, whale };
+})();
+function ensureAmb(k) {
+  if (AMB[k] !== undefined) return;
+  // E・Lc：光るもの・透けるもの（奥行きの判定なし）　S・SL：形のあるもの（木のうしろでは隠れる）　W・WL：立方体の奥の、遠いくじら
+  const keep = seed, E = [], Lc = [], S = [], SL = [], W2 = [], WL = []; seed = 9191;
+  const add = (e, l) => { E.push(...e); Lc.push(...l); }, solid = (e, l) => { S.push(...e); SL.push(...l); }, r4 = () => [rnd(), rnd(), rnd(), rnd()];
+  const beams = (cnt, per, id) => { for (let j = 0; j < cnt; j++) { const x = R(-0.7, 0.7), z = R(-0.62, 0.62); for (let i = 0; i < per; i++) add(r4(), [2, j + id, x, z]); } };
+  if (k === 'hotaru') {
+    for (let i = 0; i < 190; i++) add(r4(), [11, 0, 0, 0]);
+    for (let i = 0; i < 200 + 64; i++) { const e = r4(), a = rnd(), b = rnd(), kd = i < 200 ? 0 : 1; if (i < 78) { const x = e[0] * 1.64 - 0.82; e[1] *= 0.42; e[2] = clamp((riverZ(x) + R(-0.13, 0.13)) / 1.64 + 0.5, 0.02, 0.98); } for (const w of kd ? [14, 1, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 0] : [20, 14, 1, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 0]) add(e, [kd, a, b, w]); } // 小川のそばに多めに
+  }
+  else if (k === 'natsu') { for (let i = 0; i < 130; i++) add(r4(), [9, 0, 0, 0]); beams(5, 420, 0.3); }
+  else if (k === 'asagiri') {
+    for (let j = 0; j < 8; j++) { const x = -0.8 + j * 0.22 + R(-0.05, 0.05), z = R(-0.65, 0.65); for (let i = 0; i < 620; i++) add(r4(), [2, j, x, z]); }
+    for (let i = 0; i < 120; i++) add(r4(), [9, 0, 0, 0]);
+    for (let i = 0; i < 230; i++) add(r4(), [11, 0, 0, 0]); // 低くたなびく霧（鹿や木をかくさないように、いちばん後に薄く重ねる）
+    LIFE.deer(solid);
+  }
+  else if (k === 'shizumu') {
+    { const py = groundY(PAL[0], PAL[1]); for (const [y, a, z] of [[0.29, 0.26, 0.34], [0.62, 0.20, 0.24]]) add([PAL[0], py + y, PAL[1], 1], [7, a, z, 0]); for (const P of PEARLS) for (const [a, z] of [[0.55, 0.035], [0.26, 0.11]]) add([P[0], groundY(P[0], P[1]) + 0.135, P[1], 1], [7, a, z, 0]); } // 御殿の窓あかりと、真珠の灯り
+    beams(5, 520, 0.6);
+    for (let i = 0; i < 46; i++) { const e = r4(), z = rnd(); for (let j = 0; j < 90; j++) add(e, [3, rnd(), rnd(), z]); }
+    for (let i = 0; i < 12; i++) for (let m = 0; m < 6; m++) { const e = [(i + 0.5) / 12, rnd(), rnd(), rnd()], z = rnd(); for (let j = 0; j < 46; j++) add(e, [4, rnd(), rnd(), z]); }
+    LIFE.fish(solid, 2, 1700, 0.150, 0.52, 0.25); LIFE.fish(solid, 3, 1900, 0.255, 0.34, 1); LIFE.fish(solid, 4, 1700, 0.205, 0.62, 0.45); LIFE.turtle(solid); LIFE.octopus(solid); LIFE.ray(solid);
+    LIFE.whale((e, l) => { W2.push(...e); WL.push(...l); });
+  }
+  else if (k === 'sougen') {
+    for (let i = 0; i < 90; i++) add(r4(), [5, 0, 0, 0]);
+    MILLS.forEach((m, id) => { for (let b = 0; b < 4; b++) for (let i = 0; i < 2300; i++) { // 羽根：軸と、細かい格子と、張った布
+      const q = rnd(), l = 0.05 + 0.95 * rnd(), beam = q < 0.22, x = beam ? 0.03 + 0.97 * rnd() : 0.16 + 0.84 * l, y = beam ? R(-0.022, 0.022) : R(0.022, 0.235), lat = Math.abs(((x * 14) % 1) - 0.5) > 0.40 || Math.abs(((y * 15) % 1) - 0.5) > 0.38; solid([x, y, beam ? R(-0.02, 0.02) : R(-0.004, 0.004), b], [12, id, beam ? 0.18 + 0.2 * rnd() : lat ? 0.42 : 0.88 + 0.12 * rnd(), 0]); }
+      for (let i = 0; i < 500; i++) { const d = unitDir(); solid([d[0] * 0.05, d[1] * 0.05, d[2] * 0.05, 0], [12, id, 0.2 + 0.2 * d[1], 0]); } });
+  }
+  else if (k === 'niwa') {
+    const gy = groundY(LANT[0], LANT[1]) + 0.298; for (const [a, z] of [[0.5, 0.05], [0.24, 0.13], [0.1, 0.26]]) add([LANT[0], gy, LANT[1], 1], [7, a, z, 0]);
+    for (let i = 0; i < 2800; i++) solid([R(-0.5, 0.5), rnd(), 0, 1], [8, SHISHI[0], groundY(SHISHI[0], SHISHI[1]) + 0.215, SHISHI[1]]);
+    for (const [f, m] of [[2, 420], [3, 520]]) for (let i = 0; i < m; i++) solid([rnd(), rnd(), f, rnd()], [8, SHISHI[0], groundY(SHISHI[0], SHISHI[1]) + 0.215, SHISHI[1]]); // 2 注ぐ水、3 竹からこぼれる水
+  }
+  const pack = (e, l) => (e.length ? { n: e.length / 4, b: bufOf(new Float32Array(e), new Float32Array(l)) } : null);
+  seed = keep; AMB[k] = { glow: pack(E, Lc), solid: pack(S, SL), far: pack(W2, WL) };
 }
 // 舞う花びら：一枚一枚を、細かな粒の集まりで作る。aE＝その花びらだけの乱数、aL＝花びらの中の粒（位置・明るさ・種類）
 // 種類：0 背景の花びら／1 背景の花／2 立方体の中の花びら／3 背景に漂う細かな粒
-const PETN = (() => {
-  seed = 7171; const E = [], Lc = [];
-  const petal = () => { const u = Math.pow(rnd(), 0.8), v = R(-1, 1), w = 0.36 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u * 0.82)), 0.8), notch = 0.17 * Math.max(0, 1 - Math.abs(v) * 2.6) * u * u; return [v * w, u - notch, 0.22 + 0.7 * u + 0.08 * rnd()]; };
+const petalAt = () => { const u = Math.pow(rnd(), 0.8), v = R(-1, 1), w = 0.36 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u * 0.82)), 0.8), notch = 0.17 * Math.max(0, 1 - Math.abs(v) * 2.6) * u * u; return [v * w, u - notch, 0.22 + 0.7 * u + 0.08 * rnd()]; };
+// もみじの葉：手のひらのように五つ（と小さな二つ）に分かれ、葉脈と柄がある
+const LOBE = [[0, 0.62], [0.82, 0.56], [-0.82, 0.56], [1.62, 0.44], [-1.62, 0.44], [2.36, 0.24], [-2.36, 0.24]];
+const mapleAt = () => {
+  if (rnd() < 0.05) { const u = rnd(); return [0.03 * Math.sin(u * 3), 0.42 - u * 0.4, 0.3]; }
+  const q = LOBE[Math.min(6, (Math.pow(rnd(), 1.25) * 7) | 0)], u = Math.pow(rnd(), 0.75), v = R(-1, 1), w = q[1] * 0.27 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.16 + u * 0.84)), 0.9), x = v * w, y = u * q[1];
+  return [x * Math.cos(q[0]) + y * Math.sin(q[0]), 0.42 + y * Math.cos(q[0]) - x * Math.sin(q[0]), 0.4 + 0.5 * u - (Math.abs(v) < 0.12 ? 0.3 : 0) + 0.12 * rnd()];
+};
+const leafAt = () => { const u = rnd(), v = R(-1, 1), w = 0.2 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.04 + u * 0.94)), 0.85); return [v * w, u, (Math.abs(v) < 0.1 ? 0.25 : 0.5) + 0.35 * u + 0.15 * rnd()]; };
+function makeFloat(sd, shape, blossoms) {
+  seed = sd; const E = [], Lc = [];
   const add = (cnt, per, kind, f) => { for (let i = 0; i < cnt; i++) { const e = [rnd(), rnd(), rnd(), rnd()]; for (let j = 0; j < per; j++) { const q = f(j); E.push(...e); Lc.push(q[0], q[1], q[2], kind); } } };
-  add(small ? 110 : 170, small ? 240 : 330, 0, () => { const q = petal(); return [q[0], q[1] - 0.5, q[2]]; });
-  add(small ? 14 : 24, small ? 900 : 1200, 1, (j) => { if (j < 90) { const a = R(0, TAU), r = 0.16 * rnd(); return [Math.cos(a) * r, Math.sin(a) * r, -0.5 - rnd() * 0.4]; } const q = petal(), a = (j % 5) / 5 * TAU, x = q[0] * 1.02, y = 0.09 + q[1] * 0.74; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), q[2]]; });
-  add(small ? 300 : 520, 26, 2, () => { const q = petal(); return [q[0], q[1] - 0.5, q[2]]; });
+  add(small ? 110 : 170, small ? 240 : 330, 0, () => { const q = shape(); return [q[0], q[1] - 0.5, q[2]]; });
+  if (blossoms) add(small ? 14 : 24, small ? 900 : 1200, 1, (j) => { if (j < 90) { const a = R(0, TAU), r = 0.16 * rnd(); return [Math.cos(a) * r, Math.sin(a) * r, -0.5 - rnd() * 0.4]; } const q = shape(), a = (j % 5) / 5 * TAU, x = q[0] * 1.02, y = 0.09 + q[1] * 0.74; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), q[2]]; });
+  add(small ? 300 : 520, 26, 2, () => { const q = shape(); return [q[0], q[1] - 0.5, q[2]]; });
   add(small ? 900 : 1800, 1, 3, () => [0, 0, rnd()]);
   const n = E.length / 4, eb = gl.createBuffer(), lb = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, eb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(E), gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(Lc), gl.STATIC_DRAW);
   return { n, eb, lb };
-})();
+}
+const FLOAT = { sakura: { b: makeFloat(7171, petalAt, true), style: 0 } };
+const FLOAT_KIND = { momiji: [mapleAt, 1], natsu: [leafAt, 2] };
+function ensureFloat(k) { if (FLOAT[k] || !FLOAT_KIND[k]) return; const keep = seed; FLOAT[k] = { b: makeFloat(7272, FLOAT_KIND[k][0], false), style: FLOAT_KIND[k][1] }; seed = keep; }
 seed = 31337;
 const rndArr = new Float32Array(N * 4); for (let i = 0; i < N * 4; i++) rndArr[i] = rnd();
 const rndBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, rndBuf); gl.bufferData(gl.ARRAY_BUFFER, rndArr, gl.STATIC_DRAW);
@@ -1465,9 +1929,24 @@ const WX = {
   // 自動の移り変わりには入らない。「景色を選ぶ」で選んだときだけ
   sakura: { name: L('桜', 'Cherry blossoms'), top: '#9cc4ea', bot: '#fdeaf1', cloud: 0.22, dark: 0, rain: 0, snow: 0, wind: 0.24, flood: 0, light: 1, stars: 0, bolt: 0, leaves: 0, slant: 0.1,
     text: L('森の木々が、粒のひとつひとつを組み替えるようにして、満開の桜になります。立方体の中では、細かな光の粒でできた花びらが、枝からひらひらと散って、小川と地面をうすい桜色に染めていきます。立方体の外の白い空間も、ほのかな桜色になり、大小の花びらと、ときどき花が、向きも速さもばらばらに、いつまでも舞い続けます。ほかの景色を選ぶと、花の粒はまた、もとの森へ戻ります。', 'The trees of the forest rearrange themselves, particle by particle, into cherry trees in full bloom. Inside the cube, petals made of fine grains of light flutter from the branches and tint the stream and the ground a pale pink. The white space outside turns faintly pink too, and petals large and small, with now and then a whole blossom, keep drifting, each at its own angle and pace. Choose another scene and the blossoms return to the forest they came from.') },
+  // 夏の森は、昼（蝉しぐれ）と夜（蛍の夜）で同じ木々を使う
+  momiji: { name: L('紅葉', 'Autumn leaves'), top: '#8fbbe0', bot: '#fbe9d2', cloud: 0.2, dark: 0, rain: 0, snow: 0, wind: 0.26, flood: 0, light: 1.0, stars: 0, bolt: 0, leaves: 0, slant: 0.1, ta: [1, 0.9, 0.78], tb: [1, 0.96, 0.9],
+    text: L('森の木々が、粒のひとつひとつを組み替えるようにして、赤・朱・橙・黄の紅葉になります。ところどころに濃い緑の針葉樹が残り、小川のほとりと地面は、落ち葉のじゅうたんに染まっています。手のひらの形のもみじが、立方体の中でも外でも、向きも速さもばらばらに、ひらひらと舞い続けます。まわりの空間は、夕方の少し前のようなあたたかい色です。', 'The trees rearrange themselves, particle by particle, into autumn colours: crimson, vermilion, orange and yellow, with a few dark evergreens left among them. Fallen leaves carpet the ground beside the stream. Palm-shaped maple leaves flutter down inside and outside the cube, each at its own angle and speed. The space around has the warm tone of late afternoon.') },
+  semi: { name: L('蝉しぐれ', 'Cicada summer'), top: '#2f86dd', bot: '#cfeafc', cloud: 0.62, dark: 0, rain: 0, snow: 0, wind: 0.16, flood: 0, light: 1.06, stars: 0, bolt: 0, leaves: 0, slant: 0.1, ta: [0.93, 1, 0.9], tb: [0.86, 0.96, 1],
+    text: L('濃い緑の夏の森です。葉は厚く茂り、青い空に白い雲がゆっくり流れます。木もれ日の筋が枝のあいだから斜めに差し、小さな光の粒がきらめいています。ときどき、青い葉が一枚、風にのって落ちていきます。「音：あり」のときは、日本の夏の昼のように、あぶらぜみ・みんみんぜみ・くまぜみ・つくつくぼうしが重なって、にぎやかに鳴きます。うるさいと感じたら、「音の大きさ」で下げられます。', 'A summer forest in deep green. The leaves are thick, and white clouds drift across a blue sky. Shafts of sunlight slant between the branches and small motes glitter in them. Now and then a single green leaf drifts down on the breeze. With sound on, several kinds of cicada sing over one another, loud and close, like a real midsummer day in Japan. If it is too much, turn it down with the volume slider.') },
+  hotaru: { name: L('蛍の夜', 'Firefly night'), top: '#081631', bot: '#1c3352', cloud: 0, dark: 0, rain: 0, snow: 0, wind: 0.1, flood: 0, light: 0.9, stars: 0, bolt: 0, leaves: 0, slant: 0.1, dusk: 1,
+    text: L('夏の水辺に、静かな夜が来ました。空には丸い月と星、その下には、かすんで重なる山と林、月の光の道がのびる水面があります。木々の葉は月に青く照らされ、小川のそばには、あじさいが咲いています。黄緑色の蛍が、立方体の中にも外にも飛び、短い光の尾をひきながら、ゆっくり明るくなってはゆっくり消えます。群れの明かりは、息を合わせるように、林の端から端へ渡っていきます。低く飛ぶ蛍は、草と水面をほのかに照らします。画面に触れると、蛍が少しずつその場所へ寄ってきて、しばらくするとまた散っていきます。「音：あり」のときは、静かな夜の音楽に変わり、小川のせせらぎと、かじかがえるの澄んだ声、草むらの虫の音が聞こえます。', 'A quiet night has come to a summer waterside. A round moon and stars hang over hazy layers of hills and woods, and a path of moonlight lies on the water. Leaves shine blue in the moonlight, and hydrangeas bloom by the stream. Yellow-green fireflies float inside and outside the cube, each brightening and fading slowly with a short trail of light. The glow passes from one side of the wood to the other, as if they were breathing together, and those flying low softly light the grass and the water. Touch the screen and they gather little by little around that spot, then scatter again. With sound on, the music becomes a quiet night piece, with a murmuring stream, the clear call of river frogs and insects in the grass.') },
+  asagiri: { name: L('朝霧の森', 'Misty morning'), top: '#b9cfcd', bot: '#eef3ee', cloud: 0.75, dark: 0, rain: 0, snow: 0, wind: 0.1, flood: 0, light: 0.96, stars: 0, bolt: 0, leaves: 0, slant: 0.1, ta: [0.9, 0.95, 0.92], tb: [0.98, 1, 0.95],
+    text: L('背の高い杉のような木が並ぶ、朝の森です。低い所に白い霧がたなびき、奥の木ほど淡くかすんでいます。枝のあいだから木もれ日の筋が斜めに差し、ゆっくり揺れています。しばらくすると、奥の木々の間から一頭の鹿が歩いてきます。池のふちで首を下げて水を飲み、顔を上げてあたりを見てから、また静かに歩いていきます。少し間をおいて、何度でも来ます。', 'A morning forest of tall, cedar-like trees. White mist lies low, and the trees farther back fade into it. Shafts of light slant through the branches and sway slowly. After a while a deer walks out from between the trees at the back. It lowers its head to drink at the edge of the pond, looks up, and walks quietly on. It comes back again and again, with a pause in between.') },
+  shizumu: { name: L('沈んだ森', 'Sunken forest'), top: '#3fa6b4', bot: '#062c44', cloud: 0, dark: 0, rain: 0, snow: 0, wind: 0.05, flood: 0, light: 0.92, stars: 0, bolt: 0, leaves: 0, slant: 0.1, sea: 1, ta: [0.03, 0.17, 0.25], tb: [0.17, 0.5, 0.56],
+    text: L('海の底に沈んだ森です。立方体の中もまわりも、深い青緑の水に満たされています。まんなかには、朱の柱と白い壁、青緑の瓦の反り屋根を二つ重ねた御殿が建ち、窓にあたたかな明かりがともっています。まわりには、赤や桃色の珊瑚と、柱の上で光る真珠があります。木々の枝からは、葉のかわりに細長い海藻のような葉がのび、流れにのって、ゆらり、ゆらりと大きく揺れます。木々の上を、細かな粒でできた青い魚がゆっくり泳ぎ、ときどき、海亀やえい、たこが一ぴきだけ横切ります。立方体の奥の遠い海を、大きなくじらが静かに通りすぎることもあります。泳ぐものの口もとから、透けた気泡がこぽりとこぼれて、上へのぼっていきます。', 'A forest at the bottom of the sea. Deep blue-green water fills the cube and the space around it. In the middle stands a palace with vermilion pillars, white walls and two curved roofs of blue-green tiles, its windows glowing warmly, with red and pink corals and shining pearls on posts around it. Instead of round clumps of leaves, long ribbon-like blades grow from the branches and sway slowly in the current. Blue fish made of fine particles swim above the trees, and now and then a single turtle, ray or octopus crosses. Sometimes a great whale passes quietly through the distant water behind the cube. Clear bubbles slip from the swimmers and rise.') },
+  sougen: { name: L('夕風の草原', 'Evening meadow'), top: '#7f86c4', bot: '#ffc48a', cloud: 0.3, dark: 0, rain: 0, snow: 0, wind: 0.22, flood: 0, light: 0.98, stars: 0, bolt: 0, leaves: 0, slant: 0.1, grass: 1, ta: [1, 0.8, 0.6], tb: [0.88, 0.8, 0.92],
+    text: L('めったに見られない、まぶしい夕焼けの草原です。地平線の近くまで下りた夕日が白く輝き、光の筋と柱がのび、雲は下から照らされて燃えるような色に染まっています。どこまでも続く草原も、金色に光っています。風が通った所だけ、草の穂が明るくなびきます。立方体の中では、すすきと草が波になって揺れ、小川のそばで、二つの風車の羽根がゆっくり回っています。小さな綿毛が風にのって横切っていきます。「音：あり」のときは、遠くで、夕方の鳥が鳴きます。', 'A meadow under a dazzling sunset, the kind you rarely see. The sun has come down close to the horizon and shines white. Rays and a tall pillar of light spread from it, and the clouds, lit from below, glow like fire. The endless grass shines gold, too. Where the wind passes, the heads of grass brighten and bend. Inside the cube, pampas and grass sway in waves, and beside a stream the sails of two windmills turn slowly. Small seeds of fluff drift by. With sound on, birds of the evening call in the distance.') },
+  niwa: { name: L('雨の庭', 'Garden in rain'), top: '#8d9c9f', bot: '#c9d2cc', cloud: 0.7, dark: 0.22, rain: 0.42, snow: 0, wind: 0.1, flood: 0, light: 0.9, stars: 0, bolt: 0, leaves: 0, slant: 0.08, ta: [0.86, 0.92, 0.86], tb: [0.88, 0.92, 0.93],
+    text: L('雨の日本庭園です。細い雨が、苔の地面と飛び石、苔のついた石を静かに濡らしています。奥には節のある竹が並び、細い葉から雨がしたたります。池のほとりには石灯籠が立ち、小さな明かりがあたたかくともっています。池のそばでは、ししおどしの竹に水がたまると、ゆっくり傾いて水をこぼし、また戻ります。「音：あり」のときは、戻って石を打つたびに、「かこん」と澄んだ竹の音が響きます。', 'A Japanese garden in the rain. A fine rain quietly wets the moss, the stepping stones and the mossy rocks. Bamboo stands at the back, dripping from its narrow leaves. A stone lantern by the pond holds a small warm light. Beside the pond, a bamboo deer-scarer slowly fills, tips to pour out its water, and swings back. With sound on, it strikes the stone with a clear, hollow bamboo note each time.') },
 };
-const NUM_KEYS = ['cloud', 'dark', 'rain', 'snow', 'wind', 'flood', 'light', 'stars', 'bolt', 'leaves', 'slant'];
-const toState = (k) => { const w = WX[k]; const o = { top: hex(w.top), bot: hex(w.bot) }; NUM_KEYS.forEach((n) => (o[n] = w[n])); return o; };
+const NUM_KEYS = ['cloud', 'dark', 'rain', 'snow', 'wind', 'flood', 'light', 'stars', 'bolt', 'leaves', 'slant', 'dusk', 'sea', 'grass', 'tone'];
+const toState = (k) => { const w = WX[k]; const o = { top: hex(w.top), bot: hex(w.bot), ta: w.ta || [1, 1, 1], tb: w.tb || [1, 1, 1] }; NUM_KEYS.forEach((n) => (o[n] = n === 'tone' ? (w.ta ? 1 : 0) : w[n] || 0)); return o; };
 let wxKey = 'clear';
 const cur = toState('clear');
 let target = toState('clear');
@@ -1494,7 +1973,7 @@ function epNow(t) {
     z.out = easeIO(ramp(e, 30, 40));
     z.warp = ramp(e, 35, 44) * (1 - ramp(e, 52, 58));
     z.grow = 1 + 5 * easeIO(ramp(e, 36, 54));
-    z.white = 0.88 * easeIO(ramp(e, 44, 53)) * (1 - easeIO(ramp(e, 56, 64)));
+    z.white = Math.max(0.88 * easeIO(ramp(e, 44, 53)) * (1 - easeIO(ramp(e, 56, 64))), easeIO(ramp(e, 49, 53.6)) * (1 - easeIO(ramp(e, 54.4, 59)))); // 54秒で粒の形を入れ替える。その前後だけ、すっかり白くする
     z.warm = 1;
     z.sunC = easeIO(ramp(e, 47, 54)) * (1 - easeIO(ramp(e, 58, 64)));
     z.sunCR = lerp(2.2, 1, easeIO(ramp(e, 54, 62)));
@@ -1528,12 +2007,80 @@ function stepEpisode() {
   wxKey = 'clear'; target = toState('clear'); updateLabel(); // 星空のあとは、昼の立方体のまま
 }
 let toNight = -1;
-function setWeather(k) { toNight = -1; if (k === 'sakura') ensureSakura(); wxKey = k; target = toState(k); ep = k === 'night' || k === 'snow' ? { k, t0: Math.max(T, T_MAIN) } : null; updateLabel(); }
-let sakMix = 0; // 桜への移り変わり（0＝もとの森、1＝桜）
+// 特別な景色の立方体。蛍の夜は、月に照らされた水辺の専用の景色。ほかは、もとの立方体（cube）
+const CUBE_OF = { sakura: 'sakura', momiji: 'momiji', semi: 'natsu', hotaru: 'hotaru', asagiri: 'asagiri', shizumu: 'shizumu', sougen: 'sougen', niwa: 'niwa' };
+const cubeOf = (k) => CUBE_OF[k] || 'cube';
+const AMB_OF = { semi: 'natsu', hotaru: 'hotaru', asagiri: 'asagiri', shizumu: 'shizumu', sougen: 'sougen', niwa: 'niwa' };
+// 生きものの場所（鹿は0番、海は1番くじら・2〜4番魚・5番海亀・6番たこ・7番えい、草原は0と1番が風車）
+const CR = new Float32Array(32), CS = new Float32Array(32), POSE = new Float32Array(4), BUB = new Float32Array(48);
+let lifeT = 0, bubNext = 2, bubIdx = 0, deerWalk = 0;
+const setLife = (i, x, y, z, yaw, k, a, ph, pitch) => { CR.set([x, y, z, yaw], i * 4); CS.set([k, a, ph, pitch || 0], i * 4); };
+// 鹿：林の奥から来て、池のふちで水を飲み、顔を上げてあたりを見てから、池の向こうへ歩いていく。約50秒で一めぐり
+const DEER = [[-1.02, -0.60], [-0.66, -0.64], [-0.28, -0.55], [0.13, -0.50], [0.20, -0.75], [0.48, -0.77], [1.03, -0.72]];
+const spline = (P, u) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor(u)), f = u - i, g = (k) => P[clamp(k, 0, n)], q = (j) => { const a = g(i - 1)[j], b = g(i)[j], c = g(i + 1)[j], d = g(i + 2)[j]; return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f * f * f); }; return [q(0), q(1)]; };
+const easeEnd = (u) => { const c = 1 / 0.86; return u < 0.72 ? u * c : c * (u - (u - 0.72) * (u - 0.72) / 0.56); }; // 歩いてきて、しだいに止まる
+function stepDeer(dt) {
+  deerT += dt; const T0 = 4, WALK = 15, DRINK = 15, LOOK = 4, GO = 15, c = (deerT - T0) % (WALK + DRINK + LOOK + GO + 7);
+  let u = 0, a = 1, drink = 0, look = 0;
+  if (deerT < T0 || c >= WALK + DRINK + LOOK + GO) a = 0;
+  else if (c < WALK) u = 3 * easeEnd(c / WALK);
+  else if (c < WALK + DRINK) { u = 3; const d = c - WALK; drink = easeIO(clamp((d - 0.8) / 2.4, 0, 1)) * (1 - easeIO(clamp((d - 12) / 2, 0, 1))) - 0.05 * Math.max(0, Math.sin(d * 2.1)) * (d > 3.4 && d < 12 ? 1 : 0); }
+  else if (c < WALK + DRINK + LOOK) { u = 3; look = Math.sin(Math.PI * clamp((c - WALK - DRINK) / LOOK, 0, 1)); }
+  else u = 6 - 3 * easeEnd(1 - (c - WALK - DRINK - LOOK) / GO);
+  const p = spline(DEER, u), q = spline(DEER, Math.min(5.999, u + 0.04)), o = spline(DEER, Math.max(0, u - 0.04)), yaw = Math.atan2(q[1] - o[1], q[0] - o[0]), sp = dt > 0 ? Math.min(0.2, Math.hypot(p[0] - CR[0], p[1] - CR[2]) / dt) : 0;
+  const amp = clamp(sp / 0.07, 0, 1), face = ramp(c, WALK - 4, WALK) * (1 - ramp(c, WALK + DRINK + LOOK, WALK + DRINK + LOOK + 4)), aim = Math.atan2(-0.48 - p[1], 0.5 - p[0]); // 池の前では、体を池のまんなかへ向ける
+  POSE[0] += (amp - POSE[0]) * (1 - Math.exp(-dt * 5)); if (sp < 0.19) deerWalk = (deerWalk + sp * dt / 0.25) % 1; POSE[1] = drink; POSE[2] = look; POSE[3] = deerWalk;
+  setLife(0, p[0], groundY(p[0], p[1]) + 0.62 * 0.40, p[1], yaw + face * Math.atan2(Math.sin(aim - yaw), Math.cos(aim - yaw)), 0.40, a, 0);
+}
+const VISIT = [5, 7, 6]; // 海亀・えい・たこが、順番に一ぴきずつ、ときどき来る
+function stepSea(dt) {
+  lifeT += dt; const t = lifeT;
+  [[2, 0.62, 0.56, 0.105, 0.0, 0.42, 0.26, 5.2], [3, 0.46, 0.62, -0.080, 2.2, 0.62, 0.30, 3.6], [4, 0.66, 0.44, 0.090, 4.1, 0.22, 0.22, 4.6]].forEach(([i, rx, rz, w, o, y0, k, hz]) => {
+    const f = (q) => { const a = q * w + o; return [rx * Math.cos(a) + 0.10 * Math.sin(a * 2.3 + o), y0 + 0.10 * Math.sin(q * 0.17 + o * 2) + 0.03 * Math.sin(q * 0.41 + o), rz * Math.sin(a) + 0.08 * Math.cos(a * 1.7)]; }, a = f(t), b = f(t + 0.3), d = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    setLife(i, a[0], a[1], a[2], Math.atan2(b[2] - a[2], b[0] - a[0]), k, 1, t * hz * 0.55, Math.atan2(b[1] - a[1], d) * 0.8);
+  });
+  for (const i of VISIT) CS[i * 4 + 1] = 0;
+  { const span = 34, gap = 16, u = t - 6, n = Math.floor(u / (span + gap)), c = u - n * (span + gap), who = VISIT[((n % 3) + 3) % 3];
+    if (u > 0 && c < span) { const s = n % 2 ? -1 : 1, f = (q) => { const v = q / span; return [s * lerp(-0.98, 0.98, v), 0.64 + 0.10 * Math.sin(v * 5.2 + n) + 0.05 * Math.sin(v * 13), 0.34 * Math.sin(v * 3.6 + n * 1.7)]; }, a = f(c), b = f(c + 0.3), k = { 5: 0.42, 6: 0.42, 7: 0.48 }[who];
+      setLife(who, a[0], a[1], a[2], Math.atan2(b[2] - a[2], b[0] - a[0]), k, ramp(c, 0, 4) * (1 - ramp(c, span - 4, span)), t * { 5: 1.25, 6: 1.5, 7: 1.15 }[who], clamp(Math.atan2(b[1] - a[1], Math.hypot(b[0] - a[0], b[2] - a[2])), -0.5, 0.5)); } }
+  { const span = 60, u = (t - 6) % 104, on = t > 6 && u < span; CS[5] = on ? ramp(u, 0, 7) * (1 - ramp(u, span - 7, span)) : 0; CR[4] = u / span; CS[6] = t * 0.75; } // くじら：2分弱に一度、はじめの場面と同じくらいの大きさで、画面からはみ出しながら、奥をゆっくり横切る
+  if (t > bubNext) { bubNext = t + R(1.6, 3.6); const l = [2, 3, 4, 5, 6, 7].filter((i) => CS[i * 4 + 1] > 0.6 && Math.abs(CR[i * 4]) < 0.85), i = l[(rnd() * l.length) | 0]; // 口もとから、こぽり
+    if (i) { const o = i * 4, k = CS[o] * 0.5; BUB.set([clamp(CR[o] + Math.cos(CR[o + 3]) * k, -0.9, 0.9), CR[o + 1], clamp(CR[o + 2] + Math.sin(CR[o + 3]) * k, -0.9, 0.9), T], bubIdx * 4); bubIdx = (bubIdx + 1) % 12; } }
+}
+// 風車：立方体が回っても、羽根がいつも見ている人のほうへ、すこし斜めに向くようにする（風見のように頭を回す）
+function stepMill(dt) {
+  lifeT += dt; const im = M4.inv(cubeM(T, breath(T))), q = im ? M4.xf(im, [...CAM_MAIN.eye, 1]) : [0, 0, 1], az = Math.atan2(q[2], q[0]);
+  MILLS.forEach(([x, z, k, , sp], i) => { const dir = az + (i ? -0.42 : 0.50) + 0.10 * Math.sin(lifeT * 0.13 + i * 2); setLife(i, x + Math.cos(dir) * 0.125 * k, groundY(x, z) - 0.02 + 0.52 * k, z + Math.sin(dir) * 0.125 * k, dir, 0.43 * k, 1, lifeT * sp + i + 0.25 * Math.sin(lifeT * 0.19 + i)); });
+}
+let deerT = -1, tubeT = 0, tubeA = 0.3, musicMode = '', musicSide = 'none';
+const touchAt = new Float32Array([0, 0, 0, -99]);
+const tellMusic = (scene) => { try { window.dispatchEvent(new CustomEvent('mu-scene', { detail: { scene } })); } catch (e) { } };
+function setWeather(k) { toNight = -1; const cb = cubeOf(k); if (cb !== 'cube') { ensureScene(cb); ensureFloat(cb); } if (AMB_OF[k]) ensureAmb(AMB_OF[k]); if (k === 'asagiri' && wxKey !== k) deerT = 0; if (k === 'shizumu' && wxKey !== k) { lifeT = 0; bubNext = 2; BUB.fill(0); } if (k === 'niwa' && wxKey !== k) tubeT = 0;
+  { const m = k === 'semi' || k === 'hotaru' ? k : 'base'; if (m !== musicMode) { musicMode = m; tellMusic('mode-' + m); } const sd = k === 'sougen' || k === 'shizumu' ? k : 'none'; if (sd !== musicSide) { musicSide = sd; tellMusic('side-' + sd); } }
+  wxKey = k; target = toState(k); ep = k === 'night' || k === 'snow' ? { k, t0: Math.max(T, T_MAIN) } : null; updateLabel(); }
+// 立方体の移り変わり：spFrom から spTo へ、粒が形を組み替える（spMix 0→1）。途中で別の景色を選んだら、いまの組み替えを早めに終えてから次へ
+let spFrom = 'cube', spTo = 'cube', spMix = 1;
+const spW = (k) => { const m = easeIO(spMix); return (spTo === k ? m : 0) + (spFrom === k ? 1 - m : 0); };
+const ambW = {}; // 小さなものの濃さ（景色ごとに、ゆっくり現れて、ゆっくり消える）
+function stepSpecial(dt, now) {
+  const want = cubeOf(wxKey);
+  if (now) { spFrom = spTo = want; spMix = 1; } else {
+    if (spMix < 1) spMix = Math.min(1, spMix + dt / (spTo !== want ? 1.4 : spTo === 'cube' ? 4 : 5));
+    if (spMix >= 1) { spFrom = spTo; if (spTo !== want) { spTo = want; spMix = 0; } }
+  }
+  for (const k in AMB_OF) { const on = wxKey === k && (cubeOf(k) === spTo) && spMix > 0.45 ? 1 : 0; ambW[k] = now ? (wxKey === k ? 1 : 0) : clamp((ambW[k] || 0) + (on ? dt / 4 : -dt / 2.2), 0, 1); }
+  if (ambW.asagiri > 0.02) stepDeer(ambW.asagiri > 0.4 ? dt : 0); else if (ambW.shizumu > 0.02) stepSea(dt); else if (ambW.sougen > 0.02) stepMill(dt);
+  if (ambW.niwa > 0.3) { // ししおどし：14秒で一回
+    const p0 = tubeT; tubeT = (tubeT + dt) % 14; const u = tubeT;
+    tubeA = u < 11.4 ? lerp(0.42, 0.06, Math.pow(u / 11.4, 2.2)) : u < 12.1 ? lerp(0.06, -0.62, easeIO((u - 11.4) / 0.7)) : u < 13.1 ? -0.62 : u < 13.55 ? lerp(-0.62, 0.42, Math.pow((u - 13.1) / 0.45, 2)) : 0.42 + 0.05 * Math.sin((u - 13.55) * 40) * Math.exp(-(u - 13.55) * 9);
+    if (p0 < 13.55 && u >= 13.55) tellMusic('knock');
+  }
+}
 function stepWeather(dt) {
-  sakMix = clamp(sakMix + (wxKey === 'sakura' ? dt / 5 : -dt / 4), 0, 1);
+  stepSpecial(dt);
   const r = 1 - Math.exp(-dt / 2.2);
   cur.top = mix3(cur.top, target.top, r); cur.bot = mix3(cur.bot, target.bot, r);
+  if (target.tone) { const q = cur.tone < 0.02 ? 1 : r; cur.ta = mix3(cur.ta, target.ta, q); cur.tb = mix3(cur.tb, target.tb, q); }
   NUM_KEYS.forEach((n) => (cur[n] = lerp(cur[n], target[n], r)));
   if (toNight >= 0) { toNight -= dt; if (toNight < 0) { if (auto) autoIdx = AUTO_LIST.indexOf('night'); setWeather('night'); } return; }
   if (auto && !ep) { autoTimer += dt; if (autoTimer > AUTO_SPAN) { autoTimer = 0; autoIdx = (autoIdx + 1) % AUTO_LIST.length; setWeather(AUTO_LIST[autoIdx]); } }
@@ -1662,14 +2209,14 @@ function phase(t, b) {
     s.from = 'jungle'; s.to = 'cube'; s.mix = k; s.MT = cubeM(t, b); s.cam = lerpCam(jungleCam(1), CAM_MAIN, k); s.bg = mixBg(BG.sky, BG.white, k); s.add = 0; s.glow = 0.15; s.wxA = k; s.rip = ease((k - 0.4) / 0.6); s.dark = k < 0.5; s.glow = lerp(0.6, 0.12, k);
   }
   else {
-    s.from = s.to = 'cube'; s.MF = s.MT = cubeM(t, b); s.bg = BG.white; s.add = 0; s.glow = lerp(0.12, 0.55, cur.stars); s.wxA = 1; s.rip = 1; s.dark = cur.stars > 0.5;
+    s.from = s.to = 'cube'; s.MF = s.MT = cubeM(t, b); s.bg = BG.white; s.add = 0; s.glow = lerp(0.12, 0.55, Math.max(cur.stars, cur.dusk, cur.sea * 0.5, cur.grass * 0.26)); s.wxA = 1; s.rip = 1; s.dark = Math.max(cur.stars, cur.dusk, cur.sea) > 0.5;
     const z = epNow(t);
     s.ep = z;
-    s.rip *= 1 - z.calm;
+    s.rip *= (1 - z.calm) * (1 - cur.dusk); // 蛍の夜は、背景を波立たせない（波紋なし）
     const sc = sunCorner(t, b), sunM = M4.chain(M4.t(sc[0], sc[1], sc[2]), M4.ry(t * 0.2), M4.s(0.16 * z.sunCR));
     if (z.reform > 0 || z.hidden) { s.from = 'sunball'; s.to = 'cube'; s.mix = z.reform; s.MF = sunM; s.MT = cubeM(t, b); }
-    else if (z.out > 0) { s.from = 'cube'; s.to = 'space'; s.mix = z.out; s.MF = cubeM(t, b); s.MT = M4.chain(M4.ry(0.55 + 0.02 * t), M4.rz(0.15 * Math.sin(t * 0.05)), M4.s(0.64 * z.grow)); s.glow = lerp(s.glow, 0.85, z.out); }
-    else if (sakMix > 0) { const sk = easeIO(sakMix); s.from = 'cube'; s.to = 'sakura'; s.mix = sk; s.MF = s.MT = cubeM(t, b); s.bg = mixBg(BG.white, BG.sakura, sk); }
+    else if (z.out > 0) { s.from = 'cube'; s.to = 'space'; s.mix = z.out; s.MF = s.MW = cubeM(t, b); /* MW：天気の粒（散った星）は、消えるまで立方体の向きのまま。ここで向きを替えると、星がいっせいに跳ぶ */ s.MT = M4.chain(M4.ry(0.55 + 0.02 * t), M4.rz(0.15 * Math.sin(t * 0.05)), M4.s(0.64 * z.grow)); s.glow = lerp(s.glow, 0.85, z.out); }
+    else if (spFrom !== 'cube' || spTo !== 'cube') { s.from = spFrom; s.to = spTo; s.mix = easeIO(spMix); s.MF = s.MT = cubeM(t, b); s.bg = mixBg(BG.white, BG.sakura, spW('sakura')); }
     s.cubeWx = (1 - z.out * (1 - z.reform)) * (z.hidden ? z.reform : 1 - z.scatter); // 立方体の中の雨・雪・水滴は、立方体がほどけている間は消す
   }
   return s;
@@ -1680,12 +2227,12 @@ function u1(P, n, v) { if (P.u[n]) gl.uniform1f(P.u[n], v); }
 function u3(P, n, v) { if (P.u[n]) gl.uniform3fv(P.u[n], v); }
 function um(P, n, v) { if (P.u[n]) gl.uniformMatrix4fv(P.u[n], false, v); }
 
-const SF = { scatter: 1, water: 0.8, whale: 0.9, dissolve: 1, sea: 1, jungle: 1, cube: 0.6, sakura: 0.6, space: 1, sunball: 0.8 };
+const SF = { scatter: 1, water: 0.8, whale: 0.9, dissolve: 1, sea: 1, jungle: 1, cube: 0.6, sakura: 0.6, momiji: 0.6, natsu: 0.6, hotaru: 0.6, asagiri: 0.6, shizumu: 0.6, sougen: 0.6, niwa: 0.6, space: 1, sunball: 0.8 };
 function projUV(proj, view, p) { const v = M4.mul(proj, view); const x = v[0] * p[0] + v[4] * p[1] + v[8] * p[2] + v[12], y = v[1] * p[0] + v[5] * p[1] + v[9] * p[2] + v[13], w = v[3] * p[0] + v[7] * p[1] + v[11] * p[2] + v[15]; return w > 0 ? [x / w * 0.5 + 0.5, y / w * 0.5 + 0.5] : [0.2, 0.86]; }
 // 画面の中で、景色の主役を置ける場所（CSS ピクセル）。下の操作（90px）と左上の題名をよける
 function freeRect() {
   const portrait = W / H < 1.05, phone = W < 600;
-  const top = portrait ? (phone ? 100 : 128) : (phone ? 86 : 72), bottom = phone || portrait ? 96 : 100;
+  const top = portrait ? (phone ? 110 : 132) : (phone ? 86 : 72), bottom = phone || portrait ? 96 : 100;
   return { l: 10, r: W - 10, t: top, b: H - bottom };
 }
 // 立方体の場面で、構図を合わせる強さ（鯨・海・森の場面では 0）
@@ -1756,9 +2303,10 @@ function render(t, b) {
   gl.useProgram(P_BG.p); attr(P_BG, 'aQ', quadBuf, 2);
   const bg = s.bg;
   u3(P_BG, 'uTop', bg.top); u3(P_BG, 'uBot', bg.bot);
-  u1(P_BG, 'uNightWall', bOn ? cur.stars * s.wxA : 0);
+  u1(P_BG, 'uNightWall', bOn ? Math.max(cur.stars, cur.dusk) * s.wxA : 0);
+  u3(P_BG, 'uToneA', cur.ta); u3(P_BG, 'uToneB', cur.tb); u1(P_BG, 'uToneK', bOn ? cur.tone * s.wxA : 0); u1(P_BG, 'uSeaW', bOn ? cur.sea * s.wxA : 0); u1(P_BG, 'uEve', bOn ? cur.grass * s.wxA : 0); u1(P_BG, 'uFire', bOn ? cur.dusk * s.wxA : 0);
   if (P_BG.u.uDrop) gl.uniform4fv(P_BG.u.uDrop, drops);
-  u1(P_BG, 'uSakura', bOn ? easeIO(sakMix) * s.wxA : 0); u1(P_BG, 'uRip', s.rip); u1(P_BG, 'uPulse', Math.min(1.2, Math.max(lubS * thump(t - lubT), dubS * thump(t - dubT)))); u1(P_BG, 'uLand', bg.land); u1(P_BG, 'uWall', bg.wall); u1(P_BG, 'uCaus', bg.caus);
+  u1(P_BG, 'uSakura', bOn ? spW('sakura') * s.wxA : 0); u1(P_BG, 'uRip', s.rip); u1(P_BG, 'uPulse', Math.min(1.2, Math.max(lubS * thump(t - lubT), dubS * thump(t - dubT)))); u1(P_BG, 'uLand', bg.land); u1(P_BG, 'uWall', bg.wall); u1(P_BG, 'uCaus', bg.caus);
   const solarUV = projUV(proj, view, SUN_W);
   if(P_BG.u.uSolarUV) gl.uniform2fv(P_BG.u.uSolarUV, solarUV);
   u1(P_BG, 'uSolar', bg.land*(1-bg.wall));
@@ -1767,25 +2315,45 @@ function render(t, b) {
   const z = s.ep || epNow(-1);
   u1(P_BG, 'uConst', z.const * wa); u1(P_BG, 'uRot', rotA); u1(P_BG, 'uMeteor', bOn ? z.meteor : 0); u1(P_BG, 'uWarp', z.warp);
   u1(P_BG, 'uWxRain', cur.rain * wa); u1(P_BG, 'uWxSnow', Math.min(1.6, cur.snow * wa * z.snowBoost)); u1(P_BG, 'uWxCloud', cur.cloud * cur.dark * 1.2 * wa); u1(P_BG, 'uWxSlant', cur.slant); u1(P_BG, 'uWxWind', cur.wind);
-  u1(P_BG, 'uWxFlash', fl * wa); u1(P_BG, 'uWxClear', (1 - cur.dark) * (1 - cur.stars) * (1 - cur.snow) * wa);
+  u1(P_BG, 'uWxFlash', fl * wa); u1(P_BG, 'uWxClear', (1 - cur.dark) * (1 - Math.max(cur.stars, cur.dusk, cur.sea, cur.grass)) * (1 - cur.snow) * wa);
   // 嵐の場面だけ（大雨では出さない）。葉は風の強さに、稲妻は雷の光の山に合わせる
   const stormK = clamp((cur.bolt - 0.42) / 0.16, 0, 1) * clamp((cur.leaves - 0.5) / 0.4, 0, 1);
   const boltK = stormK * wa * (reduce ? 0.38 : 1), boltAmp = (bOn ? boltLine : 0) * boltK, boltFill = (bOn ? flash : 0) * boltK;
   u1(P_BG, 'uWxLeaf', clamp((cur.leaves - 0.5) / 0.45, 0, 1) * wa * (1 - cur.stars)); u1(P_BG, 'uBolt', boltAmp); u1(P_BG, 'uBoltSeed', boltSeed); u1(P_BG, 'uBoltX', boltX); u1(P_BG, 'uBoltGrow', boltGrow);
   if (P_BG.u.uPar) gl.uniform2f(P_BG.u.uPar, parX, parY);
   { // 漂う光の玉：海と水の場面では青白く、白い部屋ではあたたかく淡く。星空・雪の物語では出さない
-    const dk = s.dark && bg.wall < 0.5 ? 1 : 0, night = bOn ? cur.stars * s.wxA : 0;
+    const dk = s.dark && bg.wall < 0.5 ? 1 : 0, night = bOn ? Math.max(cur.stars, cur.dusk, cur.sea) * s.wxA : 0;
     u1(P_BG, 'uBokeh', (dk ? 0 : bg.wall * 0.35 * clamp((bg.wall - 0.5) / 0.3, 0, 1) * (1 - night)) * (1 - (z.white || 0))); // 水中の場面では出さない
     u3(P_BG, 'uBokehCol', dk ? (bg.caus > 0.5 ? [0.75, 0.95, 1] : [0.35, 0.65, 0.8]) : [1, 0.93, 0.8]);
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  const petals = (front) => { // 桜の花びら（奥のものは景色より先に、手前のものは最後に描く）
-    const a = bOn ? easeIO(clamp((sakMix - 0.15) / 0.85, 0, 1)) * s.wxA : 0; if (a < 0.004) return;
-    resetAttrs(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P_PET.p); attr(P_PET, 'aE', PETN.eb, 4); attr(P_PET, 'aL', PETN.lb, 4);
-    um(P_PET, 'uProj', proj); um(P_PET, 'uView', view); um(P_PET, 'uM', s.MT); u1(P_PET, 'uTime', t); u1(P_PET, 'uA', a); u1(P_PET, 'uAspect', asp); u1(P_PET, 'uRes', H); u1(P_PET, 'uDpr', cv.height / H); u1(P_PET, 'uFront', front); u1(P_PET, 'uPx', pxs); u1(P_PET, 'uMaxPt', MAXPT); u1(P_PET, 'uAdd', 0);
-    gl.drawArrays(gl.POINTS, 0, PETN.n);
+  const petals = (front) => { // 桜の花びら・もみじ・青葉（奥のものは景色より先に、手前のものは最後に描く）
+    for (const k in FLOAT) {
+      const a = bOn ? clamp((spW(k) - 0.15) / 0.85, 0, 1) * s.wxA * (1 - cur.dusk) : 0; if (a < 0.004) continue; const f = FLOAT[k];
+      resetAttrs(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P_PET.p); attr(P_PET, 'aE', f.b.eb, 4); attr(P_PET, 'aL', f.b.lb, 4);
+      um(P_PET, 'uProj', proj); um(P_PET, 'uView', view); um(P_PET, 'uM', s.MT); u1(P_PET, 'uTime', t); u1(P_PET, 'uA', a); u1(P_PET, 'uAspect', asp); u1(P_PET, 'uRes', H); u1(P_PET, 'uDpr', cv.height / H); u1(P_PET, 'uFront', front); u1(P_PET, 'uPx', pxs); u1(P_PET, 'uMaxPt', MAXPT); u1(P_PET, 'uAdd', 0); u1(P_PET, 'uStyle', f.style);
+      gl.drawArrays(gl.POINTS, 0, f.b.n);
+    }
+  };
+  // 小さなもの：far 立方体の奥のくじら／solid 鹿・海の生きもの・風車の羽根・ししおどし（木のうしろでは隠れる）／glow 蛍・木もれ日・泡・灯籠の明かり（光るものは、葉のうしろでも見えるように判定しない）
+  const ambient = (what, depthOn) => {
+    for (const k in ambW) {
+      const m = AMB[AMB_OF[k]], g = m && m[what], a = bOn ? easeIO(ambW[k]) * s.wxA * (s.cubeWx ?? 1) : 0; if (!g || a < 0.004 || (what === 'far' && CS[5] < 0.004)) continue;
+      resetAttrs(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P_AMB.p); attr(P_AMB, 'aE', g.b.pos, 4); attr(P_AMB, 'aL', g.b.col, 4);
+      um(P_AMB, 'uProj', proj); um(P_AMB, 'uView', view); um(P_AMB, 'uM', s.MT); u1(P_AMB, 'uTime', t); u1(P_AMB, 'uA', a); u1(P_AMB, 'uAspect', asp); u1(P_AMB, 'uRes', H); u1(P_AMB, 'uDpr', cv.height / H); u1(P_AMB, 'uPx', pxs); u1(P_AMB, 'uMaxPt', MAXPT); u1(P_AMB, 'uAdd', 0); u1(P_AMB, 'uCut', 0); u1(P_AMB, 'uDim', 1);
+      u1(P_AMB, 'uSun', k === 'asagiri' ? 1 : 0); u1(P_AMB, 'uTube', tubeA); if (P_AMB.u.uTouch) gl.uniform4fv(P_AMB.u.uTouch, touchAt); if (P_AMB.u.uPose) gl.uniform4fv(P_AMB.u.uPose, POSE); if (P_AMB.u.uBub) gl.uniform4fv(P_AMB.u.uBub, BUB);
+      if (what === 'far') { // 見ている人から見て、立方体のうしろを横へ。画面の端から端まで
+        const v = view, half = asp * (H / 2) / lastFit.ppu, u = CR[4], k2 = clamp(half * 1.15, 1.6, 2.3), x = lerp(half + 1.9 * k2, -half - 1.9 * k2, u), y = 0.40 + 0.16 * Math.sin(u * 5), z = -2.5, tg = s.cam.tgt;
+        const M = [-v[0] * k2, -v[4] * k2, -v[8] * k2, 0, v[1] * k2, v[5] * k2, v[9] * k2, 0, -v[2] * k2, -v[6] * k2, -v[10] * k2, 0, tg[0] + v[0] * x + v[1] * y + v[2] * z, tg[1] + v[4] * x + v[5] * y + v[6] * z, tg[2] + v[8] * x + v[9] * y + v[10] * z, 1];
+        um(P_AMB, 'uM', new Float32Array(M)); const r = CR.slice(), q = CS.slice(); r.set([0, 0, 0, 0.16 * Math.sin(u * 4)], 4); q[4] = 1; q[7] = 0.05 * Math.sin(u * 7); gl.uniform4fv(P_AMB.u.uCr, r); gl.uniform4fv(P_AMB.u.uCs, q); u1(P_AMB, 'uPx', pxs * k2);
+      } else { if (P_AMB.u.uCr) gl.uniform4fv(P_AMB.u.uCr, CR); if (P_AMB.u.uCs) gl.uniform4fv(P_AMB.u.uCs, CS); }
+      if (depthOn) gl.enable(gl.DEPTH_TEST); else gl.disable(gl.DEPTH_TEST);
+      gl.drawArrays(gl.POINTS, 0, g.n);
+    }
+    if (depthOn) gl.enable(gl.DEPTH_TEST);
   };
   petals(0);
+  ambient('far', false);
   // 奥行きの判定は、明るさを足し合わせない場面（白い部屋・森）だけで使う
   const useDepth = hasDepth && s.add < 0.08;
   if (useDepth) { gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); }
@@ -1805,9 +2373,9 @@ function render(t, b) {
   u1(P_P, 'uMix', s.mix); u1(P_P, 'uTime', t); u1(P_P, 'uBreath', b); u1(P_P, 'uPx', pxs); u1(P_P, 'uSize', 0.0105 * sizeMul); u1(P_P, 'uMaxPt', MAXPT);
   const w = bOn ? cur : WX.clear;
   u1(P_P, 'uWind', bOn ? cur.wind : 0.15); u1(P_P, 'uSnow', bOn ? cur.snow : 0); u1(P_P, 'uLight', bOn ? cur.light : 1); u1(P_P, 'uFlood', bOn ? cur.flood : 0);
-  u1(P_P, 'uFlash', fl); u1(P_P, 'uCloud', bOn ? cur.cloud : 0.4); u1(P_P, 'uCloudGrey', bOn ? cur.dark : 0); u1(P_P, 'uNight', bOn ? cur.stars : 0);
+  u1(P_P, 'uFlash', fl); u1(P_P, 'uCloud', bOn ? cur.cloud : 0.4); u1(P_P, 'uCloudGrey', bOn ? cur.dark : 0); u1(P_P, 'uNight', bOn ? cur.stars : 0); u1(P_P, 'uDusk', bOn ? cur.dusk : 0); u1(P_P, 'uSea', bOn ? cur.sea : 0); u1(P_P, 'uGrass', bOn ? cur.grass : 0); u1(P_P, 'uSoil', bOn ? clamp(1 - spW('cube') - cur.rain, 0, 1) : 0);
   u3(P_P, 'uSkyTop', bOn ? cur.top : hex(w.top)); u3(P_P, 'uSkyBot', bOn ? cur.bot : hex(w.bot));
-  u1(P_P, 'uAdd', s.add); u1(P_P, 'uEdgeTint', bOn ? s.wxA * (1 - cur.stars) : 0); u1(P_P, 'uLevel', z.level); u1(P_P, 'uScatter', z.scatter); u1(P_P, 'uHide', bOn ? clamp((cur.stars - 0.35) / 0.5, 0, 1) : 0);
+  u1(P_P, 'uAdd', s.add); u1(P_P, 'uEdgeTint', bOn ? s.wxA * (1 - Math.max(cur.stars, cur.dusk, cur.sea)) : 0); u1(P_P, 'uLevel', z.level); u1(P_P, 'uScatter', z.scatter); u1(P_P, 'uHide', bOn ? clamp((cur.stars - 0.35) / 0.5, 0, 1) : 0);
   { // 被写界深度・かすみ・鯨の歌・息
     const ppuDev = lastFit.ppu * cv.height / H, closeUp = clamp((t - PH.whiteEnd) / 2, 0, 1) * (1 - clamp((t - PH.jungleEnd) / 3, 0, 1));
     const addM = clamp((s.add - 0.2) / 0.45, 0, 1); // 光を足し合わせる場面の度合い。場面の変わり目で一瞬に切り替えず、なだらかに移す（明るさが跳ばないように）
@@ -1816,7 +2384,7 @@ function render(t, b) {
     u1(P_P, 'uDof', lerp(ppuDev * (t < PH.whaleHold ? 0.008 : lerp(0.0055, 0.011, addM)), cv.height * (t < PH.riseEnd ? 0.0035 : 0.0009), closeUp)); // 森の木々はくっきり
     u1(P_P, 'uBlurFloor', lerp(lerp(0.6, 0.3, closeUp), 0.14, addM));
     u1(P_P, 'uMaxCoc', 7 * cv.height / H);
-    const night = bOn ? cur.stars * s.wxA : 0;
+    const night = bOn ? Math.max(cur.stars, cur.dusk, cur.sea) * s.wxA : 0;
     const hzCol = mix3(mix3(mix3([0.94, 0.95, 0.95], [0.05, 0.07, 0.15], night), [0.8, 0.88, 0.95], clamp(bg.land, 0, 1)), mix3([0.01, 0.05, 0.08], [0.05, 0.2, 0.28], clamp(bg.caus, 0, 1)), addM);
     u3(P_P, 'uHazeCol', hzCol); u1(P_P, 'uHaze', lerp(lerp(0.075, 0.2 / Math.max(0.6, lastFit.S), addM), 0.024, closeUp));
     u1(P_P, 'uHold', holdK); u1(P_P, 'uTurn', turnYaw * 1.8);
@@ -1858,15 +2426,17 @@ function render(t, b) {
     resetAttrs();
     gl.useProgram(P_WX.p);
     attr(P_WX, 'aP', wxPBuf, 4); attr(P_WX, 'aR', wxRBuf, 4);
-    um(P_WX, 'uProj', proj); um(P_WX, 'uView', view); um(P_WX, 'uM', s.MT);
+    um(P_WX, 'uProj', proj); um(P_WX, 'uView', view); um(P_WX, 'uM', s.MW || s.MT);
     u1(P_WX, 'uTime', t); u1(P_WX, 'uRain', cur.rain); u1(P_WX, 'uSnow', cur.snow); u1(P_WX, 'uLeaves', cur.leaves); u1(P_WX, 'uFlood', cur.flood);
     u1(P_WX, 'uStars', cur.stars); u1(P_WX, 'uWind', cur.wind); u1(P_WX, 'uSlant', cur.slant); u1(P_WX, 'uLeafPh', leafPh); u1(P_WX, 'uA', s.wxA * (s.cubeWx ?? 1)); u1(P_WX, 'uLight', cur.light);
     u1(P_WX, 'uPx', pxs); u1(P_WX, 'uSize', 0.0105); u1(P_WX, 'uMaxPt', MAXPT); u1(P_WX, 'uAdd', s.add);
     if (useDepth) gl.enable(gl.DEPTH_TEST); else gl.disable(gl.DEPTH_TEST);
-    u1(P_WX, 'uOver', z.over); u1(P_WX, 'uBeat', lastBeat); u1(P_WX, 'uBeatN', beatN); u1(P_WX, 'uLevelW', z.level > -1.5 && z.scatter < 0.05 ? z.level : -2); u1(P_WX, 'uDrip', bOn ? (1 - cur.stars) * (z.level > -1.5 ? 0 : 1) : 0); u1(P_WX, 'uStream', bOn ? clamp(cur.rain * 1.6, 0, 1) : 0); u1(P_WX, 'uTor', tor); u1(P_WX, 'uTorX', torX);
+    u1(P_WX, 'uOver', z.over); u1(P_WX, 'uBeat', lastBeat); u1(P_WX, 'uBeatN', beatN); u1(P_WX, 'uLevelW', z.level > -1.5 && z.scatter < 0.05 ? z.level : -2); u1(P_WX, 'uDrip', bOn ? (1 - cur.stars) * (1 - cur.sea) * (z.level > -1.5 ? 0 : 1) : 0); u1(P_WX, 'uStream', bOn ? clamp(cur.rain * 1.6, 0, 1) : 0); u1(P_WX, 'uTor', tor); u1(P_WX, 'uTorX', torX);
     gl.drawArrays(gl.POINTS, 0, WXN);
   }
 
+  ambient('solid', useDepth); ambient('glow', false);
+  if (useDepth) gl.enable(gl.DEPTH_TEST);
   petals(2); // 立方体の中を散る花びら（木のうしろでは隠れる）
   gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
   petals(1);
@@ -1883,29 +2453,7 @@ function render(t, b) {
   { // 太陽の位置：立方体の上の角
     const su = projUV(proj, view, sunCorner(t, b));
     if (P_POST.u.uSunUV) gl.uniform2f(P_POST.u.uSunUV, su[0], su[1]);
-    u1(P_POST, 'uSunA', bOn && t >= T_MAIN - 2 ? (1 - cur.dark) * (1 - cur.stars) * (1 - cur.snow) * (1 - cur.rain) * s.wxA * (1 - (s.ep ? s.ep.sunC : 0)) : 0);
-  }
-  { // 呼吸と鼓動の光の輪：立方体のまわりに三つ。縦長の画面では上下に、横長の画面では左右に重ねて並べ、どれも画面に収まる大きさに。
-    // 本編でゆっくり現れ、物語（星空・雪）の山場では消える。二つめ・三つめは少し遅れて、こだまのように脈打つ
-    const show = 0; // 光の輪はやめた（立方体の四角と丸が重なって落ち着かないため）。鼓動は背景の波打ちで見せる
-    const ring = new Float32Array(12), ringE = new Float32Array(12);
-    if (show > 0) {
-      const fr = freeRect(), portrait = W / H < 1.05, cx = lastFit.cx, cy = lastFit.cy, base = lastFit.ppu * lastFit.S;
-      // 真ん中の輪は立方体をかこむ大きさ。小さな二つの輪は、真ん中の輪に少し重なりながら、空いている所（上下または左右）に置く
-      const R0 = Math.min(base * 1.62, portrait ? W / 2 - 10 : (fr.b - fr.t) / 2 - 6);
-      const room = portrait ? Math.min(cy - fr.t, fr.b - cy) + 8 : Math.min(cx - fr.l, fr.r - cx) + 20;
-      const R1 = clamp((room - R0) / 1.3, R0 * 0.2, R0 * 0.55), D = R0 + R1 * 0.3;
-      const sw = 0.1 * Math.sin(t * 0.045), calm = s.ep ? s.ep.calm : 0;
-      const pts = [[cx, cy, R0], [cx - D * Math.sin(sw), cy - D * Math.cos(sw), R1], [cx + D * Math.sin(sw), cy + D * Math.cos(sw), R1]];
-      if (!portrait) { pts[1] = [cx - D * Math.cos(sw), cy + D * Math.sin(sw), R1]; pts[2] = [cx + D * Math.cos(sw), cy - D * Math.sin(sw), R1]; }
-      for (let i = 0; i < 3; i++) {
-        const dl = i * 0.22, guide = holdK > 0.001 || holdDown ? holdK : breath(t - dl);
-        ring.set([pts[i][0] / W, 1 - pts[i][1] / H, pts[i][2] / H, show * (i ? 0.85 : 0.95)], i * 4);
-        ringE.set([clamp(guide, 0, 1), t - lubT - dl, t - dubT - dl, 1 - calm], i * 4);
-      }
-    }
-    if (P_POST.u.uRing) gl.uniform4fv(P_POST.u.uRing, ring);
-    if (P_POST.u.uRingE) gl.uniform4fv(P_POST.u.uRingE, ringE);
+    u1(P_POST, 'uSunA', bOn && t >= T_MAIN - 2 ? (1 - cur.dark) * (1 - Math.max(cur.stars, cur.dusk, cur.sea, cur.grass)) * (1 - cur.snow) * (1 - cur.rain) * (1 - ramp(cur.grass, 0.02, 0.30)) * (1 - ramp(cur.dusk, 0.02, 0.30)) * s.wxA * (1 - (s.ep ? s.ep.sunC : 0)) : 0);
   }
   if (P_POST.u.uBoltUV) gl.uniform2f(P_POST.u.uBoltUV, boltX, 0.9);
   u1(P_POST, 'uBoltFill', boltFill);
@@ -1934,7 +2482,8 @@ function phaseText() {
   if (T < PH.whiteEnd) return L('大きく膨らんだ鯨は、画面いっぱいで光の粒にはじけ、空間がしだいに白く明るくなっていきます。', 'Grown larger than the screen, the whale bursts into particles of light, and the space slowly turns white and bright.');
   if (T < PH.riseEnd) return L('水の底から、泡といっしょに明るい水面へとのぼっていきます。', 'Rising with the bubbles from the sea floor toward the bright surface.');
   if (T < PH.jungleEnd) return L('海から上がると、晴れた空の下に砂浜。その向こうの森へ近づいていきます。手前には大きな木が数本立ち、幹が枝分かれして、葉の房のかたまりが一つずつ見えます。高くとがった針葉樹、枝を傘のように広げた木、しなる幹のヤシ、低い茂み。木ごとに大きさも形も違い、奥へ行くほど木々は高く密に並び、空気にかすんでいきます。', 'Rising from the sea, a beach lies under a clear sky, and we move toward the forest beyond it. A few large trees stand in front: their trunks fork into branches, and each clump of leaves can be made out. Tall pointed conifers, trees that spread their branches like umbrellas, palms with curving trunks and low bushes: each tree has its own size and shape, and farther back the trees stand taller and closer together, fading into the haze.');
-  return L('白い壁がゆっくり呼吸する空間に、細かな光の粒でできた景色の立方体が浮かび、ゆっくり回りながら上下しています。上から見下ろす立方体の中は、小さな森の模型のようです。幹と枝が見える広葉樹、段になった針葉樹、ヤシ、傘のような木、低い茂みが一本ずつ立ち、木々のあいだを小川が流れて池に浮き葉が浮かびます。側面には土の層の断面が見えます。立方体のまわりには、呼吸と鼓動の目安になる琥珀色の光の輪が三つ、重なって並んでいます。立方体をかこむ大きな輪と、その上下（横長の画面では左右）に小さな輪。輪は4秒かけて広がり、6秒かけて縮み、鼓動のたびに細い光の波が輪から外へ、一つずつ少し遅れてこぼれます。鼓動に合わせて画面に波紋が広がり、小川の両端から水がこぼれます。天気は立方体の外にも、うすく広がります。', 'In a space where a white wall slowly breathes, a cube of fine particles holding a landscape floats, turning slowly and rising and falling. Seen from above, the inside of the cube is like a small model of a forest: broadleaf trees with visible trunks and branches, tiered conifers, palms, umbrella-shaped trees and low bushes stand one by one, a stream runs between them, and leaves float on a pond. The layers of soil show on the sides. Around the cube, three overlapping amber rings of light guide your breathing and show the heartbeat: a large ring around the cube and two smaller rings above and below it (left and right on a wide screen). The rings widen over four seconds and narrow over six, and with each heartbeat a thin wave of light leaves each ring in turn, one slightly after another. With each heartbeat ripples spread across the screen, and water drips from both ends of the stream. The weather also reaches faintly beyond the cube. ') + WX[wxKey].text;
+  if (cubeOf(wxKey) !== 'cube') return L('白い壁がゆっくり呼吸する空間に、細かな光の粒でできた景色の立方体が浮かび、ゆっくり回りながら上下しています。', 'A cube of fine particles holding a landscape floats in a space whose walls slowly breathe, turning slowly and rising and falling. ') + WX[wxKey].text;
+  return L('白い壁がゆっくり呼吸する空間に、細かな光の粒でできた景色の立方体が浮かび、ゆっくり回りながら上下しています。上から見下ろす立方体の中は、小さな森の模型のようです。幹と枝が見える広葉樹、段になった針葉樹、ヤシ、傘のような木、低い茂みが一本ずつ立ち、木々のあいだを小川が流れて池に浮き葉が浮かびます。側面には土の層の断面が見えます。立方体と壁は、呼吸の速さでゆっくりふくらみ、また戻ります。鼓動に合わせて画面に波紋が広がり、小川の両端から水がこぼれます。天気は立方体の外にも、うすく広がります。', 'In a space where a white wall slowly breathes, a cube of fine particles holding a landscape floats, turning slowly and rising and falling. Seen from above, the inside of the cube is like a small model of a forest: broadleaf trees with visible trunks and branches, tiered conifers, palms, umbrella-shaped trees and low bushes stand one by one, a stream runs between them, and leaves float on a pond. The layers of soil show on the sides. The cube and the walls swell and settle at the pace of breathing. With each heartbeat ripples spread across the screen, and water drips from both ends of the stream. The weather also reaches faintly beyond the cube. ') + WX[wxKey].text;
 }
 // 文が変わったときだけ書きかえる（読み上げが同じ文をくり返さないように）。映像が出せないときの案内は上書きしない
 function updateText() { if (!textBox.classList.contains('show') || contextFailed || document.body.classList.contains('fallback')) return; const m = phaseText(); if (textBody.textContent !== m) textBody.textContent = m; }
@@ -1942,16 +2491,27 @@ function showNotice(msg, ms) {
   notice.textContent = msg; notice.classList.add('show');
   clearTimeout(noticeTimer); noticeTimer = setTimeout(() => notice.classList.remove('show'), ms);
 }
-wxBtn.addEventListener('click', () => {
+wxBtn.addEventListener('click', (e) => {
+  if (e.detail && performance.now() < wxFrom) return;
   const open=chips.classList.toggle('show');wxBtn.setAttribute('aria-expanded',String(open));
   if(open)showNotice(L('この展示は天気のデータを読み込みません。架空の天気から景色を選べます（実際の観測・予報ではありません）。', 'This exhibit does not load weather data. You can choose an imaginary weather for the scene (not a real observation or forecast).'),3000);
 });
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#menuBtn')) closeChips(); }, true); // 右下のメニューを開くときは、景色の窓を閉じる（重ならないように）
 chips.addEventListener('click', (e) => {
   const bt = e.target.closest('button[data-w]'); if (!bt) return;
-  if (bt.dataset.w === 'auto') { auto = true; autoTimer = 0; setWeather(AUTO_LIST[autoIdx]); }
-  else { auto = false; setWeather(bt.dataset.w); }
-  if (paused) { cur.top = target.top.slice(); cur.bot = target.bot.slice(); NUM_KEYS.forEach((n) => (cur[n] = target[n])); sakMix = wxKey === 'sakura' ? 1 : 0; }
-  dirty = true;
+  const go = () => {
+    auto = bt.dataset.w === 'auto'; if (auto) autoTimer = 0;
+    setWeather(auto ? AUTO_LIST[autoIdx] : bt.dataset.w);
+    if (paused) { cur.top = target.top.slice(); cur.bot = target.bot.slice(); NUM_KEYS.forEach((n) => (cur[n] = target[n])); cur.ta = target.ta.slice(); cur.tb = target.tb.slice(); stepSpecial(0, true); }
+    dirty = true;
+    if (closeChips()) wxBtn.focus({ preventScroll: true }); // 選んだら窓を閉じて、景色が見えるようにする
+  };
+  const cb = cubeOf(bt.dataset.w);
+  if (cb === 'cube' || BUF[cb]) { go(); return; }
+  // はじめて選ぶ特別な景色は、粒の計算で画面が少し止まる。先に「準備中」と出してから作る
+  const name = bt.textContent, busy = L('準備中…', 'Preparing…'); if (name === busy) return;
+  bt.textContent = busy;
+  setTimeout(() => { bt.textContent = name; go(); }, 60);
 });
 pauseBtn.addEventListener('click', () => {
   paused = !paused;
@@ -1972,7 +2532,7 @@ textBtn.addEventListener('click', () => {
 });
 /* ---------- 触れる・長押し・視差 ----------
  触れる：鯨がそちらへふり向いて歌い、光の波紋が粒のあいだを広がる（森の立方体では、触れた所から木々が波打つ）。
- 長押し：息を吸うように、森が少し背伸びして花が咲き、光の輪が広がる。離すと、ゆっくり吐くように戻る。 */
+ 長押し：息を吸うように、森が少し背伸びして花が咲く。離すと、ゆっくり吐くように戻る。 */
 let holdDown = false, holdT0 = 0, turnT0 = -99, turnDir = 1;
 function sing(cx, cy) {
   if (!lastPV) return;
@@ -1986,16 +2546,22 @@ function sing(cx, cy) {
   } else if (T < PH.dissolveEnd) { src = M4.xf(whaleM(T, b), [1.62, 0.02, 0]); songS = 0.8 * whaleS(T, b); }
   else if (T < PH.jungleEnd) songS = 2.2;
   else songS = 0.85;
+  { const im = M4.inv(cubeM(T, b)); if (im) { const q = M4.xf(im, [src[0], src[1], src[2], 1]); touchAt[0] = clamp(q[0], -0.7, 0.7); touchAt[1] = clamp(q[1], -0.4, 0.5); touchAt[2] = clamp(q[2], -0.7, 0.7); touchAt[3] = T; } }
   const o = songIdx * 4; songs[o] = src[0]; songs[o + 1] = src[1]; songs[o + 2] = src[2]; songs[o + 3] = T; songIdx = (songIdx + 1) % 3;
   turnDir = nx >= lastFit.cx / W * 2 - 1 ? 1 : -1; turnT0 = T;
   const d = (dropIdx++ % 16) * 4; drops[d] = cx / W; drops[d + 1] = 1 - cy / H; drops[d + 2] = T; drops[d + 3] = 0.9; // 画面の水の膜にも波紋
   dirty = true;
 }
+const closeChips = () => { if (!chips.classList.contains('show')) return false; chips.classList.remove('show'); wxBtn.setAttribute('aria-expanded', 'false'); return true; };
 cv.addEventListener('pointerdown', (e) => {
   if (e.button && e.button !== 0) return;
-  holdDown = true; holdT0 = performance.now();
-  sing(e.clientX, e.clientY);
+  if (closeChips()) return; // 「景色を選ぶ」の窓が開いているときは、絵に触れたら窓を閉じるだけにする
+  holdDown = true; holdT0 = performance.now(); downAt = [e.clientX, e.clientY];
+  if (!document.body.classList.contains('immersive')) sing(e.clientX, e.clientY);
 });
+// 景色だけの画面では、短いタップで戻る（長押しは、いつもどおり息を吸う）
+let downAt = null;
+cv.addEventListener('pointerup', (e) => { if (downAt && document.body.classList.contains('immersive') && performance.now() - holdT0 < 400 && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 14) immersion(false); downAt = null; });
 const endHold = () => { holdDown = false; };
 ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => cv.addEventListener(n, endHold));
 window.addEventListener('blur', endHold);
@@ -2009,7 +2575,8 @@ function stepTouch(dt) {
   if (!parSeen) { parTX = 0.35 * Math.sin(T * 0.07); parTY = 0.22 * Math.sin(T * 0.05 + 1); }
   const k = 1 - Math.exp(-dt * 1.6); parX += (parTX - parX) * k; parY += (parTY - parY) * k;
 }
-function skipIntro() { T = Math.max(T, T_MAIN); lastPh = ((T % BP) + BP) % BP / BP; skipBtn.classList.add('hide'); dirty = true; }
+let wxFrom = 0; // 「とばす」と同じ場所に出るので、入れ替わってすぐは押せないようにする
+function skipIntro() { wxFrom = performance.now() + 700; T = Math.max(T, T_MAIN); lastPh = ((T % BP) + BP) % BP / BP; skipBtn.classList.add('hide'); dirty = true; }
 skipBtn.addEventListener('click', skipIntro);
 
 { const sp = $('speed'), SP = [1, 1.25, 1.5, 2];
@@ -2017,17 +2584,26 @@ skipBtn.addEventListener('click', skipIntro);
 $('quality').addEventListener('change',()=>{qualityMode=$('quality').value;adaptiveScale=1;if(!contextFailed)resize();});
 // 最初から：天気の順番と待ち時間も、はじめの状態に戻す（残すと、2周目が途中の天気から始まり、昼の場面や雪・星空の物語がとぶ）
 function resetScene() {
-  auto = true; autoIdx = 0; autoTimer = 0; setWeather('clear'); Object.assign(cur, toState('clear')); sakMix = 0;
+  touchAt.set([0, 0, 0, -99]); lifeT = 0; BUB.fill(0);
+  auto = true; autoIdx = 0; autoTimer = 0; setWeather('clear'); Object.assign(cur, toState('clear')); stepSpecial(0, true); deerT = -1;
   boltTimer = 4; boltGrow = 1; torWait = 14; torX = 0; dropIdx = 0; beatN = 0; lubS = 1; dubS = 1; songS = 0.8; songIdx = 0; holdDown = false; lastTextAt = -1;
 }
 $('restart').addEventListener('click',()=>{resetScene();songs.fill(-99);holdK=0;turnT0=-99;turnYaw=0;T=0;ep=null;toNight=-1;rotA=0;tor=0;torT=-1;lastPh=0;lastBeat=-99;lubT=-99;dubT=-99;beatS=1;drops.fill(0);flash=0;boltAge=99;boltLine=0;cloudOff=0;leafPh=0;dirty=true;last=performance.now();skipBtn.classList.remove('hide');wxBtn.classList.remove('show');wxLabel.classList.remove('show');chips.classList.remove('show');wxBtn.setAttribute('aria-expanded','false');updateText();});
+const BRIGHT = [['', L('明るさ：ふつう', 'Brightness: normal')], ['br-dim1', L('明るさ：暗め', 'Brightness: dim')], ['br-dim2', L('明るさ：もっと暗い', 'Brightness: dimmer')], ['br-up', L('明るさ：明るめ', 'Brightness: bright')]];
+let brightIdx = 0;
+$('bright').addEventListener('click', () => { if (BRIGHT[brightIdx][0]) cv.classList.remove(BRIGHT[brightIdx][0]); brightIdx = (brightIdx + 1) % BRIGHT.length; if (BRIGHT[brightIdx][0]) cv.classList.add(BRIGHT[brightIdx][0]); $('bright').textContent = BRIGHT[brightIdx][1]; $('bright').setAttribute('aria-pressed', String(brightIdx !== 0)); });
+// 全画面：操作をすべて隠して、景色だけにする。ブラウザの全画面が使えない端末では、操作を隠すだけになる
+let hintTimer = null;
 function immersion(on){
-  // 鑑賞モードでは、景色の選択も閉じて隠す
   if(on){chips.classList.remove('show');wxBtn.setAttribute('aria-expanded','false');}
-  document.body.classList.toggle('immersive',on);(on?$('restore'):$('immerse')).focus();
+  document.body.classList.toggle('immersive',on);(on?$('restore'):$('immerse')).focus({preventScroll:true});
+  clearTimeout(hintTimer); $('restore').classList.remove('faded'); if(on) hintTimer=setTimeout(()=>$('restore').classList.add('faded'),3200);
+  const el=document.documentElement;
+  try { if(on&&el.requestFullscreen&&!document.fullscreenElement) el.requestFullscreen().catch(()=>{}); else if(!on&&document.fullscreenElement) document.exitFullscreen().catch(()=>{}); } catch(e) { }
 }
 $('immerse').addEventListener('click',()=>immersion(true));$('restore').addEventListener('click',()=>immersion(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('immersive'))immersion(false);});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('immersive'))immersion(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('immersive')&&closeChips())wxBtn.focus();if(e.key==='Escape'&&document.body.classList.contains('immersive'))immersion(false);});
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduce) {
   T = T_MAIN + 12; lastPh = 0.2; paused = true;
@@ -2061,7 +2637,7 @@ function frame(now) {
   stepTouch(dt);
   if (dt > 0) stepDrops(T, T >= T_MAIN - 4 ? 1 : 0.9);
   try{render(T,b);}catch(e){contextFailed=true;noGL(L('映像の描画に失敗しました。静止した景色を表示しています。', 'The animation could not be drawn. A still scene is shown.'));return;}
-  if (T > T_MAIN + 4 && !wxBtn.classList.contains('show')) { wxBtn.classList.add('show'); wxLabel.classList.add('show'); updateLabel(); }
+  if (T > T_MAIN + 0.4 && performance.now() > wxFrom - 200 && !wxBtn.classList.contains('show')) { wxBtn.classList.add('show'); wxLabel.classList.add('show'); updateLabel(); }
   if (T >= T_MAIN && !skipBtn.classList.contains('hide')) skipBtn.classList.add('hide');
   const sec = Math.floor(T);
   if (sec !== lastTextAt) { lastTextAt = sec; updateText(); }

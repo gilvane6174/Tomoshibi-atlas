@@ -10,12 +10,14 @@
   const nf = new Intl.NumberFormat(en ? 'en-US' : 'ja-JP', { maximumFractionDigits: 1 });
   const DASH = '—';
 
+  // 人数・日数のように、整数だけの欄（data-int）
+  const whole = (el) => el.hasAttribute('data-int');
   // 入力欄の数を読む。空・数でない・範囲外は NaN（表示は「—」）
   function read(id, min, max) {
     const el = $(id);
     if (!el || el.value.trim() === '') return NaN;
     const v = Number(el.value);
-    return Number.isFinite(v) && v >= min && v <= max ? v : NaN;
+    return Number.isFinite(v) && v >= min && v <= max && (!whole(el) || Number.isInteger(v)) ? v : NaN;
   }
   function put(id, v) {
     const el = $(id);
@@ -26,6 +28,34 @@
     for (const id of ids) $(id).addEventListener('input', fn);
     fn();
   }
+
+  // 使えない数が残っているあいだは、その道具の終わりに、計算から外していることを出す
+  function part(i) {
+    const s = i.closest('.sv-sec');
+    if (!s) return;
+    let m = s.querySelector('.tk-part');
+    if (!s.querySelector('[aria-invalid="true"]')) { if (m) m.remove(); return; }
+    if (m) return;
+    m = document.createElement('p');
+    m.className = 'tk-part tk-bad';
+    m.setAttribute('role', 'status');
+    m.textContent = en ? 'Some boxes cannot be used as entered, so they are left out of the results.' : s.closest('.kana-on') ? 'つかえない かずの らんは、けいさんから はずして います。' : '使えない数の欄は、計算から外しています。結果は、途中までの目安です。';
+    const o = s.querySelector('.tk-out');
+    if (o) o.after(m); else s.append(m);
+  }
+  // 入れられない数（範囲の外・数でない）のときは、欄の下に、入れられる範囲を出す（黙って「—」にしない）
+  document.addEventListener('input', (e) => {
+    const i = e.target;
+    if (!i.matches || !i.matches('input[type="number"]')) return;
+    const bad = i.validity.badInput || i.validity.rangeOverflow || i.validity.rangeUnderflow || (whole(i) && i.value !== '' && !Number.isInteger(Number(i.value)));
+    let n = i.parentNode.querySelector('.tk-bad');
+    if (!bad) { i.removeAttribute('aria-invalid'); if (n) n.remove(); part(i); return; }
+    i.setAttribute('aria-invalid', 'true');
+    if (!n) { n = document.createElement('small'); n.className = 'tk-bad'; n.setAttribute('role', 'status'); i.after(n); }
+    const kana = !!i.closest('.kana-on'), a = i.min, b = i.max;
+    part(i);
+    n.textContent = whole(i) && i.value !== '' && !i.validity.rangeOverflow && !i.validity.rangeUnderflow ? (en ? 'Enter a whole number, such as 2' : kana ? 'てんの ない かずを いれて ください（れい：2）' : '小数点のない数を入れてください（例：2）') : a && b ? (en ? `Enter a number from ${a} to ${b}` : kana ? `${a} から ${b} までの かずを いれて ください` : `${a}〜${b}の数を入れてください`) : en ? 'Enter a valid number' : kana ? 'かずを いれて ください' : '数を入れてください';
+  });
 
   // 1. 防災の備蓄：飲み水・調理の水は1人1日3リットル、食事は1日3食で数える（政府広報オンラインの目安）
   bind(['st-people', 'st-days'], () => {

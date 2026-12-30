@@ -33,7 +33,7 @@
     const g = el('div', 'tk-sw'), all = [], pick = el('input', 'tk-pick'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', EN ? label[2] : label[0]);
     const mark = (v) => { for (const b of all) b.setAttribute('aria-pressed', String(b.dataset.v === v)); pick.value = v; };
     for (const [v, ja, , en] of list) { const b = btn('tk-chip'); b.dataset.v = v; b.style.backgroundColor = v; b.setAttribute('aria-label', EN ? en : ja); b.title = EN ? en : ja; b.addEventListener('click', () => { mark(v); on(v); }); all.push(b); g.append(b); }
-    pick.type = 'color'; pick.setAttribute('aria-label', EN ? `${label[2]}: any colour` : `${label[0]}：好きな色`); pick.addEventListener('input', () => { mark(pick.value); on(pick.value); });
+    pick.type = 'color'; pick.setAttribute('aria-label', EN ? `${label[2]}: any color` : `${label[0]}：好きな色`); pick.addEventListener('input', () => { mark(pick.value); on(pick.value); });
     g.append(pick); mark(val); return { box: el('div', 'tk-f tk-fc', el('span', 'tk-fl', two(...label)), g), set: mark };
   }
   function check(label, val, on) {

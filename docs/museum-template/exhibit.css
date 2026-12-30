@@ -1,2 +1,4 @@
 /* この展示だけの見た目。共通の見た目は ../stillness.css・../museum-ui.css・../quiet-kit.css */
 body[data-work="exhibit-name"] #scene { cursor: pointer; }
+/* 読み上げ用の目印（main）。並びと見た目には関わらない */
+.mu-room { display: contents; }

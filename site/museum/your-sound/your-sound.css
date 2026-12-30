@@ -42,7 +42,7 @@
 .ys-card { max-width: 520px; text-align: center; color: #efe8f2; }
 .ys-big { margin: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; font-size: clamp(40px, 11vw, 76px);
   letter-spacing: 0.28em; text-indent: 0.28em; text-shadow: 0 0 24px rgba(255, 190, 130, 0.35), 0 0 4px rgba(0, 0, 0, 0.9); }
-.ys-sub { margin: 10px 0 18px; font-size: 11px; letter-spacing: 0.3em; color: #c9bfd6; }
+.ys-sub { margin: 10px 0 18px; font-size: 12px; letter-spacing: 0.3em; color: #c9bfd6; }
 .ys-lead { margin: 0 0 22px; font-size: 14.5px; line-height: 1.9; color: #e6dcea; text-shadow: 0 0 10px #000; }
 .ys-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .ys-btns button, #endBox button { min-height: 48px; min-width: 168px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255, 220, 180, 0.45);
@@ -101,7 +101,7 @@ body.ys-text-open #lyric, body.ys-text-open #spoken { opacity: 0.25; }
 .ys-pp-lab { margin: 12px 0 -4px; font-size: 13px; color: #e6dcea; }
 #start .ys-pp-cols { gap: 8px; max-width: 250px; margin-left: auto; margin-right: auto; }
 #start .ys-pp-cols2 { max-width: 330px; gap: 6px; }
-.ys-pp-auto { background: rgba(20, 12, 24, 0.7); color: #fff4e8; font: inherit; font-size: 11px; }
+.ys-pp-auto { background: rgba(20, 12, 24, 0.7); color: #fff4e8; font: inherit; font-size: 12px; }
 .ys-pp-prev { display: block; width: 260px; max-width: 100%; height: auto; margin: 8px auto 0; }
 .ys-pp-status { margin: 4px 0 0; font-size: 12.5px; color: #d8cce0; min-height: 1.5em; }
 .ys-pp [hidden] { display: none !important; }
@@ -164,3 +164,9 @@ body.ys-text-open #lyric, body.ys-text-open #spoken { opacity: 0.25; }
 #petPick:not(:has(button)) { display: none; }
 @media (scripting: none) { #start:not(.ready) .ys-card { visibility: visible; animation: none; } }
 @media (prefers-reduced-motion: reduce) { #start.ready .ys-card { animation: none; } }
+@media (min-width: 721px) and (min-height: 501px) { body:has(#start:not([hidden])) .st-nav { z-index: 9; opacity: 1; pointer-events: auto; } } /* 始まりの画面の上でも、戻る矢印を押せるように */
+/* 高さの低いパソコン：歌詞を少し小さくして、うさぎの耳や顔に重ならないようにする */
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 660px) { #lyric { top: 116px; } #lyric .ys-line { font-size: clamp(22px, 5.5vh, 36px); } }
+/* 縦の画面：歌詞を、左上のボタンから離して、窓のまんなかの高さへ下げる（いちばん背の高い、うさぎの耳より上に2行が収まる高さ） */
+@media (orientation: portrait) { #lyric { top: clamp(146px, 27vh, 330px); }
+  #lyric .ys-line { text-shadow: 0 0 2px rgba(30, 14, 18, 0.95), 0 1px 4px rgba(20, 10, 16, 0.85), 0 0 12px rgba(24, 12, 20, 0.7), 0 0 26px rgba(24, 12, 20, 0.6); } } /* 灯りの明るい所でも読めるように、影を濃く */

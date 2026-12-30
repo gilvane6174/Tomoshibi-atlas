@@ -37,7 +37,7 @@ const DUES = [
   ['11-30', 'f', '所得税の予定納税（第2期）', 'しょとくぜいの よてい のうぜい（2かいめ）', 'Income tax prepayment (2nd)', '税務署から通知が届いた人だけです。', 'ぜいむしょから おしらせが とどいた ひと だけ です。', 'Only if you received a notice from the tax office.', YOTEI],
   ...['02', '04', '06', '08', '10', '12'].map((m) => [`${m}-15`, 'b', '年金の支払日', 'ねんきんの しはらいび', 'Public pension payday', '前の2か月分。15日が土日・祝日のときは、その前の平日です。', 'まえの 2かげつ ぶん。15にちが やすみの ときは、その まえの へいじつ です。', 'For the previous two months. If the 15th is a day off, the weekday before.', 'https://www.nenkin.go.jp/section/faq/jukyu/uketori/uketori/shiharaiduki/20140421-01.html']),
 ];
-export function dues(s, hol, max = 4) {
+export function dues(s, hol, max = 10) {
   const y = +s.slice(0, 4), off = (x) => officeOff(x, hol), out = [];
   for (const Y of [y, y + 1]) for (const d of DUES) {
     const raw = `${Y}-${d[0]}`, day = d[1] === 'f' ? forward(raw, off) : d[1] === 'b' ? back(raw, off) : raw;
@@ -122,7 +122,7 @@ const KOU = `東風解凍|はるかぜこおりをとく|春の風が氷をと�
 蟋蟀在戸|きりぎりすとにあり|戸口で秋の虫が鳴く|とぐちで あきの むしが なく|Crickets chirp by the door
 霜始降|しもはじめてふる|霜が降りはじめる|しもが おりはじめる|First frosts
 霎時施|こさめときどきふる|小雨が時どき降る|こさめが ときどき ふる|Light rain now and then
-楓蔦黄|もみじつたきばむ|もみじやつたが色づく|もみじや つたが いろづく|Maples and ivy change colour
+楓蔦黄|もみじつたきばむ|もみじやつたが色づく|もみじや つたが いろづく|Maples and ivy change color
 山茶始開|つばきはじめてひらく|山茶花が咲きはじめる|さざんかが さきはじめる|Sasanqua camellias begin to bloom
 地始凍|ちはじめてこおる|大地が凍りはじめる|だいちが こおりはじめる|The ground starts to freeze
 金盞香|きんせんかさく|水仙の花が咲いて香る|すいせんの はなが さいて かおる|Daffodils bloom, fragrant
@@ -144,6 +144,11 @@ const KOU = `東風解凍|はるかぜこおりをとく|春の風が氷をと�
 export const kouCount = KOU.length, kouRow = (i) => KOU[i];
 // その日の終わり（日本時間24時）の太陽の方向で決める。節目が日のうちに来る日は、その日から次の候
 const kouNo = (s, sunLon) => Math.floor((((sunLon(Date.parse(s + 'T00:00:00+09:00') + DAY) - 315) % 360) + 360) % 360 / 5);
+// 二十四節気：七十二候を3つずつまとめたもの（立春から）
+const SEKKI = '立春|りっしゅん|Start of spring 雨水|うすい|Rainwater 啓蟄|けいちつ|Insects awaken 春分|しゅんぶん|Spring equinox 清明|せいめい|Clear and bright 穀雨|こくう|Grain rain 立夏|りっか|Start of summer 小満|しょうまん|Lesser fullness 芒種|ぼうしゅ|Grain in ear 夏至|げし|Summer solstice 小暑|しょうしょ|Lesser heat 大暑|たいしょ|Greater heat 立秋|りっしゅう|Start of autumn 処暑|しょしょ|Heat subsides 白露|はくろ|White dew 秋分|しゅうぶん|Autumn equinox 寒露|かんろ|Cold dew 霜降|そうこう|Frost falls 立冬|りっとう|Start of winter 小雪|しょうせつ|Lesser snow 大雪|たいせつ|Greater snow 冬至|とうじ|Winter solstice 小寒|しょうかん|Lesser cold 大寒|だいかん|Greater cold'.split(/ (?=[一-龥])/).map((x) => x.split('|'));
+export const sekkiOf = (i) => [SEKKI[Math.floor(i / 3)], i % 3];
+const NTH = [['初候', 'さいしょの こう', 'first of 3'], ['次候', '2ばんめの こう', 'second of 3'], ['末候', 'さいごの こう', 'last of 3']];
+export const sekkiCount = SEKKI.length;
 export function kouOf(s, sunLon) {
   const i = kouNo(s, sunLon); let a = no(s), b = a;
   while (kouNo(at(a - 1), sunLon) === i) a--;
@@ -192,12 +197,20 @@ export const smallCount = SMALL.length, smallOf = (s) => SMALL[no(s) % SMALL.len
 
 // ---- 画面に描く ----
 export function setupLife(a) {
-  const D = document, $ = (id) => D.getElementById(id), { say, el, dateText, hol, sunLon, sunTimes, clock } = a;
+  const D = document, $ = (id) => D.getElementById(id), { say, el, dateText, hol, sunLon, sunTimes, clock, todayOf } = a;
   const row = (k, v, s) => { const w = el('div'), dd = el('dd', '', v); if (s) dd.append(el('span', 'tl-s', s)); w.append(el('dt', '', k), dd); return w; };
   const away = (k) => (k === 0 ? say(['今日', 'きょう', 'Today']) : k === 1 ? say(['明日', 'あした', 'Tomorrow']) : say([`あと${k}日`, `あと ${k}にち`, `In ${k} days`]));
-  const KIND = { storm: ['外出', 'がいしゅつ', 'Going out'], rain: ['傘', 'かさ', 'Rain'], wear: ['服', 'ふく', 'Clothes'], wash: ['洗濯', 'せんたく', 'Laundry'], pipe: ['水道', 'すいどう', 'Pipes'], ice: ['足もと', 'あしもと', 'Footing'], heat: ['暑さ', 'あつさ', 'Heat'] };
-  function drawPrep(d) { // d：明日の予報（無いときは出さない）
+  const KIND = { storm: ['外出', 'がいしゅつ', 'Going out'], rain: ['傘', 'かさ', 'Rain'], wear: ['服', 'ふく', 'Clothes'], wash: ['洗濯', 'せんたく', 'Laundry'], pipe: ['水道', 'すいどう', 'Pipes'], ice: ['足もと', 'あしもと', 'Footing'], heat: ['暑さ', 'あつさ', 'Heat'], home: ['帰り道', 'かえりみち', 'Way home'], night: ['今夜のうちに', 'こんやの うちに', 'Tonight'] };
+  // 天気に関係なく言えること。1段3枚の並びが半端になるときだけ、足りない分を足す（spot：選んだ地域の目印の地点）
+  function fillers(spot) {
+    const t = at(no(todayOf()) + 1), s = spot ? sunTimes(t, spot[0], spot[1])[1] : NaN, out = [];
+    if (Number.isFinite(s)) out.push({ kind: 'home', text: [`日の入りは${clock(s)}ごろ。暗くなってから歩くなら、明るい色の服や反射材を`, `ひのいりは ${clock(s)}ごろ。くらく なってから あるくなら、あかるい いろの ふくや はんしゃざいを`, `Sunset is around ${clock(s)}. If you walk after dark, wear light colors or a reflector`] });
+    out.push({ kind: 'night', text: ['携帯電話を充電して、かばんと鍵を決まった場所に', 'けいたい でんわを じゅうでん して、かばんと かぎを きまった ばしょに', 'Charge your phone, and put your bag and keys in their usual place'] });
+    return out;
+  }
+  function drawPrep(d, spot) { // d：明日の予報（無いときは出さない）
     const box = $('tlPrep'), rows = prepare(d); $('tlPrepBox').hidden = !rows.length;
+    for (const f of rows.length ? fillers(spot) : []) if (rows.length % 3) rows.push(f);
     box.replaceChildren(...rows.map((r) => { const li = el('li', r.kind === 'storm' || r.kind === 'pipe' || r.kind === 'ice' || r.kind === 'heat' ? 'care' : ''); li.append(el('b', '', say(KIND[r.kind])), el('span', '', say(r.text))); return li; }));
   }
   function drawLife(today) {
@@ -207,7 +220,7 @@ export function setupLife(a) {
       row(say(['役所の窓口', 'やくしょの まどぐち', 'Government offices']), state(officeOff), say(['土日・祝日と12月29日〜1月3日が休み（国の決まり）。市区町村の窓口は、違うことがあります。', 'どようび・にちようび・しゅくじつと、12がつ 29にち〜1がつ みっかが やすみ。しちょうそんは、ちがう ことが あります。', 'Closed on weekends, holidays and 29 Dec – 3 Jan by national law. City offices may differ.'])),
       row(say(['銀行の窓口', 'ぎんこうの まどぐち', 'Bank counters']), state(bankOff), say(['土日・祝日と12月31日〜1月3日が休み。店やATMによって違います。', 'どようび・にちようび・しゅくじつと、12がつ 31にち〜1がつ みっかが やすみ。みせや ATMに よって ちがいます。', 'Closed on weekends, holidays and 31 Dec – 3 Jan. Branches and ATMs vary.'])),
       ...(b ? [row(say(['次の連休（3日以上）', 'つぎの れんきゅう（みっか いじょう）', 'Next long weekend']), b.from <= today ? say([`いま${b.days}連休（${dateText(b.to)}まで）`, `いま ${b.days}れんきゅう（${dateText(b.to)} まで）`, `Now, until ${dateText(b.to)} (${b.days} days)`]) : `${away(no(b.from) - n)}${say(['（', '（', ' ('])}${dateText(b.from)}${say(['から', 'から', ', '])}${say([`${b.days}連休）`, ` ${b.days}れんきゅう）`, `${b.days} days)`])}`, say(['土日と祝日だけで数えています。', 'どようび・にちようびと しゅくじつ だけで かぞえて います。', 'Counting weekends and public holidays only.']))] : []));
-    $('tlDues').replaceChildren(...dues(today, H).map((d) => {
+    a.more('tlDues', dues(today, H).map((d) => {
       const li = el('li'), box = el('div'), l = el('a', '', say(d.name)), t = el('time', '', dateText(d.day)); t.append(el('b', '', away(d.k)));
       l.href = d.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; box.append(l, el('p', '', say(d.note))); li.append(t, box); return li;
     }));
@@ -224,8 +237,8 @@ export function setupLife(a) {
     $('tlSkyAt').textContent = name;
   }
   function drawCal(today) {
-    const k = kouOf(today, sunLon), w = KOU[k.i], n = el('b', '', say([w[0], w[1], w[4]]));
-    $('tlKou').replaceChildren(n, say([`${w[1]}。${w[2]}ころ。`, `${w[3]} ころ。`, `${w[0]}. `]), el('span', 'tl-s', say([`${dateText(k.from)}〜${dateText(k.to)}`, `${dateText(k.from)}〜${dateText(k.to)}`, `${dateText(k.from)} – ${dateText(k.to)}`])));
+    const k = kouOf(today, sunLon), w = KOU[k.i], [sk, nth] = sekkiOf(k.i), n = el('b', '', say([`${sk[0]}（${sk[1]}）・${NTH[nth][0]}`, `${sk[1]}・${NTH[nth][1]}`, `${sk[2]}, ${NTH[nth][2]}`]));
+    $('tlKou').replaceChildren(n, say([`${w[0]}（${w[1]}）。${w[2]}ころ。`, `${w[1]}。${w[3]} ころ。`, `${w[0]}: ${w[4]}. `]), el('span', 'tl-s', say([`${dateText(k.from)}〜${dateText(k.to)}`, `${dateText(k.from)}〜${dateText(k.to)}`, `${dateText(k.from)} – ${dateText(k.to)}`])));
     $('tlWeek').replaceChildren(el('b', '', say([`第${weekNo(today)}週`, `だい ${weekNo(today)}しゅう`, `Week ${weekNo(today)}`])), say(['月曜始まりの、国際的な数え方（ISO 8601）です。', 'げつようび はじまりの、せかいで つかう かぞえかた です。', 'ISO 8601, weeks starting on Monday.']));
     $('tlSmall').textContent = say(smallOf(today));
   }

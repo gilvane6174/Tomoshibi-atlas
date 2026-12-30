@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import { scanText } from './check-privacy.mjs';
 import { emergencyUrls } from './lib/health-checks.mjs';
 import { validateTemporary } from './lib/temporary.mjs';
+import { noteProblems } from './lib/note-words.mjs';
 import { DATA_ROOT, readCode, readData, isAllowedUrl, isDirectoryUrl, isAnimalUrl, looksLikeHtml, isValidDate, findForbidden, findAttackDetail, hasInvisible, hasMixedScript, notFutureJst, siWithoutExplanation, mentionsSuperIntelligence } from './lib/safety.mjs';
 
 // 2026-12-12：灯（ともしび）に4分野を追加（予防と医療の備え・新しい支援の制度・国際デーと啓発・助け合いとボランティア。手動掲載だけ）
@@ -400,6 +401,7 @@ export function validateCountryProfiles(rel = 'data/curated/country-profiles.jso
     if (c.tourism !== undefined) {
       txt(c.tourism.name, `${id}.tourism.name`);
       if (!isAllowedUrl(c.tourism.url || '')) errors.push(`${rel}: ${id}.tourism.url が許可リストに無い（${c.tourism.url}）`);
+      if (c.tourism.hold !== undefined && c.tourism.hold !== true) errors.push(`${rel}: ${id}.tourism.hold は true だけ（外すときは項目ごと消す）`);
     }
     if (c.whc !== undefined && !/^[a-z]{2}$/.test(c.whc)) errors.push(`${rel}: ${id}.whc はユネスコの2文字の国コード`);
   }
@@ -559,6 +561,29 @@ export function validateSecurityLogDoc(doc, rel = 'security-log') {
 }
 export function validateSecurityLog(rel = 'data/curated/security-log.json') {
   return validateSecurityLogDoc(readData(rel), rel);
+}
+
+// 管理人のひとこと（data/curated/operator-notes.json。運用者だけが、書きたいときだけ足す。更新一覧のページに表示。リンクは置かない）
+export function validateOperatorNotesDoc(doc, rel = 'operator-notes') {
+  const errors = [];
+  if (!isObj(doc) || doc.schemaVersion !== 1 || !Array.isArray(doc.entries)) return [`${rel}: schemaVersion 1 と entries の配列が必要`];
+  if (doc.entries.length > 1000) errors.push(`${rel}: 1000件まで`);
+  doc.entries.forEach((e, i) => {
+    const p = `${rel} entries[${i}]`;
+    if (!isObj(e)) return errors.push(`${p}: オブジェクトが必要`);
+    for (const k of Object.keys(e)) if (!['date', 'text'].includes(k)) errors.push(`${p}.${k}: 定義されていない項目名`);
+    if (!(isValidDate(e.date) && notFutureJst(e.date))) errors.push(`${p}.date: YYYY-MM-DD の過去の日付が必要`);
+    const oneLine = isObj(e.text) ? Object.fromEntries(Object.entries(e.text).map(([k, x]) => [k, typeof x === 'string' ? x.replaceAll('\n', ' ') : x])) : e.text; // 改行だけは使ってよい
+    checkText(oneLine, `${p}.text`, errors, { need: ['ja', 'en'], max: 300 });
+    for (const l of ['ja', 'en']) for (const m of noteProblems(e.text?.[l] ?? '', l)) errors.push(`${p}.text.${l}: ${m}`);
+    if (/https?:|www\./i.test(JSON.stringify(e.text ?? ''))) errors.push(`${p}.text: リンクは書かない`);
+    walkStrings({ text: oneLine }, p, errors, { curated: true, maxLen: 300 });
+    if (i && doc.entries[i - 1]?.date > e.date) errors.push(`${p}: 日付の古い順に並べ、新しいものは末尾に足す`);
+  });
+  return errors;
+}
+export function validateOperatorNotes(rel = 'data/curated/operator-notes.json') {
+  return validateOperatorNotesDoc(readData(rel), rel);
 }
 
 // 急な病気・けがのときの検索（data/curated/health-guide.json。運用者だけが変更する。emergency-care.html の検索で使う）
@@ -722,6 +747,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ...validateCountryProfiles(),
     ...validateDirectory('data/directory/links.json'),
     ...validateSecurityLog(),
+    ...validateOperatorNotes(),
     ...validateHealthGuide(),
     ...validateNotListed(),
     ...validateDays(),

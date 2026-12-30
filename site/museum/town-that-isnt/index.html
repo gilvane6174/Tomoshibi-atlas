@@ -20,13 +20,16 @@
   <link rel="alternate" hreflang="en" href="index.en.html">
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="../museum-ui.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="town" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="雨上がりの夕暮れの誰もいない通りを、奥へ歩いていく動く絵。両側に、れんがの壁やベランダ、室外機、読めない縦の看板の灯が続き、ぬれた道路に街灯と空が映る。道の果ての小さな人影に触れると、その人影がこちらへ歩いてきて、その後ろの街灯から順に消えていく。黒地に白いチョークで描き直したような絵。ときどき、窓に一瞬だけ顔が出て、看板の文字が読めそうで読めない字に変わり、壁に映る影が遅れて動き、同じ人が何人も同じ距離に立ちます。並んだ人たちの足を、地面から伸びた無数の手がつかみ、もがく全員を地面の中へ引きずりこみ、しばらくすると、また人が現れます。街のどこかに、ときどき「生きる意味」「何者」のような、人生を問う言葉が浮かびます。文字の版は「文字で見る」から読めます。"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>存在しない街</h1><span>毒の棟 P-08 · A TOWN THAT ISN’T</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">存在しない街</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面、地面から伸びる手に人が引きずりこまれる場面など）。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <p id="twLine" class="tw-say" aria-hidden="true"></p>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
@@ -51,9 +54,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　帰り道が分からなくなったときに。</p><p><b>用量</b>　歩いた距離は、どこにも記録されません。</p><p><b>注意</b>　道の果ての人影には、こちらからは近づけません。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>画面に触れる／「一歩進む」</b>　一歩、奥へ。……でも、通りはなかなか終わらないよ。</li><li><b>道の果ての小さな人影に触れる</b>　人影が、こちらへ歩いてくるよ。うしろの街灯が、ひとつずつ消えていくよ。</li><li><b>窓と看板をよく見る</b>　窓に、誰かいた？　看板の字、読める？</li><li><b>一歩進んで、止まる</b>　壁の影が、遅れてついてくるよ。止まっていると……。</li><li><b>通りの先に、人が並んだら</b>　言葉が消えたあと、足もとを見ていて。</li><li><b>街をながめる</b>　ときどき、どこかに言葉が浮かぶよ。</li><li><b>たくさん歩く</b>　「さっきも、ここを通りました。」……ほんとうに？</li><li><b>「動きを止める」</b>　いつでも、ぴたっと止まるよ。</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="town"></script>
 <script src="../museum-ui.js"></script>
 </body>

@@ -20,11 +20,14 @@
 <link rel="stylesheet" href="../stillness.css">
 <link rel="stylesheet" href="../museum-ui.css">
 <link rel="stylesheet" href="soft-cage.css">
+<link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-wing="poison" class="gated" data-paint="ink">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="生成りの紙に刷ったような、約3分10秒のミュージックビデオ。歌声はなく、歌詞が縦書きの文字で一行ずつ現れては消えます。赤い糸が一本ずつ画面を横切り、朱い日輪がのぼる。黒髪の女性が、片目だけでこちらを見ている。糸が彼女の口を縫い、柔らかな檻と白い繭が体を包み、日輪は大きな目に変わる。繭が裂けて蛾が渦を巻き、一匹が彼女の目にとまる。最後は何もない紙に赤い糸が一本と、目の形のしみが残り、一度だけまばたく。"></canvas>
 <div class="ui st-title"><h1>柔らかな檻</h1><span>毒の棟 MV · SOFT CAGE</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 <div id="ctrl" class="ui">
   <button id="bPlay" type="button">一時停止</button>
@@ -97,9 +100,13 @@
   </div>
 </div>
 <noscript><p>このMVはJavaScriptで動きます。</p></noscript>
+</main>
+
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="soft-cage-lyrics.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="soft-cage.js"></script>
 <script src="../museum-ui.js"></script>
 </body>

@@ -20,7 +20,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { scanText } from './check-privacy.mjs';
 import { applySupersede } from './lib/supersede.mjs';
 import { todayJst } from './lib/safety.mjs';
-import { lostRecords } from './lib/history.mjs';
+import { lostRecords, changedNotes } from './lib/history.mjs';
 import { ownerExemption, fetchViaApp, describeViaApp, SKIP_CHECKS } from './lib/owner-pr.mjs';
 
 const env = process.env;
@@ -78,7 +78,7 @@ const isDependabot = PR_AUTHOR === 'dependabot[bot]';
 // 運用者が差分を読んだことを PR の本文に書いてもらう（AI が手伝った変更に、安全設計の変更が紛れ込んで素通りしないように）。
 // 注意：これは「人が書いた」ことを証明する仕組みではない（運用者の名義で動く AI が本文を書けば通る）。うっかり素通りさせないための確認の印。
 // 本当の境界は、AI に運用者の権限を持たせないこと（docs/GITHUB-SETTINGS.md 6章）と、main の保護（4章）
-export const SAFETY_FILES = /^(\.github\/|scripts\/(check-[\w-]+|scope-guard|validate-data|build|test|add-candidates|fetch-[\w-]+)\.mjs$|scripts\/lib\/|scripts\/allowed-sources\.json$|AGENTS\.md$|ops\/|docs\/SECURITY-DESIGN\.md$|docs\/GITHUB-SETTINGS\.md$|\.githooks\/|package\.json$)/;
+export const SAFETY_FILES = /^(\.github\/|scripts\/(check-[\w-]+|[\w-]+)\.mjs$|scripts\/lib\/|scripts\/allowed-sources\.json$|AGENTS\.md$|ops\/|docs\/SECURITY-DESIGN\.md$|docs\/GITHUB-SETTINGS\.md$|\.githooks\/|package\.json$)/;
 const SAFETY_ACK = '安全設計の変更を確認済み';
 // HTML のコメント（<!-- … -->）を取り除く。取り除いた後に新しいコメントの始まりができる書き方（<!<!-- -->-- など）にも対応するため、
 // 変わらなくなるまで繰り返し、最後に閉じられていないコメントの始まりから後ろを捨てる（GitHub の表示でも、その後ろは見えない）
@@ -98,16 +98,17 @@ if (safetyChanged.length) {
 }
 
 // 更新履歴とセキュリティ対策の記録は、だれの PR でも減らさない（文の直しと、抜けていた記録の追加はできる）
-for (const p of ['data/curated/changelog.json', 'data/curated/security-log.json']) {
-  if (!changes.some((c) => c.path === p)) continue;
+// 管理人のひとことは、文を直すことも止める（書いた言葉を、あとから別の言葉にすり替えられないように）
+for (const p of ['data/curated/changelog.json', 'data/curated/security-log.json', 'data/curated/operator-notes.json']) {
+  if (!changes.some((c) => c.path === p && c.status !== 'A')) continue; // はじめて作る回は、比べる前の記録が無い
   let lost;
   try {
-    lost = lostRecords(show(BASE_SHA, p).entries, show(HEAD_SHA, p).entries);
+    lost = (p.endsWith('operator-notes.json') ? changedNotes : lostRecords)(show(BASE_SHA, p).entries, show(HEAD_SHA, p).entries);
   } catch {
     fail(`${p} を読めません（削除・形式の誤り）`);
     continue;
   }
-  if (lost.length) fail(`${p}：以前の記録が ${lost.length} 件無くなっています（${lost.slice(0, 5).join('、')}）。古い記録は消さずに残してください`);
+  if (lost.length) fail(`${p}：以前の記録が ${lost.length} 件無くなっているか、変わっています（${lost.slice(0, 5).join('、')}）。古い記録は消さずに残してください`);
 }
 
 if (isOwner) {

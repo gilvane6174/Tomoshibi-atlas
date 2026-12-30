@@ -21,12 +21,16 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="station-without-passengers" data-wing="quiet" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A rainy night platform at a station called “Here”. Empty trains arrive quietly and open their doors; ride one, and it takes you to a sea at dawn, a city by night, a harbor with a big wheel, or another of thirty places made of light. The departure board slowly turns its destinations into “Slowly” and “No need to choose”, and only for those who wait does a lantern-lit train stop, with someone waving from a window."></canvas>
 <div class="ui st-title"><h1>Station Without Passengers</h1><span>Wing of Stillness S-07 · <span lang="ja">誰もいない駅</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <button id="stnBack" type="button" hidden>Back to the station</button>
+<button id="tourBtn" class="mu-corner" type="button" aria-pressed="false">Auto tour</button>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="ctrl" class="ui">
@@ -48,10 +52,12 @@
   <p>A station platform on a rainy night. The station sign reads “Here”; the neighboring stations are “Yesterday” and “Tomorrow”. The roof lamps shine on the wet floor, and a black cat is curled up at the end of a bench. A vending machine glows white with hot drinks.</p><p>An empty train arrives quietly and opens its doors. Ride it, and the lights of the town drift past the windows, and before long you arrive somewhere you have never been. There are thirty destinations, each made of fine grains of light. A place you have visited does not come up again until you have seen all thirty; then a new round begins in a different order.</p><p>“The Sea at Dawn”: a rose-colored sky and pale blue waves coming in and going out. “City by Night”: lit windows and a bridge of lights mirrored in the river. “Harbor of the Big Wheel”: a great wheel turns slowly, and now and then fireworks open. “Lake of Stars”: the Milky Way and shooting stars, mirrored in the water, and two lamps at the end of a pier. “Hill of Flowers”: fields that glow where the wind passes, and a slow windmill. “Snow and Aurora”: snowy mountains, a cabin with its lights on, and curtains of light swaying in the sky. “River of Night Blossoms”: cherry trees in full bloom, a red bridge, petals on the water and small lights floating by.</p><p>Stay as long as you like. Press “Back to the station” and a train takes you back to “Here”.</p><p>Now and then the departure board flips one line at a time, and its destinations turn into “Slowly”, “Decide later”, “No need to choose” and “When morning comes”. Words drift slowly across the scrolling sign. The rain stops sometimes, and the stars and the moon come out.</p><p>Touch the bench, and one more roof lamp comes on. Touch the things left behind around it (an umbrella, a single glove, a paper crane, a scarf, a little bear), and a small memory of someone appears. Touch the vending machine, and a warm can is set on the bench.</p><p>If you wait a while without doing anything, the small lights multiply, and a train with little lanterns along its roof arrives. Someone waves from a window; the train does not open its doors, but it adds one more lamp to the platform and slowly pulls away.</p><p>The music is distant rain and slowly unfolding piano chords.</p><p>Even on a night when you can’t decide where to go, you are welcome to rest here. If you are in Japan and something feels too heavy to carry alone, there are people who will listen: <a href="../../troubles.en.html#t-violence">Where to get help (on this site; it includes the Ministry of Health, Labour and Welfare’s Mamorouyo Kokoro)</a></p>
   <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> When you feel you must get somewhere.</p><p><b>Dose:</b> Ride, or wait, as many times as you like.</p><p><b>Note:</b> You don’t have to choose a destination yet.</p></div>
 </section>
-<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the train while its doors are open (“Board”)</b>You ride to one of thirty places. If the doors are closed, “Board” calls the next train and you get on when it comes</li><li><b>Choose a destination</b>Pick the place you want to see; “anywhere” takes you to a place you have not visited yet, and none repeats until you have seen all thirty</li><li><b>Touch the place you arrive at</b>Grains of light scatter; at the harbor, fireworks open, and at the lake, a shooting star passes</li><li><b>“Back to the station”</b>A train back leaves whenever you like</li><li><b>Touch the bench</b>One more roof lamp comes on</li><li><b>Touch a thing left behind</b>A small memory of someone appears</li><li><b>Touch the vending machine, the sign, the board or the cat</b>Each one moves a little</li><li><b>Wait without doing anything</b>A lantern-lit train arrives</li><li><b>Sound: off</b>Plays rain and piano (silent at first)</li></ul></section>
+<section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Touch the train while its doors are open (“Board”)</b>You ride to one of thirty places. If the doors are closed, “Board” calls the next train and you get on when it comes</li><li><b>“Auto tour”</b>Rides the train for you and visits all thirty places, one after another, then starts again. Press it again to stop.</li><li><b>Choose a destination</b>Pick the place you want to see; “anywhere” takes you to a place you have not visited yet, and none repeats until you have seen all thirty</li><li><b>Touch the place you arrive at</b>Grains of light scatter; at the harbor, fireworks open, and at the lake, a shooting star passes</li><li><b>“Back to the station”</b>A train back leaves whenever you like</li><li><b>Touch the bench</b>One more roof lamp comes on</li><li><b>Touch a thing left behind</b>A small memory of someone appears</li><li><b>Touch the vending machine, the sign, the board or the cat</b>Each one moves a little</li><li><b>Wait without doing anything</b>A lantern-lit train arrives</li><li><b>Sound: off</b>Plays rain and piano (silent at first)</li></ul></section>
 <p id="stnHelp" class="stn-help">If you are in Japan: on nights too heavy to carry alone, there are people who will listen. <a href="../../troubles.en.html#t-violence">Where to get help (on this site; it includes the Ministry of Health, Labour and Welfare’s Mamorouyo Kokoro)</a></p>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="../museum-grain.js"></script>
 <script src="../museum-night.js"></script>
@@ -59,6 +65,7 @@
 <script src="places-life.js"></script>
 <script src="places-more.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="station"></script>
 <script src="../museum-ui.js"></script>
 </body>

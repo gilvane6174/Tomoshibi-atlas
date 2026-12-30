@@ -21,12 +21,15 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="hollow-dancer.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="hollow" data-wing="poison">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving black-and-white picture, as if drawn in pencil and charcoal on old paper. An endless, flat, pale ground under a horizon set too low. A single fluorescent tube hangs from somewhere in the sky on two thin wires, and beneath it a middle-aged man in a suit slightly too big for him keeps dancing to a rhythm that is slightly wrong. His face is pale, his eyes are black holes with no bottom, and only the corners of his mouth are lifted. To the left a single door stands on its own, and far away stand two thin poles. Just above the horizon floats a white disc, and the shadows of the man, the door and the poles are impossibly long and stretch toward that white light. A staircase that leads nowhere floats in the sky. Now and then a man with a briefcase flings his papers into the air and runs away, chased by the others. A text version is under “Read as text”."></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-title"><h1>The Hollow Man Who Keeps Dancing</h1><span>Wing of Poison P-09 · <span lang="ja">踊り続ける空っぽのおじさん</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">The Hollow Man Who Keeps Dancing</h2><p>This exhibit contains unsettling, eerie scenes (an expressionless face, eyes like black holes, a human body stretching and bending in impossible ways, a shadow clutching its head in pain). Nothing jumps out at you. Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
@@ -60,14 +63,17 @@
   <li><b>Press and hold the screen</b> The rhythm slows like a music box winding down, the paper darkens and browns as if with age, and his neck, arms and legs stretch. His shadow grows longer, too. Let go and he comes back.</li>
   <li><b>Touch the ground</b> Rings spread across the stone-like ground as if it were water, and the long shadows waver.</li>
   <li><b>Pick up the music box and move it</b> Anywhere on the ground. Just tap it to wind it, and the dance speeds up a little.</li>
-  <li><b>Press a key (“Knock on the door”)</b> The door opens onto pure white, and the same him dances out from deep inside. One more with every knock; when the picture is full, no one else comes. Now and then a man with a briefcase flings his papers into the air and runs away, chased by the others, so you can add more again.</li>
+  <li><b>Touch the door, or press “Knock on the door”</b> The door opens onto pure white, and the same him dances out from deep inside. One more with every knock; when the picture is full, no one else comes. Now and then a man with a briefcase flings his papers into the air and runs away, chased by the others, so you can add more again.</li>
   <li><b>Move the mouse or trace with a finger</b> The tube hanging from the sky swings slowly, like a pendulum.</li>
   <li><b>Do nothing, and wait</b> Far away, the same man appears, one by one, each with his own tube hanging from the sky, all dancing the same dance. After a while, try touching the screen.</li>
   <li><b>Just watch</b> Sometimes he checks a wristwatch with no hands. Sometimes he freezes in a shape a body cannot make. Even then, his long shadow keeps on dancing. Sometimes the shadow of one of the dancers rises up alone and clutches its head in pain. Sometimes a man with a briefcase scatters his papers and runs away.</li>
 </ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="hollow-dancer.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="hollow"></script>
 <script src="../museum-ui.js"></script>
 </body>

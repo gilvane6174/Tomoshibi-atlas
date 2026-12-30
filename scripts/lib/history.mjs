@@ -50,3 +50,10 @@ export function lostRecords(before, after) {
   }
   return lost;
 }
+
+// 管理人のひとこと：前にあった文は、一字も変えずに同じ順番で残し、新しいものは末尾にだけ足す。
+// 変わったもの・消えたもの・間に入ったもの・片方の言葉だけ変わったものの日付を返す（運用者が自分で直したいときは、PR の本文で分かるように、検査が止まる）
+export function changedNotes(before, after) {
+  const key = (e) => JSON.stringify([e?.date, e?.text?.ja, e?.text?.en]), a = after || [];
+  return (before || []).filter((e, i) => key(e) !== key(a[i])).map((e) => e.date);
+}

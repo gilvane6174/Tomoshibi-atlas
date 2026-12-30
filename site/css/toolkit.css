@@ -239,3 +239,8 @@ body.survival .doc-wrap .pc-row.pc-over { box-shadow: 0 0 0 3px #c0392b; }
   body.survival .tk-cards .tk-card > *, body.survival .tk-cards .tk-card > * * { color: var(--tc-fg, #000) !important; }
   .survival .tk-card > input[type="text"] { border-bottom-color: currentColor !important; }
 }
+.tk-bad { display: block; margin-top: 4px; color: #ffab9f; font-size: 13px; line-height: 1.5; }
+html.light .tk-bad { color: #a3261d; }
+.survival.tools .tk-form .snd-vol { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.survival.tools .tk-form .snd-vol input[type="range"] { width: auto; min-height: 0; height: 32px; padding: 0; border: 0; background: none; }
+@media print { .survival .tk-toc, .survival .tk-toc .tk-tocs { break-inside: auto; } .survival .tk-toc .tk-tocs { display: block; columns: 2; } .survival .tk-tocs > div { break-inside: avoid; margin-bottom: 10px; } } /* 紙では、目次が次のページへまるごと送られて白くならないようにする */

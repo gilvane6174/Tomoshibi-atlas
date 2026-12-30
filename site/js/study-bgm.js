@@ -35,7 +35,7 @@
   const voice = VOICES[tune.voice];
   const VOLUME = 0.75;
 
-  let ctx = null, master = null, dry = null, wet = null, timer = 0, stopTimer = 0, on = false, nextAt = 0, step = 0;
+  let ctx = null, quiet = null, master = null, dry = null, wet = null, timer = 0, stopTimer = 0, on = false, nextAt = 0, step = 0;
   const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
   // 速さの選択肢の並び（上から、とてもゆっくり・ゆっくり・ふつう）に合わせる
   const tempo = () => tune.bpm * ([0.8, 1, 1.25][speedSel ? speedSel.selectedIndex : 1] || 1);
@@ -60,7 +60,8 @@
     limit.threshold.value = -16;
     limit.ratio.value = 4;
     master.connect(limit);
-    limit.connect(ctx.destination);
+    quiet = window.TomoshibiSound.exit(ctx, { isOn: () => on, onShow: run });
+    limit.connect(quiet.node);
     dry = ctx.createGain();
     dry.connect(master);
     wet = ctx.createConvolver();
@@ -182,9 +183,10 @@
   }
   btn.addEventListener('click', () => set(!on));
   D.addEventListener('visibilitychange', () => {
-    if (!on || !ctx) return;
-    if (D.hidden) { clearInterval(timer); ctx.suspend(); } else ctx.resume().then(run, () => {});
+    if (D.hidden) clearInterval(timer); // 音を下げて止めるのと、戻ったときの再開は、音の出口（sound-exit.js）が受け持つ
   });
+  // ほかのページから「戻る」で帰ってきたときは「なし」から始める（美術館・夜の港と同じ。自動では鳴らさない）
+  window.addEventListener('pageshow', (e) => { if (e.persisted && on) set(false); });
   label();
   // 最初に、音を流すかどうかをたずねる（窓を出せないブラウザでは、音なしのまま）
   if (window.TomoshibiDialog && window.TomoshibiDialog.askStudyMusic) window.TomoshibiDialog.askStudyMusic(() => set(true));

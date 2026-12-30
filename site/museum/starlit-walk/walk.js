@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const K = window.QuietKit; if (!K) return;
-  const { clamp, mix, ss, mk, rng, hs, put, glow, lin, dots, stars, milky, mirror, gems, TAU } = K, D = document, sin = Math.sin, cos = Math.cos, B = D.body;
+  const { clamp, mix, ss, mk, rng, hs, put, glow, lin, dots, stars, milky, mirror, gems, TAU } = K, D = document, sin = Math.sin, cos = Math.cos;
   const GOLD = '255,226,170', ICE = '190,220,255', WHITE = '240,246,255', ROSE = '255,196,206', els = {}; for (const e of D.querySelectorAll('#stories .qp')) els[e.id.slice(2)] = e; const IDS = Object.keys(els), COL = [GOLD, ICE, ROSE, WHITE];
   let A = null;
   // ---- 話の絵（100×100 のます目。明るい所に、粒が集まる） ----

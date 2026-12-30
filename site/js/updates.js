@@ -30,7 +30,7 @@ export function safeUrl(url) {
   }
 }
 
-const BY = isEn ? { operator: 'Operator', ai: 'AI assistant (reviewed by the operator)', bot: 'Bot (reviewed by the operator)' } : { operator: '運用者', ai: 'AIによる作業（運用者が確認）', bot: 'ボットによる作業（運用者が確認）' };
+const BY = isEn ? 'Operator' : '運用者'; // 表示は「運用者」にそろえる（確かめて載せると決めた責任者の意味。2026-12-28 運用者の決定）。記録の印 by は、検査が使うのでデータに残す
 export const KIND = {
   incident: { ja: '世の中の事例', en: 'Incident' },
   fix: { ja: '対策・修正', en: 'Fix' },
@@ -44,35 +44,36 @@ export const STATUS = {
 };
 
 // ── タブ（左右の矢印キーでも切り替えられる。URL の #security でセキュリティ対策を開く）──
+// 「管理人のひとこと」はタブに並べず、上の説明の中のリンク（#notes）から開く
 function setupTabs() {
-  const tabs = [...document.querySelectorAll('#upd-tabs [role="tab"]')];
-  const show = (tab, focus) => {
-    for (const t of tabs) {
-      const on = t === tab;
+  const tabs = [...document.querySelectorAll('#upd-tabs [role="tab"]')], notes = document.getElementById('panel-notes');
+  const show = (tab, focus) => { // tab が null のときは、ひとことを出す
+    tabs.forEach((t, i) => {
+      const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
       t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.tabIndex = on || (!tab && !i) ? 0 : -1;
       if (panel) panel.hidden = !on;
-    }
+    });
+    notes.hidden = !!tab;
     if (focus) tab.focus();
   };
-  tabs.forEach((tab, i) => {
+  const go = (hash) => { try { history.replaceState(null, '', hash); } catch { /* 履歴を変えられない環境では何もしない */ } };
+  for (const tab of tabs) {
     tab.addEventListener('click', () => {
       show(tab, false);
       revealResults(tab.getAttribute('aria-controls'), { focus: false });
-      try {
-        history.replaceState(null, '', tab.id === 'tab-security' ? '#security' : '#site');
-      } catch {
-        /* 履歴を変えられない環境では何もしない */
-      }
+      go(tab.id === 'tab-security' ? '#security' : '#site');
     });
     tab.addEventListener('keydown', (ev) => {
       if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
       ev.preventDefault();
-      show(tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      show(tabs[(tabs.indexOf(tab) + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
     });
-  });
-  show(location.hash === '#security' ? document.getElementById('tab-security') : tabs[0], false);
+  }
+  const openNotes = () => { show(null, false); revealResults('panel-notes', { focus: false }); document.getElementById('notes-h').focus({ preventScroll: true }); };
+  document.getElementById('open-notes').addEventListener('click', (ev) => { ev.preventDefault(); go('#notes'); openNotes(); });
+  if (location.hash === '#security') show(tabs[1], false);
+  return () => { document.getElementById('notes-link').hidden = false; if (location.hash === '#notes') openNotes(); }; // ひとことが読めたら、リンクを出す
 }
 
 async function showSiteLog() {
@@ -83,7 +84,7 @@ async function showSiteLog() {
       const ul = el('ul', 'log-list');
       for (const e of entries) {
         const li = el('li');
-        li.append(el('span', 'log-date', fmt(e.date)), document.createTextNode(pick(e.summary)), el('span', isEn || e.by !== 'operator' ? 'item-meta' : 'item-meta nb', isEn ? ` (${BY[e.by.split('-')[0]] || e.by})` : `（${BY[e.by.split('-')[0]] || e.by}）`));
+        li.append(el('span', 'log-date', fmt(e.date)), document.createTextNode(pick(e.summary)), el('span', 'item-meta nb', isEn ? ` (${BY})` : `（${BY}）`));
         ul.append(li);
       }
       return ul;
@@ -131,8 +132,24 @@ async function showSecurityLog() {
   }
 }
 
+// 管理人のひとこと：運用者が書いたときだけ増える。1件も無いあいだと、読み込めなかったときは、入口のリンクも出さない
+async function showNotes(ready) {
+  try {
+    const { entries } = await getJson('data/operator-notes.json');
+    if (!entries.length) return;
+    showPaged(document.getElementById('operator-notes'), entries, (list) => {
+      const ul = el('ul', 'log-list note-list');
+      for (const e of list) { const li = el('li'); li.append(el('span', 'log-date', fmt(e.date)), keepTail(el('p', 'note-text', pick(e.text)))); ul.append(li); }
+      return ul;
+    });
+    ready();
+  } catch {
+    /* 出せないときは、ほかの記録だけを見せる */
+  }
+}
+
 if (typeof document !== 'undefined' && document.getElementById('upd-tabs')) {
-  setupTabs();
+  showNotes(setupTabs());
   showSiteLog();
   showSecurityLog();
 }

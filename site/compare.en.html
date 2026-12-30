@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/site-dialog.js" defer></script>
-  </head>
+    <script src="js/back.js" defer></script>
+</head>
 <body class="doc">
   <a class="skip" href="#main">Skip to content</a>
   <div class="doc-top">
@@ -39,7 +40,7 @@
       <a href="connections.en.html">Read by theme</a>
     </nav>
     <h1>Compare the world</h1>
-    <p class="lead">Compare official statistics on poverty, inequality, the economy, unemployment, prices, drinking water and sanitation, and education (primary completion for children and tertiary enrolment including adults), country by country. Values are retrieved automatically from World Bank public data; this site does not estimate values or fill in missing countries. The "Work, livelihoods and AI" view lets you place two indicators side by side, such as minimum wages, average earnings, working hours, social protection and the use of AI by enterprises (Europe), from public data of the International Labour Organization (ILO) and Eurostat.</p>
+    <p class="lead">Compare official statistics on poverty, inequality, the economy, unemployment, prices, drinking water and sanitation, and education (primary completion for children and tertiary enrolment including adults), country by country. Values are retrieved automatically from World Bank public data; this site does not estimate values or fill in missing countries. The "Work, livelihoods and AI" view lets you place two indicators side by side, such as minimum wages, working hours and the use of AI by enterprises (all for Europe), social protection, unemployment, inequality and poverty, from public data of Eurostat and the World Bank.</p>
 
     <div class="view-tabs" role="tablist" aria-label="View">
       <button type="button" role="tab" id="tab-table" aria-controls="view-table" aria-selected="true">Table<small>Tables and sources by indicator</small></button>
@@ -74,7 +75,7 @@
 
     <section>
       <h2>Sources and license</h2>
-      <p>World Bank public data (World Development Indicators, Poverty and Inequality Platform and others), used under <a href="https://datacatalog.worldbank.org/public-licenses" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Unemployment rates are International Labour Organization (ILO) estimates; drinking water and sanitation are estimates by the WHO/UNICEF Joint Monitoring Program (JMP); inflation comes from the International Monetary Fund (IMF); and education figures come from the UNESCO Institute for Statistics, all as published by the World Bank. We have not found official statistics that compare drinking water for travelers or the prices of individual items (such as bottled water) across countries, so they are not shown. Before traveling, check official travel safety and health information, for example the <a href="https://www.anzen.mofa.go.jp/riskmap/" target="_blank" rel="noopener noreferrer">Ministry of Foreign Affairs of Japan overseas safety site</a> and the <a href="https://www.forth.go.jp/destinations/index.html" target="_blank" rel="noopener noreferrer">Quarantine Information Office (FORTH)</a> (both in Japanese), or your own government's travel advice. Indicator names and descriptions are summarized by this site; the values themselves are not changed. Neither the World Bank nor the ILO endorses this site.</p>
+      <p>World Bank public data (World Development Indicators, Poverty and Inequality Platform and others), used under <a href="https://datacatalog.worldbank.org/public-licenses" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Unemployment rates are International Labour Organization (ILO) estimates; drinking water and sanitation are estimates by the WHO/UNICEF Joint Monitoring Programme (JMP); inflation comes from the International Monetary Fund (IMF); and education figures come from the UNESCO Institute for Statistics, all as published by the World Bank. We have not found official statistics that compare drinking water for travelers or the prices of individual items (such as bottled water) across countries, so they are not shown. Before traveling, check official travel safety and health information, for example the <a href="https://www.anzen.mofa.go.jp/riskmap/" target="_blank" rel="noopener noreferrer">Ministry of Foreign Affairs of Japan overseas safety site</a> and the <a href="https://www.forth.go.jp/destinations/index.html" target="_blank" rel="noopener noreferrer">Quarantine Information Office (FORTH)</a> (both in Japanese), or your own government's travel advice. Indicator names and descriptions are summarized by this site; the values themselves are not changed. Neither the World Bank nor the ILO endorses this site.</p>
       <p><a href="about.en.html">About this site</a> / <a href="./?lang=en#return">Back to the globe</a></p>
     </section>
     </div>
@@ -111,7 +112,7 @@
     </div>
     <div id="view-work" role="tabpanel" aria-labelledby="tab-work" hidden>
     <div id="work-view">
-      <p>A chart for looking at statistics on working people's livelihoods (minimum wages, average earnings, working hours, social protection, unemployment, inequality and poverty) side by side with the use of AI by enterprises, country by country. Choose two indicators to plot the countries and areas that have values for both.</p>
+      <p>A chart for looking at statistics on working people's livelihoods (minimum wages, working hours, social protection, unemployment, inequality and poverty) side by side with the use of AI by enterprises, country by country. Choose two indicators to plot the countries and areas that have values for both.</p>
       <div class="w3d-controls wk-controls">
         <label><span id="wk-x-label"></span> <select id="wk-x"></select></label>
         <label><span id="wk-y-label"></span> <select id="wk-y"></select></label>
@@ -128,13 +129,13 @@
           <li><strong>It does not rank countries.</strong> That is why there is no sorting by value and no "top 10 countries" list (the table is in name order).</li>
           <li>Each point is one country or area. Japan is the slightly larger warm-colored point. Select a point (or move to it with the Tab key) to see its values and years.</li>
           <li>Only countries and areas with both values are plotted; missing values are not estimated. Survey years and methods differ by country and by indicator.</li>
-          <li>The use of AI by enterprises comes from a Eurostat survey, so only EU member states and some neighboring countries have values (Japan shows "No data").</li>
-          <li>Money indicators (average earnings and minimum wages) are in US dollars at purchasing power parity and are drawn on a log scale because they differ by orders of magnitude.</li>
+          <li>Minimum wages, working hours and the use of AI by enterprises come from Eurostat, so only EU member states and some neighboring countries have values (Japan shows "No data"). Social protection is mainly for low- and middle-income countries, so pairing it with a European indicator may show few points or none.</li>
+          <li>The money indicator (minimum wages) is in purchasing power standards (PPS), which adjust for price differences, and is drawn on a log scale because amounts differ widely.</li>
         </ul>
       </section>
       <section>
         <h2>Sources and license</h2>
-        <p>Minimum wages, average earnings, working hours and social protection come from <a href="https://ilostat.ilo.org/topics/wages/" target="_blank" rel="noopener noreferrer">ILOSTAT</a>, the statistics database of the International Labour Organization (ILO); ILO data have been published under Creative Commons Attribution 4.0 (CC BY 4.0) since 3 May 2023. The use of AI by enterprises comes from the Eurostat <a href="https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm" target="_blank" rel="noopener noreferrer">survey on ICT usage in enterprises</a>, reused with the source indicated. Unemployment, inequality and poverty are World Bank public data (as in the Table view). Indicator names and descriptions are summarized by this site; the values themselves are not changed. Neither the ILO, Eurostat nor the World Bank endorses this site.</p>
+        <p>Minimum wages, working hours and the use of AI by enterprises come from the Eurostat <a href="https://ec.europa.eu/eurostat/cache/metadata/en/earn_minw_esms.htm" target="_blank" rel="noopener noreferrer">minimum wage statistics</a>, <a href="https://ec.europa.eu/eurostat/cache/metadata/en/lfsa_esms.htm" target="_blank" rel="noopener noreferrer">labour force survey</a> and <a href="https://ec.europa.eu/eurostat/cache/metadata/en/isoc_e_esms.htm" target="_blank" rel="noopener noreferrer">survey on ICT usage in enterprises</a>, reused with the source indicated under its <a href="https://ec.europa.eu/eurostat/help/copyright-notice" target="_blank" rel="noopener noreferrer">terms (CC BY 4.0)</a>. Social protection is the World Bank <a href="https://data.worldbank.org/indicator/per_allsp.cov_pop_tot" target="_blank" rel="noopener noreferrer">coverage of social protection and labor programs</a> (ASPIRE, CC BY 4.0). Average earnings are not shown because we have not found official figures that can be received automatically. Unemployment, inequality and poverty are World Bank public data (as in the Table view). Indicator names and descriptions are summarized by this site; the values themselves are not changed. Neither Eurostat nor the World Bank endorses this site.</p>
       </section>
     </div>
     </div>

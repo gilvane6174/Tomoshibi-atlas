@@ -21,15 +21,19 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="loom-of-light" data-wing="poison" data-mood="odd" data-paint="film">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="夜の工房。大きな機が光の糸で布を織り、布は月の見える窓の外へ出ていく。機の足もとに七人の織り手が後ろ向きに座り、光の糸を引いている。左の壁の時計は、見ている人の本物の時刻。しばらくすると機は止まり、みんなで一時間の休憩をとる。急がせるほど織り手は薄くなり、四度目には「だれかたすけて」の文字が浮かぶ。そのあとはロボットに代われるが、ロボットも急がせるとこわれ、ほうっておくと布がつまる。"></canvas>
 <div class="ui st-title"><h1>光を織る部屋</h1><span>毒の棟 P-14 · LOOM OF LIGHT</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">光を織る部屋</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。織り手たちがだんだん薄くなって消えていく表現、助けを求める文字、ロボットがこわれて部品が散らばる表現、画面が暗くなる場面があります。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 
 <div id="turn" hidden><button id="swap" type="button" hidden></button><p id="endLine" hidden>労働はほどほどに</p><a id="toTop" href="../index.html" hidden>トップに戻る</a></div>
+<button id="brkEnd" class="mu-corner" type="button" hidden>休憩を終わる</button>
 <div id="ctrl" class="ui">
   <button id="pause" type="button" aria-pressed="false">動きを止める</button>
   <button id="add" type="button">もっと速く</button>
@@ -49,10 +53,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　急がされていると感じるときに。手を止めて、自分の織ったものを眺めてください。</p><p><b>用量</b>　速さは、一つまで。</p><p><b>注意</b>　きれいな布の裏には、たいてい誰かの手があります。代わりがきくと言われても、その手は一つずつ違います。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>何もしないで見ている</b>しばらく織ると、みんなで本物の一時間の休憩をとる。そのあとは、また織って、退勤して、出社する</li><li><b>「もっと速く」／織っているときに画面に触れる</b>仕事がはやくなる。布は増えるが、織り手は薄くなっていく。休憩中は、画面に触れても起こさない</li><li><b>まんなかに出るボタン</b>「ロボットに変わる」「人間に代わる」で、織る人が入れかわる</li><li><b>触れる場所を変える</b>その位置の色の糸に変わる</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-paint.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="demo"></script>
 <script src="../museum-ui.js"></script>
 </body>

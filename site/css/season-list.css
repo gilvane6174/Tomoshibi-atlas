@@ -1,0 +1,14 @@
+/* 「季節の絵を全部見る」のページ */
+.sl-go { margin: 20px 0 14px; }
+.sl-go button { min-height: 44px; padding: 9px 20px; border: 1px solid var(--accent); border-radius: 22px; background: transparent; color: var(--accent); font: inherit; line-height: 1.5; cursor: pointer; }
+.sl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+body.doc .sl-grid li { display: flex; margin: 0; }
+.sl-grid button { flex: 1; display: flex; flex-direction: column; gap: 3px; min-height: 92px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel-2, transparent); color: var(--text); font: inherit; line-height: 1.55; text-align: left; cursor: pointer; }
+.sl-grid button:hover { border-color: var(--accent); }
+.sl-grid b { font-weight: 600; }
+.sl-grid small { font-size: 13px; color: var(--accent); }
+.sl-grid button > span { margin-top: auto; font-size: 14px; color: var(--text-dim); }
+/* 続けて流しているあいだだけ、絵の上に出す */
+.sl-stop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 61; min-height: 44px; padding: 8px 18px; border: 1px solid rgba(255, 246, 228, .45); border-radius: 22px; background: rgba(6, 10, 20, .82); color: #fff6e4; font: inherit; font-size: 14px; cursor: pointer; }
+.sl-stop[hidden] { display: none; }
+@media print { .sl-stop, .sl-go { display: none; } }

@@ -22,8 +22,11 @@
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="../quiet-kit.css">
   <link rel="stylesheet" href="exhibit.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="exhibit-name" data-wing="quiet" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="[Description of the picture]"></canvas>
 <div class="ui st-title"><h1>[Exhibit title]</h1><span>Wing of Stillness S-00</span></div>
 <nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
@@ -48,10 +51,13 @@
   <div class="rx"><p><b>Prescription note</b></p><p>[Use, dose, caution]</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Things to try</h2><ul><li><b>[Action]</b>[What happens]</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../../js/quiet-kit.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="../museum-bgm.js" data-preset="breath"></script>
 <script src="../museum-ui.js"></script>
 </body>

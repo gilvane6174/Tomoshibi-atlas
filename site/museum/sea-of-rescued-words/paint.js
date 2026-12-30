@@ -35,7 +35,7 @@
     glow: { soft: 2.5, keep: 0.16, haze: 0.18, con: 0.45, base: 0.78, cell: 2.3, gain: 1.43, bloom: 0.75, dust: 300, dustCol: [0.70, 1.0, 0.92], sh: [0.01, 0.03, 0.05], hi: [0.92, 1.0, 0.98], vig: 0.50, sat: 1.12, big: 0.04, thr: 0.04, dark: 0.22, gam: 1.05 },
     harbor: { soft: 2.2, keep: 0.16, haze: 0.16, con: 0.45, base: 0.82, cell: 2.3, gain: 1.37, bloom: 0.65, dust: 200, dustCol: [1.0, 0.88, 0.66], sh: [0.02, 0.03, 0.08], hi: [1.0, 0.95, 0.86], vig: 0.46, sat: 1.05, big: 0.035, thr: 0.05, dark: 0.22, gam: 1.05 },
     nebula: { soft: 2.7, keep: 0.16, haze: 0.22, con: 0.45, base: 0.78, cell: 2.3, gain: 1.49, bloom: 0.75, dust: 260, dustCol: [0.95, 0.80, 1.0], sh: [0.04, 0.01, 0.06], hi: [1.0, 0.94, 1.0], vig: 0.52, sat: 1.15, big: 0.045, thr: 0.04, dark: 0.22, gam: 1.0 },
-    aurora: { soft: 2.6, keep: 0.2, haze: 0.22, con: 0.45, base: 0.86, cell: 2.3, gain: 1.5, bloom: 0.95, dust: 300, dustCol: [0.85, 0.95, 1.0], sh: [0.01, 0.02, 0.05], hi: [1.0, 1.0, 1.0], vig: 0.48, sat: 1.34, big: 0.045, thr: 0.04, dark: 0.10, gam: 1.04 }, // 言葉を救う海：オーロラをまぶしく、色を強く
+    aurora: { soft: 1.9, keep: 0.34, tk: 0.05, px: 2, haze: 0.13, con: 0.45, base: 0.86, cell: 2.3, gain: 1.5, bloom: 0.95, dust: 300, dustCol: [0.85, 0.95, 1.0], sh: [0.01, 0.02, 0.05], hi: [1.0, 1.0, 1.0], vig: 0.48, sat: 1.34, big: 0.045, thr: 0.04, dark: 0.10, gam: 1.04 }, // 言葉を救う海：オーロラをまぶしく、色を強く
     oil: { soft: 2.9, keep: 0.16, haze: 0.12, con: 0.45, base: 0.84, cell: 2.3, gain: 1.04, bloom: 0.50, dust: 140, dustCol: [1.0, 0.86, 0.66], sh: [0.04, 0.03, 0.02], hi: [1.0, 0.95, 0.84], vig: 0.58, sat: 1.02, big: 0.02, thr: 0.07, dark: 0.22, gam: 1.08 },
     night: { soft: 2.2, keep: 0.16, haze: 0.14, con: 0.45, base: 0.86, cell: 2.3, gain: 1.30, bloom: 0.60, dust: 180, dustCol: [0.84, 0.90, 1.0], sh: [0.01, 0.02, 0.06], hi: [0.96, 0.97, 1.0], vig: 0.45, sat: 1.04, big: 0.035, thr: 0.04, dark: 0.22, gam: 1.0 },
     ink: { soft: 2.5, keep: 0.16, haze: 0.18, con: 0.45, base: 0.66, cell: 2.3, gain: 1.62, bloom: 0.80, dust: 240, dustCol: [0.92, 0.86, 1.0], sh: [0.03, 0.02, 0.06], hi: [1.0, 0.94, 0.90], vig: 0.50, sat: 1.10, big: 0.04, thr: 0.05, dark: 0.22, gam: 1.0 },
@@ -102,7 +102,7 @@
     ' c+=bl*smoothstep(.45,1.,bl_l)*bloom;',
     ' c=pow(max(c,0.),vec3(gam));',
     ' c=mix(vec3(lu(c)),c,sat);',
-    ' c=mix(c,c*c*(3.-2.*c),con);',
+    ' vec3 cc=min(c,1.);c=mix(c,cc*cc*(3.-2.*cc),con);', // 灯りがいくつも重なって明るすぎる所で、色がひっくり返らないようにする
     // 画布の目（紙の凹凸）：ごく弱く
     ' float paper=fb(v*res*.18)*.6+vn(v*res*.9)*.4;',
     ' c*=1.+(paper-.5)*.07;',
@@ -209,7 +209,7 @@
   function resize() {
     const vw = Math.max(1, G.innerWidth || scene.clientWidth || 1), vh = Math.max(1, G.innerHeight || scene.clientHeight || 1);
     const hi = qSel && qSel.value === 'high';
-    dpr = Math.min(G.devicePixelRatio || 1, hi ? 2 : 1.5);
+    dpr = Math.min(G.devicePixelRatio || 1, hi ? 2 : wantLite() ? 1.5 : P0.px || 1.5); // この海は、舟や言葉のかけらの縁がぼやけないよう細かく描く（重い端末では、自動で粗くなる）
     let w = Math.round(vw * dpr), h = Math.round(vh * dpr);
     const cap = qSel && qSel.value === 'eco' ? 860 : wantLite() ? 1100 : (hi ? 2200 : 1700);
     if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); dpr *= s; }

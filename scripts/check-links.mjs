@@ -37,6 +37,8 @@ const TIMEOUT_MS = 12000;
 const WAIT_MS = 1200;
 const BUDGET_MS = 40 * 60 * 1000; // 全体の時間の上限（ワークフローの制限時間より短く）
 import { ALL_INDICATORS } from './fetch-worldbank.mjs';
+import { LOCAL } from '../site/js/local-links.js';
+import { PARKS, HERITAGE } from '../site/js/today-places.js';
 
 const started = Date.now();
 
@@ -46,14 +48,14 @@ export const LINK_GROUPS = {
   1: { ja: '国別・国際のリンク集（福祉・こころ・感染症・研究・ITセキュリティ・防災防犯）', en: 'Country and international directory' },
   2: { ja: '日本の都道府県・市区町村・社会福祉協議会の窓口', en: 'Japanese prefectures, municipalities and social welfare councils' },
   3: { ja: '手動掲載の原典とリンク・統計の出典・国の基本情報', en: 'Curated sources, statistics sources and country profiles' },
-  4: { ja: '今日の動物たちの原典', en: "Sources of today's animals" },
+  4: { ja: '今日の動物たちの原典・観光の入口・国立公園・世界遺産', en: "Sources of today's animals, travel pages, national parks and world heritage" },
   6: { ja: 'サイトの説明ページの中のリンク', en: 'Links inside the site pages' },
   5: { ja: '急な病気・けがのページ（毎月。自動の検査のあと、運用者が中身を確かめる）', en: 'Emergency care page (monthly, then checked by the operator)' },
 };
 export function groupOfWhere(where) {
   const head = String(where).split(' ')[0];
   if (/^JP-\d{2}$/.test(head)) return 2;
-  if (head === 'animals') return 4;
+  if (head === 'animals' || head === 'travel') return 4;
   if (head === 'health') return 5;
   if (head.startsWith('site/')) return 6;
   if (head === 'entries' || head === 'compare' || head === 'profile') return 3;
@@ -145,7 +147,7 @@ export function collectUrls() {
     }
     for (const [cid, c] of Object.entries(cp.countries || {})) {
       add(c.mofa?.url, `profile ${cid} mofa`);
-      add(c.tourism?.url, `profile ${cid} tourism`);
+      if (!c.tourism?.hold) add(c.tourism?.url, `profile ${cid} tourism`); // hold：行き先が変わり、確かめ直すまで画面に出していないもの
       if (c.whc) add(`https://whc.unesco.org/en/statesparties/${c.whc}`, `profile ${cid} whc`);
     }
   }
@@ -158,6 +160,9 @@ export function collectUrls() {
     const f = resolve(CODE_ROOT, 'site/museum', d.name, n);
     if (existsSync(f)) for (const m of readFileSync(f, 'utf8').matchAll(/href="(https:\/\/[^"]+)"/g)) add(m[1].replace(/&amp;/g, '&'), `site/museum/${d.name}/${n}`);
   }
+  // 今日の世界の「おでかけ・旅」：都道府県ごとの観光の入口と国立公園（画面の JS に書いてある行き先）。件数の少ないまとまり4で調べる
+  LOCAL.forEach((row, i) => row.slice(0, 3).forEach((u) => add(u, `travel ${i + 1}`)));
+  for (const x of [...PARKS, ...HERITAGE]) add(x.url, `travel ${x.pref[0]}`);
   return { urls, ev };
 }
 
@@ -329,10 +334,17 @@ export function isKnownBlocked(e, now = new Date()) {
 export function todoLines({ danger = 0, review = 0, skipped = 0, due = 0, hardDue = 0 } = {}) {
   const out = [];
   if (danger) out.push(`- 危険 ${danger}件：AIに下の「危険」の一覧を見せて、外すか差し替えるかを決める`);
-  if (skipped || hardDue) out.push(`- ${skipped ? `時間切れで調べきれなかった ${skipped}件（次の週に回る）` : ''}${skipped && hardDue ? '／' : ''}${hardDue ? `急な病気・けがの確認が60日を過ぎた ${hardDue}件：AIに照合を頼む` : ''}`);
+  if (skipped || hardDue) out.push(`- ${skipped ? `時間切れで調べきれなかった ${skipped}件（始める場所を週ごとにずらしているので、同じ組の次の回で調べる）` : ''}${skipped && hardDue ? '／' : ''}${hardDue ? `急な病気・けがの確認が60日を過ぎた ${hardDue}件：AIに照合を頼む` : ''}`);
   if (review || due) out.push(`- お知らせ：要確認 ${review}件・急な病気・けがの確認待ち ${due}件（失敗にはしない。手が空いたらAIに照合を頼む）`);
   if (!out.length) out.push('- 今週やることはありません');
   return out.slice(0, 3);
+}
+
+// 一覧の始まりを、回ごとにずらす（並びは変えない）
+export function rotate(list, n) {
+  if (list.length < 2) return list;
+  const k = (n * 397) % list.length;
+  return [...list.slice(k), ...list.slice(0, k)];
 }
 
 async function run() {
@@ -349,14 +361,18 @@ async function run() {
 const knownBlocked = new Set(Object.values(ev).filter((e) => isKnownBlocked(e)).map((e) => e.url));
 const known = [];
 
-for (const [url, where] of urls) {
+// 時間切れで同じ末尾ばかり残らないよう、始める場所を週ごとにずらす
+const turned = rotate([...urls], Math.floor(Date.now() / 604800000));
+const passed = new Set(), notYet = new Set();
+for (const [url, where] of turned) {
   if (Date.now() - started > BUDGET_MS) {
     skipped++;
+    notYet.add(url);
     continue;
   }
   try {
     const [kind, why] = await inspect(url, phones.get(url));
-    if (kind === 'ok') ok++;
+    if (kind === 'ok') { ok++; passed.add(url); }
     else if (kind === 'review' && knownBlocked.has(url) && /拒否|中身がほとんど空/.test(why)) known.push(`${where}: ${why}（${url}）`);
     else (kind === 'danger' ? danger : review).push(`${where}: ${why}（${url}）`);
   } catch (e) {
@@ -399,7 +415,7 @@ const nextGroup = (groupForDate(new Date(Date.now() + 7 * 86400000)));
 const healthUrls = new Map([...all.urls].filter(([, w]) => groupOfWhere(w) === 5));
 const due = humanDue(healthUrls, readHealthChecks());
 const hardDue = due.filter((d) => d.hard);
-const autoFlag = (u) => (danger.some((l) => urlOf(l) === u) ? '自動の検査：危険' : review.some((l) => urlOf(l) === u) ? '自動の検査：要確認' : groups.includes(5) ? '自動の検査：通過' : '自動の検査：今週は対象外');
+const autoFlag = (u) => (danger.some((l) => urlOf(l) === u) ? '自動の検査：危険' : review.some((l) => urlOf(l) === u) ? '自動の検査：要確認' : passed.has(u) ? '自動の検査：通過' : notYet.has(u) ? '自動の検査：時間切れで未実施' : known.some((l) => urlOf(l) === u) ? '自動の検査：自動アクセスを拒否（既知）' : '自動の検査：今週は対象外');
 // 探したが、いまは載せていないもの（調べ直すときの注意として、毎回の結果に出す。2026-12 追加）
 let notListed = [];
 try {

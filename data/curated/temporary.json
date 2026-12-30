@@ -15,11 +15,59 @@
     },
     {
       "id": "disaster-2026-jpn-new-year-heavy-snow",
-      "until": "2027-01-05T00:00"
+      "until": "2027-01-09T00:00"
     },
     {
       "id": "welfare-2026-jpn-myna-portal-year-end-downtime",
       "until": "2027-01-05T09:00"
+    },
+    {
+      "id": "disaster-2026-jpn-heavy-snow-december-20",
+      "until": "2026-12-30T00:00"
+    },
+    {
+      "id": "disaster-2026-jpn-heatstroke-transport-august",
+      "season": "04-20/10-31"
+    },
+    {
+      "id": "disaster-2026-jpn-heatstroke-transport-september",
+      "season": "04-20/10-31"
+    },
+    {
+      "id": "disaster-2026-glb-wmo-july-heat",
+      "season": "04-20/10-31"
+    },
+    {
+      "id": "prevent-2026-jpn-winter-bath-choking",
+      "season": "11-01/03-31"
+    },
+    {
+      "id": "welfare-2026-jpn-tax-return-myna-link",
+      "until": "2027-03-16T00:00"
+    },
+    {
+      "id": "welfare-2026-jpn-inheritance-registration",
+      "until": "2027-04-01T00:00"
+    },
+    {
+      "id": "welfare-2026-jpn-food-consumption-tax",
+      "until": "2029-04-01T00:00"
+    },
+    {
+      "id": "welfare-2026-jpn-kumamoto-emergency-repair",
+      "until": "2028-01-28T00:00"
+    },
+    {
+      "id": "disaster-2026-jpn-kumamoto-volunteers",
+      "until": "2027-04-01T00:00"
+    },
+    {
+      "id": "programs-2027-jpn-social-insurance-pay-drop",
+      "from": "2027-01-01T00:00"
+    },
+    {
+      "id": "programs-2027-jpn-self-medication-tax",
+      "from": "2027-01-01T00:00"
     }
   ]
 }

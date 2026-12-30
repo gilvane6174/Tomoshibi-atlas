@@ -21,15 +21,18 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="sea" data-wing="poison" data-paint="aurora">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="A moving picture: a night sky hung with curtains of a sickly-colored aurora, and a sea spreading across the upper half of the screen, with a wet black-sand beach mirroring the sky in front. On the sea, the lights of boats carrying words float. An old man rows in from the side in a small boat with a lantern, scoops up the words with a net and takes them home. Touch the moon and a bottle with a note inside drifts in along the moon’s path of light. Now and then bare footprints appear one by one on the empty beach, left and right in turn. Beyond the fog stands a huge faceless figure. Drawn as if in white chalk on black. A text version is under “Read as text”."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fallback" aria-hidden="true"></div>
 <div class="ui st-say" role="group" aria-label="Let go of words"><input id="word" type="text" readonly inputmode="none" autocomplete="off" aria-label="Words to let go (chosen from a set list; press, or use the up and down arrow keys, to change them)" value="I’m sorry"><button id="send" type="button">Let go</button></div>
 <div id="boats" aria-hidden="true"></div>
 <div class="ui st-title"><h1>Sea of Rescued Words</h1><span>Wing of Poison P-03 · <span lang="ja">言葉を救う海</span></span></div>
-<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">← Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="ui st-nav" aria-label="Page navigation"><a href="../index.en.html">Yoshioka Museum</a><a href="index.html" hreflang="ja" lang="ja">日本語</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">Wing of Poison</p><h2 id="gate-h">Sea of Rescued Words</h2><p>This exhibit contains unsettling, eerie scenes (psychologically disturbing imagery, moments that may feel frightening). Some people may feel unwell while viewing it.</p><p>If you are not feeling well, the Wing of Stillness may suit you better.</p><div class="gate-btns"><button id="gateEnter" type="button">Enter</button><a href="../index.en.html#wing-quiet">To the Wing of Stillness</a></div></div></div>
 <div id="ending" hidden aria-live="polite"><div class="e-black"></div><p class="e1"><span class="e1-t">Why didn’t you give me any words?</span><span class="e1-m" aria-hidden="true">Why didn’t you give me any words?</span></p><div class="e2"><p class="l1">Words that never arrived are surely still somewhere.</p><p class="l2">A passing word from you can ease someone’s loneliness.</p><p class="l3">But you do not have to carry the weight of saving someone all by yourself.</p></div><a class="e3" href="../index.en.html">Back to home</a></div>
 <p id="lineSr" class="sr-only" aria-live="polite"></p>
@@ -54,10 +57,15 @@
   <div class="rx"><p><b>Prescription note</b></p><p><b>Directions:</b> Choose words close to something you could not say, or a reply you never sent, and let them go.</p><p><b>Dose:</b> One or two at a time.</p><p><b>Note:</b> Words let go here reach no one. Words you want to deliver are for the person themselves, someday. The ending is somewhat unsettling.</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">Try this</h2><ul><li><b>Choose words and press “Let go”</b> — Touch the words to change them. They float off on the sea as the light of a little boat.</li><li><b>Touch the sea or the water’s edge / “Make a ripple”</b> — Plip. A ripple spreads on the sea.</li><li><b>Touch the moon</b> — A bottle bobs in along the moon’s path of light. Can you read the note inside?</li><li><b>Watch the beach</b> — No one is there, and yet bare footprints appear, one by one…</li><li><b>Just wait</b> — The old man in the little boat comes to scoop up words. If you never let any go…</li><li><b>“Pause”</b> — Everything stops, any time.</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="paint.js"></script>
+<script src="smoke.js"></script>
+<script src="words.js"></script>
 <script src="scene.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="sea"></script>
 <script src="../museum-ui.js"></script>
 </body>

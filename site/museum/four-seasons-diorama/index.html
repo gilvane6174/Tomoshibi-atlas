@@ -21,11 +21,14 @@
   <link rel="stylesheet" href="../stillness.css">
   <link rel="stylesheet" href="../museum-ui.css">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="../print.css" media="print">
+  <script src="../../js/back.js" defer></script>
 </head>
 <body data-work="four-seasons-diorama" data-wing="poison" data-mood="heal" data-paint="off">
+<main class="mu-room">
 <canvas id="scene" role="img" aria-label="ガラスの箱の中で、春夏秋冬がめぐる小さな庭。季節の区切りごとに灰色の建物が下りてきて木を押しつぶし、夏は赤く、箱は少しずつ小さくなる。三年たつと、暗闇から伸びてくる手がサイコロを振り、次の箱を作るかどうかが決まる。"></canvas>
 <div class="ui st-title"><h1>四季の箱庭</h1><span>毒の棟 P-12 · FOUR IMPOSSIBLE SEASONS</span></div>
-<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">← 吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
+<nav class="ui st-nav" aria-label="ページの移動"><a href="../index.html">吉岡美術館</a><a href="index.en.html" hreflang="en" lang="en">English</a></nav>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><p class="gate-wing">毒の棟</p><h2 id="gate-h">四季の箱庭</h2><p>この展示には、不穏・不気味な演出があります（心理的にゆさぶる表現、怖さを感じる場面など）。建物が木を押しつぶす場面、暑さで景色が赤くなる場面、暗闇から手が伸びてくる場面、ものが腐って画面に広がっていく場面があります。人によっては気分が悪くなる可能性があります。</p><p>気分がすぐれないときは、静寂の棟の展示をどうぞ。</p><div class="gate-btns"><button id="gateEnter" type="button">入る</button><a href="../index.html#wing-quiet">静寂の棟へ</a></div></div></div>
 <div id="notice" class="ui" role="status" aria-live="polite"></div>
 <div id="dicePick" hidden role="group" aria-label="次の箱"><button id="pickBuild" type="button">箱を作る</button><button id="pickNo" type="button">作らない</button></div>
@@ -52,10 +55,13 @@
   <div class="rx"><p><b>処方メモ</b></p><p><b>用法</b>　考えごとで手が止まらないときに。一年だけ、何もしないでみてください。</p><p><b>用量</b>　木は一本ずつ植えられます。建物も、一つずつ建ちます。サイコロの目は、毎回ちがいます。</p><p><b>注意</b>　見ていないあいだに休めるのは、庭だけではありません。</p></div>
 </section>
 <section id="how" class="ui" aria-labelledby="how-h"><h2 id="how-h">やってみてね</h2><ul><li><b>スマホで画面をタップする</b>次の季節へすすむ</li><li><b>箱の中に触れる</b>そこに木が一本生えて、ゆっくり育つ</li><li><b>「一季節すすめる」</b>季節を一つ早送りする。三年（十二の季節）で箱の交換へ</li><li><b>一年、何もしない</b>一度触れたあとなら、建物は下りてこず、芽が出る</li><li><b>箱の交換</b>サイコロの合計が偶数なら「箱を作る」「作らない」を選べる</li></ul></section>
+</main>
 
 <script src="../museum-quality.js"></script>
+<script src="../museum-print.js"></script>
 <script src="../museum-grain.js"></script>
 <script src="exhibit.js"></script>
+<script src="../../js/sound-exit.js"></script>
 <script src="bgm.js" data-preset="diorama"></script>
 <script src="../museum-ui.js"></script>
 </body>

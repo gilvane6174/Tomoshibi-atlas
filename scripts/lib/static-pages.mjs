@@ -170,7 +170,7 @@ function withAttribution(x, lang) {
   let s = t(x.summary, lang);
   if (!x.attribution) return s;
   s = en ? s.replace(/^According to [^,]{1,80},\s*/, '') : s.replace(/^[^、。]{1,40}によれば、/, '');
-  return t(x.attribution, lang) + (en ? ', ' : '、') + s;
+  return t(x.attribution, lang) + (en ? ': ' : '、') + s;
 }
 
 function erCenterHtml(c) {

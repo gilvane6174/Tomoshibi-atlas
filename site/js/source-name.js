@@ -41,6 +41,7 @@ const EN = new Map([
   ['CSO の記事（2026年12月22日。リンクは載せていません）', 'CSO article (22 December 2026; not linked)'],
   ['JPCERT/CC・IPA の2026年12月の注意喚起（リンクは載せていません）', 'December 2026 alerts from JPCERT/CC and IPA (not linked)'],
   ['HashiCorp の発表（2026年12月17日更新）・デジタル庁の発表（2026年12月25日）。リンクは載せていません', 'Statements by HashiCorp (updated 17 December 2026) and the Digital Agency (25 December 2026); not linked'],
+  ['Eclipse Adoptium の発表（2026年12月24・25日）と、セキュリティ企業の調査。リンクは載せていません', 'Statements by Eclipse Adoptium (24–25 December 2026) and research by security companies; not linked'],
 ]);
 export function sourceName(name, lang) {
   if (typeof name !== 'string') return '';

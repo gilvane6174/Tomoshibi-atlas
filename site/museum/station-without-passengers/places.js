@@ -3,7 +3,7 @@
 // ・外部の読み込み・保存・通信はしない。点滅はしない（明るさは、数秒かけてゆっくり変わる。花火も、ゆっくりひらいて消える）
 (function () {
   'use strict';
-  const D = document, G = window, M = G.MuGrain, TAU = Math.PI * 2; if (!M) return;
+  const G = window, M = G.MuGrain, TAU = Math.PI * 2; if (!M) return;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, HH = M.H, hs = (i, k) => HH[(i * 7 + k * 131) & 1023];
   function rng(s) { let q = s >>> 0; return () => { q = (Math.imul(q, 1664525) + 1013904223) >>> 0; return q / 4294967296; }; }
   const TEX = new Map(); // 色のついた光の玉

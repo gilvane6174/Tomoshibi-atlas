@@ -1160,7 +1160,10 @@ void main(){
     const dr = S.door, dtm = T - dr.t0;
     const emerging = S.copies.some((c) => c.kind === 'door' && T - c.t0 < EM_WALK);
     if (T < dr.openUntil || emerging) { dr.ang = ease(dr.ang, 0.82, 0.6, dt); dr.glow = ease(dr.glow, 1, 0.45, dt); }
-    else { dr.ang = ease(dr.ang, 0, 0.45, dt); dr.glow = ease(dr.glow, 0, 0.3, dt); }
+    else { // 閉じている扉。ときどき、ひとりでに少しだけ開いて、すき間から白い光がもれる
+      if (!reduce && T > (dr.peekAt || 0)) { if (dr.peekAt && T > dr.openUntil + 6) dr.peekTo = T + 3.6; dr.peekAt = T + 13 + 11 * Math.random(); }
+      const pk = T < (dr.peekTo || 0); dr.ang = ease(dr.ang, pk ? 0.34 : 0, pk ? 1.1 : 0.45, dt); dr.glow = ease(dr.glow, pk ? 0.9 : 0, pk ? 0.9 : 0.3, dt);
+    }
     dr.look = dtm > 0.6 && dtm < 5 ? ease(dr.look, 1, 1.2, dt) : ease(dr.look, 0, 0.8, dt);
     // 誰も触らないでいると、ときどき扉がひとりでに開いて、一人出てくる（いつまでも続く）
     const idle = T - S.lastInput;
@@ -1537,6 +1540,17 @@ void main(){
     const pad = 26;
     return px > x0 - pad && px < x1 + pad && py > y0 - pad * 2.2 && py < y1 + pad;
   }
+  // 絵の扉（少し広めに押せる）
+  function hitDoor(px, py) {
+    const ly = lay.cur, a = toScreen(ly.dx - 0.53, 2.13, ly.dz), b = toScreen(ly.dx + 0.53, 0, ly.dz), pad = 14, mx = (a[0] + b[0]) / 2, hw = Math.max(24, (b[0] - a[0]) / 2 + pad);
+    return Math.abs(px - mx) < hw && py > a[1] - pad && py < b[1] + pad;
+  }
+  // おじさんの顔と胴（腕や脚をのばしているときは、扉のほうを先に）
+  function hitBody(px, py) {
+    if (!curPose) return false; const ly = lay.cur, J = curPose.J; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let i = 0; i < Math.min(5, J.length); i++) { const s = toScreen(ly.mx + J[i][0], J[i][1], ly.mz); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
+    const pad = 16; return px > x0 - pad && px < x1 + pad && py > y0 - pad * 2 && py < y1 + pad;
+  }
   function hitBox(px, py) {
     if (S.box.x === null) return false;
     const s = toScreen(S.box.x, 0.07, S.box.z);
@@ -1604,7 +1618,7 @@ void main(){
   cv.addEventListener('pointermove', (e) => {
     const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     S.tube.tx = clamp((px / W() - 0.5) * 0.9, -0.45, 0.45);
-    if (cv.style) cv.style.cursor = PT.drag ? 'grabbing' : hitBox(px, py) ? 'grab' : 'crosshair';
+    if (cv.style) cv.style.cursor = PT.drag ? 'grabbing' : hitBox(px, py) ? 'grab' : hitDoor(px, py) && !hitBody(px, py) ? 'pointer' : 'crosshair';
     if (!PT.down) return;
     PT.moved = Math.max(PT.moved, Math.hypot(px - PT.x, py - PT.y));
     if (PT.drag) {
@@ -1631,7 +1645,8 @@ void main(){
       if (PT.moved < 10) { S.box.wind = 1; showNotice(L('オルゴールのねじを巻きました。踊りが少し速くなります。', 'You wound the music box. The dance speeds up a little.'), 5000); }
       PT.drag = false;
     } else if (!wasHold && dur < 0.6 && PT.moved < 16) {
-      if (hitMan(px, py)) toggleLook();
+      if (hitDoor(px, py) && !hitBody(px, py)) knock(false); // 絵の扉に触れると、扉が開く
+      else if (hitMan(px, py)) toggleLook();
       else { const fp = floorAt(px, py); if (fp) ripple(fp[0], fp[1], 1); }
     }
     if (paused) render();

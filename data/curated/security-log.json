@@ -351,6 +351,28 @@
         "en": "No issue affecting visitors was found."
       },
       "sources": []
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "incident",
+      "status": "done",
+      "title": {
+        "ja": "自動処理の記録から秘密の情報がもれた事件の照合",
+        "en": "Checking a case where secrets leaked through automated job logs"
+      },
+      "summary": {
+        "ja": "12月24日に、Java の配布元の自動処理用のアカウントが使われ、だれでも読める自動処理の記録に、署名の鍵などの秘密の情報が書き出される事件が起きた。同じことがこのサイトで起きうるかを確かめた。",
+        "en": "On 24 December, automation accounts at a Java distributor were used to write secrets, including a signing key, into publicly readable job logs. We checked whether the same could happen to this site."
+      },
+      "impact": {
+        "ja": "このサイトは、鍵やパスワードを置いていないので、記録に出るものがない。その配布元のソフトも使っていない。確かめた範囲では、見る人への影響は見つかっていない。",
+        "en": "This site stores no keys or passwords, so there is nothing to appear in logs, and it does not use that distributor's software. As far as we checked, we found no effect on visitors."
+      },
+      "sources": [
+        {
+          "name": "Eclipse Adoptium の発表（2026年12月24・25日）と、セキュリティ企業の調査。リンクは載せていません"
+        }
+      ]
     }
   ]
 }

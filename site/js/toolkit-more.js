@@ -4,7 +4,7 @@
   const D = document, T = window.TK, $ = (id) => D.getElementById(id); if (!T || !$('main')) return;
   const { EN, el, two, btn } = T;
   const nf = new Intl.NumberFormat(EN ? 'en-US' : 'ja-JP', { maximumFractionDigits: 1 }), n0 = new Intl.NumberFormat(EN ? 'en-US' : 'ja-JP', { maximumFractionDigits: 0 });
-  const val = (id, a, b) => { const e = $(id); if (!e || e.value.trim() === '') return NaN; const v = Number(e.value); return Number.isFinite(v) && v >= a && v <= b ? v : NaN; };
+  const val = (id, a, b) => { const e = $(id); if (!e || e.value.trim() === '') return NaN; const v = Number(e.value); return Number.isFinite(v) && v >= a && v <= b && (!e.hasAttribute('data-int') || Number.isInteger(v)) ? v : NaN; };
   const or0 = (v) => (Number.isFinite(v) ? v : 0);
   const put = (id, v, f = nf) => { const e = $(id); if (e) e.textContent = Number.isFinite(v) ? f.format(v) : '—'; };
   const show = (id, ...k) => { const e = $(id); if (e) e.replaceChildren(...(k.length ? k : ['—'])); };
@@ -26,7 +26,7 @@
   on(['st-people', 'st-days', 'st-hw', 'st-hm', 'st-ht', 'st-hg'], () => {
     const p = val('st-people', 1, 50), d = val('st-days', 1, 30), need = { w: p * d * 3, m: p * d * 3, t: p * d * 5, g: Math.ceil((p * d * 6) / 7) };
     put('st-toilet', need.t); put('st-gas', need.g); const L = $('st-short'); L.textContent = ''; if (!Number.isFinite(p * d)) return;
-    const N = { w: ['水', 'みず', 'water', 'リットル', 'リットル', 'litres'], m: ['食事', 'しょくじ', 'meals', '食分', 'しょくぶん', ''], t: ['携帯トイレ', 'けいたい トイレ', 'portable toilets', '回分', 'かいぶん', ''], g: ['カセットボンベ', 'カセット ボンベ', 'gas canisters', '本', 'ほん', ''] };
+    const N = { w: ['水', 'みず', 'water', 'リットル', 'リットル', 'liters'], m: ['食事', 'しょくじ', 'meals', '食分', 'しょくぶん', ''], t: ['携帯トイレ', 'けいたい トイレ', 'portable toilets', '回分', 'かいぶん', ''], g: ['カセットボンベ', 'カセット ボンベ', 'gas canisters', '本', 'ほん', ''] };
     for (const [k, id] of [['w', 'st-hw'], ['m', 'st-hm'], ['t', 'st-ht'], ['g', 'st-hg']]) { const h = val(id, 0, 1e5); if (!Number.isFinite(h)) continue; const s = need[k] - h, n = N[k], v = nf.format(Math.abs(s)); L.append(li(s > 0 ? two(`${n[0]}：あと${v}${n[3]}`, `${n[1]}：あと ${v}${n[4]}`, `${n[2]}: ${v} ${n[5]} more`) : two(`${n[0]}：足りています`, `${n[1]}：たりて います`, `${n[2]}: enough`))); }
   });
 
@@ -54,8 +54,8 @@
 
   // 4. 学習の計画：進んだ量・始める日・休みの余裕から、終わる日を出す
   on(['sd-total', 'sd-days', 'sd-weeks', 'sd-done', 'sd-min', 'sd-start', 'sd-rest'], () => {
-    const t = val('sd-total', 1, 1e5), d = val('sd-days', 1, 7), w = val('sd-weeks', 1, 520), done = or0(val('sd-done', 0, 1e5)), min = val('sd-min', 0, 600), rest = or0(val('sd-rest', 0, 20)), left = Math.max(0, t - done), use = Math.max(1, w - rest), per = Math.ceil(left / (d * use)), s = day($('sd-start').value) || today();
-    put('sd-left', left); put('sd-per2', per); put('sd-time', min ? (per * min * d) / 60 : NaN); show('sd-end', ...(Number.isFinite(w) ? [dt(plus(s, w * 7 - 1))] : []));
+    const t = val('sd-total', 1, 1e5), d = val('sd-days', 1, 7), w = val('sd-weeks', 1, 520), done = or0(val('sd-done', 0, 1e5)), min = val('sd-min', 0, 600), rest = or0(val('sd-rest', 0, 20)), left = Math.max(0, t - done), use = w - rest, per = left === 0 ? 0 : use > 0 ? Math.ceil(left / (d * use)) : NaN, s = day($('sd-start').value) || today();
+    put('sd-left', left); put('sd-per2', per); put('sd-time', min ? (per * min * d) / 60 : NaN); show('sd-end', ...(left > 0 && use <= 0 ? [two('休みの週が多く、進める週がありません。休みを減らすか、週の数を増やしてください。', 'やすみの しゅうが おおくて、すすめる しゅうが ありません。やすみを へらすか、しゅうの かずを ふやして ください。', 'Every week is a week off. Reduce the weeks off or add more weeks.')] : left === 0 ? [two('もう終わっています', 'もう おわって います', 'Already done')] : Number.isFinite(w) ? [dt(plus(s, w * 7 - 1))] : []));
   });
 
   // 5. 時刻の変換：選んだ町の日時を、ほかの町の時刻になおす
@@ -102,17 +102,23 @@
 
   // 14. 見えるタイマー：残りの時間を円で見せる。点滅はしない。音は選んだときだけ、小さく2回
   { const cv = $('tm-face'), go = $('tm-go'); if (cv && go) {
-    let total = 300, left = 300, end = 0, id = 0, col = '#2f7f8f', ac = null; const c = cv.getContext('2d'), R = 300;
+    let total = 300, left = 300, end = 0, id = 0, col = '#2f7f8f', ac = null, way = null; const c = cv.getContext('2d'), R = 300;
     const label = () => go.replaceChildren(id ? two('止める', 'とめる', 'Pause') : left < total && left > 0 ? two('続ける', 'つづける', 'Resume') : two('始める', 'はじめる', 'Start'));
     const draw = () => { cv.width = cv.height = R * 2; c.clearRect(0, 0, R * 2, R * 2); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(R, R, R - 6, 0, 7); c.fill(); if (left > 0) { c.fillStyle = col; c.beginPath(); c.moveTo(R, R); c.arc(R, R, R - 34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(0.99999, left / total)); c.closePath(); c.fill(); } c.strokeStyle = '#55606a'; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; c.lineWidth = i % 3 ? 4 : 8; c.beginPath(); c.moveTo(R + Math.cos(a) * (R - 26), R + Math.sin(a) * (R - 26)); c.lineTo(R + Math.cos(a) * (R - 8), R + Math.sin(a) * (R - 8)); c.stroke(); } const s = Math.ceil(left); $('tm-left').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-    const chime = () => { if (!ac || !$('tm-sound').checked) return; for (const k of [0, 0.7]) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + k; o.frequency.value = 660; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.65); } };
-    const stop = () => { clearInterval(id); id = 0; label(); };
-    const tick = () => { left = Math.max(0, (end - Date.now()) / 1000); draw(); if (!left) { stop(); $('tm-say').replaceChildren(two('時間になりました。', 'じかんに なりました。', 'Time is up.')); chime(); } };
+    // 終わりの音は、始めた時に「何秒後に鳴らすか」を音の時計へ予約しておく（長く裏に回したタブは、ふつうの時計が1分に1回ほどに間引かれるため）
+    let bell = [], due = 0;
+    const hush = () => { for (const o of bell) o.stop(); bell = []; };
+    const chime = (wait) => { hush(); if (!ac || !$('tm-sound').checked) return; due = ac.currentTime + Math.max(0, wait); bell = [0, 0.7].map((k) => { const o = ac.createOscillator(), g = ac.createGain(), t = due + k; o.frequency.value = 660; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6); o.connect(g).connect(way.node); o.start(t); o.stop(t + 0.65); return o; }); };
+    // 音の部品：「始める」を押したときか、動いている途中で音にチェックを入れたときに用意する（どちらも、人が押したときだけ）
+    const arm = () => { if ($('tm-sound').checked && !ac && window.AudioContext) { ac = new AudioContext(); way = window.TomoshibiSound.exit(ac, { isOn: () => !!id, keep: () => !!id }); } if (ac) way.free().then(() => { if (id) chime((end - Date.now()) / 1000); }); };
+    const halt = () => { clearInterval(id); id = 0; label(); }, stop = () => { halt(); hush(); };
+    const tick = () => { left = Math.max(0, (end - Date.now()) / 1000); draw(); if (left) return; halt(); $('tm-say').replaceChildren(two('時間になりました。', 'じかんに なりました。', 'Time is up.')); if (ac && (!bell.length || due > ac.currentTime + 0.3)) chime(0); };
     const set = (m) => { stop(); total = left = m * 60; $('tm-say').textContent = ''; draw(); label(); };
-    go.addEventListener('click', () => { if (id) { left = Math.max(0, (end - Date.now()) / 1000); stop(); return; } if (left <= 0) left = total; if ($('tm-sound').checked && !ac && window.AudioContext) ac = new AudioContext(); if (ac) ac.resume(); $('tm-say').textContent = ''; end = Date.now() + left * 1000; id = setInterval(tick, 250); label(); });
+    go.addEventListener('click', () => { if (id) { left = Math.max(0, (end - Date.now()) / 1000); stop(); return; } if (left <= 0) left = total; $('tm-say').textContent = ''; end = Date.now() + left * 1000; id = setInterval(tick, 250); label(); arm(); });
+    $('tm-sound').addEventListener('change', () => { if (id) arm(); });
     $('tm-reset').addEventListener('click', () => set(total / 60)); $('tm-min').addEventListener('input', () => { const m = val('tm-min', 1, 180); if (m) set(m); });
     for (const m of [1, 3, 5, 10, 15, 25, 45, 60]) { const b = btn('pc-tab', two(`${m}分`, `${m}ふん`, `${m} min`)); b.addEventListener('click', () => { $('tm-min').value = m; set(m); }); $('tm-quick').append(b); }
-    $('tm-look').append(T.color(['円の色', 'えんの いろ', 'Colour'], [['#2f7f8f', '青緑', '', 'Teal'], ['#c25b3a', '赤茶', '', 'Rust'], ['#b8860b', '金茶', '', 'Gold'], ['#4b6cb7', '青', '', 'Blue'], ['#5d8a3f', '緑', '', 'Green'], ['#7a5a9a', '紫', '', 'Purple']], col, (v) => { col = v; draw(); }).box);
+    $('tm-look').append(T.color(['円の色', 'えんの いろ', 'Color'], [['#2f7f8f', '青緑', '', 'Teal'], ['#c25b3a', '赤茶', '', 'Rust'], ['#b8860b', '金茶', '', 'Gold'], ['#4b6cb7', '青', '', 'Blue'], ['#5d8a3f', '緑', '', 'Green'], ['#7a5a9a', '紫', '', 'Purple']], col, (v) => { col = v; draw(); }).box);
     set(5);
   } }
 
@@ -152,6 +158,7 @@
   on(['wk-type', 'wk-pay', 'wk-hours', 'wk-over', 'wk-night', 'wk-holi', 'wk-hnight'], () => {
     const m = $('wk-type').value === 'month', p = val('wk-pay', 0, 1e8), h = m ? p / val('wk-hours', 1, 400) : p, o = or0(val('wk-over', 0, 400)), n = or0(val('wk-night', 0, 400)), y = or0(val('wk-holi', 0, 400)), yn = or0(val('wk-hnight', 0, 400)); $('wk-hours').closest('label').hidden = !m;
     const a = Math.min(o, 60) * h * 1.25, b = Math.max(0, o - 60) * h * 1.5, c = n * h * 0.25, d = y * h * 1.35, e = yn * h * 0.25; put('wk-hour', h, n0); put('wk-a', a, n0); put('wk-b', b, n0); put('wk-c', c + e, n0); put('wk-d', d, n0); put('wk-sum', a + b + c + d + e, n0);
+    const bad = yn > y; $('wk-warn').hidden = !bad; if (bad) for (const id of ['wk-c', 'wk-sum']) $(id).textContent = '—'; // 休日のうちの深夜が、休日の時間より長いとき
   });
   on(['pl-start', 'pl-days'], () => {
     const TB = { 5: [10, 11, 12, 14, 16, 18, 20], 4: [7, 8, 9, 10, 12, 13, 15], 3: [5, 6, 6, 8, 9, 10, 11], 2: [3, 4, 4, 5, 6, 6, 7], 1: [1, 2, 2, 2, 3, 3, 3] }, L = $('pl-out'), s = day($('pl-start').value); L.textContent = ''; if (!s) { L.append(li(two('働き始めた日を入れてください。', 'はたらきはじめた ひを いれて ください。', 'Enter the day you started work.'))); return; }

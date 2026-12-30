@@ -122,7 +122,7 @@
     const out = ac.createGain(); out.gain.value = 0.0001;
     const comp = ac.createDynamicsCompressor();
     comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3.5; comp.attack.value = 0.02; comp.release.value = 0.4;
-    out.connect(comp); comp.connect(ac.destination);
+    out.connect(comp); comp.connect(opt.out || ac.destination);
     // 残響（広いホール）
     const len = Math.round(ac.sampleRate * 4.2), ir = ac.createBuffer(2, len, ac.sampleRate);
     let q = 24680;
