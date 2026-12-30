@@ -1106,7 +1106,7 @@ body.wb-on .labels { opacity: 0.25; }
 
 /* ===== 明るい表示（ライト）：説明ページだけ。地球儀のトップと宇宙は暗いまま（theme.js が html に .light を付ける） ===== */
 .doc-tools { display: flex; align-items: center; gap: 8px; }
-.doc-top .icon-btn.lang { display: inline-flex; align-items: center; justify-content: center; } /* 高さを広げたときも、文字を真ん中に */
+.doc-top .icon-btn.lang { display: inline-block; align-content: center; text-align: center; } /* 高さを広げたときも、文字を真ん中に */
 .theme-btn { font-size: 12.5px; white-space: nowrap; }
 .theme-btn .tb-short { display: none; }
 /* 上の帯：ボタンの並びは縮めず、ロゴ側を縮める（ボタンが画面の外で切れないように） */
@@ -1336,7 +1336,7 @@ html.light .wk-pt:hover, html.light .wk-pt.on { stroke: #222; }
 .welcome[open] > .welcome-x { position: static; flex: none; align-self: flex-end; margin: -10px -12px 0 0; }
 .site-dialog .site-dialog-row .site-dialog-sub { flex: 1 1 auto; white-space: nowrap; }
 .welcome p, .welcome h2 { overflow-wrap: anywhere; }
-.welcome .dlg-kana { display: inline-flex; align-items: center; margin: -2px 0 12px; min-height: 36px; padding: 4px 14px; font-size: 13px; letter-spacing: .04em; border-color: rgba(124, 196, 178, 0.5); background: rgba(124, 196, 178, 0.08); }
+.welcome .dlg-kana { display: inline-block; align-content: center; margin: -2px 0 12px; min-height: 36px; padding: 4px 14px; font-size: 13px; letter-spacing: .04em; border-color: rgba(124, 196, 178, 0.5); background: rgba(124, 196, 178, 0.08); }
 .welcome .dlg-kana[aria-pressed="true"] { color: #a8dcc8; border-color: rgba(168, 220, 200, 0.7); background: rgba(124, 196, 178, 0.16); }
 .welcome .dlg-kana[hidden] { display: none; }
 html.light .site-dialog .dlg-kana, body.heritage .site-dialog .dlg-kana, html.light .welcome .dlg-kana { color: #1d2b26; border-color: rgba(47, 107, 90, 0.5); background: rgba(47, 107, 90, 0.06); }
@@ -1434,7 +1434,7 @@ body.doc .doc-top .brand { flex: 1 1 auto; }
 html.light .doc-menu-btn { background: rgba(255, 255, 255, 0.7); }
 /* メニューの窓：トップのメニューと同じ並び。押しやすい高さの行にする */
 .site-menu-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.site-menu-item { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--text); text-decoration: none; line-height: 1.45; }
+.site-menu-item { display: block; align-content: center; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--text); text-decoration: none; line-height: 1.45; }
 .site-menu-item.main { border-color: color-mix(in srgb, #a8dcc8 40%, transparent); }
 .site-menu-item[aria-current="page"] { border-color: #a8dcc8; font-weight: 600; }
 .site-menu-group { margin: 12px 0 2px; font-size: 13px; color: var(--text-dim); }
@@ -1804,6 +1804,9 @@ html.light .doc-wrap .page-toc a:hover, html.light .doc-wrap .page-toc a:focus-v
 
 /* ボタンの文字を、書体のくせ（上下の余り）に関係なく、上下のまんなかに置く。使えないブラウザでは今までどおり */
 button:not(.cmp-tab, .pc-act, .text-btn), .snd-vol > span { text-box: trim-both cap alphabetic; } /* 長い文のボタンは、高さが縮むので外す */
+/* ボタンの形のリンクと、横並び（flex）の中の文字も同じにする。flex の箱そのものには text-box が効かないので、中の文字か、flex でない箱に付ける */
+.icon-btn.lang { align-content: center; }
+.site-menu-item, .icon-btn.lang, .menu-btn > span:not(.menu-icon), .doc-wrap .toc a:not(:has(> .nb, > .ph)) > span { text-box: trim-both cap alphabetic; }
 :where(.icon-btn, .ctrl, .filter-btn) { min-height: 36px; } /* :where＝いちばん弱い決まり。スマホ用の 40px・44px（上のほう）を打ち消さない */
 .doc-tab, .sv-btn { min-height: 42px; }
 

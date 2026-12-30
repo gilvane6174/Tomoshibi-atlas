@@ -186,7 +186,7 @@ button:not(#roomBtn), .snd-vol > span, #wx > span, .br-nav a, .st-nav a { text-b
 body.mui:not(.compact) #ctrl select { padding-bottom: calc(5px + .16em); } /* 選ぶ欄には上の指定が効かないので、下の余白で上げる */
 
 /* 左上の「吉岡美術館」「English」は、となりの「←」と同じ高さに */
-body.mui .st-nav a, body.br .br-nav a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 36px; padding: 0 13px 2px; } /* 下の2px：和文は下へはみ出す分だけ低く見えるので、文字を1px上げる */
+body.mui .st-nav a, body.br .br-nav a { display: inline-block; align-content: center; box-sizing: border-box; min-height: 36px; padding: 0 13px; } /* inline-flex にすると、上の text-box（文字を上下のまんなかに置く指定）が効かなくなる */
 /* 題名（日本語）と、その下の英語名：ひとまとまりに見えるよう、行の余りを削って近づける。どの部屋・どの幅でも同じ間にする */
 body.mui :is(.st-title, .ui.title) h1 { margin: 0; line-height: 1.22; }
 body.mui :is(.st-title, .ui.title) > span { margin-top: 2px; line-height: 1.4; }

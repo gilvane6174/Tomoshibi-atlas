@@ -2715,6 +2715,15 @@
         "en": "Events published by prefectures now show the prefecture’s name instead of a code. Scamwatch (Australia) headlines were stopped because they could not be received automatically"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "ボタンの文字が、端末の書体によって上に寄って見えるのを直した。吉岡美術館の各部屋の左上のボタンと、メニュー・目次・言語の切り替えなど",
+        "en": "Button text that looked too high with some device fonts is now vertically centered: the top-left buttons in the Yoshioka Museum rooms, menus, tables of contents and language buttons"
+      },
+      "ids": []
     }
   ]
 }
