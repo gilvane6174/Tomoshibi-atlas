@@ -27,8 +27,8 @@ export function safeUrl(u) {
     return x.href;
   } catch { return ''; }
 }
-// データを公開している自治体の名前（標準の「市区町村名」は、情報を管理する自治体の名前）。県が公開したものは空なので、県の名前にする
-const orgName = (s, pref) => { const t = plain(s, 20); return /^[^\s]{1,12}[市区町村]$/.test(t) ? t : t ? '' : pref; };
+// データを公開している自治体の名前（標準の「市区町村名」は、情報を管理する自治体の名前）。都道府県が公開したもの（番号の3〜5けた目が 000）と、名前が空のものは、都道府県の名前にする
+const orgName = (s, pref, code) => { const t = plain(s, 20); return /^\d{2}000\d$/.test(code) ? PREFS[+code.slice(0, 2) - 1] || '' : /^[^\s]{1,12}[市区町村]$/.test(t) ? t : t ? '' : pref; };
 export function readEvent(p, today) {
   if (!p || typeof p !== 'object') return null;
   const name = plain(p.name, 60), from = String(p.startDate || ''), code = String(p.municipalityCode || p.resource_organ_code || ''), rawEnd = String(p.endDate || ''), end = rawEnd || from;
@@ -37,7 +37,7 @@ export function readEvent(p, today) {
   if (!pref) return null;
   const place = plain(p.placeName, 40), city = plain(p.cityName || p.municipalityName, 20);
   const ok = (s) => (s && !PRIVATE.test(s) ? s : '');
-  return { name, from, to: end, pref: +code.slice(0, 2), place: [pref, ok(city).replace(pref, ''), ok(place)].filter(Boolean).join(' '), org: orgName(p.municipalityName, pref), code, url: safeUrl(p.url) || safeUrl(p.contentURL) };
+  return { name, from, to: end, pref: +code.slice(0, 2), place: [pref, ok(city).replace(pref, ''), ok(place)].filter(Boolean).join(' '), org: orgName(p.municipalityName, pref, code), code, url: safeUrl(p.url) || safeUrl(p.contentURL) };
 }
 // 都道府県ごとに1件ずつ順番に取り、枠（EVENTS_MAX）を分け合う。公開の多い地域や早い日付だけで埋まらないようにするため。最後に日付の順へ並べ直す
 const byDate = (a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -55,7 +55,7 @@ export function pickEvents(list, max = EVENTS_MAX) {
 export function cleanEvents(list, today) {
   if (!Array.isArray(list)) return [];
   return list.filter((e) => e && typeof e.name === 'string' && e.name.length <= 60 && isDay(e.from) && isDay(e.to) && e.to >= e.from && e.to >= today && Number.isInteger(e.pref) && e.pref >= 1 && e.pref <= 47 && typeof e.place === 'string' && e.place.length <= 90 && /^\d{6}$/.test(e.code) && !PRIVATE.test(e.name) && !PRIVATE.test(e.place) && (e.url === '' || safeUrl(e.url) === e.url))
-    .map(({ name, from, to, pref, place, org, code, url }) => ({ name: plain(name, 60), from, to, pref, place: plain(place, 90), org: orgName(org, '') || (PREFS.includes(org) ? org : ''), code, url })).slice(0, EVENTS_MAX);
+    .map(({ name, from, to, pref, place, org, code, url }) => ({ name: plain(name, 60), from, to, pref, place: plain(place, 90), org: orgName(org, '', code) || (PREFS.includes(org) ? org : ''), code, url })).slice(0, EVENTS_MAX);
 }
 export async function fetchEvents({ today, get = (u) => fetchJson(u) } = {}) {
   const t0 = Date.parse(today + 'T00:00:00Z'), all = [];

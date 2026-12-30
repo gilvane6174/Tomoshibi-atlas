@@ -312,6 +312,17 @@
       "decidedAt": "2026-12-28"
     },
     {
+      "id": "nl-auto-scamwatch",
+      "scope": "site",
+      "target": null,
+      "name": {
+        "ja": "Scamwatch（オーストラリアの詐欺の注意喚起）の見出し",
+        "en": "Scamwatch (Australia) scam alert headlines"
+      },
+      "reason": "autofetch",
+      "decidedAt": "2026-12-30"
+    },
+    {
       "id": "nl-contact-houterasu",
       "scope": "country",
       "target": "JPN",
