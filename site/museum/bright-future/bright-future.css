@@ -91,6 +91,7 @@ body:has(#gate:not([hidden])) :is(.st-nav, #nv), body.ask-open :is(.st-nav, .br-
 /* ボタンの文字を、書体のくせ（上下の余り）に関係なく、上下のまんなかに置く。使えないブラウザでは今までどおり */
 button:not(#speed), .snd-vol > span { text-box: trim-both cap alphabetic; }
 .gate-btns button { min-height: 44px; }
+.gate-btns a { box-sizing: border-box; min-height: 44px; align-content: center; text-box: trim-both cap alphabetic; } /* 「吉岡美術館へ戻る」：となりのボタンと同じ高さで、文字を上下のまんなかに */
 /* 入る前の確認のいちばん下：相談先への小さなリンク（ほかの部屋は ../museum-ui.css） */
 .gate-help { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; }
 .gate-help a { display: inline-block; padding: 4px 6px; color: rgba(236, 235, 228, .85); text-underline-offset: 3px; }
