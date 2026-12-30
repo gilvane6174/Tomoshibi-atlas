@@ -3278,7 +3278,7 @@
     "jmaRegular": true,
     "bodikEvents": true,
     "metNorway": false,
-    "scamwatchNews": true,
+    "scamwatchNews": false,
     "futurityNews": true,
     "wbSocProt": true,
     "euMinWage": true,
@@ -6348,14 +6348,6 @@
         "sources.en.html"
       ],
       "label": "Futurity（大学の研究ニュース。CC BY 4.0 で再利用できる案内。今日の世界の出典。2026-12-28 運用者の依頼で追加）"
-    },
-    {
-      "url": "https://www.scamwatch.gov.au/about-scamwatch/using-our-website/disclaimer-copyright",
-      "pages": [
-        "sources.html",
-        "sources.en.html"
-      ],
-      "label": "Scamwatch（オーストラリアの公的機関）の利用条件（CC BY 4.0。防犯の見出しの出典。2026-12-28 運用者の依頼で追加）"
     },
     {
       "url": "https://ec.europa.eu/eurostat/help/copyright-notice",

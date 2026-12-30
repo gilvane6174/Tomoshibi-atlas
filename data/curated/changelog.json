@@ -2706,6 +2706,15 @@
         "research-2026-microsoft-october-updates",
         "research-2026-siteguard-server-update-advisory"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「今日の世界」のイベントで、大阪府などの都道府県が公開したデータの公開元が、番号ではなく名前で出るようにした。オーストラリアの詐欺の注意喚起（Scamwatch）の見出しは、自動では受け取れなかったため止めた",
+        "en": "Events published by prefectures now show the prefecture’s name instead of a code. Scamwatch (Australia) headlines were stopped because they could not be received automatically"
+      },
+      "ids": []
     }
   ]
 }

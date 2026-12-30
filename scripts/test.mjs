@@ -2350,6 +2350,9 @@ test('今日の世界：各地のイベントは、自治体の公式のリン�
   assert.equal(readEvent({ ...base, municipalityName: '北九州市' }, '2026-12-25').org, '北九州市');
   assert.equal(readEvent({ ...base, municipalityName: '' }, '2026-12-25').org, '福岡県');
   assert.equal(readEvent({ ...base, municipalityName: '<b>x</b>' }, '2026-12-25').org, '');
+  // 都道府県が公開したもの（番号の3〜5けた目が 000）は、名前の書き方によらず都道府県の名前。前回の分を使うときも同じ
+  assert.equal(readEvent({ ...base, municipalityCode: '270008', municipalityName: '大阪府' }, '2026-12-25').org, '大阪府');
+  assert.equal(cleanEvents([{ ...readEvent({ ...base, municipalityCode: '270008' }, '2026-12-25'), org: '' }], '2026-12-25')[0].org, '大阪府');
   assert.equal(cleanEvents([{ ...e, org: 'https://example.com' }], '2026-12-25')[0].org, '');
   assert.deepEqual(cleanEvents([{ ...e, pref: 99 }, null, { ...e, to: '2020-01-01' }], '2026-12-25'), []);
 });
