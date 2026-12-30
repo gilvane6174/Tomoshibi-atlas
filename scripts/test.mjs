@@ -109,8 +109,8 @@ test('WHO: 不正なURL断片・HTML・不可視文字・未来日・古すぎ�
   assert.equal(normalizeDon({ Title: 'X', PublicationDate: '2026-10-01', UrlName: '../../evil' }, NOW), null);
   assert.equal(normalizeDon({ Title: 'X', PublicationDate: '2031-01-01', UrlName: 'a-b-c' }, NOW), null);
   assert.equal(normalizeDon({ Title: 'X', PublicationDate: '2024-01-01', UrlName: 'a-b-c' }, NOW), null); // 補充の上限（2年）より古い
-  const it = normalizeDon({ Title: 'Cholera‮ <img src=x onerror=alert(1)> – Peru', PublicationDate: '2026-10-01', UrlName: 'abc-1' }, NOW);
-  assert.ok(!/[<>‮]/.test(it.title.original));
+  const it = normalizeDon({ Title: 'Cholera\u202E <img src=x onerror=alert(1)> – Peru', PublicationDate: '2026-10-01', UrlName: 'abc-1' }, NOW);
+  assert.ok(!/[<>\u202E]/.test(it.title.original));
 });
 
 test('KEV: 補充の上限（1年）以内のみ、ランサムウェアKnownは major、場所は発表機関の所在国', () => {
@@ -318,7 +318,7 @@ test('以前の情報：続報の対象国が古い項目の国をすべて含�
 });
 
 test('不可視文字の除去', () => {
-  assert.equal(cleanText('a​b\u0000c', 10), 'a b c');
+  assert.equal(cleanText('a\u200bb\u0000c', 10), 'a b c');
 });
 
 test('地図データ：外周は時計回り・穴は反時計回り（逆向きだと地球全体を覆い、現在地の判定が狂う）', () => {
@@ -687,6 +687,35 @@ slowTest('検査の回避・ワーム関連：skip-checks などを見つけ、c
     assert.notEqual((await run()).status, 0, 'PR 側のコードの手順に success() が無いのを拒否していない');
     writeFileSync(wf, orig);
     assert.equal((await run()).status, 0);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+slowTest('見えない文字にプログラムを隠す手口：check-repo が、どの種類のファイルでも止め、正当な使い方は通す', async () => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const tmp = mkdtempSync(join(tmpdir(), 'ta-hidden-'));
+  try {
+    cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/](\.git|_site|node_modules)([\\/]|$)/.test(src) });
+    const run = () => spawnAsync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { env: { ...process.env, TA_TARGET_ROOT: tmp }, encoding: 'utf8' });
+    const add = async (f, text) => { const p = join(tmp, f), orig = readFileSync(p); writeFileSync(p, orig + text); const r = await run(); writeFileSync(p, orig); return r; };
+    assert.equal((await run()).status, 0, '何も足さないときに止まった');
+    const many = (a) => Array.from({ length: 64 }, (_, i) => String.fromCodePoint(a + (i % 16))).join('');
+    for (const [f, text] of [['site/js/back.js', '\n// ' + many(0xfe00)], ['scripts/build.mjs', '\n// ' + many(0xe0100)], ['site/museum/museum-ui.css', '/* ' + many(0xe000) + ' */'], ['.github/workflows/deploy.yml', '# \u200b\n'], ['README.md', '\u202e'], ['site/about.html', '<!-- \u2060\u2060 -->'], ['LICENSE', '\u3164']]) {
+      const r = await add(f, text);
+      assert.notEqual(r.status, 0, `${f} の見えない文字を見逃した`);
+      assert.match(r.stderr, /目に見えない文字が\d+個ある/);
+    }
+    for (const ok of ['<!-- a\u2060b -->', '<!-- 絵文字 \u{1F338}・全角の空白\u3000 -->']) assert.equal((await add('site/about.html', ok)).status, 0, '正当な文字を止めた');
+    const ev = 'ev' + 'al', fn = 'Func' + 'tion';
+    for (const [f, text] of [['scripts/lib/history.mjs', `\n${ev}('1');`], ['scripts/build.mjs', `\nnew ${fn}('1')();`], ['scripts/build.mjs', `\n(0, ${ev})('1');`], ['scripts/note.mjs', '\nawait im' + 'port(x);'], ['scripts/test.mjs', `\nnew ${fn}('1')();`], ['site/museum/museum-ui.css', '']]) {
+      const r = await add(f, text);
+      if (!text) { assert.equal(r.status, 0); continue; }
+      assert.notEqual(r.status, 0, `${f} の「${text.trim()}」を見逃した`);
+      assert.match(r.stderr, /動かす書き方が、決めた数/);
+    }
+    writeFileSync(join(tmp, 'docs/x.md'), Buffer.from([0x41, 0xff, 0xfe]));
+    assert.match((await run()).stderr, /文字のファイル（UTF-8）として読めない/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
