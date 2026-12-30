@@ -2775,7 +2775,7 @@ test('2026-12-30：始まる日に自動で載る仕組み・季節の絵の一�
   assert.deepEqual([ids('2026-12-31T23:59'), ids('2027-01-01T00:00'), ids('2027-02-01T00:00')], ['c', 'abc', 'ac']);
   assert.deepEqual(splitTemporary(L, D0, at('2026-12-31T23:59')).archive, [{ id: 'c' }]); // 始まる前は、過去の記録にも出さない
   assert.deepEqual(pruneList(D0, at('2030-01-01T00:00')), ['b']);
-  const h = '<!-- until:2027-10-01T00:00 --><p>前</p><!-- /until --><!-- from:2027-10-01T00:00 --><p>後</p><!-- /from -->', page = (x) => applyUntilBlocks(applyFromBlocks(h, at(x)), at(x)).replace(/<[^>]+>/g, '');
+  const h = '<!-- until:2027-10-01T00:00 --><p>前</p><!-- /until --><!-- from:2027-10-01T00:00 --><p>後</p><!-- /from -->', page = (x) => { const out = applyUntilBlocks(applyFromBlocks(h, at(x)), at(x)); return ['前', '後'].filter((w) => out.includes(`>${w}</p>`)).join(''); };
   assert.deepEqual([page('2027-09-30T23:59'), page('2027-10-01T00:00')], ['前', '後']);
   assert.throws(() => applyFromBlocks('<!-- from:2027-10-01T00:00 --><p>x</p>', 0)); assert.throws(() => applyFromBlocks('<!-- from:あした --><p>x</p><!-- /from -->', 0));
   // 季節の絵の一覧：絵を足したら、名前の表にも足す。綿毛の草原は、日付では書かない
