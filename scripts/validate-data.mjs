@@ -658,7 +658,7 @@ export function validateHealthGuide(rel = 'data/curated/health-guide.json') {
 
 // 探したが、いまは載せていないもの（data/directory/not-listed.json）。2026-12 追加。
 // 公開の画面には理由の種類に応じた決まった文だけを出すので、ここでは形と言葉の長さ・見えない文字を調べる
-export const NOT_LISTED_REASONS = ['safety', 'unverified', 'policy', 'notfound'];
+export const NOT_LISTED_REASONS = ['safety', 'unverified', 'policy', 'notfound', 'autofetch', 'contact'];
 // 何の日（今日の世界）：毎年同じ日のものだけ。3つの言葉がそろい、ひらがなの欄に漢字が無いこと
 // 期間限定の表示の一覧（終わりの日時を過ぎると自動で消える。scripts/lib/temporary.mjs）
 export function checkTemporary() {

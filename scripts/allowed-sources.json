@@ -33,8 +33,8 @@
     },
     {
       "host": "www.digital.go.jp",
-      "path": "^/press/20261225_01$",
-      "label": "デジタル庁（2026-12-25 の報道発表1ページだけ。2026-12-26 運用者の決定）"
+      "path": "^/press/(?:20261225|20261228)_01$",
+      "label": "デジタル庁（2026-12-25 と 12-28 の報道発表2ページだけ。2026-12-29 運用者の決定）"
     },
     {
       "host": "jihs.go.jp",
@@ -173,7 +173,7 @@
     },
     {
       "host": "data.worldbank.org",
-      "path": "^/indicator/[A-Z0-9.]+$",
+      "path": "^/indicator/[A-Za-z0-9._]+$",
       "label": "世界銀行のデータ（指標の説明ページだけ）"
     },
     {
@@ -230,6 +230,11 @@
     {
       "host": "www.ftc.gov",
       "label": "米国連邦取引委員会（FTC）"
+    },
+    {
+      "host": "www.scamwatch.gov.au",
+      "path": "^/about-us/news-and-alerts/[a-z0-9-]+/?$",
+      "label": "オーストラリア競争・消費者委員会（ACCC）の詐欺の注意喚起 Scamwatch のお知らせだけ（2026-12-28 運用者の依頼で追加）"
     },
     {
       "host": "www.caa.go.jp",
@@ -470,6 +475,31 @@
     {
       "host": "digital-strategy.ec.europa.eu",
       "label": "欧州委員会 デジタル戦略（EUのAI規則の公式説明）（2026-12-13 運営者が追加を承認）"
+    },
+    {
+      "host": "www.nta.go.jp",
+      "path": "^/(?:files/000047979\\.pdf|taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage\\.htm)$",
+      "label": "国税庁（2026-12-25 の知らせと、消費税率引下げの特設サイトの2ページだけ。2026-12-29 運用者の決定）"
+    },
+    {
+      "host": "services.digital.go.jp",
+      "path": "^/mynaportal/news/88492d419c2a902c4f27f$",
+      "label": "デジタル庁（マイナポータルをかたる偽メールの注意1ページだけ。2026-12-29 運用者の決定）"
+    },
+    {
+      "host": "www.city.kumamoto.jp",
+      "path": "^/kiji00372104/index\\.html$",
+      "label": "熊本市（令和8年熊本地震の応急修理1ページだけ。2026-12-29 運用者の決定）"
+    },
+    {
+      "host": "www.fukushi-kumamoto.or.jp",
+      "path": "^/kvc/$",
+      "label": "熊本県社会福祉協議会（災害ボランティア情報1ページだけ。2026-12-29 運用者の決定）"
+    },
+    {
+      "host": "data.worldbank.org",
+      "path": "^/indicator/[A-Z0-9.]+$",
+      "label": "世界銀行のデータ（指標の説明ページだけ）"
     }
   ],
   "_directoryNote": "国・分野別の相談先リンク集（data/directory/links.json）に載せてよいURLの許可リスト。追加・削除は運用者の個別承認が必要。",
@@ -3168,6 +3198,10 @@
     {
       "host": "www.j-poison-ic.jp",
       "label": "日本中毒情報センター（公益財団法人）"
+    },
+    {
+      "host": "www.moj.go.jp",
+      "label": "法務省"
     }
   ],
   "fetchEndpoints": {
@@ -3205,7 +3239,7 @@
     "iloHours": "https://sdmx.ilo.org/rest/data/ILO,DF_HOW_TEMP_SEX_NB/.A.HOW_TEMP_NB.SEX_T?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
     "iloSocProt": "https://sdmx.ilo.org/rest/data/ILO,DF_SDG_0131_SEX_SOC_RT/.A.SDG_0131_RT.SEX_T.SOC_CONTIG_TOTAL?startPeriod=2014&lastNObservations=1&detail=dataonly&format=jsondata",
     "euAiUse": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=EN&indic_is=E_AI_TANY&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K&sinceTimePeriod=2021",
-    "metar": "https://aviationweather.gov/api/data/metar?ids=RJTT,RJCC,RJSS,RJGG,RJOO,RJOA,RJFF,ROAH,RKSS,ZBAA,WSSS,VIDP,OMDB,HECA,HKJK,EGLL,LFPG,EDDB,KJFK,KLAX,SBGR,YSSY,NZAA,PHNL,YMML,YBBN,YPPH,NZWN,KORD,KDEN,KMIA,KSEA,PANC,EGPH,EDDM,RKPK,VABB,SBBR,LFML,CYUL,NZCH&format=json",
+    "metar": "https://aviationweather.gov/api/data/metar?ids=RJTT,RJCC,RJSS,RJGG,RJOO,RJOA,RJFF,ROAH,RKSS,ZBAA,WSSS,VIDP,OMDB,HECA,HKJK,EGLL,LFPG,EDDB,KJFK,KLAX,KSFO,KBOS,SBGR,YSSY,NZAA,PHNL,YMML,YBBN,YPPH,NZWN,KORD,KDEN,KMIA,KSEA,PANC,EGPH,EDDM,RKPK,VABB,SBBR,LFML,CYUL,NZCH&format=json",
     "metarMore": "https://aviationweather.gov/api/data/metar?ids=CYYZ,CYVR,MMMX,SAEZ,SCEL,SKBO,SPJC,LEMD,LPPT,LIRF,EHAM,EBBR,LSZH,LOWW,EKCH,ENGM,ESSA,EFHK,EIDW,EPWA,LKPR,LHBP,LROP,LGAV,LTFM,UUEE,OERK,LLBG,OJAI,OTHH,OPKC,VGHS,VCBI,VNKT,VTBS,VVNB,VVTS,WMKK,WIII,RPLL,RCTP,VHHH,ZSPD,ZMCK,FAOR,DNMM,DGAA,HAAB,GMMN&format=json",
     "owidArticles": "https://ourworldindata.org/atom.xml",
     "owidInsights": "https://ourworldindata.org/atom-data-insights.xml",
@@ -3216,7 +3250,12 @@
     "whoNewsDays": "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=60",
     "jmaRegular": "https://www.data.jma.go.jp/developer/xml/feed/regular_l.xml",
     "bodikEvents": "https://wapi.bodik.jp/event?select_type=data&maxResults=100",
-    "metNorway": "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+    "metNorway": "https://api.met.no/weatherapi/locationforecast/2.0/compact",
+    "scamwatchNews": "https://www.scamwatch.gov.au/rss/news-feed.xml",
+    "futurityNews": "https://www.futurity.org/feed/",
+    "wbSocProt": "https://api.worldbank.org/v2/country/all/indicator/per_allsp.cov_pop_tot?format=json&mrnev=1&per_page=400",
+    "euMinWage": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?lang=EN&currency=PPS&sinceTimePeriod=2024",
+    "euHours": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_ewhan2?lang=EN&nace_r2=TOTAL&wstatus=EMP&worktime=TOTAL&age=Y15-64&sex=T&unit=HR&sinceTimePeriod=2023"
   },
   "_fetchPatternsNote": "fetchEndpoints の決まった URL のほかに、形を決めて取りに行ってよい URL（正規表現。https・? や # なし）。jmaQuakeDetail：気象庁の防災情報XMLの個別の電文のうち「震源・震度に関する情報」（VXSE53）だけ。長期フィード eqvol_l.xml の項目のリンクから取る（scripts/fetch-jma-quake.mjs。2026-12-10 運用者の決定）。jmaForecastDetail：同じ仕組みの「府県天気予報（Ｒ１）」（VPFD51）と「府県週間天気予報」（VPFW50）だけ。長期フィード regular_l.xml の項目のリンクから取る（scripts/fetch-jma-forecast.mjs。2026-12-25 運用者の依頼）",
   "fetchPatterns": {
@@ -3556,6 +3595,8 @@
     {
       "url": "https://ourworldindata.org/faqs",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html",
         "about.html",
@@ -3564,18 +3605,10 @@
       "label": "Our World in Data（非営利。利用条件 CC BY 4.0 の案内。今日の世界の出典）"
     },
     {
-      "url": "https://www.scidev.net/global/content/media.html",
-      "pages": [
-        "today.html",
-        "today.en.html",
-        "about.html",
-        "about.en.html"
-      ],
-      "label": "SciDev.Net（非営利の科学ニュース。利用条件 CC BY 2.0 の案内。今日の世界の出典）"
-    },
-    {
       "url": "https://creativecommons.org/licenses/by/4.0/",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html",
         "about.html",
@@ -3586,6 +3619,8 @@
     {
       "url": "https://creativecommons.org/licenses/by/2.0/",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html",
         "about.html",
@@ -3638,6 +3673,8 @@
     {
       "url": "https://aviationweather.gov/data/metar/",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html"
       ],
@@ -3646,6 +3683,8 @@
     {
       "url": "https://www.weather.gov/disclaimer",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html",
         "about.html",
@@ -3664,6 +3703,8 @@
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html"
       ],
@@ -3680,6 +3721,8 @@
     {
       "url": "https://www.unic.or.jp/activities/international_observances/days/",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html"
       ],
@@ -3863,6 +3906,7 @@
     {
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "pages": [
+        "sources.en.html",
         "about.en.html"
       ],
       "label": "CC BY-NC-SA 4.0"
@@ -3870,6 +3914,7 @@
     {
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja",
       "pages": [
+        "sources.html",
         "about.html"
       ],
       "label": "CC BY-NC-SA 4.0（日本語）"
@@ -3877,18 +3922,12 @@
     {
       "url": "https://github.com/cisagov/kev-data",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "about.html",
         "about.en.html"
       ],
       "label": "CISA KEV の公式の配布（予備の取得先）"
-    },
-    {
-      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-      "pages": [
-        "about.html",
-        "about.en.html"
-      ],
-      "label": "NASA の利用条件"
     },
     {
       "url": "https://ofuse.me/yoshiokayutaka",
@@ -5251,6 +5290,14 @@
       "label": "全国健康保険協会（協会けんぽ）「よくあるご質問（給付）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 に追加。2026-12-18 運用者が承認）"
     },
     {
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/burial_charges/",
+      "pages": [
+        "hidden-support.en.html",
+        "hidden-support.html"
+      ],
+      "label": "全国健康保険協会（協会けんぽ）「埋葬料（費）」（知らないと受けられない支援の埋葬料。公的な医療保険の保険者。2026-12-18 に運用者が承認した同じ公式サイトの「よくあるご質問」から、2026-12-30 に、金額と申請先が載っているページへ差し替え）"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/security/personal_info.html",
       "pages": [
         "crime-prevention.en.html",
@@ -5491,6 +5538,8 @@
     {
       "url": "https://xml.kishou.go.jp/xmlpull.html",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html"
       ],
@@ -5499,6 +5548,8 @@
     {
       "url": "https://www.bodik.jp/project/bodik-api/bodik-api-info/",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "about.en.html",
         "about.html",
         "today.en.html",
@@ -5509,20 +5560,22 @@
     {
       "url": "https://www.nao.ac.jp/astro/sky/",
       "pages": [
-        "today.html",
-        "today.en.html",
         "js/today-extra.js",
         "midnight-harbor.html",
-        "midnight-harbor.en.html"
+        "midnight-harbor.en.html",
+        "sources.html",
+        "sources.en.html",
+        "today.html",
+        "today.en.html"
       ],
       "label": "国立天文台 ほしぞら情報（今日の世界。2026-12-25 運用者の依頼）"
     },
     {
       "url": "https://soramame.env.go.jp/",
       "pages": [
+        "js/today-extra.js",
         "today.html",
-        "today.en.html",
-        "js/today-extra.js"
+        "today.en.html"
       ],
       "label": "環境省 そらまめくん（今日の世界。2026-12-25 運用者の依頼）"
     },
@@ -5553,6 +5606,8 @@
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FBCB7BDBDC6F3B8F5.html",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html"
       ],
@@ -5561,6 +5616,8 @@
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC0.html",
       "pages": [
+        "sources.html",
+        "sources.en.html",
         "today.html",
         "today.en.html"
       ],
@@ -5762,6 +5819,799 @@
         "museum/starlit-walk/index.html"
       ],
       "label": "星空の散歩道の出典「じっとしていても、旅の途中」（公的機関・公立の博物館。2026-12-26 運用者の依頼で追加。原文を開いて確かめた）"
+    },
+    {
+      "url": "https://www.visit-hokkaido.jp/event/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.visit-hokkaido.jp/spot/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/hokkaido",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://aomori-tourism.com/event/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://aomori-tourism.com/spot/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/aomori",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/iwate",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.miyagi-kankou.or.jp/calendar/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.miyagi-kankou.or.jp/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/miyagi",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/akita",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/yamagata",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.tif.ne.jp/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.pref.fukushima.lg.jp/site/portal/tiiki-kanko.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/fukushima",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.ibarakiguide.jp/event.php",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.ibarakiguide.jp/spot.php",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/ibaraki",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/event",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/search",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/tochigi",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/gunma",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/saitama",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://maruchiba.jp/event/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://maruchiba.jp/spot/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/chiba",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/tokyo",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/kanagawa",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/niigata",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.info-toyama.com/events",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.info-toyama.com/attractions",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/toyama",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/ishikawa",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/fukui",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.yamanashi-kankou.jp/search/event.php",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.yamanashi-kankou.jp/search/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/yamanashi",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://db.go-nagano.net/event/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://db.go-nagano.net/go-search/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/nagano",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kankou-gifu.jp/event/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kankou-gifu.jp/spot/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/gifu",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/shizuoka",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/aichi",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/mie",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.biwako-visitors.jp/event/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.biwako-visitors.jp/spot/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/shiga",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kyoto-kankou.or.jp/event",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kyoto-kankou.or.jp/info_search",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/kyoto",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/osaka",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.hyogo-tourism.jp/event/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.hyogo-tourism.jp/spot/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/hyogo",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://yamatoji.nara-kankou.or.jp/003events/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://yamatoji.nara-kankou.or.jp/002kanko/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/nara",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.wakayama-kanko.or.jp/events/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.wakayama-kanko.or.jp/spots/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/wakayama",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/tottori",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/shimane",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.okayama-kanko.jp/event/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.okayama-kanko.jp/spot/index.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/okayama",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://dive-hiroshima.com/events/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://dive-hiroshima.com/explore/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/hiroshima",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/yamaguchi",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.awanavi.jp/event-calendar/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.awanavi.jp/spot",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/tokushima",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.my-kagawa.jp/event",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.my-kagawa.jp/point",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/kagawa",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.iyokannet.jp/event",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.iyokannet.jp/spot",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/ehime",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://kochi-tabi.jp/search_event.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://kochi-tabi.jp/search_spot_sightseeing.html",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/kochi",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/fukuoka",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/saga",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/nagasaki",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/kumamoto",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/oita",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kanko-miyazaki.jp/event",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kanko-miyazaki.jp/spot",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/miyazaki",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kagoshima-kankou.com/event",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.kagoshima-kankou.com/guide",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/kagoshima",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.okinawastory.jp/event/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.okinawastory.jp/spot/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.japan47go.travel/ja/area/okinawa",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "都道府県の公式の観光サイト・日本観光振興協会（今日の世界の地元の入口。2026-12-28 運用者の依頼）"
+    },
+    {
+      "url": "https://www.hrr.mlit.go.jp/hokugi/yukinavi/support/index.html",
+      "pages": [
+        "bousai-pocket.html",
+        "bousai-pocket.en.html"
+      ],
+      "label": "防災・携帯版の出典"
+    },
+    {
+      "url": "https://www.mlit.go.jp/common/001382233.pdf",
+      "pages": [
+        "bousai-pocket.html",
+        "bousai-pocket.en.html"
+      ],
+      "label": "防災・携帯版の出典"
+    },
+    {
+      "url": "https://www.bousai.go.jp/kazan/kouhaitaisaku/pdf/leaflet_01.pdf",
+      "pages": [
+        "bousai-pocket.html",
+        "bousai-pocket.en.html"
+      ],
+      "label": "防災・携帯版の出典"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/map/weekend_madoguchi.html",
+      "pages": [
+        "crime-prevention.html",
+        "crime-prevention.en.html"
+      ],
+      "label": "国民生活センター 土日祝の窓口"
+    },
+    {
+      "url": "https://www.futurity.org/about/",
+      "pages": [
+        "sources.html",
+        "sources.en.html"
+      ],
+      "label": "Futurity（大学の研究ニュース。CC BY 4.0 で再利用できる案内。今日の世界の出典。2026-12-28 運用者の依頼で追加）"
+    },
+    {
+      "url": "https://www.scamwatch.gov.au/about-scamwatch/using-our-website/disclaimer-copyright",
+      "pages": [
+        "sources.html",
+        "sources.en.html"
+      ],
+      "label": "Scamwatch（オーストラリアの公的機関）の利用条件（CC BY 4.0。防犯の見出しの出典。2026-12-28 運用者の依頼で追加）"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "pages": [
+        "compare.html",
+        "compare.en.html"
+      ],
+      "label": "欧州統計局（Eurostat）の利用条件（世界をくらべるの出典。2026-12-28 運用者の依頼で追加）"
+    },
+    {
+      "url": "https://www.scidev.net/global/content/media.html",
+      "pages": [
+        "today.html",
+        "today.en.html",
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "SciDev.Net（非営利の科学ニュース。利用条件 CC BY 2.0 の案内。今日の世界の出典）"
+    },
+    {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "pages": [
+        "about.html",
+        "about.en.html"
+      ],
+      "label": "NASA の利用条件"
+    },
+    {
+      "url": "https://www.my.emb-japan.go.jp/files/100795892.pdf",
+      "pages": [
+        "country-help.html",
+        "country-help.en.html"
+      ],
+      "label": "在マレーシア日本国大使館「安全の手引き」2026年版（緊急の番号の出典）"
+    },
+    {
+      "url": "https://www.digital.go.jp/press/20261228_01",
+      "pages": [
+        "hidden-support.html",
+        "hidden-support.en.html"
+      ],
+      "label": "デジタル庁 2026-12-28 の報道発表（マイナポータル停止と期限）"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/",
+      "pages": [
+        "hidden-support.en.html",
+        "hidden-support.html",
+        "life-restart.en.html",
+        "life-restart.html"
+      ],
+      "label": "全国健康保険協会（協会けんぽ）のトップページ（傷病手当金・埋葬料の出典。リンクはトップページへ、という同協会の決まりに合わせ、2026-12-30 に個別のページから差し替え）"
+    },
+    {
+      "url": "https://www.info-toyama.com/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "富山県の公式観光サイト「とやま観光ナビ」のトップページ（リンクの決まりに合わせ、2026-12-30 に個別のページから差し替え）"
+    },
+    {
+      "url": "https://www.biwako-visitors.jp/",
+      "pages": [
+        "js/local-links.js"
+      ],
+      "label": "滋賀県の公式観光サイトのトップページ（リンクの決まりに合わせ、2026-12-30 に個別のページから差し替え）"
     }
   ],
   "_securityLogNote": "このサイトの安全対策の記録（data/curated/security-log.json）の出典に限って使ってよいホスト（完全一致・サブドメインを含めない）。製品の開発元の公式の発表だけ。民間のセキュリティ企業・報道は名前だけを書き、リンクしない。手動掲載（entries.json）やリンク集には使えない。",
