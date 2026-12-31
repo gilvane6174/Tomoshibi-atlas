@@ -3,9 +3,9 @@
 // ・「だれかが見ています」のような、確かめられない人数や数字は出さない。書くのは、その時刻なら、ふつうにありそうな暮らしのことだけ
 // ・文章は、権利の切れた作品だけ（作者の没年と、はじめて世に出た年を確かめた）。青空文庫の公開ファイルから、文字づかいを変えずにのせ、出典と図書カードへのリンクを付ける
 const EN = typeof document !== 'undefined' && document.documentElement.lang === 'en';
-const el = (t, c, ...k) => { const n = document.createElement(t); if (c) n.className = c; n.append(...k); return n; };
+export const el = (t, c, ...k) => { const n = document.createElement(t); if (c) n.className = c; n.append(...k); return n; };
 // [ふつうの文, ひらがなの文, 英語]。ひらがなの切り替えは、ページの決まり（kana-std・kana-alt）にまかせる
-const say = ([ja, kana, en]) => { if (EN) return document.createTextNode(en); const f = document.createDocumentFragment(); f.append(el('span', 'kana-std', ja), el('span', 'kana-alt', kana)); return f; };
+export const say = ([ja, kana, en]) => { if (EN) return document.createTextNode(en); const f = document.createDocumentFragment(); f.append(el('span', 'kana-std', ja), el('span', 'kana-alt', kana)); return f; };
 
 // ---- 今、世界のどこかでは ----
 export const CITIES = [

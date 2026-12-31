@@ -205,6 +205,7 @@ body.today .tx-top { padding-top: 26px; }
 .tx-card .k { font-size: 12.5px; line-height: 1.6; color: var(--td-gold); }
 .tx-card b { display: flex; align-items: center; gap: 8px; min-height: 34px; font: 400 19px/1.45 var(--td-serif); overflow-wrap: anywhere; text-wrap: balance; }
 .tx-card .s { font-size: 12.5px; line-height: 1.6; color: var(--td-dim); word-break: normal; word-break: auto-phrase; overflow-wrap: break-word; }
+.kana-on .tx-card .s { word-break: keep-all; overflow-wrap: anywhere; }
 .tx-ico { flex: none; width: 44px; height: 33px; }
 .tx-pick { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; margin: 14px 0 0; } .tx-pick .td-place { margin: 0; } .tx-pick .td-btn { display: inline-block; align-content: center; min-height: 42px; cursor: pointer; font: inherit; font-size: 14px; } .tx-pick .td-btn:disabled, .tx-pick select:disabled { opacity: .6; cursor: default; } #txHereMsg:empty { display: none; }
 .tx-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
