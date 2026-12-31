@@ -1809,6 +1809,7 @@ html.light .doc-wrap .page-toc a:hover, html.light .doc-wrap .page-toc a:focus-v
   body.doc .doc-top .brand-name { overflow: visible; white-space: normal; width: min-content; font-size: 13.5px; line-height: 1.2; letter-spacing: .02em; }
 }
 @media (min-width: 351px) and (max-width: 374px) { body.doc:is(.kana-on, :has(.kana-on)) .doc-top { gap: 5px; } body.doc:is(.kana-on, :has(.kana-on)) .doc-top :is(.brand, .doc-tools) { gap: 4px; } body.doc:is(.kana-on, :has(.kana-on)) .doc-top .doc-tools > * { padding-left: 8px; padding-right: 8px; } } /* ひらがなの「あかるく」が長い分 */
+@media (min-width: 440px) and (max-width: 560px) { body.doc:is(.kana-on, :has(.kana-on)) .doc-top .tb-long { display: none; } body.doc:is(.kana-on, :has(.kana-on)) .doc-top .tb-short { display: inline; } } /* 大きめの画面でも、ひらがなの長い文字がサイトの名前に重ならないように */
 @media (max-width: 350px) { body.doc .doc-top { gap: 4px; } body.doc .doc-top .brand { gap: 4px; } body.doc .doc-top .brand-name { font-size: 12px; } .app-back.icon-btn { min-width: 40px; padding: 4px 6px; } }
 /* 電話のボタンと目次のボタン：横並び（flex）のままだと、文末をまとめる .nb と前の文字が別の箱に割れるので、ふつうの文として中央にそろえる */
 .er-tel { margin-block: 3px; }
