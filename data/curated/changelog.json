@@ -2762,6 +2762,15 @@
       "ids": [
         "disaster-2026-jpn-new-year-heavy-snow"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「ひらがなで よむ」のとき、画面の幅によって、上のバーのサイトの名前とボタンが重なっていたのを直した",
+        "en": "Fixed the site name overlapping a button in the top bar at some screen widths with the hiragana display on"
+      },
+      "ids": []
     }
   ]
 }
