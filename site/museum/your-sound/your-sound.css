@@ -155,6 +155,7 @@ body.ys-text-open #lyric, body.ys-text-open #spoken { opacity: 0.25; }
 
 /* スマホ：始める前の画面では、うしろの題字と移動の文字が重なるので隠す（始めると出る。縦向きは 2026-12-25 に追加） */
 @media (max-width: 720px), (orientation: landscape) and (max-height: 500px) { body:has(#start:not([hidden])) :is(.st-title, .st-nav) { visibility: hidden; } }
+body:has(#start:not([hidden])) .st-title { visibility: hidden; } /* 大きい画面でも、まん中の題と同じ題が後ろで重ならないように */
 /* 始まりの画面は、選ぶ所が全部そろってから出す（途中の小さい枠が一瞬見えないように）。
    読み込みが途中で止まったときは8秒後に、JavaScript が無いときはすぐに出す */
 #start:not(.ready) .ys-card { visibility: hidden; animation: ys-late 0s linear 8s forwards; }

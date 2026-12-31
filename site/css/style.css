@@ -1572,9 +1572,12 @@ body.cosmic .statusbar a, body.cosmic .statusbar #status-text { color: #e6ebff; 
 /* 都道府県の電話の表は、長い文の列だけを縮めて、右の「こども」の列を画面の中に残す */
 .kana-on #er-lines .er-table :is(td, th:nth-child(2)), .kana-on #er-lines .er-table :is(td, th:nth-child(2)) :is(span, a, b, .kana-alt) { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .kana-on #er-lines .er-table :is(th, td) { padding-inline: 5px; letter-spacing: 0; } .kana-on #er-lines .er-table thead th { font-size: 12px; } }
-.ch-table td { box-sizing: content-box; min-width: 3.6em; } /* 「112 ・ 999」が3行に割れないように */
-@media (max-width: 360px) { .ch-table td { min-width: 3.5em; padding-inline: 2px; } @media (max-width: 340px) { .ch-table td { min-width: 0; } } .er-table.ch-table tbody th > a :is(.kana-alt, .kana-std) { overflow-wrap: anywhere; } }
-.kana-on .ch-table thead th { padding-inline: 3px; font-size: 12px; letter-spacing: 0; }
+/* 国ごとの番号の表：4つとも同じ幅・同じ列の位置にそろえる（.doc-wrap table の display: block のままだと、中身の量で幅が変わり、列の指定が効かない） */
+.doc-wrap .er-table.ch-table { display: table; }
+.er-table.ch-table :is(th, td) { padding-inline: 6px 4px; }
+.kana-on .ch-table :is(th, td):first-child { width: 40%; }
+:is(.kana-on, :lang(en)) .ch-table thead th { padding-right: 0; font-size: 12px; letter-spacing: 0; }
+@media (max-width: 360px) { .er-table.ch-table :is(th, td) { padding-inline: 2px; } .ch-table :is(th, td):first-child { width: 40%; } .er-table.ch-table tbody th > a :is(.kana-alt, .kana-std) { overflow-wrap: anywhere; } }
 /* 上のバーのサイトの名前は、いつも「Tomoshibi／Atlas」の2行まで（ひらがな用の折り返しを受けると、1文字ずつ縦に割れる） */
 body .brand .brand-name { word-break: normal; overflow-wrap: normal; }
 @media print {

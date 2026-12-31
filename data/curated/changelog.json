@@ -2738,7 +2738,7 @@
       "date": "2026-12-31",
       "by": "ai-curator",
       "summary": {
-        "ja": "「ひらがなで よむ」を押したときに、上のバーのサイトの名前が縦に1文字ずつ割れるページがあったのを直した。「国ごとの緊急の番号」「急な病気・けが」の表、「今日の世界」、最初のお知らせでも、ことばが途中で割れないようにした。ひらがなの日付の「24か」は「にじゅうよっか」と書く",
+        "ja": "「ひらがなで よむ」を押したときに、上のバーのサイトの名前が縦に1文字ずつ割れるページがあったのを直した。「国ごとの緊急の番号」「急な病気・けが」の表、「今日の世界」、最初のお知らせでも、ことばが途中で割れないようにした。ひらがなの日付の「24か」は「にじゅうよっか」と書く。国ごとの番号の表は、どの地域も同じ幅と列にそろえた",
         "en": "Fixed the site name breaking into single letters in the top bar with the hiragana display on. Words no longer split in tables and notices, and the 14th and 24th are now spelled out"
       },
       "ids": []
@@ -2751,6 +2751,17 @@
         "en": "Added “Today’s reading” to Today’s World: one work a day from Aozora Bunko, with its title, author, a one-line introduction and a link to read it (40 works, in Japanese)"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-31",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "年明けの大雪と大荒れの見通しを、気象庁の12月31日朝の発表に合わせて書き直した",
+        "en": "Updated the New Year storm and heavy snow outlook to match the Japan Meteorological Agency’s announcement on the morning of December 31"
+      },
+      "ids": [
+        "disaster-2026-jpn-new-year-heavy-snow"
+      ]
     }
   ]
 }
