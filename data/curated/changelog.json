@@ -2771,6 +2771,15 @@
         "en": "Fixed the site name overlapping a button in the top bar at some screen widths with the hiragana display on"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-31",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "「セキュリティ対策」の記録に、目に見えない文字を使う手口への備えと、12月31日の全体点検を足した",
+        "en": "Added two entries to the security record: defences against code hidden in invisible characters, and the full review on December 31"
+      },
+      "ids": []
     }
   ]
 }
