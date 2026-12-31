@@ -373,6 +373,46 @@
           "name": "Eclipse Adoptium の発表（2026年12月24・25日）と、セキュリティ企業の調査。リンクは載せていません"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "fix",
+      "status": "done",
+      "title": {
+        "ja": "目に見えない文字にプログラムを隠す手口（GlassWorm）に備えて、検査を強くした",
+        "en": "Stronger checks against code hidden in invisible characters (GlassWorm)"
+      },
+      "summary": {
+        "ja": "画面に出ない特別な文字の中に悪いプログラムを隠す手口が、2025年10月に見つかり、2026年3月には、公開のプログラム置き場150か所以上で被害が確かめられた。目で見ても、空白にしか見えない。",
+        "en": "A method of hiding harmful code inside characters that do not show on screen was found in October 2025. In March 2026, more than 150 public code repositories were confirmed to be affected. To the eye, the code looks like blank space."
+      },
+      "impact": {
+        "ja": "このサイトの全部のファイルを調べ、この手口の跡は見つからなかった。プログラム・ページ・文書に見えない文字が混ざったときや、文字列をプログラムとして動かす書き方が増えたときは、公開の前の検査で止まるようにした。",
+        "en": "We checked every file of this site and found no trace of it. Checks before publishing now stop any file that contains invisible characters, and any added code that runs text as a program."
+      },
+      "sources": [
+        {
+          "name": "セキュリティ企業 Aikido Security の調査（2026年3月13日）。リンクは載せていません"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "audit",
+      "status": "done",
+      "title": {
+        "ja": "公開の前とあとの全体点検（12月31日）",
+        "en": "Review before and after publishing (31 December)"
+      },
+      "summary": {
+        "ja": "全部のページの表示と動き、外部への通信、個人情報・秘密情報・隠れた文字・画像に付いた情報を調べた。公開したあと、公開中のファイルと過去の変更の記録にも、個人情報や秘密情報が無いかを確かめた。点検はAIが行ったもので、独立した監査ではない。",
+        "en": "We checked how every page displays and works, outside connections, personal data, secrets, hidden characters and image metadata. After publishing, we also checked the public files and the history of past changes for personal data and secrets. The check was done by AI and is not an independent audit."
+      },
+      "impact": {
+        "ja": "個人情報や秘密情報がもれた跡は見つからなかった。表示の乱れをいくつか見つけて直した。確かめた範囲では、見る人の安全に関わる問題は見つかっていない。",
+        "en": "We found no sign of leaked personal data or secrets. Several display problems were found and fixed. As far as we checked, we found no issue affecting visitors' safety."
+      },
+      "sources": []
     }
   ]
 }
