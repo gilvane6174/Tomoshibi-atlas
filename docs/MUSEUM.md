@@ -167,6 +167,7 @@ site/museum/
 | 歌詞の字幕 | 3つのMV | `soft-cage/soft-cage-lyrics.js`・`your-sound/song-tl.js`・`bright-future/bright-future.js` の `LYR` |
 | 夜の港（美術館の外） | 手紙・飲みもののひとこと | `site/midnight-harbor.html`・`midnight-harbor.en.html` |
 | 夜の港・今日の世界 | 時刻のひとこと・夜に読む詩 | `site/js/night.js` の `HOURS`・`READINGS`（詩は、作者の権利が切れたものだけ） |
+| 今日の世界 | 今日の読書のすすめ（作品・紹介文） | `site/js/day-book.js` の `WORKS`（権利の切れた作品だけ。足すときは、同じ URL を先に `scripts/allowed-sources.json` へ） |
 
 書かないもの：特定の人や団体・実在の事件を思わせる言葉、死や自分を傷つけることを思わせる言葉、ほかの人の歌詞や詩、個人情報。
 

@@ -18,7 +18,7 @@ const ymd = (d, tz = JST) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, ye
 const dayNo = (s) => Math.round(Date.parse(s + 'T00:00:00Z') / DAY); // 「年-月-日」を通し番号に
 const isoAt = (n) => new Date(n * DAY).toISOString().slice(0, 10);
 const HM = EN ? { hour: 'numeric', minute: '2-digit', hour12: true } : { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
-const KD = { 1: 'ついたち', 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか', 10: 'とおか', 14: '14か', 20: 'はつか', 24: '24か' }, kd = (n) => KD[n] || `${n}にち`; // 日付の読み
+const KD = { 1: 'ついたち', 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか', 10: 'とおか', 14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか' }, kd = (n) => KD[n] || `${n}にち`; // 日付の読み
 const WD = ['にち', 'げつ', 'か', 'すい', 'もく', 'きん', 'ど'];
 
 // ---- 見ている国・地域：端末の時刻帯から選ぶ。手で変えてもよい（保存しない） ----

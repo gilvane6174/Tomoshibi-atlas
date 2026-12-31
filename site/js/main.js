@@ -1071,6 +1071,7 @@ function setWelcomeMode(mode) {
     l.lang = en ? 'ja' : 'en';
     l.setAttribute('aria-pressed', String(lang === 'en' ? !en : en));
   }
+  d.classList.toggle('dlg-kn', mode === 'kana'); // ひらがなは、ことばの途中で折り返さない（CSS。ほかのお知らせの窓と同じ）
   d.dataset.mode = mode; // ページ全体の「ひらがな表示」（.kana-on）とは別に持つ
 }
 async function toggleWelcomeLang() {

@@ -45,7 +45,7 @@ export const NAMES = [
   ['moon', '中秋の名月', 'ちゅうしゅうの めいげつ', 'Harvest moon'],
   ['stars', '七夕', 'たなばた', 'Tanabata, the star festival'],
   ['earthday', '国際マザーアース・デー（地球の日）', 'こくさい マザーアース・デー（ちきゅうの ひ）', 'Earth Day'],
-  ['kindness', '2月14日', '2がつ 14か', 'February 14'],
+  ['kindness', '2月14日', '2がつ じゅうよっか', 'February 14'],
   ['newyear', 'お正月', 'おしょうがつ', 'New Year'],
   ['yearend', '年末', 'ねんまつ', 'Year end'],
   ['christmas', 'クリスマス', 'クリスマス', 'Christmas'],

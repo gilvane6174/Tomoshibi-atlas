@@ -1566,7 +1566,17 @@ body.cosmic .statusbar a, body.cosmic .statusbar #status-text { color: #e6ebff; 
 .site-menu-item[href*="start"].main { border-color: #7fc98f; }
 .pager-print { flex-basis: 100%; grid-column: 1 / -1; text-align: center; font-size: 12.5px; color: var(--text-dim); }
 /* ひらがなは、ことばの途中で折り返さない */
-.kana-on :is(p, li, td, th, h2, h3, time, b, span, a, button) { word-break: keep-all; overflow-wrap: anywhere; }
+.kana-on :is(p, li, dt, dd, td, th, h2, h3, time, b, span, a, button) { word-break: keep-all; overflow-wrap: anywhere; }
+/* 表の中は、anywhere だと列が1文字の幅まで縮んで語が割れるので、列の幅は語の長さで決める */
+.kana-on :is(th, td), .kana-on :is(th, td) :is(span, a, b, .kana-alt) { overflow-wrap: break-word; }
+/* 都道府県の電話の表は、長い文の列だけを縮めて、右の「こども」の列を画面の中に残す */
+.kana-on #er-lines .er-table :is(td, th:nth-child(2)), .kana-on #er-lines .er-table :is(td, th:nth-child(2)) :is(span, a, b, .kana-alt) { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .kana-on #er-lines .er-table :is(th, td) { padding-inline: 5px; letter-spacing: 0; } .kana-on #er-lines .er-table thead th { font-size: 12px; } }
+.ch-table td { box-sizing: content-box; min-width: 3.6em; } /* 「112 ・ 999」が3行に割れないように */
+@media (max-width: 360px) { .ch-table td { min-width: 3.5em; padding-inline: 2px; } @media (max-width: 340px) { .ch-table td { min-width: 0; } } .er-table.ch-table tbody th > a :is(.kana-alt, .kana-std) { overflow-wrap: anywhere; } }
+.kana-on .ch-table thead th { padding-inline: 3px; font-size: 12px; letter-spacing: 0; }
+/* 上のバーのサイトの名前は、いつも「Tomoshibi／Atlas」の2行まで（ひらがな用の折り返しを受けると、1文字ずつ縦に割れる） */
+body .brand .brand-name { word-break: normal; overflow-wrap: normal; }
 @media print {
   html, body, body.doc, body.today, .doc-top, .td-hero { background: #fff !important; }
   .doc-top { position: static !important; }

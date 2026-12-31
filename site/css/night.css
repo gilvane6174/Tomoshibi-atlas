@@ -12,5 +12,11 @@
 .nr-en p { line-height: 1.95; letter-spacing: .01em; } .nr-sub + .nr-text p { font-size: 15px; opacity: .85; }
 .nr-src { margin: 14px 0 0; font-size: 13px; line-height: 1.8; opacity: .85; }
 .nr-src a { color: inherit; text-underline-offset: 4px; }
+/* 今日の読書のすすめ */
+.db-body .nr-title { margin-bottom: 6px; } .db-ja { font-size: 14px; font-weight: 400; opacity: .85; }
+.db-body p { margin: 0; font-size: 15px; line-height: 1.85; } .db-by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.db-kind { padding: 1px 10px; border: 1px solid rgba(140, 150, 170, .55); border-radius: 999px; font-size: 12px; line-height: 1.7; }
+.db-body .db-intro { margin: 10px 0 12px; }
+.db-link { display: inline-block; align-content: center; min-height: 44px; font-size: 15px; text-underline-offset: 5px; }
 @media (max-width: 560px) { .nw-list li { grid-template-columns: 1fr auto; } .nw-list li > span { grid-column: 1 / -1; } .nr-body { padding: 16px 16px 12px; } }
 @media print { .nw-btn { display: none; } }
