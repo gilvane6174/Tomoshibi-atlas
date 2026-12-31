@@ -18,8 +18,12 @@ const SLUG = /^[A-Za-z0-9-]{3,120}$/;
 function splitTitle(title) {
   const m = title.match(/^(.*\S)\s+[–—-]\s+(.+)$/);
   if (m) return { disease: m[1].trim(), place: m[2].trim() };
+  const isPlace = (t) => matchCountryList(t.replace(/\s*&\s*/g, ' and ')) || GLOBAL_WORDS.test(t);
+  // ダッシュの前後に空白が無い見出し（例：「Nipah virus infection-India」）も、後ろが国名として読める場合だけ分ける
+  const d = title.match(/^(.*\S)\s*[–—-]\s*([^–—-]+)$/);
+  if (d && isPlace(d[2].trim())) return { disease: d[1].trim(), place: d[2].trim() };
   const c = title.match(/^(.*\S),\s+([^,]+)$/);
-  if (c && (matchCountryList(c[2].trim().replace(/\s*&\s*/g, ' and ')) || GLOBAL_WORDS.test(c[2]))) return { disease: c[1].trim(), place: c[2].trim() };
+  if (c && isPlace(c[2].trim())) return { disease: c[1].trim(), place: c[2].trim() };
   return { disease: title, place: '' };
 }
 
@@ -73,16 +77,27 @@ export function processDonList(list, now = Date.now()) {
   return items;
 }
 
-export async function fetchOutbreaks() {
-  const base = fetchEndpoints.whoDon;
-  let data;
-  try {
-    data = await fetchJson(`${base}?$orderby=PublicationDate%20desc&$top=100`);
-  } catch {
-    data = await fetchJson(base); // 並べ替え指定に対応していない場合は全件取得して手元で並べる
-  }
+// 応答の形と並びを確かめる。並べ替えの効いていない一覧（古い記事が混ざったもの）は、新しい発表がほとんど抜けるので使わない
+export function checkDonList(data) {
   const list = Array.isArray(data) ? data : Array.isArray(data?.value) ? data.value : null;
   if (!list) throw new Error('WHO DON: unexpected response shape');
-  if (list.length < 5) throw new Error(`WHO DON: too few items (${list.length}) — 異常とみなして公開を中止`);
-  return processDonList(list);
+  if (list.length < 5) throw new Error(`WHO DON: too few items (${list.length}) — 異常とみなして使わない`);
+  const times = list.map((r) => Date.parse(r?.PublicationDate)).filter(Number.isFinite);
+  if (times.some((t, i) => i > 0 && t > times[i - 1])) throw new Error('WHO DON: not sorted by date — 新しい順でないため使わない');
+  return list;
+}
+
+// 使う項目だけを、新しい順に100件もらう（本文は受け取らない）。取れないときは少し待って1回だけやり直し、それでも
+// だめなら失敗にする（build.mjs が前回の内容で公開を続ける）。並べ替えなしの一覧での代用はしない（2026-12-31）
+const QUERY = '?$orderby=PublicationDate%20desc&$top=100&$select=Title,OverrideTitle,UseOverrideTitle,PublicationDate,UrlName';
+export async function fetchOutbreaks({ get = fetchJson, waitMs = 5000, now = Date.now() } = {}) {
+  const url = fetchEndpoints.whoDon + QUERY;
+  let list;
+  try {
+    list = checkDonList(await get(url));
+  } catch {
+    await new Promise((r) => setTimeout(r, waitMs));
+    list = checkDonList(await get(url));
+  }
+  return processDonList(list, now);
 }

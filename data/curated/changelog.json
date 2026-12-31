@@ -2780,6 +2780,15 @@
         "en": "Added two entries to the security record: defences against code hidden in invisible characters, and the full review on December 31"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-31",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "感染症の情報が2件まで減っていたのを直した。世界保健機関（WHO）の新しい発表を、また新しい順に表示する",
+        "en": "Fixed the outbreak list, which had dropped to two items. New announcements from the World Health Organization are shown again, newest first"
+      },
+      "ids": []
     }
   ]
 }

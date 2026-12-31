@@ -39,7 +39,7 @@ import { pickDaily, toItems, leadOrder } from './lib/animals.mjs';
 import { fitCount } from './importance-rules.mjs';
 import { parseFeed, parseFeedDate } from './lib/feed.mjs';
 import { FEEDS, inspectFeed, normalizeFeedItem, decodeFeed, reiwaUpdatedDate, isAiHeadline } from './fetch-feeds.mjs';
-import { normalizeDon } from './fetch-who-don.mjs';
+import { normalizeDon, fetchOutbreaks } from './fetch-who-don.mjs';
 import { normalizeKev, parseJpcertRdf, inspectJpcertRdf } from './fetch-security.mjs';
 import { validateItems, validateChangelog, validateDirectoryDoc, validateCuratedDocs, validateConnectionsDoc, NATURES, validateSecurityLogDoc, validateSecurityLog, validateOperatorNotesDoc, validateOperatorNotes, validateHealthGuideDoc, validateHealthGuide, validateErLinesDoc, validateHealthChecksDoc } from './validate-data.mjs';
 import { natureOf, NATURE_LABELS } from '../site/js/nature.js';
@@ -81,6 +81,28 @@ const slowTest = (name, fn) => {
 };
 const spawnAsync = (cmd, args, opt = {}) => new Promise((done) => execFile(cmd, args, { maxBuffer: 1 << 26, ...opt }, (e, stdout, stderr) => done({ status: e ? (typeof e.code === 'number' ? e.code : 1) : 0, stdout, stderr })));
 
+test('WHO の感染症：新しい順でない一覧は使わず、1回だけやり直す', async () => {
+  const mk = (n, date) => ({ Title: `Disease ${n} - Peru`, PublicationDate: date, UrlName: `2026-DON${n}` });
+  const good = { value: [5, 4, 3, 2, 1].map((n) => mk(n, `2026-10-0${n}T00:00:00Z`)) };
+  const mixed = { value: [mk(1, '2006-03-20T00:00:00Z'), mk(2, '2026-10-02T00:00:00Z'), mk(3, '2013-06-23T00:00:00Z'), mk(4, '2025-02-01T00:00:00Z'), mk(5, '2009-02-09T00:00:00Z')] };
+  const run = (...res) => {
+    const urls = [];
+    return fetchOutbreaks({ waitMs: 0, now: NOW, get: async (u) => { urls.push(u); const r = res.shift(); if (r instanceof Error) throw r; return r; } }).then((items) => ({ items, urls }));
+  };
+  const ok = await run(new Error('HTTP 503'), good);
+  assert.equal(ok.items.length, 5);
+  assert.equal(ok.urls.length, 2);
+  assert.ok(ok.urls.every((u) => u.includes('$orderby=') && u.includes('$select='))); // 並べ替えなしの一覧へ切り替えない
+  await assert.rejects(run(mixed, mixed), /not sorted/);
+  await assert.rejects(run(new Error('HTTP 503'), new Error('HTTP 503')), /503/);
+});
+test('WHO の感染症：ダッシュの前後に空白が無い見出しも、国名として読めるときは分ける', () => {
+  const at = { PublicationDate: '2026-10-01', UrlName: '2026-DON704' };
+  assert.deepEqual(normalizeDon({ Title: 'Nipah virus infection-India', ...at }, NOW).countries, ['IND']);
+  assert.deepEqual(normalizeDon({ Title: 'Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo, Kenya and Nigeria', ...at }, NOW).countries, ['COD', 'KEN', 'NGA']);
+  assert.deepEqual(normalizeDon({ Title: 'Rabies - Timor-Leste', ...at }, NOW).countries, ['TLS']);
+  assert.equal(normalizeDon({ Title: 'Severe COVID-19', ...at }, NOW).placeBasis, 'unknown');
+});
 test('WHO: 病名と国を分解し、日本語病名と国コードを付ける', () => {
   const it = normalizeDon({ Title: 'Cholera – Democratic Republic of the Congo', PublicationDate: '2026-10-20T10:00:00Z', UrlName: '2026-DON700' }, NOW);
   assert.equal(it.countries[0], 'COD');
