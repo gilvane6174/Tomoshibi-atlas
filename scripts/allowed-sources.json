@@ -5485,14 +5485,16 @@
     {
       "url": "https://www.aozora.gr.jp/cards/001475/card54404.html",
       "pages": [
-        "midnight-harbor.html"
+        "midnight-harbor.html",
+        "js/day-book.js"
       ],
       "label": "青空文庫：小川未明「月夜とめがね」の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
     },
     {
       "url": "https://www.aozora.gr.jp/cards/000121/card637.html",
       "pages": [
-        "midnight-harbor.html"
+        "midnight-harbor.html",
+        "js/day-book.js"
       ],
       "label": "青空文庫：新美南吉「手袋を買いに」の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
     },
@@ -5502,6 +5504,272 @@
         "midnight-harbor.en.html"
       ],
       "label": "青空文庫：新美南吉「手袋を買いに」の英訳の図書カード（夜の港。2026-12-26 運用者の依頼で追加。公式の決まりを読み、紹介・リンクに許諾がいらないことを確かめた）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card43754.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「注文の多い料理店」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card470.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「セロ弾きのゴーシュ」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card43752.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「どんぐりと山猫」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card456.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「銀河鉄道の夜」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card459.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「双子の星」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card43757.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「水仙月の四日」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card43756.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「月夜のでんしんばしら」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card2656.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「ざしき童子のはなし」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000081/card51156.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：宮沢賢治「いちょうの実」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000879/card92.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：芥川龍之介「蜘蛛の糸」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000879/card43016.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：芥川龍之介「トロッコ」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000879/card43017.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：芥川龍之介「蜜柑」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000879/card95.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：芥川龍之介「魔術」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000148/card752.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：夏目漱石「坊っちゃん」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000148/card789.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：夏目漱石「吾輩は猫である」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000042/card2363.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：寺田寅彦「茶わんの湯」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000042/card2359.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：寺田寅彦「科学者とあたま」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000042/card1108.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：寺田寅彦「科学者と芸術家」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000121/card635.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：新美南吉「おじいさんのランプ」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000121/card4719.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：新美南吉「去年の木」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000121/card630.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：新美南吉「花のき村と盗人たち」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001475/card51076.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：小川未明「飴チョコの天使」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001475/card50989.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：小川未明「眠い町」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001475/card51008.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：小川未明「殿さまの茶わん」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001569/card53210.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：中谷宇吉郎「雪を作る話」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001569/card53208.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：中谷宇吉郎「立春の卵」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000035/card1567.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：太宰治「走れメロス」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000035/card2257.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：太宰治「黄金風景」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000035/card246.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：太宰治「畜犬談」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000035/card1564.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：太宰治「満願」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000035/card1573.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：太宰治「雪の夜の話」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000129/card1071.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：森鴎外「寒山拾得」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000025/card211.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：有島武郎「一房の葡萄」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/001779/card57228.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：江戸川乱歩「怪人二十面相」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000074/card424.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：梶井基次郎「檸檬」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000019/card58165.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：アンデルセン「絵のない絵本」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000019/card58875.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：アンデルセン「みにくいアヒルの子」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
+    },
+    {
+      "url": "https://www.aozora.gr.jp/cards/000019/card59261.html",
+      "pages": [
+        "js/day-book.js"
+      ],
+      "label": "青空文庫：アンデルセン「雪の女王」の図書カード（今日の世界「今日の読書のすすめ」。2026-12-31 運用者の依頼）"
     },
     {
       "url": "https://www.gutenberg.org/",
