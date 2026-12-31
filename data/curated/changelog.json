@@ -2724,6 +2724,15 @@
         "en": "Button text that looked too high with some device fonts is now vertically centered: the top-left buttons in the Yoshioka Museum rooms, menus, tables of contents and language buttons"
       },
       "ids": []
+    },
+    {
+      "date": "2026-12-30",
+      "by": "ai-curator",
+      "summary": {
+        "ja": "目に見えない文字にプログラムを隠す手口に備え、公開の前の検査を強くした。プログラム・ページ・文書のどのファイルでも、見えない文字があれば止める。文字列をプログラムとして動かす書き方が増えたときも止める。画面は変えていない",
+        "en": "Strengthened pre-publication checks against code hidden in invisible characters: any file containing them is blocked, as is added code that runs text as a program. Pages look the same"
+      },
+      "ids": []
     }
   ]
 }

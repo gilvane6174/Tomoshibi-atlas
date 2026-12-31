@@ -6,6 +6,9 @@
 // 4. サーバー側で動くファイル（PHP など）や実行ファイルが入っていないか（このサイトは静的ファイルだけ）
 // 5. 画面の HTML：CSP（外部読み込み・インライン実行の禁止）が保たれているか、インラインのスクリプトや on〜= 属性が無いか
 // 6. 同梱ライブラリが、確認済みの中身から変わっていないか（SHA-256）
+// （7〜11 は、それぞれの所に説明）
+// 12. 目に見えない文字が、どのファイルにも入っていないか
+// 13. 文字列をプログラムとして動かす書き方が増えていないか
 // 使い方: node scripts/check-repo.mjs     ※ 1 だけを一時的に見逃す確認用： TA_ALLOW_PLACEHOLDER=1
 import { readFileSync, readdirSync, lstatSync, existsSync } from 'node:fs';
 import { resolve, join, relative, extname } from 'node:path';
@@ -447,6 +450,42 @@ walkText('.');
     }
   };
   walkSite('site');
+}
+
+// 12. リポジトリの全部の文字のファイル（プログラム・ページ・文書・設定）に、目に見えない文字を入れない（2026-12-30）
+//     見えない文字にプログラムを隠す手口（GlassWorm など）は、差分を目で見ても空白にしか見えないため、機械で探す
+//     データの中の文は validate-data.mjs も調べる。使ってよいのは、ページの改行を防ぐ U+2060 が1つずつのときだけ
+//     プログラムの中で文字そのものを扱うときは、\u で始まる書き方にする
+// 13. プログラムに、文字列をプログラムとして動かす書き方を増やさない（2026-12-30）
+//     隠した文字を動かすには、この書き方が要る。今ある正当な所（テストと組み立て）は、数を決めておく。増やすときは、中身を確かめてから数を直す
+{
+  const HIDDEN = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}\u115F\u1160\u3164\uFFA0\u2800\u2028\u2029\u034F\u180B-\u180F\uFE00-\uFE0F\u{E0100}-\u{E01EF}]+/gu;
+  const RUNS_TEXT = /\beval\s*\(|,\s*eval\s*\)|['"`]eval['"`]|=\s*eval\b|\bFunction\s*\(|\bnew\s+Function\b|\bnode:vm\b|\bvm\s*\.\s*\w|\bset(?:Timeout|Interval)\s*\(\s*['"`]|\bimport\s*\(\s*(?!['"](?:\.{1,2}\/|node:))/g;
+  const RUNS_OK = { 'scripts/test.mjs': 4, 'scripts/build.mjs': 1 };
+  const PICTURES = new Set(['site/og-image.png', 'site/og-museum.png']);
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+  const walkAll = (dir) => {
+    for (const name of readdirSync(resolve(ROOT, dir))) {
+      if (!dir && ['node_modules', '_site', '.git'].includes(name)) continue;
+      const rel = dir ? `${dir}/${name}` : name;
+      const st = lstatSync(resolve(ROOT, rel));
+      if (st.isDirectory()) { walkAll(rel); continue; }
+      if (!st.isFile() || PICTURES.has(rel)) continue;
+      let text;
+      try { text = decoder.decode(readFileSync(resolve(ROOT, rel))); } catch { errors.push(`${rel}: 文字のファイル（UTF-8）として読めない`); continue; }
+      for (const m of text.matchAll(HIDDEN)) {
+        const run = m[0].replace(/[\t\n\r]/g, '');
+        if (!run || (run === '\u2060' && /^site\/.*\.html$/.test(rel))) continue;
+        const codes = [...new Set([...run].map((c) => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')))].slice(0, 4).join('・');
+        errors.push(`${rel}: ${text.slice(0, m.index).split('\n').length}行目に、目に見えない文字が${[...run].length}個ある（${codes}）。中身を確かめるまで取り込まない`);
+        break;
+      }
+      if (!/\.(?:js|mjs|cjs|html)$/.test(name) && !rel.startsWith('.githooks/')) continue;
+      const found = [...text.matchAll(RUNS_TEXT)], ok = RUNS_OK[rel] ?? 0;
+      if (found.length > ok) errors.push(`${rel}: 文字列をプログラムとして動かす書き方が、決めた数（${ok}）より多い（${found.length}）。例：${text.slice(0, found.at(-1).index).split('\n').length}行目「${found.at(-1)[0].trim()}」`);
+    }
+  };
+  walkAll('');
 }
 
 if (errors.length) {
