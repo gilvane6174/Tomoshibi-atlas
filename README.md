@@ -8,7 +8,7 @@ Physical and mental health, the challenges facing AI (SI), IT and social systems
 </p>
 
 <p align="center">
-  <b><a href="https://gilvane6174.github.io/Tomoshibi-atlas/">サイトを開く</a></b> ｜ <a href="https://gilvane6174.github.io/Tomoshibi-atlas/?lang=en">English</a> ｜ <a href="https://gilvane6174.github.io/media/tomoshibi-atlas.mp4">音ありの動画（1分半）</a>
+  <b><a href="https://gilvane6174.github.io/Tomoshibi-atlas/">サイトを開く</a></b> ｜ <a href="https://gilvane6174.github.io/Tomoshibi-atlas/?lang=en">English</a> ｜ <a href="https://gilvane6174.github.io/media/tomoshibi-atlas.mp4">高画質・音ありで見る（1分半）</a>
 </p>
 
 感染症・こころと福祉・医療研究の公表情報と、AI（SI）やIT・社会システムを脅かすセキュリティ上の脅威、災害や犯罪の情報を、同じ地球儀の上に並べた非営利のリンク集です。人の健康とシステムや社会の不調を見比べ、その関わりに気づきやすくすることで、人がよりよく暮らすための備えに役立てることを目指しています。
