@@ -22,9 +22,10 @@ SOFTWARE.
 
 ---
 
-This license applies to the source code in this repository only.
-The MIT License above applies to the source code. The learning word data in site/js/ew-*.js and site/js/sw-*.js is content edited by the site operator and is not licensed under the MIT License; see docs/SOURCES.md for its references.
-The lyrics, melodies, texts and artworks in site/museum/ are creative works by Yutaka Yoshioka and are not licensed under the MIT License.
+This license applies to the source code in this repository only, except for the files in site/museum/ (see below).
+The MIT License above applies to that source code. The learning word data in site/js/ew-*.js and site/js/sw-*.js is content edited by the site operator and is not licensed under the MIT License; see docs/SOURCES.md for its references.
+All files in site/museum/ (the Yoshioka Museum), including the source code that draws the exhibits and plays their music, are not licensed under the MIT License.
+The lyrics, melodies, texts, artworks and exhibits in site/museum/ are creative works by Yutaka Yoshioka. All rights reserved. Please do not copy, redistribute or sell them without permission, and do not sell images, videos or audio made from them or distribute those as stock material.
 
 Third-party components and data are subject to their own terms:
 - site/vendor/d3-geo.min.js, site/vendor/d3-array.min.js: ISC License (see site/vendor/LICENSE-*.txt)
