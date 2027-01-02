@@ -169,7 +169,8 @@ docs/             安全設計・GitHub設定・運用手順・情報源メモ
 
 ## ライセンス
 
-- コード：MIT License（`LICENSE`）
+- コード：MIT License（`LICENSE`）。ただし、`site/museum/`（吉岡美術館）の中は対象外
+- 吉岡美術館（`site/museum/`）：展示を描くコード・音楽・歌詞・文章・絵のすべてが、MIT License の対象外（All rights reserved）。許可のない複製・再配布・販売と、展示から作った画像・動画・音声の販売や素材としての配布はご遠慮ください。サイトで見ること、ページへのリンクは自由です
 - 学習データ（`site/js/ew-*.js`・`site/js/sw-*.js`）：運営者が編集したもので、MIT License の対象外。参考資料（CEFR-J Wordlist Version 1.6〈東京外国語大学 投野由紀夫研究室〉・EJDict〈CC0〉・心理学検定の公式キーワード・IPA のシラバスなど）は `docs/SOURCES.md` に記載
 - 地図データ：Natural Earth（パブリックドメイン。「日本から見た国境」版を簡略化）
 - 同梱ライブラリ：d3-geo / d3-array（ISC License）
